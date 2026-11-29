@@ -86,8 +86,8 @@
 #' @param level Probability of the equal-tailed credible interval of the
 #'   relative risk.
 #' @param details Logical; if \code{FALSE}, the quantiles of
-#'   \eqn{RR(t^*)}{RR(t_star)} are not computed (faster; used in
-#'   \code{\link{sim_oc}}).
+#'   \eqn{RR(t^*)}{RR(t_star)} and the distribution function
+#'   \code{post_cdf} are not computed (faster; used in \code{\link{sim_oc}}).
 #' @param control List of settings for the numerical integration:
 #'   \code{n_coarse} (cells per coordinate of the coarse grid, default 12),
 #'   \code{n_outer} (Gauss-Legendre nodes per coordinate, default 16),
@@ -247,6 +247,7 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
              difference = sum(wq * (fd - fp)))
     rr_mean <- sum(wq * rr_g)
     rq <- rep(NA_real_, 3L)
+    post_cdf <- NULL
     if (quantiles) {
       # starting brackets from the weighted grid distribution of RR(t_star)
       ord <- order(rr_g)
@@ -259,8 +260,14 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
                  error = function(e) NA_real_)
       }
       rq <- vapply(probs, q_rr, numeric(1))
+      # P(RR(t_star) <= x) for plot(), at fewer points than in the other
+      # models because each evaluation sums over all nodes
+      post_cdf <- post_grid(function(x) {
+        vapply(x, function(xi) 1 - p_exceed(xi), numeric(1))
+      }, rq[1L], rq[3L], rr0, "log", n = 41L)
     }
-    list(prob = prob, est = est, inc = inc, rr_mean = rr_mean, rq = rq)
+    list(prob = prob, est = est, inc = inc, rr_mean = rr_mean, rq = rq,
+         post_cdf = post_cdf)
   }
 
   if (isTRUE(ctrl$check)) {
@@ -286,6 +293,7 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
            upper = res$rq[3L]),
     estimates = res$est,
     incidence = res$inc,
+    post_cdf = res$post_cdf,
     rr_label = "RR(t_star)",
     rr0 = rr0,
     cutoff = cutoff,

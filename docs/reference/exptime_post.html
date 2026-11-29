@@ -133,8 +133,9 @@ of the study drug rate.</p></dd>
 
 
 <dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
-<dd><p>Logical; if <code>FALSE</code>, the quantiles are not computed
-(they are <code>NA</code>). This is faster.</p></dd>
+<dd><p>Logical; if <code>FALSE</code>, the quantiles (which are then
+<code>NA</code>) and the distribution function <code>post_cdf</code> are not
+computed. This is faster.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
@@ -174,6 +175,12 @@ of the study drug rate.</p></dd>
 <dd><p>Posterior means of <code>lambda_c</code>,
     <code>lambda_d</code>, <code>r</code> and the difference
     \(\lambda_d - \lambda_c\).</p></dd>
+
+  <dt><code>post_cdf</code></dt>
+<dd><p>With <code>details = TRUE</code>, a data frame with
+    the posterior distribution function <code>cdf</code> of the tested quantity
+    at the points <code>x</code>, used by <code><a href="plot.bssd_post.html">plot.bssd_post</a></code>;
+    otherwise <code>NULL</code>.</p></dd>
 
   <dt><code>rr_label</code>, <code>rr0</code>, <code>rr_name</code>, <code>rate_name</code>,
     <code>description</code>, <code>cutoff</code>, <code>level</code></dt>

@@ -20,6 +20,7 @@ reference:
   - mapbern_post
   - map_beta
   - print.bssd_post
+  - plot.bssd_post
   - summary.bssd_post
 - title: Monitoring the pooled count
   desc: >

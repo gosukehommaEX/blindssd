@@ -61,7 +61,8 @@ multibin_post(
 
 - details:
 
-  Logical; if `FALSE`, the quantiles are not computed (they are `NA`).
+  Logical; if `FALSE`, the quantiles (which are then `NA`) and the
+  distribution function `post_cdf` are not computed.
 
 - control:
 
@@ -76,7 +77,11 @@ multibin_post(
 An object of class `bssd_post` with model `"MULTIBIN"`, `prob`,
 `signal`, `rr` (posterior median and credible interval of \\\delta\\;
 the mean is `NA`), `estimates` (posterior mean of \\\log \delta\\),
-labels and settings, `data`, `prior` and `integration`.
+`post_cdf` (the posterior distribution function of \\\delta\\ on a grid,
+used by
+[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+`NULL` with `details = FALSE`), labels and settings, `data`, `prior` and
+`integration`.
 
 ## Details
 

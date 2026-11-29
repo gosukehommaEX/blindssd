@@ -146,8 +146,9 @@ metric.</p></dd>
 
 
 <dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
-<dd><p>Logical; if <code>FALSE</code>, the quantiles are not computed
-(they are <code>NA</code>).</p></dd>
+<dd><p>Logical; if <code>FALSE</code>, the quantiles (which are then
+<code>NA</code>) and the distribution function <code>post_cdf</code> are not
+computed.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
@@ -162,8 +163,10 @@ likelihood).</p></dd>
   <code>prob</code> (posterior probability that the metric exceeds <code>crit</code>),
   <code>signal</code>, <code>rr</code> (posterior mean, median and credible interval of
   the metric), <code>estimates</code> (posterior means of the control and study
-  drug probabilities or rates and of the metric), labels and settings,
-  <code>data</code>, <code>prior</code> and <code>integration</code>.</p>
+  drug probabilities or rates and of the metric), <code>post_cdf</code> (the
+  posterior distribution function of the metric on a grid, used by
+  <code><a href="plot.bssd_post.html">plot.bssd_post</a></code>; <code>NULL</code> with <code>details = FALSE</code>),
+  labels and settings, <code>data</code>, <code>prior</code> and <code>integration</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

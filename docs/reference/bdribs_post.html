@@ -155,8 +155,9 @@ ratio.</p></dd>
 
 <dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
 <dd><p>Logical; if <code>FALSE</code>, only <code>prob</code>, <code>signal</code>
-and <code>incidence</code> are computed, and <code>rr</code> and <code>estimates</code>
-are <code>NA</code>. This is faster and is used in <code><a href="sim_oc.html">sim_oc</a></code>.</p></dd>
+and <code>incidence</code> are computed, <code>rr</code> and <code>estimates</code> are
+<code>NA</code>, and <code>post_cdf</code> is <code>NULL</code>. This is faster and is
+used in <code><a href="sim_oc.html">sim_oc</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -183,6 +184,12 @@ are <code>NA</code>. This is faster and is used in <code><a href="sim_oc.html">s
 <dd><p>Posterior means of the cumulative incidences at
     <code>t_star</code> for placebo and study drug and of their difference, or
     <code>NULL</code> when <code>t_star</code> is not given.</p></dd>
+
+  <dt><code>post_cdf</code></dt>
+<dd><p>With <code>details = TRUE</code>, a data frame with
+    the posterior distribution function <code>cdf</code> of the tested quantity
+    at the points <code>x</code>, used by <code><a href="plot.bssd_post.html">plot.bssd_post</a></code>;
+    otherwise <code>NULL</code>.</p></dd>
 
   <dt><code>rr_label</code>, <code>rr0</code>, <code>cutoff</code>, <code>level</code>,
     <code>t_star</code></dt>

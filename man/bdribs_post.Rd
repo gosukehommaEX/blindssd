@@ -53,8 +53,9 @@ summarized.}
 ratio.}
 
 \item{details}{Logical; if \code{FALSE}, only \code{prob}, \code{signal}
-and \code{incidence} are computed, and \code{rr} and \code{estimates}
-are \code{NA}. This is faster and is used in \code{\link{sim_oc}}.}
+and \code{incidence} are computed, \code{rr} and \code{estimates} are
+\code{NA}, and \code{post_cdf} is \code{NULL}. This is faster and is
+used in \code{\link{sim_oc}}.}
 }
 \value{
 An object of class \code{bssd_post}, a list with elements
@@ -70,6 +71,10 @@ An object of class \code{bssd_post}, a list with elements
   \item{\code{incidence}}{Posterior means of the cumulative incidences at
     \code{t_star} for placebo and study drug and of their difference, or
     \code{NULL} when \code{t_star} is not given.}
+  \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
+    the posterior distribution function \code{cdf} of the tested quantity
+    at the points \code{x}, used by \code{\link{plot.bssd_post}};
+    otherwise \code{NULL}.}
   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
     \code{t_star}}{Settings used.}
   \item{\code{data}, \code{prior}}{Data summary and prior parameters.}

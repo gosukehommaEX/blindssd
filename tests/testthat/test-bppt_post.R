@@ -81,3 +81,21 @@ test_that("bppt_post() checks its arguments", {
   expect_error(bppt_post(1, n = 10, prior = c(1, 1), crit = 0.1,
                          cutoff = 1), "'cutoff'")
 })
+
+test_that("bppt_post() gives the posterior distribution function", {
+  # the grid of 101 equally spaced points starts at 0, and crit and the
+  # interval limits are added; the expected values are the closed forms
+  f <- bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
+                 cutoff = 0.8)
+  check_post_cdf(f, f$rr, tol = 1e-12, tol_ci = 1e-12)
+  expect_identical(nrow(f$post_cdf), 104L)
+  expect_identical(f$post_cdf$x[1L], 0)
+  expect_equal(f$post_cdf$cdf, pbeta(f$post_cdf$x, 2, 256),
+               tolerance = 1e-12)
+  g <- bppt_post(y = 1, exposure = 12.59, prior = c(0.001, 0.001),
+                 crit = 0.0045, cutoff = 0.8)
+  check_post_cdf(g, g$rr, tol = 1e-12, tol_ci = 1e-12)
+  expect_identical(nrow(g$post_cdf), 104L)
+  expect_equal(g$post_cdf$cdf, pgamma(g$post_cdf$x, 1.001, 12.591),
+               tolerance = 1e-12)
+})

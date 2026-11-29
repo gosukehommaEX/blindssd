@@ -60,8 +60,9 @@
 #' @inheritParams bdribs_post
 #' @param t_star Optional time at which the cumulative incidences are
 #'   summarized.
-#' @param details Logical; if \code{FALSE}, the quantiles of \eqn{r}{r} are
-#'   not computed (faster; used in \code{\link{sim_oc}}).
+#' @param details Logical; if \code{FALSE}, the quantiles of \eqn{r}{r} and
+#'   the distribution function \code{post_cdf} are not computed (faster;
+#'   used in \code{\link{sim_oc}}).
 #' @param control List of settings for the numerical integration:
 #'   \code{n_coarse} (cells per coordinate of the coarse grid and per row,
 #'   default 41), \code{n_lambda} (Gauss-Legendre nodes, default 48),
@@ -254,13 +255,28 @@ expbern_post <- function(y, t, k = 1, lambda_hp, pt_hp, df = 1,
                difference = sum(wq * (fd - fp)))
     }
     rq <- rep(NA_real_, 3L)
+    post_cdf <- NULL
     if (quantiles) {
       # P(z <= x) with the coordinate of each row
       cdf_z <- function(x) g$cdf_rows(ifelse(bg$vrow, pnorm(x), x))
       pq <- pq_of_z(inv_cdf(cdf_z, probs, min(bg$zl), max(bg$zh)))
       rq <- pq$p / (k * pmax(pq$q, 1e-300))
+      # P(r <= x) for plot(): the threshold k x / (k x + 1) of p on the
+      # coordinate of each row, computed as for rr0
+      cdf_r <- function(x) {
+        lf <- pbeta(k * x / (k * x + 1), a, b, log.p = TRUE)
+        ls <- pbeta(1 / (k * x + 1), b, a, log.p = TRUE)
+        z <- if (lf <= log(0.5)) {
+          qnorm(lf, log.p = TRUE)
+        } else {
+          -qnorm(ls, log.p = TRUE)
+        }
+        g$cdf_rows(ifelse(bg$vrow, exp(lf), z))
+      }
+      post_cdf <- post_grid(function(x) vapply(x, cdf_r, numeric(1)),
+                            rq[1L], rq[3L], rr0, "log")
     }
-    list(prob = prob, est = est, inc = inc, rq = rq)
+    list(prob = prob, est = est, inc = inc, rq = rq, post_cdf = post_cdf)
   }
 
   if (isTRUE(ctrl$check)) {
@@ -284,6 +300,7 @@ expbern_post <- function(y, t, k = 1, lambda_hp, pt_hp, df = 1,
            lower = res$rq[1L], upper = res$rq[3L]),
     estimates = res$est,
     incidence = res$inc,
+    post_cdf = res$post_cdf,
     rr_label = "r",
     rr0 = rr0,
     cutoff = cutoff,

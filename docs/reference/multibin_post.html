@@ -126,8 +126,9 @@ al. (2020).</p></dd>
 
 
 <dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
-<dd><p>Logical; if <code>FALSE</code>, the quantiles are not computed
-(they are <code>NA</code>).</p></dd>
+<dd><p>Logical; if <code>FALSE</code>, the quantiles (which are then
+<code>NA</code>) and the distribution function <code>post_cdf</code> are not
+computed.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
@@ -144,8 +145,10 @@ control probability, default 12), <code>check</code> (default <code>TRUE</code>)
   <code>"MULTIBIN"</code>, <code>prob</code>, <code>signal</code>, <code>rr</code> (posterior
   median and credible interval of \(\delta\); the mean is
   <code>NA</code>), <code>estimates</code> (posterior mean of
-  \(\log \delta\)), labels and settings, <code>data</code>,
-  <code>prior</code> and <code>integration</code>.</p>
+  \(\log \delta\)), <code>post_cdf</code> (the posterior
+  distribution function of \(\delta\) on a grid, used by
+  <code><a href="plot.bssd_post.html">plot.bssd_post</a></code>; <code>NULL</code> with <code>details = FALSE</code>),
+  labels and settings, <code>data</code>, <code>prior</code> and <code>integration</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

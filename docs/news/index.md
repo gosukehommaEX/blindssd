@@ -66,6 +66,12 @@
   analysis, and the analysis of the first signal, with
   [`print()`](https://rdrr.io/r/base/print.html) and
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
+  the results of the posterior functions (class `bssd_post`): the
+  posterior density or distribution function of the tested quantity,
+  with the critical value, the posterior probability above it and the
+  credible interval. With `details = TRUE`, the results contain this
+  distribution function on a grid (element `post_cdf`).
 - [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
   and
   [`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)

@@ -81,8 +81,9 @@
 #' @param cutoff Posterior probability threshold for a signal.
 #' @param level Probability of the equal-tailed credible interval of the
 #'   metric.
-#' @param details Logical; if \code{FALSE}, the quantiles are not computed
-#'   (they are \code{NA}).
+#' @param details Logical; if \code{FALSE}, the quantiles (which are then
+#'   \code{NA}) and the distribution function \code{post_cdf} are not
+#'   computed.
 #' @param control List of settings of the numerical integration, as in
 #'   \code{\link{exptime_post}} (\code{n_u} is not used for the Poisson
 #'   likelihood).
@@ -91,8 +92,10 @@
 #'   \code{prob} (posterior probability that the metric exceeds \code{crit}),
 #'   \code{signal}, \code{rr} (posterior mean, median and credible interval of
 #'   the metric), \code{estimates} (posterior means of the control and study
-#'   drug probabilities or rates and of the metric), labels and settings,
-#'   \code{data}, \code{prior} and \code{integration}.
+#'   drug probabilities or rates and of the metric), \code{post_cdf} (the
+#'   posterior distribution function of the metric on a grid, used by
+#'   \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+#'   labels and settings, \code{data}, \code{prior} and \code{integration}.
 #'
 #' @references
 #' Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event
@@ -176,6 +179,7 @@ canary_post <- function(y, n, k = 1, prior_c,
            upper = res$q[3L]),
     estimates = res$means,
     incidence = NULL,
+    post_cdf = res$post_cdf,
     rr_label = lab,
     rr0 = crit,
     description = paste("Tested quantity:", text),

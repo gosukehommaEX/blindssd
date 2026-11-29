@@ -120,6 +120,13 @@ $r$. This agrees with the equal-tailed 90% interval,
 (`r round(fit90$rr[["lower"]], 2)`, `r round(fit90$rr[["upper"]], 2)`),
 which `level = 0.90` gives, and the equal-tailed 95% interval is
 (`r round(fit9$rr[["lower"]], 2)`, `r round(fit9$rr[["upper"]], 2)`).
+The plot method draws the posterior density of $r$ with the critical value,
+the posterior probability above it (shaded) and the 95% interval
+(`type = "cdf"` draws the distribution function):
+
+```{r aggregate-plot, fig.width = 6, fig.height = 4, fig.alt = "Posterior density of the rate ratio"}
+plot(fit9)
+```
 
 ## Example with subject-level data
 

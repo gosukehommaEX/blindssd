@@ -75,7 +75,8 @@ canary_post(
 
 - details:
 
-  Logical; if `FALSE`, the quantiles are not computed (they are `NA`).
+  Logical; if `FALSE`, the quantiles (which are then `NA`) and the
+  distribution function `post_cdf` are not computed.
 
 - control:
 
@@ -89,7 +90,10 @@ An object of class `bssd_post` with model `"CANARY"`, `prob` (posterior
 probability that the metric exceeds `crit`), `signal`, `rr` (posterior
 mean, median and credible interval of the metric), `estimates`
 (posterior means of the control and study drug probabilities or rates
-and of the metric), labels and settings, `data`, `prior` and
+and of the metric), `post_cdf` (the posterior distribution function of
+the metric on a grid, used by
+[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+`NULL` with `details = FALSE`), labels and settings, `data`, `prior` and
 `integration`.
 
 ## Details

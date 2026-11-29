@@ -39,8 +39,9 @@ al. (2020).}
 
 \item{level}{Probability of the equal-tailed credible interval.}
 
-\item{details}{Logical; if \code{FALSE}, the quantiles are not computed
-(they are \code{NA}).}
+\item{details}{Logical; if \code{FALSE}, the quantiles (which are then
+\code{NA}) and the distribution function \code{post_cdf} are not
+computed.}
 
 \item{control}{List of settings of the numerical integration:
 \code{n_coarse} (default 41), \code{n_v} (Chebyshev points, default 49),
@@ -53,8 +54,10 @@ An object of class \code{bssd_post} with model
   \code{"MULTIBIN"}, \code{prob}, \code{signal}, \code{rr} (posterior
   median and credible interval of \eqn{\delta}{delta}; the mean is
   \code{NA}), \code{estimates} (posterior mean of
-  \eqn{\log \delta}{log(delta)}), labels and settings, \code{data},
-  \code{prior} and \code{integration}.
+  \eqn{\log \delta}{log(delta)}), \code{post_cdf} (the posterior
+  distribution function of \eqn{\delta}{delta} on a grid, used by
+  \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+  labels and settings, \code{data}, \code{prior} and \code{integration}.
 }
 \description{
 Computes the posterior distribution of a rate ratio common to several

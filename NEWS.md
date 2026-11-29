@@ -41,6 +41,11 @@
   scenarios: the probability of a signal at each analysis and at any
   analysis, and the analysis of the first signal, with `print()` and
   `plot()` methods.
+* `plot()` method for the results of the posterior functions (class
+  `bssd_post`): the posterior density or distribution function of the
+  tested quantity, with the critical value, the posterior probability above
+  it and the credible interval. With `details = TRUE`, the results contain
+  this distribution function on a grid (element `post_cdf`).
 * `bppt_boundary()` and `signal_count()` return objects of class
   `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
   class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the

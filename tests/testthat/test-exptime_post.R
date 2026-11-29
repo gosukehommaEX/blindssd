@@ -130,3 +130,18 @@ test_that("exptime_post checks its input", {
                             prior_d = c(1, 1), control = list(bad = 1)),
                "Unknown")
 })
+
+test_that("exptime_post gives the posterior distribution function", {
+  d <- data_e1()
+  fit <- exptime_post(d$y, d$t, k = 2, prior_c = c(30, 1500),
+                      prior_d = c(2, 70), rate0 = 0.03, rr0 = 1.2)
+  # with rate0, the study drug rate is the tested quantity
+  check_post_cdf(fit, fit$rate)
+  expect_gte(min(fit$post_cdf$x), 0)
+  fr <- exptime_post(d$y, d$t, k = 2, prior_c = c(30, 1500),
+                     prior_d = c(2, 70), rr0 = 1.2)
+  check_post_cdf(fr, fr$rr)
+  expect_null(exptime_post(d$y, d$t, k = 2, prior_c = c(30, 1500),
+                           prior_d = c(2, 70), rr0 = 1.2,
+                           details = FALSE)$post_cdf)
+})

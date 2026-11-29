@@ -77,3 +77,21 @@ test_that("llbern_post checks its input", {
   expect_error(llbern_post(d$y, d$t, mu_hp = 6, sigma_hp = 0.8, pt_hp = 200,
                            t_star = 104, control = list(n = 3)), "Unknown")
 })
+
+test_that("llbern_post gives the posterior distribution function of RR", {
+  d <- make_data()
+  fit <- llbern_post(d$y, d$t, k = 1, mu_hp = 6, sigma_hp = 0.8, pt_hp = 200,
+                     df_p = 1, t_star = 104, control = list(check = FALSE))
+  check_post_cdf(fit, fit$rr)
+  # 41 equally spaced points, the critical value and the interval limits
+  expect_lte(nrow(fit$post_cdf), 44L)
+  expect_gte(nrow(fit$post_cdf), 41L)
+  # a point of the grid against the probability of a fit with that critical
+  # value
+  j <- 25L
+  f1 <- llbern_post(d$y, d$t, k = 1, mu_hp = 6, sigma_hp = 0.8, pt_hp = 200,
+                    df_p = 1, t_star = 104, rr0 = fit$post_cdf$x[j],
+                    details = FALSE, control = list(check = FALSE))
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-8)
+  expect_null(f1$post_cdf)
+})

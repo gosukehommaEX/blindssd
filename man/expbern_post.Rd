@@ -53,8 +53,9 @@ summarized.}
 \item{level}{Probability of the equal-tailed credible interval of the rate
 ratio.}
 
-\item{details}{Logical; if \code{FALSE}, the quantiles of \eqn{r}{r} are
-not computed (faster; used in \code{\link{sim_oc}}).}
+\item{details}{Logical; if \code{FALSE}, the quantiles of \eqn{r}{r} and
+the distribution function \code{post_cdf} are not computed (faster;
+used in \code{\link{sim_oc}}).}
 
 \item{control}{List of settings for the numerical integration:
 \code{n_coarse} (cells per coordinate of the coarse grid and per row,

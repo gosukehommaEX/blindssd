@@ -58,8 +58,8 @@ incidences are evaluated.}
 relative risk.}
 
 \item{details}{Logical; if \code{FALSE}, the quantiles of
-\eqn{RR(t^*)}{RR(t_star)} are not computed (faster; used in
-\code{\link{sim_oc}}).}
+\eqn{RR(t^*)}{RR(t_star)} and the distribution function
+\code{post_cdf} are not computed (faster; used in \code{\link{sim_oc}}).}
 
 \item{control}{List of settings for the numerical integration:
 \code{n_coarse} (cells per coordinate of the coarse grid, default 12),

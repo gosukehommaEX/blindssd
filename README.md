@@ -31,8 +31,8 @@ BDRIBS is the Poisson-based model of Mukhopadhyay et al. (2018), with
 the total exposure time or the total time at risk as specified by Duncan
 (2026); with `pt_hp = Inf`, `bdribs_post()` performs the screening
 analysis of Mukhopadhyay et al. (2018) with a known background rate. The
-posterior functions (`*_post()`) return objects with `print()` and
-`summary()` methods.
+posterior functions (`*_post()`) return objects with `print()`,
+`summary()` and `plot()` methods.
 
 Other functions:
 
@@ -132,7 +132,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 68 test files with 170 `testthat::test_that()`
+- `tests/testthat` has 69 test files with 181 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)

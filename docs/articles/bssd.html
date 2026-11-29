@@ -330,7 +330,13 @@ method summarizes the posterior with 9 events:</p>
 and the article reports 1.53. The article gives (0.52, 2.83) as the 95%
 interval of <span class="math inline">\(r\)</span>. This agrees with the
 equal-tailed 90% interval, (0.51, 2.82), which <code>level = 0.90</code>
-gives, and the equal-tailed 95% interval is (0.38, 3.14).</p>
+gives, and the equal-tailed 95% interval is (0.38, 3.14). The plot
+method draws the posterior density of <span class="math inline">\(r\)</span> with the critical value, the posterior
+probability above it (shaded) and the 95% interval
+(<code>type = "cdf"</code> draws the distribution function):</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit9</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bssd_files/figure-html/aggregate-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="example-with-subject-level-data">Example with subject-level data<a class="anchor" aria-label="anchor" href="#example-with-subject-level-data"></a>
@@ -346,7 +352,7 @@ The cumulative incidence at week 104 is 3.5% on placebo and 18.1% on the
 study drug. The blinded analysis is at week 117, the third interim
 analysis in the simulations of the folder <code>reproduce</code> of the
 installed package.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_blinded.html">sim_blinded</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">150</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">104</span>,</span>
 <span>                 analysis_time <span class="op">=</span> <span class="fl">117</span>, dist <span class="op">=</span> <span class="st">"loglogistic"</span>,</span>
@@ -382,7 +388,7 @@ relative risk is the ratio of the cumulative incidences at the time
 <span class="math inline">\(t^* = 104\)</span>; Duncan (2026) does not
 state which relative risk is used for this model, and
 <code><a href="../reference/llbern_post.html">?llbern_post</a></code> describes this choice and the priors.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lambda_hp</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="../reference/ll_cdf.html">ll_cdf</a></span><span class="op">(</span><span class="fl">104</span>, mu <span class="op">=</span> <span class="fl">7.3</span>, sigma <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">104</span></span>
 <span><span class="va">pt_weeks</span> <span class="op">&lt;-</span> <span class="fl">75</span> <span class="op">*</span> <span class="fl">104</span></span>
 <span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -463,7 +469,7 @@ state which relative risk is used for this model, and
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sig</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">res</span><span class="op">$</span><span class="va">signal</span><span class="op">]</span></span></code></pre></div>
 <p>The column <code>prob</code> is <span class="math inline">\(P(RR &gt;
 1 \mid \mathrm{data})\)</span>. Models with a signal at the threshold
@@ -488,7 +494,7 @@ and Chebyshev quadrature on a region located by a coarse grid
 computation on a finer grid, return the finer result, and report an
 estimate of the integration error of <code>prob</code>, for example for
 the data above:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">fits</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EXP_BERN"</span>, <span class="st">"LL_BERN"</span><span class="op">)</span><span class="op">]</span>, <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="va">f</span><span class="op">$</span><span class="va">integration</span><span class="op">$</span><span class="va">error</span>,</span>
 <span>       <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     EXP_BERN      LL_BERN </span></span>
@@ -510,7 +516,7 @@ the run time short; the column <code>se</code> is the Monte Carlo
 standard error of <code>prob_signal</code>. The cumulative incidence at
 week 52 is 10% on placebo and 20% on the study drug, 350 subjects enter
 over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">ip</span>, <span class="va">t</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ip</span><span class="op">)</span> <span class="op">/</span> <span class="va">t</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">350</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">52</span>,</span>
 <span>               analysis_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">26</span>, <span class="fl">52</span>, <span class="fl">78</span><span class="op">)</span>, dist <span class="op">=</span> <span class="st">"exponential"</span>,</span>

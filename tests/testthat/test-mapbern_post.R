@@ -87,3 +87,9 @@ test_that("mapbern_post checks its input", {
   expect_error(mapbern_post(d$y, d$t, prior_c = c(1, 9), rate0 = 2),
                "'rate0'")
 })
+
+test_that("mapbern_post gives the posterior distribution function of rr", {
+  d <- data_m1()
+  fit <- mapbern_post(d$y, d$t, k = 3, prior_c = mix_m1())
+  check_post_cdf(fit, fit$rr)
+})

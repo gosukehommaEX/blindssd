@@ -90,8 +90,8 @@ llbern_post(
 
 - details:
 
-  Logical; if `FALSE`, the quantiles of \\RR(t^\*)\\ are not computed
-  (faster; used in
+  Logical; if `FALSE`, the quantiles of \\RR(t^\*)\\ and the
+  distribution function `post_cdf` are not computed (faster; used in
   [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)).
 
 - control:

@@ -49,47 +49,117 @@ the treatment assignment of the subjects is summed out of the likelihood:
 `bdribs_post()` integrates with `stats::integrate()`; the other functions
 use Gauss-Legendre and Chebyshev quadrature on a region located by a coarse
 grid, and, with `control$check = TRUE`, repeat the computation on a finer
-grid and report an estimate of the integration error. In up to four
-dimensions, such rules can reach errors far below the Monte Carlo error of
-a practical MCMC run.
+grid and report an estimate of the integration error. With one or two
+integration variables, such rules reach errors far below the Monte Carlo
+error of a practical MCMC run. With the four integration variables of
+LL_BERN, the default grid of `llbern_post()` is a compromise between
+accuracy and computing time, as the next section shows.
 
 ## Accuracy
 
 ```{r accuracy, include = FALSE}
 conv <- read_results("validate_convergence.csv")
-conv_prob <- conv[grepl("_PROB$", conv$id), ]
+py <- rbind(read_results("validate_methods_python.csv"),
+            read_results("validate_sequential_python.csv"))
+# the model of a Python comparison is in its identifier, PY_<MODEL>_...
+py_group <- c(EXPTIME = "EXPTIME", BINBETA = "BINBETA", CANARY = "CANARY",
+              MAPBERN = "MAPBERN", MAP = "MAP prior", MULTIBIN = "MULTIBIN",
+              EXPBERN = "EXP_BERN", BPPT = "BPPT", CHART = "Control charts",
+              RRCDF = "Control charts", ELICIT = "Priors",
+              RRPRIOR = "Priors")
+py$model <- unname(py_group[sub("^PY_([A-Z]+)_.*$", "\\1", py$id)])
+stopifnot(!anyNA(py$model))
+conv_e <- conv[conv$source == "EXP_BERN", ]
+conv_l <- conv[conv$source == "LL_BERN" &
+                 grepl("finer grid vs default", conv$quantity), ]
+conv_l_prob <- conv_l[grepl("_PROB$", conv_l$id), ]
+py_l <- conv[conv$id %in% c("C_L1_PY_PROB", "C_L1_PY_IPD"), ]
+l1 <- conv[conv$id == "C_L1_PROB", ]
+l1_py <- conv[conv$id == "C_L1_PY_PROB", ]
+l1_fine <- conv[conv$id == "C_L1_PY_FINE", ]
+l_other <- conv_l_prob[conv_l_prob$id != "C_L1_PROB", ]
+# the text states that the differences of the posterior probabilities of
+# LL_BERN are within the reported integration errors (their tolerances)
+stopifnot(nrow(l1) == 1L, nrow(l1_py) == 1L, nrow(l1_fine) == 1L,
+          nrow(py_l) == 2L, nrow(l_other) == 3L,
+          all(conv_l_prob$abs_diff <= conv_l_prob$tolerance),
+          l1_py$abs_diff <= l1$tolerance)
+low <- c(py$abs_diff, conv_e$abs_diff)
 jags <- rbind(read_results("validate_jags.csv"),
               read_results("validate_jags_methods.csv"),
               read_results("validate_bdribs_package.csv"))
 mc <- jags[jags$judgement %in% c("PASS", "FAIL") &
              grepl("MCMC SE", jags$note), ]
 # the tolerance is four Monte Carlo standard errors
+mc_se <- stats::median(mc$tolerance / 4)
 mc_se_units <- 4 * mc$abs_diff / mc$tolerance
-py <- rbind(read_results("validate_methods_python.csv"),
-            read_results("validate_sequential_python.csv"))
+ratio_low <- 10^floor(log10(mc_se / max(low)))
+acc_row <- function(model, reference, x) {
+  data.frame(Model = model, `Compared with` = reference, Values = length(x),
+             `Largest difference` = fmt_e(max(x)), check.names = FALSE)
+}
+py_row <- function(model) {
+  acc_row(model, "Python", py$abs_diff[py$model == model])
+}
+acc <- rbind(
+  do.call(rbind, lapply(c("BINBETA", "EXPTIME", "MAPBERN", "MULTIBIN",
+                          "CANARY", "EXP_BERN"), py_row)),
+  acc_row("EXP_BERN", "finer grid", conv_e$abs_diff),
+  acc_row("LL_BERN", "finer grid", conv_l$abs_diff),
+  acc_row("LL_BERN", "Python (data set L1)", py_l$abs_diff),
+  do.call(rbind, lapply(c("MAP prior", "BPPT", "Control charts", "Priors"),
+                        py_row)))
+# every compared value of the models other than LL_BERN is in the table
+stopifnot(sum(acc$Values[acc$Model != "LL_BERN"]) == length(low))
 ```
 
-Three kinds of comparison in `inst/validation` show the accuracy:
+Three kinds of comparison in `inst/validation` show the accuracy. The table
+summarizes the first two: for each model, the number of compared values
+(posterior probabilities, means and quantiles, distribution functions,
+boundaries and prior parameters) and their largest absolute difference from
+independent Python computations on dense grids, by adaptive quadrature, by
+exact finite sums or in closed form (`validate_methods_python.R` and
+`validate_sequential_python.R`), or from the same function on a finer grid
+(`validate_convergence.R`). The priors are those of `elicit_prior()` and
+`rr_prior()`.
 
-* The default integration grids against finer grids: for the
-  `r nrow(conv_prob)` posterior probabilities of
-  `validate_convergence.R`, the largest difference is
-  `r fmt_e(max(conv_prob$abs_diff))`.
-* Independent Python computations on dense grids or in closed form: the
-  largest difference of the `r nrow(py)` compared values of
-  `validate_methods_python.R` and `validate_sequential_python.R` is
-  `r fmt_e(max(py$abs_diff))`.
+```{r accuracy-table, echo = FALSE}
+knitr::kable(acc, align = "llrr")
+```
+
+* The models with one or two integration variables, the MAP prior, BPPT,
+  the control charts and the priors: all `r length(low)` values agree
+  within `r fmt_e(max(low))`. BDRIBS, whose single integral is computed by
+  adaptive quadrature, is compared with Python in the tests of the package
+  (`tests/testthat/test-bdribs_post.R`).
+* LL_BERN, with four integration variables: for the data set L1 of
+  `validate_convergence.R`, whose posterior of \(\sigma_d\) has much mass
+  near zero, the posterior probability with the default grid differs by
+  `r fmt_e(l1$abs_diff)` from the finer grid and by
+  `r fmt_e(l1_py$abs_diff)` from the Python reference. Both differences are
+  within the integration error estimate that `llbern_post()` reports for
+  these data (`r fmt_e(l1$tolerance)`, element `integration$error`). For
+  the other three data sets, the posterior probabilities differ from the
+  finer grid by at most `r fmt_e(max(l_other$abs_diff))`. The finer grid,
+  `control = list(n_outer = 24, n_inner = 721)`, is within
+  `r fmt_e(l1_fine$abs_diff)` of the Python reference for L1.
 * MCMC with JAGS (`validate_jags.R`, `validate_jags_methods.R`) and with
   the bdribs package of the authors of BDRIBS
   (`validate_bdribs_package.R`), with 4 chains of 50,000 iterations after a
   burn-in of 5,000 for the JAGS models: `r sum(mc$judgement == "PASS")` of
   the `r nrow(mc)` values agree within four Monte Carlo standard errors,
   and the largest difference is `r fmt(max(mc_se_units))` standard errors.
-  The differences are those of the MCMC estimates, whose standard errors
-  are of the order of `r fmt_e(stats::median(mc$tolerance / 4))`.
+  The median Monte Carlo standard error of these values is
+  `r fmt_e(mc_se)`.
 
-The numerical integration is thus several orders of magnitude more precise
-than MCMC with long chains.
+For the models with at most two integration variables, the largest
+difference from the independent computations and the finer grids is thus
+more than `r ratio_low` times smaller than the median Monte Carlo standard
+error of MCMC with long chains. For LL_BERN, the integration error of the
+default grid can be of the same order as that standard error. Unlike the
+Monte Carlo error, it does not depend on a seed, it is estimated and
+reported with every fit, and it can be reduced with a finer grid through
+`control`, at the cost of computing time.
 
 ## Speed
 

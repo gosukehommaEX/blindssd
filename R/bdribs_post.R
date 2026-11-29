@@ -69,8 +69,9 @@
 #' @param level Probability of the equal-tailed credible interval of the rate
 #'   ratio.
 #' @param details Logical; if \code{FALSE}, only \code{prob}, \code{signal}
-#'   and \code{incidence} are computed, and \code{rr} and \code{estimates}
-#'   are \code{NA}. This is faster and is used in \code{\link{sim_oc}}.
+#'   and \code{incidence} are computed, \code{rr} and \code{estimates} are
+#'   \code{NA}, and \code{post_cdf} is \code{NULL}. This is faster and is
+#'   used in \code{\link{sim_oc}}.
 #'
 #' @return An object of class \code{bssd_post}, a list with elements
 #' \describe{
@@ -85,6 +86,10 @@
 #'   \item{\code{incidence}}{Posterior means of the cumulative incidences at
 #'     \code{t_star} for placebo and study drug and of their difference, or
 #'     \code{NULL} when \code{t_star} is not given.}
+#'   \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
+#'     the posterior distribution function \code{cdf} of the tested quantity
+#'     at the points \code{x}, used by \code{\link{plot.bssd_post}};
+#'     otherwise \code{NULL}.}
 #'   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
 #'     \code{t_star}}{Settings used.}
 #'   \item{\code{data}, \code{prior}}{Data summary and prior parameters.}
@@ -179,6 +184,7 @@ bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
 
   rq <- rep(NA_real_, 3L)
   r_mean <- NA_real_
+  post_cdf <- NULL
   est <- c(p = NA_real_, r = NA_real_, lambda_p = NA_real_,
            lambda_d = NA_real_)
   if (details) {
@@ -190,6 +196,18 @@ bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
     }
     probs <- c((1 - level) / 2, 0.5, (1 + level) / 2)
     rq <- exp(vapply(probs, q_z, numeric(1))) / k
+    # P(r <= x) at increasing points for plot(): the integral up to the
+    # first point and the sums of the integrals between the points
+    dens_z <- function(z) exp(lk(z) - log_z)
+    cdf_r <- function(x) {
+      z <- log(k * x)
+      pieces <- vapply(seq_along(z)[-1L], function(i) {
+        integrate(dens_z, z[i - 1L], z[i], rel.tol = 1e-10,
+                  abs.tol = 1e-13)$value
+      }, numeric(1))
+      cumsum(c(cdf_z(z[1L]), pieces))
+    }
+    post_cdf <- post_grid(cdf_r, rq[1L], rq[3L], rr0, "log")
     r_mean <- if (fixed || b + alpha > 1) {
       post_mean(function(z) lk(z) + z) / k
     } else {
@@ -232,6 +250,7 @@ bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
            upper = rq[3L]),
     estimates = est,
     incidence = inc,
+    post_cdf = post_cdf,
     rr_label = "r",
     rr0 = rr0,
     cutoff = cutoff,

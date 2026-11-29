@@ -108,3 +108,25 @@ test_that("canary_post uses a normal quantile for a shape parameter below 1", {
                      details = FALSE)
   expect_identical(fit$integration$coordinate, "logit")
 })
+
+test_that("canary_post gives the posterior distribution function", {
+  fit <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+  check_post_cdf(fit, fit$rr)
+  # a point of the grid against the probability of a fit with that critical
+  # value
+  j <- 70L
+  f1 <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+                    crit = fit$post_cdf$x[j], details = FALSE)
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-6)
+  expect_null(f1$post_cdf)
+  fd <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+                    metric = "difference", crit = 0.02)
+  check_post_cdf(fd, fd$rr)
+  expect_true(all(fd$post_cdf$x >= -1 & fd$post_cdf$x <= 1))
+  fq <- canary_post(y = 20, n = 120, k = 2, prior_c = c(5, 45),
+                    metric = "odds", crit = 1.2)
+  check_post_cdf(fq, fq$rr)
+  fpois <- canary_post(y = 250, n = 20000, k = 1, prior_c = c(75.71, 8500),
+                       likelihood = "poisson", crit = 2)
+  check_post_cdf(fpois, fpois$rr)
+})

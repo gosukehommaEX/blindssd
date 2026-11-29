@@ -49,8 +49,10 @@
 #'   (\code{NA} when \code{rate0} is \code{NULL}) and \code{prob_ratio}, the
 #'   posterior means \code{means} (control, drug, ratio, difference), the
 #'   quantiles \code{q_d} of the study drug parameter and \code{q_ratio} of
-#'   the ratio (lower limit, median, upper limit), the integration \code{box}
-#'   of \code{(u, z)} located by the coarse grid, the numbers of
+#'   the ratio (lower limit, median, upper limit), the posterior
+#'   distribution function \code{post_cdf} of the tested quantity on a grid
+#'   (\code{NULL} when the quantiles are not computed), the integration
+#'   \code{box} of \code{(u, z)} located by the coarse grid, the numbers of
 #'   \code{nodes} and the \code{error} estimate.
 #' @keywords internal
 #' @noRd
@@ -164,8 +166,20 @@ mix2_post <- function(loglik, c_of, u_of, lprior_u, pfun, qfun, lo_u, hi_u,
         }
       }
     }
+    # posterior distribution function of the tested quantity for plot()
+    post_cdf <- NULL
+    if (quantiles) {
+      post_cdf <- if (is.null(rate0)) {
+        post_grid(function(x) vapply(x, b$cdf_ratio, numeric(1)),
+                  q_ratio[1L], q_ratio[3L], rr0, "log")
+      } else {
+        post_grid(function(x) {
+          vapply(x, function(xi) g$cdf_rows(b$s_of(xi)), numeric(1))
+        }, q_d[1L], q_d[3L], rate0, "linear", c(0, d_max))
+      }
+    }
     list(prob_rate = p_rate, prob_ratio = p_ratio, means = means,
-         q_d = q_d, q_ratio = q_ratio, n_u = b$n)
+         q_d = q_d, q_ratio = q_ratio, post_cdf = post_cdf, n_u = b$n)
   }
 
   if (isTRUE(ctrl$check)) {

@@ -81,8 +81,8 @@ bdribs_post(
 - details:
 
   Logical; if `FALSE`, only `prob`, `signal` and `incidence` are
-  computed, and `rr` and `estimates` are `NA`. This is faster and is
-  used in
+  computed, `rr` and `estimates` are `NA`, and `post_cdf` is `NULL`.
+  This is faster and is used in
   [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md).
 
 ## Value
@@ -116,6 +116,13 @@ An object of class `bssd_post`, a list with elements
   Posterior means of the cumulative incidences at `t_star` for placebo
   and study drug and of their difference, or `NULL` when `t_star` is not
   given.
+
+- `post_cdf`:
+
+  With `details = TRUE`, a data frame with the posterior distribution
+  function `cdf` of the tested quantity at the points `x`, used by
+  [`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+  otherwise `NULL`.
 
 - `rr_label`, `rr0`, `cutoff`, `level`, `t_star`:
 

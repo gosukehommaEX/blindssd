@@ -30,8 +30,9 @@ the total exposure time or the total time at risk as specified by Duncan
 [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
 performs the screening analysis of Mukhopadhyay et al. (2018) with a
 known background rate. The posterior functions (`*_post()`) return
-objects with [`print()`](https://rdrr.io/r/base/print.html) and
-[`summary()`](https://rdrr.io/r/base/summary.html) methods.
+objects with [`print()`](https://rdrr.io/r/base/print.html),
+[`summary()`](https://rdrr.io/r/base/summary.html) and
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
 
 Other functions:
 
@@ -157,7 +158,7 @@ published results. The documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 68 test files with 170
+- `tests/testthat` has 69 test files with 181
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).

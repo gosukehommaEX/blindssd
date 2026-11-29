@@ -27,6 +27,8 @@ for their results.
   : Meta-analytic predictive prior of an event probability
 - [`print(`*`<bssd_post>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_post.md)
   : Print a posterior summary for safety signal detection
+- [`plot(`*`<bssd_post>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md)
+  : Plot the posterior distribution of the tested quantity
 - [`summary(`*`<bssd_post>`*`)`](https://gosukehommaex.github.io/bssd/reference/summary.bssd_post.md)
   : Summarize a posterior for safety signal detection as a data frame
 

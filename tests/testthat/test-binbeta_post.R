@@ -97,3 +97,22 @@ test_that("binbeta_post handles no events and all events", {
   expect_error(binbeta_post(y = 5, n = 50, prior_c = c(5, 45),
                             prior_d = c(1, 1), p0 = 1), "'p0'")
 })
+
+test_that("binbeta_post gives the posterior distribution function", {
+  fit <- binbeta_post(y = 40, n = 300, k = 1, prior_c = c(31, 271),
+                      prior_d = c(1, 1))
+  check_post_cdf(fit, fit$rr)
+  # a point of the grid against the probability of a fit with that critical
+  # value
+  j <- 70L
+  f1 <- binbeta_post(y = 40, n = 300, k = 1, prior_c = c(31, 271),
+                     prior_d = c(1, 1), rr0 = fit$post_cdf$x[j],
+                     details = FALSE)
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-6)
+  expect_null(f1$post_cdf)
+  # with p0, the study drug proportion is the tested quantity
+  fp <- binbeta_post(y = 40, n = 300, k = 1, prior_c = c(31, 271),
+                     prior_d = c(1, 1), p0 = 0.15)
+  check_post_cdf(fp, fp$rate)
+  expect_true(all(fp$post_cdf$x >= 0 & fp$post_cdf$x <= 1))
+})

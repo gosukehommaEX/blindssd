@@ -41,8 +41,9 @@ of the study drug rate.}
 
 \item{level}{Probability of the equal-tailed credible intervals.}
 
-\item{details}{Logical; if \code{FALSE}, the quantiles are not computed
-(they are \code{NA}). This is faster.}
+\item{details}{Logical; if \code{FALSE}, the quantiles (which are then
+\code{NA}) and the distribution function \code{post_cdf} are not
+computed. This is faster.}
 
 \item{control}{List of settings of the numerical integration:
 \code{n_coarse} (cells per coordinate of the coarse grid, default 41),
@@ -67,6 +68,10 @@ An object of class \code{bssd_post}, a list with elements
   \item{\code{estimates}}{Posterior means of \code{lambda_c},
     \code{lambda_d}, \code{r} and the difference
     \eqn{\lambda_d - \lambda_c}{lambda_d - lambda_c}.}
+  \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
+    the posterior distribution function \code{cdf} of the tested quantity
+    at the points \code{x}, used by \code{\link{plot.bssd_post}};
+    otherwise \code{NULL}.}
   \item{\code{rr_label}, \code{rr0}, \code{rr_name}, \code{rate_name},
     \code{description}, \code{cutoff}, \code{level}}{Labels and settings
     used by \code{print}.}

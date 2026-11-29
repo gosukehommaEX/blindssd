@@ -53,8 +53,9 @@
 #'   signal when \code{p0} is \code{NULL}.
 #' @param cutoff Posterior probability threshold for a signal.
 #' @param level Probability of the equal-tailed credible intervals.
-#' @param details Logical; if \code{FALSE}, the quantiles are not computed
-#'   (they are \code{NA}).
+#' @param details Logical; if \code{FALSE}, the quantiles (which are then
+#'   \code{NA}) and the distribution function \code{post_cdf} are not
+#'   computed.
 #' @param control List of settings of the numerical integration, as in
 #'   \code{\link{exptime_post}}.
 #'

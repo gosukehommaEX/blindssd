@@ -12,7 +12,8 @@
 #' @param ctrl Control list.
 #'
 #' @return A list with \code{prob}, \code{q}, \code{mean_m}, \code{means},
-#'   \code{method}, \code{nodes}, \code{box} and \code{error}.
+#'   \code{post_cdf}, \code{method}, \code{nodes}, \code{box} and
+#'   \code{error}.
 #' @keywords internal
 #' @noRd
 canary_pois <- function(y, exposure, k, prior_c, metric_prior, crit, level,
@@ -41,9 +42,15 @@ canary_pois <- function(y, exposure, k, prior_c, metric_prior, crit, level,
     if (quantiles) {
       q <- exp(inv_cdf(g$cdf, probs, box$lo, box$hi))
     }
+    # posterior distribution function of the rate ratio for plot()
+    post_cdf <- NULL
+    if (quantiles) {
+      post_cdf <- post_grid(function(x) g$cdf(log(x)), q[1L], q[3L], crit,
+                            "log")
+    }
     list(prob = 1 - g$cdf(log(crit)), q = q, mean_m = sum(g$wq * r),
          means = c(lambda_c = sum(g$wq * lam), lambda_d = sum(g$wq * r * lam),
-                   metric = sum(g$wq * r)))
+                   metric = sum(g$wq * r)), post_cdf = post_cdf)
   }
 
   if (isTRUE(ctrl$check)) {

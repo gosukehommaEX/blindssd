@@ -12,7 +12,8 @@
 #' @param ctrl Control list.
 #'
 #' @return A list with \code{prob}, \code{q}, \code{mean_m}, \code{means},
-#'   \code{method}, \code{nodes}, \code{box} and \code{error}.
+#'   \code{post_cdf}, \code{method}, \code{nodes}, \code{box} and
+#'   \code{error}.
 #' @keywords internal
 #' @noRd
 canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
@@ -195,9 +196,21 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
         }
       }
     }
+    # posterior distribution function of the metric for plot()
+    post_cdf <- NULL
+    if (quantiles) {
+      post_cdf <- if (metric == "difference") {
+        post_grid(function(x) vapply(x, b$cdf_m, numeric(1)), q[1L], q[3L],
+                  crit, "linear", c(-1, 1))
+      } else {
+        post_grid(function(x) vapply(x, b$cdf_m, numeric(1)), q[1L], q[3L],
+                  crit, "log")
+      }
+    }
     list(prob = prob, q = q, mean_m = sum(g$wq * mm),
          means = c(p_c = sum(g$wq * pc), p_d = sum(g$wq * pt),
-                   metric = sum(g$wq * mm)), n_u = b$nu)
+                   metric = sum(g$wq * mm)), post_cdf = post_cdf,
+         n_u = b$nu)
   }
 
   if (isTRUE(ctrl$check)) {

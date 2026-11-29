@@ -67,8 +67,8 @@ exptime_post(
 
 - details:
 
-  Logical; if `FALSE`, the quantiles are not computed (they are `NA`).
-  This is faster.
+  Logical; if `FALSE`, the quantiles (which are then `NA`) and the
+  distribution function `post_cdf` are not computed. This is faster.
 
 - control:
 
@@ -112,6 +112,13 @@ An object of class `bssd_post`, a list with elements
 
   Posterior means of `lambda_c`, `lambda_d`, `r` and the difference
   \\\lambda_d - \lambda_c\\.
+
+- `post_cdf`:
+
+  With `details = TRUE`, a data frame with the posterior distribution
+  function `cdf` of the tested quantity at the points `x`, used by
+  [`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+  otherwise `NULL`.
 
 - `rr_label`, `rr0`, `rr_name`, `rate_name`, `description`, `cutoff`,
   `level`:

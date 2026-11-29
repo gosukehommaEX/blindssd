@@ -39,7 +39,9 @@ An object of class \code{bssd_post} with model \code{"BPPT"}: the
   posterior probability \code{prob}, the logical \code{signal}, the
   posterior summary \code{rr} (mean, median and credible interval) of the
   pooled proportion \code{theta} or rate \code{lambda}, the parameters of
-  the posterior in \code{posterior}, and the elements \code{rr_label},
+  the posterior in \code{posterior}, its distribution function on a grid
+  in \code{post_cdf} (used by \code{\link{plot.bssd_post}}), and the
+  elements \code{rr_label},
   \code{rr0} (\code{crit}), \code{cutoff}, \code{level}, \code{data},
   \code{prior} and \code{integration} (the closed form, with error 0) as
   in the other models.

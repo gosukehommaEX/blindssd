@@ -60,3 +60,17 @@ test_that("multibin_post checks its input", {
                              prior_c = c(2, 98), lrr_prior = c(0, 0)),
                "standard deviation")
 })
+
+test_that("multibin_post gives the posterior distribution function", {
+  fit <- multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600),
+                       k = 1, prior_c = c(2, 98))
+  check_post_cdf(fit, fit$rr)
+  # a point of the grid against the probability of a fit with that critical
+  # value
+  j <- 70L
+  f1 <- multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600),
+                      k = 1, prior_c = c(2, 98), rr0 = fit$post_cdf$x[j],
+                      details = FALSE)
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-8)
+  expect_null(f1$post_cdf)
+})

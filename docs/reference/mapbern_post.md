@@ -70,7 +70,8 @@ mapbern_post(
 
 - details:
 
-  Logical; if `FALSE`, the quantiles are not computed (they are `NA`).
+  Logical; if `FALSE`, the quantiles (which are then `NA`) and the
+  distribution function `post_cdf` are not computed.
 
 - control:
 

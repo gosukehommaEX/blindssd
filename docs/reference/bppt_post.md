@@ -58,10 +58,12 @@ bppt_post(
 An object of class `bssd_post` with model `"BPPT"`: the posterior
 probability `prob`, the logical `signal`, the posterior summary `rr`
 (mean, median and credible interval) of the pooled proportion `theta` or
-rate `lambda`, the parameters of the posterior in `posterior`, and the
-elements `rr_label`, `rr0` (`crit`), `cutoff`, `level`, `data`, `prior`
-and `integration` (the closed form, with error 0) as in the other
-models.
+rate `lambda`, the parameters of the posterior in `posterior`, its
+distribution function on a grid in `post_cdf` (used by
+[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md)),
+and the elements `rr_label`, `rr0` (`crit`), `cutoff`, `level`, `data`,
+`prior` and `integration` (the closed form, with error 0) as in the
+other models.
 
 ## Details
 

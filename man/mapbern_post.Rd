@@ -46,8 +46,9 @@ given, it defines the signal instead of \code{rr0}.}
 
 \item{level}{Probability of the equal-tailed credible intervals.}
 
-\item{details}{Logical; if \code{FALSE}, the quantiles are not computed
-(they are \code{NA}).}
+\item{details}{Logical; if \code{FALSE}, the quantiles (which are then
+\code{NA}) and the distribution function \code{post_cdf} are not
+computed.}
 
 \item{control}{List of settings of the numerical integration, as in
 \code{\link{exptime_post}}.}

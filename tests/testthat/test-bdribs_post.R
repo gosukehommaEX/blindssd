@@ -158,3 +158,16 @@ test_that("bdribs_post with details = FALSE returns the probability only", {
   expect_error(bdribs_post(y = 5, exposure = 500, lambda_hp = 0.01,
                            pt_hp = 100, details = NA), "TRUE or FALSE")
 })
+
+test_that("bdribs_post gives the posterior distribution function of r", {
+  fit <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,
+                     pt_hp = 4000)
+  check_post_cdf(fit, fit$rr, tol = 1e-7, tol_ci = 1e-7)
+  # a point of the grid against the probability of a fit with that critical
+  # value (the grid sums integrals between its points)
+  j <- 70L
+  f1 <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,
+                    pt_hp = 4000, rr0 = fit$post_cdf$x[j], details = FALSE)
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-7)
+  expect_null(f1$post_cdf)
+})

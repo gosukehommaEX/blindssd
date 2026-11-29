@@ -133,7 +133,18 @@ fit90 <- bdribs_post(y = 9, exposure = 540, k = 2, lambda_hp = 0.011,
 The posterior mean of \\r\\ is 1.52, and the article reports 1.53. The
 article gives (0.52, 2.83) as the 95% interval of \\r\\. This agrees
 with the equal-tailed 90% interval, (0.51, 2.82), which `level = 0.90`
-gives, and the equal-tailed 95% interval is (0.38, 3.14).
+gives, and the equal-tailed 95% interval is (0.38, 3.14). The plot
+method draws the posterior density of \\r\\ with the critical value, the
+posterior probability above it (shaded) and the 95% interval
+(`type = "cdf"` draws the distribution function):
+
+``` r
+
+plot(fit9)
+```
+
+![Posterior density of the rate
+ratio](bssd_files/figure-html/aggregate-plot-1.png)
 
 ## Example with subject-level data
 

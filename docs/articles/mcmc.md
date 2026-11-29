@@ -34,30 +34,77 @@ integrates with
 other functions use Gauss-Legendre and Chebyshev quadrature on a region
 located by a coarse grid, and, with `control$check = TRUE`, repeat the
 computation on a finer grid and report an estimate of the integration
-error. In up to four dimensions, such rules can reach errors far below
-the Monte Carlo error of a practical MCMC run.
+error. With one or two integration variables, such rules reach errors
+far below the Monte Carlo error of a practical MCMC run. With the four
+integration variables of LL_BERN, the default grid of
+[`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+is a compromise between accuracy and computing time, as the next section
+shows.
 
 ## Accuracy
 
-Three kinds of comparison in `inst/validation` show the accuracy:
+Three kinds of comparison in `inst/validation` show the accuracy. The
+table summarizes the first two: for each model, the number of compared
+values (posterior probabilities, means and quantiles, distribution
+functions, boundaries and prior parameters) and their largest absolute
+difference from independent Python computations on dense grids, by
+adaptive quadrature, by exact finite sums or in closed form
+(`validate_methods_python.R` and `validate_sequential_python.R`), or
+from the same function on a finer grid (`validate_convergence.R`). The
+priors are those of
+[`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
+and
+[`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md).
 
-- The default integration grids against finer grids: for the 9 posterior
-  probabilities of `validate_convergence.R`, the largest difference is
-  8.8e-04.
-- Independent Python computations on dense grids or in closed form: the
-  largest difference of the 1004 compared values of
-  `validate_methods_python.R` and `validate_sequential_python.R` is
-  8.2e-06.
+| Model          | Compared with        | Values | Largest difference |
+|:---------------|:---------------------|-------:|-------------------:|
+| BINBETA        | Python               |     56 |            8.2e-06 |
+| EXPTIME        | Python               |     36 |            4.1e-08 |
+| MAPBERN        | Python               |     62 |            1.2e-06 |
+| MULTIBIN       | Python               |     20 |            2.5e-07 |
+| CANARY         | Python               |     33 |            5.8e-07 |
+| EXP_BERN       | Python               |     30 |            5.3e-08 |
+| EXP_BERN       | finer grid           |      8 |            7.7e-09 |
+| LL_BERN        | finer grid           |      8 |            8.3e-04 |
+| LL_BERN        | Python (data set L1) |      2 |            8.8e-04 |
+| MAP prior      | Python               |     16 |            1.0e-06 |
+| BPPT           | Python               |    560 |            5.0e-13 |
+| Control charts | Python               |    165 |            3.8e-14 |
+| Priors         | Python               |     26 |            2.6e-10 |
+
+- The models with one or two integration variables, the MAP prior, BPPT,
+  the control charts and the priors: all 1012 values agree within
+  8.2e-06. BDRIBS, whose single integral is computed by adaptive
+  quadrature, is compared with Python in the tests of the package
+  (`tests/testthat/test-bdribs_post.R`).
+- LL_BERN, with four integration variables: for the data set L1 of
+  `validate_convergence.R`, whose posterior of \\\sigma_d\\ has much
+  mass near zero, the posterior probability with the default grid
+  differs by 8.3e-04 from the finer grid and by 8.8e-04 from the Python
+  reference. Both differences are within the integration error estimate
+  that
+  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+  reports for these data (1.1e-03, element `integration$error`). For the
+  other three data sets, the posterior probabilities differ from the
+  finer grid by at most 2.0e-05. The finer grid,
+  `control = list(n_outer = 24, n_inner = 721)`, is within 5.1e-05 of
+  the Python reference for L1.
 - MCMC with JAGS (`validate_jags.R`, `validate_jags_methods.R`) and with
   the bdribs package of the authors of BDRIBS
   (`validate_bdribs_package.R`), with 4 chains of 50,000 iterations
   after a burn-in of 5,000 for the JAGS models: 75 of the 75 values
   agree within four Monte Carlo standard errors, and the largest
-  difference is 2.6 standard errors. The differences are those of the
-  MCMC estimates, whose standard errors are of the order of 1.7e-03.
+  difference is 2.6 standard errors. The median Monte Carlo standard
+  error of these values is 1.7e-03.
 
-The numerical integration is thus several orders of magnitude more
-precise than MCMC with long chains.
+For the models with at most two integration variables, the largest
+difference from the independent computations and the finer grids is thus
+more than 100 times smaller than the median Monte Carlo standard error
+of MCMC with long chains. For LL_BERN, the integration error of the
+default grid can be of the same order as that standard error. Unlike the
+Monte Carlo error, it does not depend on a seed, it is estimated and
+reported with every fit, and it can be reduced with a finer grid through
+`control`, at the cost of computing time.
 
 ## Speed
 
@@ -96,9 +143,9 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.06 | 0.7909 |
-| EXP_BERN |    0.22 | 0.8203 |
-| LL_BERN  |    4.80 | 0.9351 |
+| BDRIBS1  |    0.11 | 0.7909 |
+| EXP_BERN |    0.30 | 0.8203 |
+| LL_BERN  |   10.75 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,

@@ -131,3 +131,17 @@ test_that("expbern_post checks its input", {
   expect_error(expbern_post(d$y, d$t, lambda_hp = 0.004, pt_hp = 2000,
                             control = list(n_z = 10)), "Unknown")
 })
+
+test_that("expbern_post gives the posterior distribution function of r", {
+  d <- make_data()
+  fit <- expbern_post(d$y, d$t, k = 1, lambda_hp = 0.004, pt_hp = 2000,
+                      df = 2, rr0 = 1)
+  check_post_cdf(fit, fit$rr)
+  # a point of the grid against the probability of a fit with that critical
+  # value
+  j <- 70L
+  f1 <- expbern_post(d$y, d$t, k = 1, lambda_hp = 0.004, pt_hp = 2000,
+                     df = 2, rr0 = fit$post_cdf$x[j], details = FALSE)
+  expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-6)
+  expect_null(f1$post_cdf)
+})

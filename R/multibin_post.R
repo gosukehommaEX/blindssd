@@ -51,8 +51,9 @@
 #' @param rr0 Critical value of the rate ratio.
 #' @param cutoff Posterior probability threshold for a signal.
 #' @param level Probability of the equal-tailed credible interval.
-#' @param details Logical; if \code{FALSE}, the quantiles are not computed
-#'   (they are \code{NA}).
+#' @param details Logical; if \code{FALSE}, the quantiles (which are then
+#'   \code{NA}) and the distribution function \code{post_cdf} are not
+#'   computed.
 #' @param control List of settings of the numerical integration:
 #'   \code{n_coarse} (default 41), \code{n_v} (Chebyshev points, default 49),
 #'   \code{n_theta} (Gauss-Legendre nodes per panel of the integral over each
@@ -63,8 +64,10 @@
 #'   \code{"MULTIBIN"}, \code{prob}, \code{signal}, \code{rr} (posterior
 #'   median and credible interval of \eqn{\delta}{delta}; the mean is
 #'   \code{NA}), \code{estimates} (posterior mean of
-#'   \eqn{\log \delta}{log(delta)}), labels and settings, \code{data},
-#'   \code{prior} and \code{integration}.
+#'   \eqn{\log \delta}{log(delta)}), \code{post_cdf} (the posterior
+#'   distribution function of \eqn{\delta}{delta} on a grid, used by
+#'   \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+#'   labels and settings, \code{data}, \code{prior} and \code{integration}.
 #'
 #' @references
 #' Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian
@@ -170,14 +173,24 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
   fine <- function(n_v, quantiles) {
     g <- post1d(logpost, box, n_v)
     q <- rep(NA_real_, 3L)
+    post_cdf <- NULL
     if (quantiles) {
       q <- exp(w_of(inv_cdf(g$cdf, probs, box$lo, box$hi)))
+      # P(delta <= x) for plot(), on the coordinate of the integration (as
+      # x0 for rr0)
+      x_of <- if (use_v) {
+        function(x) pnorm(log(x), m, sd)
+      } else {
+        function(x) (log(x) - m) / sd
+      }
+      post_cdf <- post_grid(function(x) g$cdf(x_of(x)), q[1L], q[3L], rr0,
+                            "log")
     }
     # the mean of log(delta) by adaptive quadrature of the Chebyshev series
     # of the density
     lrr <- integrate(function(vv) w_of(vv) * g$dens(vv), box$lo, box$hi,
                      rel.tol = 1e-8, subdivisions = 1000L)$value
-    list(prob = 1 - g$cdf(x0), q = q, lrr = lrr)
+    list(prob = 1 - g$cdf(x0), q = q, lrr = lrr, post_cdf = post_cdf)
   }
   if (isTRUE(ctrl$check)) {
     res1 <- fine(ctrl$n_v, quantiles = FALSE)
@@ -198,6 +211,7 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
            upper = res$q[3L]),
     estimates = c(log_delta = res$lrr),
     incidence = NULL,
+    post_cdf = res$post_cdf,
     rr_label = "delta",
     rr0 = rr0,
     description = "Tested quantity: rate ratio delta common to the studies",
