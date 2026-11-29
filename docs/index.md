@@ -54,6 +54,20 @@ Other functions:
   simulation of blinded trial data.
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md):
   operating characteristics of the models by simulation.
+- [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md):
+  comparison of the operating characteristics of several models under
+  several scenarios, with the same simulated trials.
+
+[`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
+[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md),
+[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md),
+[`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+and
+[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+return objects with [`print()`](https://rdrr.io/r/base/print.html) and
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+[`vignette("mcmc")`](https://gosukehommaex.github.io/bssd/articles/mcmc.md)
+explains why MCMC is not needed for these models.
 
 ## Installation
 
@@ -143,7 +157,7 @@ published results. The documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 59 test files with 159
+- `tests/testthat` has 68 test files with 170
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).

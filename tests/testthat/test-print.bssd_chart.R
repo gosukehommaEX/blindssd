@@ -1,0 +1,10 @@
+test_that("print.bssd_chart() shows the likelihood and the quantiles", {
+  ch <- count_chart(n = c(100, 200), prior_c = c(52, 348))
+  expect_s3_class(ch, "bssd_chart")
+  out <- capture.output(res <- print(ch))
+  expect_identical(res, ch)
+  expect_match(out[1L], "^Control chart of the total event count")
+  expect_match(out[1L], "(binomial likelihood)", fixed = TRUE)
+  expect_true(any(grepl("q0.95", out)))
+  expect_false(any(grepl("attr", out)))
+})

@@ -52,6 +52,9 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
+    <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -97,7 +100,9 @@ such data, with published Bayesian methods. Several of these methods
 were computed by Markov chain Monte Carlo (MCMC) sampling. bssd computes
 all posterior distributions by numerical integration, so the results do
 not depend on a random seed, and they are fast enough for simulation
-studies of the operating characteristics (<code><a href="../reference/sim_oc.html">sim_oc()</a></code>).</p>
+studies of the operating characteristics (<code><a href="../reference/sim_oc.html">sim_oc()</a></code>).
+<code><a href="../articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these
+models.</p>
 </div>
 <div class="section level2">
 <h2 id="models-and-functions">Models and functions<a class="anchor" aria-label="anchor" href="#models-and-functions"></a>
@@ -587,6 +592,10 @@ over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
 </tr>
 </tbody>
 </table>
+<p><code><a href="../reference/compare_oc.html">compare_oc()</a></code> calls <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with the same
+seed for several scenarios, for example without and with an increased
+risk, so that the models are compared on the same simulated trials; its
+result has <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods.</p>
 <p>The true difference in the cumulative incidence at week 52 is 0.1.
 The column <code>mean_observed_difference</code> is the mean difference
 between the proportions of subjects with the event in the two groups at

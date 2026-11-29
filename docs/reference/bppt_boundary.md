@@ -31,10 +31,11 @@ bppt_boundary(n = NULL, exposure = NULL, prior, crit, cutoff = 0.95)
 
 ## Value
 
-A data frame with columns `n` (or `exposure`), `y_crit` (the smallest
-count with a signal, `NA` if there is none), `prob` (the posterior
-probability at `y_crit`, or at `y = n` if `y_crit` is `NA`) and
-`prob_below` (at `y_crit - 1`, `NA` if `y_crit` is 0 or `NA`), as
+A data frame of class `bssd_boundary` (with `print` and `plot` methods)
+with columns `n` (or `exposure`), `y_crit` (the smallest count with a
+signal, `NA` if there is none), `prob` (the posterior probability at
+`y_crit`, or at `y = n` if `y_crit` is `NA`) and `prob_below` (at
+`y_crit - 1`, `NA` if `y_crit` is 0 or `NA`), as
 [`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md).
 
 ## Details
@@ -74,6 +75,7 @@ statistical methodologies for infrequent events. *Therapeutic Innovation
 b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18),
                    crit = 0.10, cutoff = 0.8)
 head(b)
+#> Smallest event count with a signal (BPPT)
 #>    n y_crit      prob prob_below
 #> 1 20      4 0.8097408  0.6496064
 #> 2 22      5 0.8898080  0.7772564

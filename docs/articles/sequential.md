@@ -75,6 +75,7 @@ the critical rate is 0.10, the prior is \\\mathrm{Beta}(2, 18)\\ (mean
 b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18), crit = 0.10,
                    cutoff = 0.8)
 b[b$n %in% c(20, 50, 100, 150, 198), ]
+#> Smallest event count with a signal (BPPT)
 #>      n y_crit      prob prob_below
 #> 1   20      4 0.8097408  0.6496064
 #> 16  50      8 0.8516268  0.7497865
@@ -197,6 +198,7 @@ charts <- lapply(list(pc, p2$prior_d, p3$prior_d), function(pd) {
   count_chart(n, prior_c = pc, prior_d = pd)
 })
 charts[[1]]
+#> Control chart of the total event count (binomial likelihood)
 #>       n mean q0.5 q0.95
 #> 1   200   26   26    35
 #> 2   400   52   52    66

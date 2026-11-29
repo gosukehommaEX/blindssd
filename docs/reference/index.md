@@ -50,6 +50,18 @@ total event count with the priors of the study drug parameter.
 - [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)
   : Distribution function of the ratio of the study drug and control
   parameters
+- [`print(`*`<bssd_boundary>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_boundary.md)
+  : Print a boundary of event counts
+- [`plot(`*`<bssd_boundary>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_boundary.md)
+  : Plot a boundary of event counts
+- [`print(`*`<bssd_oc>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_oc.md)
+  : Print the operating characteristics of monitoring a pooled count
+- [`plot(`*`<bssd_oc>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_oc.md)
+  : Plot the operating characteristics of monitoring a pooled count
+- [`print(`*`<bssd_chart>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_chart.md)
+  : Print a control chart of the total event count
+- [`plot(`*`<bssd_chart>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_chart.md)
+  : Plot a control chart of the total event count
 
 ## Monitoring tools
 
@@ -85,3 +97,9 @@ priors.
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
   : Operating characteristics of the signal detection models by
   simulation
+- [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+  : Compare the operating characteristics of the models by simulation
+- [`print(`*`<bssd_compare>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_compare.md)
+  : Print a comparison of the operating characteristics of the models
+- [`plot(`*`<bssd_compare>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_compare.md)
+  : Plot a comparison of the operating characteristics of the models

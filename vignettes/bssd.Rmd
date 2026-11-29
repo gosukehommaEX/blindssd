@@ -26,7 +26,8 @@ published Bayesian methods. Several of these methods were computed by Markov
 chain Monte Carlo (MCMC) sampling. bssd computes all posterior distributions
 by numerical integration, so the results do not depend on a random seed, and
 they are fast enough for simulation studies of the operating characteristics
-(`sim_oc()`).
+(`sim_oc()`). `vignette("mcmc")` explains why MCMC is not needed for these
+models.
 
 ## Models and functions
 
@@ -248,6 +249,11 @@ knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
                             "mean_observed_difference")],
              digits = 3, row.names = FALSE)
 ```
+
+`compare_oc()` calls `sim_oc()` with the same seed for several scenarios,
+for example without and with an increased risk, so that the models are
+compared on the same simulated trials; its result has `print()` and
+`plot()` methods.
 
 The true difference in the cumulative incidence at week 52 is
 `r round(oc$truth[["difference"]], 3)`. The column

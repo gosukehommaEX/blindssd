@@ -11,6 +11,7 @@
 <url><loc>https://gosukehommaex.github.io/bssd/articles/index.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/articles/llbern.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/articles/mapbern.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/articles/mcmc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/articles/sequential.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/authors.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/index.html</loc></url>
@@ -23,6 +24,7 @@
 <url><loc>https://gosukehommaex.github.io/bssd/reference/bppt_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/bssd-package.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/canary_post.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/compare_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/count_chart.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/count_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/elicit_prior.html</loc></url>
@@ -35,7 +37,15 @@
 <url><loc>https://gosukehommaex.github.io/bssd/reference/mapbern_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/map_beta.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/multibin_post.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/plot.bssd_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/plot.bssd_chart.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/plot.bssd_compare.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/plot.bssd_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/pooled_ratio.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/print.bssd_boundary.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/print.bssd_chart.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/print.bssd_compare.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/bssd/reference/print.bssd_oc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/print.bssd_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/rr_cdf.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/bssd/reference/rr_prior.html</loc></url>

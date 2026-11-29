@@ -54,6 +54,9 @@
     <li><a class="dropdown-item" href="articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
+    <li><a class="dropdown-item" href="articles/mcmc.html">Why MCMC is not needed</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -191,7 +194,10 @@
 <code><a href="reference/sim_blinded.html">sim_blinded()</a></code>: simulation of blinded trial data.</li>
 <li>
 <code><a href="reference/sim_oc.html">sim_oc()</a></code>: operating characteristics of the models by simulation.</li>
+<li>
+<code><a href="reference/compare_oc.html">compare_oc()</a></code>: comparison of the operating characteristics of several models under several scenarios, with the same simulated trials.</li>
 </ul>
+<p><code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/signal_count.html">signal_count()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code> and <code><a href="reference/compare_oc.html">compare_oc()</a></code> return objects with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods. <code><a href="articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these models.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -252,7 +258,7 @@
 </h2>
 <ul>
 <li>
-<code>tests/testthat</code> has 59 test files with 159 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
+<code>tests/testthat</code> has 68 test files with 170 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
 <li>
 <a href="https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
 <li>

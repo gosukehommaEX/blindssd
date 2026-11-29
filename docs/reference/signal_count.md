@@ -48,10 +48,11 @@ signal_count(
 
 ## Value
 
-A data frame with columns `n`, `y_crit` (the smallest count with a
-signal, `NA` if none of the evaluated counts up to `y_max` gives one),
-`prob` (the posterior probability at `y_crit`, or at `y_max` if `y_crit`
-is `NA`) and `prob_below` (at `y_crit - 1`, `NA` if `y_crit` is 0).
+A data frame of class `bssd_boundary` (with `print` and `plot` methods)
+with columns `n`, `y_crit` (the smallest count with a signal, `NA` if
+none of the evaluated counts up to `y_max` gives one), `prob` (the
+posterior probability at `y_crit`, or at `y_max` if `y_crit` is `NA`)
+and `prob_below` (at `y_crit - 1`, `NA` if `y_crit` is 0).
 
 ## Details
 
@@ -94,6 +95,7 @@ for the operating characteristics of continuous monitoring.
 # P(R > 1) > 0.8
 signal_count(n = 100, method = "canary", prior_c = c(20, 980),
              cutoff = 0.8)
+#> Smallest event count with a signal (CANARY)
 #>     n y_crit      prob prob_below
 #> 1 100      6 0.8421326  0.7167684
 ```

@@ -44,6 +44,7 @@ largest acceptable number.
 signal_count(n = c(50, 100, 200, 300), method = "binbeta",
              prior_c = c(31, 271), prior_d = c(1, 1), p0 = 0.15,
              cutoff = 0.8)
+#> Smallest event count with a signal (BINBETA)
 #>     n y_crit      prob prob_below
 #> 1  50      8 0.8091985  0.6895111
 #> 2 100     16 0.8599635  0.7912753

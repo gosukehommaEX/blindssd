@@ -33,6 +33,12 @@ reference:
   - count_chart
   - rr_prior
   - rr_cdf
+  - print.bssd_boundary
+  - plot.bssd_boundary
+  - print.bssd_oc
+  - plot.bssd_oc
+  - print.bssd_chart
+  - plot.bssd_chart
 - title: Monitoring tools
   desc: >
     Grids of BDRIBS results, pooled trials, decision boundaries for event
@@ -53,6 +59,9 @@ reference:
   contents:
   - sim_blinded
   - sim_oc
+  - compare_oc
+  - print.bssd_compare
+  - plot.bssd_compare
 
 articles:
 - title: Models
@@ -68,3 +77,7 @@ articles:
   - exptime
   - mapbern
   - sequential
+- title: Background
+  navbar: Background
+  contents:
+  - mcmc

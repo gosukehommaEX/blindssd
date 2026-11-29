@@ -35,6 +35,16 @@
   * `rr_prior()` and `rr_cdf()`: the study drug priors of approaches 2 and 3
     of Gould (2016) and the distribution function of the ratio of the study
     drug and control parameters.
+* `compare_oc()` compares the operating characteristics of several models
+  under several scenarios of the true event distributions, with the models
+  applied to the same simulated trials and the same random numbers in all
+  scenarios: the probability of a signal at each analysis and at any
+  analysis, and the analysis of the first signal, with `print()` and
+  `plot()` methods.
+* `bppt_boundary()` and `signal_count()` return objects of class
+  `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
+  class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the
+  probability of a signal so far, and the control chart).
 * `elicit_prior()` also finds Beta and Gamma priors with a given mean and a
   given probability of an interval (the control priors of Gould, 2016).
 * `sim_oc()` also runs the models `"EXPTIME"` and `"MAPBERN"`.
@@ -102,8 +112,9 @@
   the website list all models together.
 * Vignettes `vignette("exptime")`, `vignette("binbeta")`,
   `vignette("canary")`, `vignette("mapbern")`,
-  `vignette("bdribs-monitoring")` and `vignette("sequential")`;
-  `vignette("bssd")` lists the methods, and
+  `vignette("bdribs-monitoring")`, `vignette("sequential")` and
+  `vignette("mcmc")` (why MCMC is not needed); `vignette("bssd")` lists the
+  methods, and
   `vignette("llbern")` explains that the lower limit of the credible
   interval of the relative risk can be unstable.
 * `inst/reproduce` reproduces results of Schnell and Ball (2016), Gould and

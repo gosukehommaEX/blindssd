@@ -58,6 +58,25 @@
     the study drug priors of approaches 2 and 3 of Gould (2016) and the
     distribution function of the ratio of the study drug and control
     parameters.
+- [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+  compares the operating characteristics of several models under several
+  scenarios of the true event distributions, with the models applied to
+  the same simulated trials and the same random numbers in all
+  scenarios: the probability of a signal at each analysis and at any
+  analysis, and the analysis of the first signal, with
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
+- [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
+  and
+  [`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+  return objects of class `bssd_boundary`,
+  [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+  of class `bssd_oc` and
+  [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+  of class `bssd_chart`, with
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods (the
+  boundary, the probability of a signal so far, and the control chart).
 - [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
   also finds Beta and Gamma priors with a given mean and a given
   probability of an interval (the control priors of Gould, 2016).
@@ -175,9 +194,11 @@
   [`vignette("binbeta")`](https://gosukehommaex.github.io/bssd/articles/binbeta.md),
   [`vignette("canary")`](https://gosukehommaex.github.io/bssd/articles/canary.md),
   [`vignette("mapbern")`](https://gosukehommaex.github.io/bssd/articles/mapbern.md),
-  [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md)
+  [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md),
+  [`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md)
   and
-  [`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md);
+  [`vignette("mcmc")`](https://gosukehommaex.github.io/bssd/articles/mcmc.md)
+  (why MCMC is not needed);
   [`vignette("bssd")`](https://gosukehommaex.github.io/bssd/articles/bssd.md)
   lists the methods, and
   [`vignette("llbern")`](https://gosukehommaex.github.io/bssd/articles/llbern.md)

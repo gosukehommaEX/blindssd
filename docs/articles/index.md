@@ -22,3 +22,8 @@
   likelihood](https://gosukehommaex.github.io/bssd/articles/mapbern.md):
 - [BPPT and control charts: monitoring the pooled
   count](https://gosukehommaex.github.io/bssd/articles/sequential.md):
+
+### Background
+
+- [Why MCMC is not
+  needed](https://gosukehommaex.github.io/bssd/articles/mcmc.md):

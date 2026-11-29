@@ -31,7 +31,8 @@ same family.}
 \item{likelihood}{\code{"binomial"} or \code{"poisson"}.}
 }
 \value{
-A data frame with one row for each element of \code{n} and the
+A data frame of class \code{bssd_chart} (with \code{print} and
+  \code{plot} methods) with one row for each element of \code{n} and the
   columns \code{n}, \code{mean} (the expected total count) and the
   quantiles (\code{q0.5} and \code{q0.95} for the default \code{probs}).
   Divided by \code{n}, they give the critical overall event rates of the

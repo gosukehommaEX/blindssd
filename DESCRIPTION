@@ -38,6 +38,8 @@ Encoding: UTF-8
 Depends:
     R (>= 4.1.0)
 Imports:
+    graphics,
+    parallel,
     Rcpp,
     stats
 LinkingTo:

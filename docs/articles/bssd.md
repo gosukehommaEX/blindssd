@@ -18,6 +18,8 @@ all posterior distributions by numerical integration, so the results do
 not depend on a random seed, and they are fast enough for simulation
 studies of the operating characteristics
 ([`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)).
+[`vignette("mcmc")`](https://gosukehommaex.github.io/bssd/articles/mcmc.md)
+explains why MCMC is not needed for these models.
 
 ## Models and functions
 
@@ -307,6 +309,14 @@ knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
 | 52 | BDRIBS2 | 0.130 | 0.024 | 0.073 | 0.071 |
 | 78 | BDRIBS1 | 0.045 | 0.015 | 0.054 | 0.093 |
 | 78 | BDRIBS2 | 0.120 | 0.023 | 0.076 | 0.093 |
+
+[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+calls
+[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+with the same seed for several scenarios, for example without and with
+an increased risk, so that the models are compared on the same simulated
+trials; its result has [`print()`](https://rdrr.io/r/base/print.html)
+and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
 
 The true difference in the cumulative incidence at week 52 is 0.1. The
 column `mean_observed_difference` is the mean difference between the

@@ -31,7 +31,8 @@
 #' @param y_max Largest count to consider; by default \code{n} (rounded
 #'   down). It must be given for the Poisson likelihood.
 #'
-#' @return A data frame with columns \code{n}, \code{y_crit} (the smallest
+#' @return A data frame of class \code{bssd_boundary} (with \code{print} and
+#'   \code{plot} methods) with columns \code{n}, \code{y_crit} (the smallest
 #'   count with a signal, \code{NA} if none of the evaluated counts up to
 #'   \code{y_max} gives one), \code{prob} (the posterior probability at
 #'   \code{y_crit}, or at \code{y_max} if \code{y_crit} is \code{NA}) and
@@ -120,5 +121,8 @@ signal_count <- function(n, method = c("canary", "binbeta"), ...,
     }
     data.frame(n = n[j], y_crit = hi, prob = p_hi, prob_below = p_lo)
   })
-  do.call(rbind, res)
+  out <- do.call(rbind, res)
+  attr(out, "method") <- toupper(method)
+  class(out) <- c("bssd_boundary", "data.frame")
+  out
 }

@@ -63,6 +63,7 @@ gives the exact probability of reaching it under true event rates
 sc <- signal_count(n = c(100, 200, 500), method = "canary",
                    prior_c = c(20, 980), crit = 2, cutoff = 0.8)
 sc
+#> Smallest event count with a signal (CANARY)
 #>     n y_crit      prob prob_below
 #> 1 100      8 0.8516000  0.7357937
 #> 2 200     12 0.8264072  0.7406849

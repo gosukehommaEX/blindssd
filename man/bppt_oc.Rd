@@ -39,7 +39,8 @@ by default the last analysis.}
 exposure) at the first signal.}
 }
 \value{
-A list of two data frames:
+An object of class \code{bssd_oc} (with \code{print} and
+  \code{plot} methods), a list of two data frames:
   \item{summary}{one row per scenario with \code{rate_c}, \code{rate_d},
     the pooled rate \code{rate_pooled}, the probability \code{prob} of a
     signal at some analysis, the expected number \code{expected} of

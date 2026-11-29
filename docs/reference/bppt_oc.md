@@ -57,7 +57,8 @@ bppt_oc(
 
 ## Value
 
-A list of two data frames:
+An object of class `bssd_oc` (with `print` and `plot` methods), a list
+of two data frames:
 
 - summary:
 

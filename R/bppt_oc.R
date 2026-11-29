@@ -53,7 +53,8 @@
 #' @param probs Probabilities of the quantiles of the number of subjects (or
 #'   exposure) at the first signal.
 #'
-#' @return A list of two data frames:
+#' @return An object of class \code{bssd_oc} (with \code{print} and
+#'   \code{plot} methods), a list of two data frames:
 #'   \item{summary}{one row per scenario with \code{rate_c}, \code{rate_d},
 #'     the pooled rate \code{rate_pooled}, the probability \code{prob} of a
 #'     signal at some analysis, the expected number \code{expected} of
@@ -199,5 +200,7 @@ bppt_oc <- function(boundary, rate_c, rate_d, k = 1,
   }
   by_look <- do.call(rbind, looks)
   names(by_look)[2L] <- size_name
-  list(summary = do.call(rbind, sums), by_look = by_look)
+  out <- list(summary = do.call(rbind, sums), by_look = by_look)
+  class(out) <- "bssd_oc"
+  out
 }

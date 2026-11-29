@@ -52,6 +52,9 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
+    <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -146,6 +149,7 @@ checked for <span class="math inline">\(n = 20, 22, \ldots,
 <code class="sourceCode R"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bppt_boundary.html">bppt_boundary</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">198</span>, by <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">18</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">0.10</span>,</span>
 <span>                   cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="va">b</span><span class="op">[</span><span class="va">b</span><span class="op">$</span><span class="va">n</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">150</span>, <span class="fl">198</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="co">#&gt; Smallest event count with a signal (BPPT)</span></span>
 <span><span class="co">#&gt;      n y_crit      prob prob_below</span></span>
 <span><span class="co">#&gt; 1   20      4 0.8097408  0.6496064</span></span>
 <span><span class="co">#&gt; 16  50      8 0.8516268  0.7497865</span></span>
@@ -370,6 +374,7 @@ of the two arms (Gould, 2016, expression 1):</p>
 <span>  <span class="fu"><a href="../reference/count_chart.html">count_chart</a></span><span class="op">(</span><span class="va">n</span>, prior_c <span class="op">=</span> <span class="va">pc</span>, prior_d <span class="op">=</span> <span class="va">pd</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="va">charts</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="co">#&gt; Control chart of the total event count (binomial likelihood)</span></span>
 <span><span class="co">#&gt;       n mean q0.5 q0.95</span></span>
 <span><span class="co">#&gt; 1   200   26   26    35</span></span>
 <span><span class="co">#&gt; 2   400   52   52    66</span></span>

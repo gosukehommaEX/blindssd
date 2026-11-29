@@ -52,6 +52,9 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
+    <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -135,6 +138,7 @@ V).</p>
 <code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/signal_count.html">signal_count</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">500</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"canary"</span>,</span>
 <span>                   prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">980</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">2</span>, cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="va">sc</span></span>
+<span><span class="co">#&gt; Smallest event count with a signal (CANARY)</span></span>
 <span><span class="co">#&gt;     n y_crit      prob prob_below</span></span>
 <span><span class="co">#&gt; 1 100      8 0.8516000  0.7357937</span></span>
 <span><span class="co">#&gt; 2 200     12 0.8264072  0.7406849</span></span>

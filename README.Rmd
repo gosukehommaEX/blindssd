@@ -54,6 +54,12 @@ Other functions:
   the log-logistic distribution.
 - `sim_blinded()`: simulation of blinded trial data.
 - `sim_oc()`: operating characteristics of the models by simulation.
+- `compare_oc()`: comparison of the operating characteristics of several
+  models under several scenarios, with the same simulated trials.
+
+`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()` and
+`compare_oc()` return objects with `print()` and `plot()` methods.
+`vignette("mcmc")` explains why MCMC is not needed for these models.
 
 ## Installation
 

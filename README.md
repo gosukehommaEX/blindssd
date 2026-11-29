@@ -48,6 +48,12 @@ Other functions:
   of the log-logistic distribution.
 - `sim_blinded()`: simulation of blinded trial data.
 - `sim_oc()`: operating characteristics of the models by simulation.
+- `compare_oc()`: comparison of the operating characteristics of several
+  models under several scenarios, with the same simulated trials.
+
+`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()` and
+`compare_oc()` return objects with `print()` and `plot()` methods.
+`vignette("mcmc")` explains why MCMC is not needed for these models.
 
 ## Installation
 
@@ -126,7 +132,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 59 test files with 159 `testthat::test_that()`
+- `tests/testthat` has 68 test files with 170 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)

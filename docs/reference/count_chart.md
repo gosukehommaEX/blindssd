@@ -50,10 +50,11 @@ count_chart(
 
 ## Value
 
-A data frame with one row for each element of `n` and the columns `n`,
-`mean` (the expected total count) and the quantiles (`q0.5` and `q0.95`
-for the default `probs`). Divided by `n`, they give the critical overall
-event rates of the charts of Gould (2016).
+A data frame of class `bssd_chart` (with `print` and `plot` methods)
+with one row for each element of `n` and the columns `n`, `mean` (the
+expected total count) and the quantiles (`q0.5` and `q0.95` for the
+default `probs`). Divided by `n`, they give the critical overall event
+rates of the charts of Gould (2016).
 
 ## Details
 
@@ -98,6 +99,7 @@ event count frequencies from single and multiple blinded trials.
 ``` r
 # Gould (2016), Event 1: control prior Beta(52, 348) for both arms
 count_chart(n = c(200, 1000, 2000), prior_c = c(52, 348))
+#> Control chart of the total event count (binomial likelihood)
 #>      n mean q0.5 q0.95
 #> 1  200   26   26    35
 #> 2 1000  130  130   157
@@ -105,6 +107,7 @@ count_chart(n = c(200, 1000, 2000), prior_c = c(52, 348))
 # approach 2: the same mean and twice the interquartile range
 count_chart(n = c(200, 1000, 2000), prior_c = c(52, 348),
             prior_d = c(13, 87))
+#> Control chart of the total event count (binomial likelihood)
 #>      n mean q0.5 q0.95
 #> 1  200   26   26    36
 #> 2 1000  130  129   167
