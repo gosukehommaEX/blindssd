@@ -60,6 +60,8 @@ reference:
   contents:
   - sim_blinded
   - sim_oc
+  - print.bssd_sim
+  - plot.bssd_sim
   - compare_oc
   - print.bssd_compare
   - plot.bssd_compare

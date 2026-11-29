@@ -103,7 +103,8 @@ sim_oc(
 
 ## Value
 
-A list with elements
+An object of class `bssd_sim` (with `print` and `plot` methods), a list
+with elements
 
 - `summary`:
 
@@ -125,6 +126,10 @@ A list with elements
 - `results`:
 
   Data frame of the results of each trial (only when `keep = TRUE`).
+
+- `models`, `n_sim`, `rr0`, `cutoff`, `t_star`, `seed`:
+
+  The settings.
 
 ## Details
 
@@ -169,6 +174,8 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
+[`print.bssd_sim`](https://gosukehommaex.github.io/bssd/reference/print.bssd_sim.md),
+[`plot.bssd_sim`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_sim.md),
 [`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md),
 [`compare_oc`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md),
 and
@@ -187,11 +194,17 @@ oc <- sim_oc(n_sim = 20, design = design, models = c("BDRIBS1", "BDRIBS2"),
              priors = list(bdribs = list(lambda_hp = -log(0.9) / 52,
                                          pt_hp = 2000)),
              t_star = 52, seed = 1)
-oc$summary
-#>   look analysis_time   model n_ok n_failed prob_signal         se mean_prob
-#> 1    1            52 BDRIBS1   20        0         0.0 0.00000000 0.6903407
-#> 2    1            52 BDRIBS2   20        0         0.1 0.06708204 0.7447935
-#>   mean_ip_difference mean_observed_difference mean_n mean_events
-#> 1         0.06858147                    0.157    100       17.75
-#> 2         0.09781049                    0.157    100       17.75
+oc
+#> Operating characteristics from 20 simulated trials (signal: posterior probability > 0.95; rr0 = 1 for the models with a relative risk; seed 1)
+#>  look analysis_time   model prob_signal     se mean_prob mean_ip_difference
+#>     1            52 BDRIBS1         0.0 0.0000     0.690             0.0686
+#>     1            52 BDRIBS2         0.1 0.0671     0.745             0.0978
+#>  mean_n mean_events
+#>     100        17.8
+#>     100        17.8
+#> True cumulative incidence at t_star = 52: placebo 0.1, study drug 0.25, difference 0.15
+plot(oc)
+#> `geom_line()`: Each group consists of only one observation.
+#> ℹ Do you need to adjust the group aesthetic?
+
 ```

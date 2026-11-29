@@ -4,7 +4,20 @@
 \alias{plot.bssd_post}
 \title{Plot the posterior distribution of the tested quantity}
 \usage{
-\method{plot}{bssd_post}(x, type = c("density", "cdf"), ...)
+\method{plot}{bssd_post}(
+  x,
+  type = c("density", "cdf"),
+  fill = TRUE,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class \code{bssd_post}, computed with
@@ -12,38 +25,74 @@
 
 \item{type}{\code{"density"} or \code{"cdf"}.}
 
-\item{...}{Further graphical arguments of \code{\link[graphics]{plot}},
-which replace the defaults (for example \code{xlab}, \code{xlim},
-\code{main} or \code{log = "x"}).}
+\item{fill}{Logical; if \code{TRUE}, the area under the density above the
+critical value is shaded (not used for \code{type = "cdf"}).}
+
+\item{title}{Title of the plot, or \code{NULL} for none.}
+
+\item{xlab, ylab}{Axis labels, character strings or expressions;
+\code{NULL} for the defaults (the tested quantity, and the posterior
+density or distribution function).}
+
+\item{base_size}{Base font size in points of
+\code{\link[ggplot2]{theme_bw}}.}
+
+\item{legend_position}{Position of the legend: \code{"bottom"},
+\code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.}
+
+\item{colors}{Colors of the curve, the critical value, the credible
+interval and the posterior probability above the critical value (in
+this order), or \code{NULL} for black and the vermillion, blue and sky
+blue of the Okabe-Ito palette.}
+
+\item{linetypes}{Line types of the curve, the critical value and the
+credible interval, or \code{NULL} for \code{"solid"}, \code{"solid"}
+and \code{"dashed"}.}
+
+\item{linewidth}{Width of the lines in millimetres.}
+
+\item{...}{Not used.}
 }
 \value{
-\code{x}, invisibly.
+A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions (for example
+  \code{plot(fit) + ggplot2::coord_cartesian(xlim = c(0, 3))}).
 }
 \description{
-Draws the posterior density (\code{type = "density"}) or the posterior
-distribution function (\code{type = "cdf"}) of the quantity that is
-compared with the critical value \code{rr0}: the rate ratio, the ratio of
-the cumulative incidences, the study drug rate or probability, the metric
-of \code{\link{canary_post}} or the pooled proportion or rate of
-\code{\link{bppt_post}}. The critical value is drawn as a solid vertical
-line, the posterior probability above it as the shaded area under the
-density, and the equal-tailed credible interval as dashed vertical lines.
+Draws with ggplot2 the posterior density (\code{type = "density"}) or the
+posterior distribution function (\code{type = "cdf"}) of the quantity
+that is compared with the critical value \code{rr0}: the rate ratio, the
+ratio of the cumulative incidences, the study drug rate or probability,
+the metric of \code{\link{canary_post}} or the pooled proportion or rate
+of \code{\link{bppt_post}}. The critical value is drawn as a solid
+vertical line and the equal-tailed credible interval as dashed vertical
+lines. The posterior probability above the critical value is the shaded
+area under the density, or the thick segment between the distribution
+function and 1 at the critical value. The axis and the legend write the
+tested quantity as a mathematical expression (for example
+\eqn{\theta_d}{theta_d} for \code{theta_d} or \eqn{RR(t^*)}{RR(t*)} for
+\code{RR(t_star)}).
 }
 \details{
 The distribution function is taken from the element \code{post_cdf} of
 \code{x}, which the posterior functions compute with
-\code{details = TRUE} at about 100 points (41 points for
+\code{details = TRUE} at about 100 equally spaced points (41 points for
 \code{\link{llbern_post}}, whose distribution function takes longer to
 evaluate) on the credible interval widened by half its width on each
-side. The curves are drawn from a monotone interpolating spline of these
-values (\code{\link[stats]{splinefun}} with method \code{"monoH.FC"}), and
-the density is its derivative.
+side (not below 0 for a positive quantity), together with the critical
+value and the limits of the interval. The curves are drawn from a
+monotone interpolating spline of these values
+(\code{\link[stats]{splinefun}} with method \code{"monoH.FC"}), and the
+density is its derivative. For the density, a point within \code{1e-6}
+times the range of the previous point is not used: a lower limit of the
+interval next to 0, as when part of the posterior is concentrated near 0,
+would otherwise make the density near 0 too steep to show the rest.
 }
 \examples{
 fit <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,
                    pt_hp = 4000)
 plot(fit)
-plot(fit, type = "cdf")
+plot(fit, type = "cdf", title = "BDRIBS", legend_position = "right")
 
 }
 \seealso{

@@ -1,16 +1,28 @@
 #' Plot a control chart of the total event count
 #'
-#' Draws the quantiles of the total event count from
+#' Draws with ggplot2 the quantiles of the total event count from
 #' \code{\link{count_chart}}, divided by the number of subjects (or the
-#' exposure), against the number of subjects: the control charts of Gould
-#' (2016, Figure 2). An observed overall event rate above the line of the
-#' upper quantile suggests more events than the priors anticipate.
+#' exposure), against the number of subjects, as step functions: the
+#' control charts of Gould (2016, Figure 2). An observed overall event rate
+#' above the line of the upper quantile suggests more events than the priors
+#' anticipate.
 #'
 #' @param x An object of class \code{bssd_chart}.
-#' @param ... Further graphical arguments of \code{\link[graphics]{plot}},
-#'   which replace the defaults (for example \code{ylim} or \code{main}).
+#' @param title Title of the plot, or \code{NULL} for none.
+#' @param xlab,ylab Axis labels, or \code{NULL} for the defaults.
+#' @param base_size Base font size in points of
+#'   \code{\link[ggplot2]{theme_bw}}.
+#' @param legend_position Position of the legend: \code{"bottom"},
+#'   \code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.
+#' @param colors Colors of the quantiles, or \code{NULL} for the Okabe-Ito
+#'   palette.
+#' @param linetypes Line types of the quantiles, or \code{NULL} for solid,
+#'   dashed, dotted, ... lines.
+#' @param linewidth Width of the lines in millimetres.
+#' @param ... Not used.
 #'
-#' @return \code{x}, invisibly.
+#' @return A ggplot object, which is drawn when printed and can be changed
+#'   with ggplot2 functions.
 #'
 #' @references
 #' Gould, A. L. (2016). Control charts for monitoring accumulating adverse
@@ -25,22 +37,31 @@
 #'                  prior_d = c(13, 87)))
 #'
 #' @export
-plot.bssd_chart <- function(x, ...) {
+plot.bssd_chart <- function(x, title = NULL, xlab = NULL, ylab = NULL,
+                            base_size = 11, legend_position = "bottom",
+                            colors = NULL, linetypes = NULL,
+                            linewidth = 0.6, ...) {
+  check_dots(...)
+  check_num(linewidth, "linewidth", lower = 0, lower_open = TRUE)
   q_cols <- grep("^q", names(x), value = TRUE)
-  y <- as.matrix(as.data.frame(x)[q_cols]) / x$n
   poisson <- identical(attr(x, "likelihood"), "poisson")
-  args <- list(x = range(x$n), y = range(y, na.rm = TRUE), type = "n",
-               xlab = if (poisson) "Exposure" else "Number of subjects",
-               ylab = if (poisson) "Total event count / exposure" else
-                 "Total event count / number of subjects")
-  dots <- list(...)
-  args[names(dots)] <- dots
-  do.call(graphics::plot, args)
-  for (j in seq_along(q_cols)) {
-    graphics::lines(x$n, y[, j], type = "s", lty = j)
-  }
+  n <- x$n
+  d <- data.frame(n = rep(n, length(q_cols)),
+                  y = unlist(lapply(q_cols, function(q) x[[q]] / n),
+                             use.names = FALSE),
+                  series = rep(q_cols, each = length(n)))
   lab <- paste0(100 * as.numeric(sub("^q", "", q_cols)), "% quantile")
-  graphics::legend("topright", legend = lab, lty = seq_along(q_cols),
-                   bty = "n")
-  invisible(x)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$n, y = .data$y,
+                                       colour = .data$series,
+                                       linetype = .data$series)) +
+    ggplot2::geom_step(direction = "hv", linewidth = linewidth) +
+    series_scales(q_cols, lab, colors, linetypes, NULL, FALSE)
+  if (is.null(xlab)) {
+    xlab <- if (poisson) "Exposure" else "Number of subjects"
+  }
+  if (is.null(ylab)) {
+    ylab <- if (poisson) "Total event count / exposure" else
+      "Total event count / number of subjects"
+  }
+  plot_finish(p, title, xlab, ylab, base_size, legend_position)
 }

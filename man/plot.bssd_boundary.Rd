@@ -4,7 +4,20 @@
 \alias{plot.bssd_boundary}
 \title{Plot a boundary of event counts}
 \usage{
-\method{plot}{bssd_boundary}(x, scale = c("count", "proportion"), ...)
+\method{plot}{bssd_boundary}(
+  x,
+  scale = c("count", "proportion"),
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  point_size = 2,
+  shapes = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class \code{bssd_boundary} from
@@ -13,24 +26,42 @@
 \item{scale}{\code{"count"} or \code{"proportion"} (the count divided by
 the number of subjects or the exposure).}
 
-\item{...}{Further graphical arguments of \code{\link[graphics]{plot}},
-which replace the defaults (for example \code{xlab}, \code{ylim} or
-\code{col}).}
+\item{title}{Title of the plot, or \code{NULL} for none.}
+
+\item{xlab, ylab}{Axis labels, or \code{NULL} for the defaults.}
+
+\item{base_size}{Base font size in points of
+\code{\link[ggplot2]{theme_bw}}.}
+
+\item{colors}{Color of the line and the points, or \code{NULL} for
+black.}
+
+\item{linetypes}{Line type, or \code{NULL} for \code{"solid"}.}
+
+\item{linewidth}{Width of the line in millimetres.}
+
+\item{point_size}{Size of the points.}
+
+\item{shapes}{Shape of the points, or \code{NULL} for a filled circle
+(16).}
+
+\item{...}{Not used.}
 }
 \value{
-\code{x}, invisibly.
+A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions.
 }
 \description{
-Draws the smallest event count with a signal (or that count divided by
-the number of subjects or the exposure) against the number of subjects
-or the exposure, as a step function: a count on or above the line gives a
-signal.
+Draws with ggplot2 the smallest event count with a signal (or that count
+divided by the number of subjects or the exposure) against the number of
+subjects or the exposure, as a step function with a point at each
+analysis: a count on or above the line gives a signal.
 }
 \examples{
 b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18),
                    crit = 0.10, cutoff = 0.8)
 plot(b)
-plot(b, scale = "proportion")
+plot(b, scale = "proportion", point_size = 1)
 
 }
 \seealso{

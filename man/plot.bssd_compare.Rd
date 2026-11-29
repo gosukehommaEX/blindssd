@@ -4,7 +4,22 @@
 \alias{plot.bssd_compare}
 \title{Plot a comparison of the operating characteristics of the models}
 \usage{
-\method{plot}{bssd_compare}(x, which = "any", at = NULL, ...)
+\method{plot}{bssd_compare}(
+  x,
+  which = "any",
+  at = NULL,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  point_size = 2,
+  shapes = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class \code{bssd_compare}.}
@@ -16,16 +31,39 @@ an analysis.}
 (for example the true rate ratios); by default the scenarios are equally
 spaced and labeled with their names.}
 
-\item{...}{Further graphical arguments of \code{\link[graphics]{plot}},
-which replace the defaults (for example \code{xlab} or \code{main}).}
+\item{title}{Title of the plot, or \code{NULL} for none.}
+
+\item{xlab, ylab}{Axis labels, or \code{NULL} for the defaults.}
+
+\item{base_size}{Base font size in points of
+\code{\link[ggplot2]{theme_bw}}.}
+
+\item{legend_position}{Position of the legend: \code{"bottom"},
+\code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.}
+
+\item{colors}{Colors of the models, or \code{NULL} for the Okabe-Ito
+palette.}
+
+\item{linetypes}{Line types of the models, or \code{NULL} for solid,
+dashed, dotted, ... lines.}
+
+\item{linewidth}{Width of the lines in millimetres.}
+
+\item{point_size}{Size of the points.}
+
+\item{shapes}{Shapes of the points of the models, or \code{NULL} for
+filled circles, triangles, squares, ...}
+
+\item{...}{Not used.}
 }
 \value{
-\code{x}, invisibly.
+A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions.
 }
 \description{
-Draws the proportion of simulated trials with a signal against the
-scenarios of \code{\link{compare_oc}}, with one line for each model: at
-any analysis, or at one analysis.
+Draws with ggplot2 the proportion of simulated trials with a signal
+against the scenarios of \code{\link{compare_oc}}, with one line and
+points for each model: at any analysis, or at one analysis.
 }
 \examples{
 design <- list(n = 100, k = 1, accrual = 0, follow_up = 52,

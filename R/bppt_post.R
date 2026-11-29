@@ -122,10 +122,9 @@ bppt_post <- function(y, n = NULL, exposure = NULL, prior, crit,
   crit <- crit[[1L]]
   # posterior distribution function on a grid for plot()
   post_cdf <- if (binomial) {
-    post_grid(function(x) pbeta(x, a1, b1), q[1L], q[3L], crit, "linear",
-              c(0, 1))
+    post_grid(function(x) pbeta(x, a1, b1), q[1L], q[3L], crit, c(0, 1))
   } else {
-    post_grid(function(x) pgamma(x, a1, b1), q[1L], q[3L], crit, "linear")
+    post_grid(function(x) pgamma(x, a1, b1), q[1L], q[3L], crit)
   }
   out <- list(
     model = "BPPT",

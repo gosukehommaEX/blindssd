@@ -183,8 +183,7 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
       } else {
         function(x) (log(x) - m) / sd
       }
-      post_cdf <- post_grid(function(x) g$cdf(x_of(x)), q[1L], q[3L], rr0,
-                            "log")
+      post_cdf <- post_grid(function(x) g$cdf(x_of(x)), q[1L], q[3L], rr0)
     }
     # the mean of log(delta) by adaptive quadrature of the Chebyshev series
     # of the density

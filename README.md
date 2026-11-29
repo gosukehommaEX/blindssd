@@ -52,8 +52,9 @@ Other functions:
 - `compare_oc()`: comparison of the operating characteristics of several
   models under several scenarios, with the same simulated trials.
 
-`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()` and
-`compare_oc()` return objects with `print()` and `plot()` methods.
+`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()`,
+`sim_oc()` and `compare_oc()` return objects with `print()` and `plot()`
+methods. The `plot()` methods use ggplot2 and return ggplot objects.
 `vignette("mcmc")` explains why MCMC is not needed for these models.
 
 ## Installation
@@ -133,7 +134,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 70 test files with 185 `testthat::test_that()`
+- `tests/testthat` has 75 test files with 203 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)

@@ -112,3 +112,25 @@ test_that("sim_oc runs the models of the pooled count", {
   expect_error(sim_oc(2, design, models = "CANARY", priors = list()),
                "canary")
 })
+
+test_that("sim_oc returns an object of class bssd_sim with its settings", {
+  oc <- small_sim(keep = TRUE)
+  expect_s3_class(oc, "bssd_sim")
+  expect_identical(names(oc)[1:3], c("summary", "truth", "results"))
+  expect_identical(oc$models, c("BDRIBS1", "BDRIBS2"))
+  expect_identical(oc$n_sim, 10)
+  expect_identical(oc$rr0, 1)
+  expect_identical(oc$cutoff, 0.95)
+  expect_identical(oc$t_star, 52)
+  expect_identical(oc$seed, 1)
+  # the settings that are not given are kept as NULL
+  design <- list(n = 20, k = 1, accrual = 0, follow_up = 52,
+                 par_p = -log(0.9) / 52, par_d = -log(0.9) / 52)
+  o2 <- sim_oc(2, design, models = "BDRIBS1",
+               priors = list(bdribs = list(lambda_hp = -log(0.9) / 52,
+                                           pt_hp = 2000)))
+  expect_true(all(c("t_star", "seed") %in% names(o2)))
+  expect_null(o2$t_star)
+  expect_null(o2$seed)
+  expect_null(o2$truth)
+})

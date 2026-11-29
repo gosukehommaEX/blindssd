@@ -207,7 +207,7 @@ bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
       }, numeric(1))
       cumsum(c(cdf_z(z[1L]), pieces))
     }
-    post_cdf <- post_grid(cdf_r, rq[1L], rq[3L], rr0, "log")
+    post_cdf <- post_grid(cdf_r, rq[1L], rq[3L], rr0)
     r_mean <- if (fixed || b + alpha > 1) {
       post_mean(function(z) lk(z) + z) / k
     } else {

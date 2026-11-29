@@ -146,6 +146,21 @@ plot(fit9)
 ![Posterior density of the rate
 ratio](bssd_files/figure-html/aggregate-plot-1.png)
 
+The plot methods of the package return ggplot objects, to which ggplot2
+functions can be added. Their arguments set the title, the axis labels,
+the font size (`base_size`), the position of the legend
+(`legend_position`, at the bottom by default), and the colors, line
+types and line width, for example:
+
+``` r
+
+plot(fit9, type = "cdf", title = "Screening analysis",
+     legend_position = "right")
+```
+
+![Posterior distribution function of the rate
+ratio](bssd_files/figure-html/aggregate-cdf-1.png)
+
 ## Example with subject-level data
 
 The following data are simulated with
@@ -328,6 +343,39 @@ analysis, computed from the true group assignment. The scripts in the
 folder `reproduce` (`system.file("reproduce", package = "bssd")`) run
 the simulations of Duncan (2026) for all four models with 1000 trials
 per scenario.
+
+The print method shows these summaries, and the plot method draws the
+proportion of trials with a signal at each analysis with error bars of
+plus and minus 1.96 standard errors:
+
+``` r
+
+oc
+#> Operating characteristics from 200 simulated trials (signal: posterior probability > 0.95; rr0 = 1 for the models with a relative risk; seed 1)
+#>  look analysis_time   model prob_signal     se mean_prob mean_ip_difference
+#>     1            26 BDRIBS1       0.095 0.0207     0.678             0.0596
+#>     1            26 BDRIBS2       0.115 0.0226     0.695             0.0670
+#>     2            52 BDRIBS1       0.050 0.0154     0.744             0.0553
+#>     2            52 BDRIBS2       0.130 0.0238     0.792             0.0726
+#>     3            78 BDRIBS1       0.045 0.0147     0.755             0.0539
+#>     3            78 BDRIBS2       0.120 0.0230     0.818             0.0760
+#>  mean_n mean_events
+#>     350        14.2
+#>     350        14.2
+#>     350        40.1
+#>     350        40.1
+#>     350        52.7
+#>     350        52.7
+#> True cumulative incidence at t_star = 52: placebo 0.1, study drug 0.2, difference 0.1
+```
+
+``` r
+
+plot(oc)
+```
+
+![Proportion of trials with a signal at each
+analysis](bssd_files/figure-html/oc-plot-1.png)
 
 [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
 calls

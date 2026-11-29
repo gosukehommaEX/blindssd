@@ -99,6 +99,10 @@ priors.
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
   : Operating characteristics of the signal detection models by
   simulation
+- [`print(`*`<bssd_sim>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_sim.md)
+  : Print the operating characteristics of the models by simulation
+- [`plot(`*`<bssd_sim>`*`)`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_sim.md)
+  : Plot the operating characteristics of the models by simulation
 - [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
   : Compare the operating characteristics of the models by simulation
 - [`print(`*`<bssd_compare>`*`)`](https://gosukehommaex.github.io/bssd/reference/print.bssd_compare.md)

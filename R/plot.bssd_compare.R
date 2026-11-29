@@ -1,8 +1,8 @@
 #' Plot a comparison of the operating characteristics of the models
 #'
-#' Draws the proportion of simulated trials with a signal against the
-#' scenarios of \code{\link{compare_oc}}, with one line for each model: at
-#' any analysis, or at one analysis.
+#' Draws with ggplot2 the proportion of simulated trials with a signal
+#' against the scenarios of \code{\link{compare_oc}}, with one line and
+#' points for each model: at any analysis, or at one analysis.
 #'
 #' @param x An object of class \code{bssd_compare}.
 #' @param which \code{"any"} for a signal at any analysis, or the number of
@@ -10,10 +10,24 @@
 #' @param at Optional numeric values of the scenarios for the horizontal axis
 #'   (for example the true rate ratios); by default the scenarios are equally
 #'   spaced and labeled with their names.
-#' @param ... Further graphical arguments of \code{\link[graphics]{plot}},
-#'   which replace the defaults (for example \code{xlab} or \code{main}).
+#' @param title Title of the plot, or \code{NULL} for none.
+#' @param xlab,ylab Axis labels, or \code{NULL} for the defaults.
+#' @param base_size Base font size in points of
+#'   \code{\link[ggplot2]{theme_bw}}.
+#' @param legend_position Position of the legend: \code{"bottom"},
+#'   \code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.
+#' @param colors Colors of the models, or \code{NULL} for the Okabe-Ito
+#'   palette.
+#' @param linetypes Line types of the models, or \code{NULL} for solid,
+#'   dashed, dotted, ... lines.
+#' @param linewidth Width of the lines in millimetres.
+#' @param point_size Size of the points.
+#' @param shapes Shapes of the points of the models, or \code{NULL} for
+#'   filled circles, triangles, squares, ...
+#' @param ... Not used.
 #'
-#' @return \code{x}, invisibly.
+#' @return A ggplot object, which is drawn when printed and can be changed
+#'   with ggplot2 functions.
 #'
 #' @seealso \code{\link{compare_oc}}, \code{\link{print.bssd_compare}}
 #'
@@ -30,7 +44,14 @@
 #' plot(cmp, at = rr, xlab = "True hazard ratio")
 #'
 #' @export
-plot.bssd_compare <- function(x, which = "any", at = NULL, ...) {
+plot.bssd_compare <- function(x, which = "any", at = NULL, title = NULL,
+                              xlab = NULL, ylab = NULL, base_size = 11,
+                              legend_position = "bottom", colors = NULL,
+                              linetypes = NULL, linewidth = 0.6,
+                              point_size = 2, shapes = NULL, ...) {
+  check_dots(...)
+  check_num(linewidth, "linewidth", lower = 0, lower_open = TRUE)
+  check_num(point_size, "point_size", lower = 0, lower_open = TRUE)
   n_scen <- length(x$scenarios)
   default_axis <- is.null(at)
   if (default_axis) {
@@ -40,36 +61,37 @@ plot.bssd_compare <- function(x, which = "any", at = NULL, ...) {
   }
   if (identical(which, "any")) {
     key <- x$any
-    p <- key$prob_any
-    ylab <- "Proportion with a signal at any analysis"
+    prob <- key$prob_any
+    default_ylab <- "Proportion with a signal at any analysis"
   } else {
     check_num(which, "which", integer = TRUE)
     key <- x$summary[x$summary$look == which, ]
     if (nrow(key) == 0L) {
       stop("There is no analysis ", which, ".", call. = FALSE)
     }
-    p <- key$prob_signal
-    ylab <- sprintf("Proportion with a signal at analysis %d", which)
+    prob <- key$prob_signal
+    default_ylab <- sprintf("Proportion with a signal at analysis %d",
+                            as.integer(which))
   }
-  args <- list(x = range(at), y = c(0, 1), type = "n", xlab = "Scenario",
-               ylab = ylab)
+  d <- data.frame(at = at[match(key$scenario, x$scenarios)], prob = prob,
+                  model = key$model)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$at, y = .data$prob,
+                                       colour = .data$model,
+                                       linetype = .data$model,
+                                       shape = .data$model)) +
+    ggplot2::geom_line(linewidth = linewidth) +
+    ggplot2::geom_point(size = point_size) +
+    series_scales(x$models, x$models, colors, linetypes, shapes, TRUE) +
+    ggplot2::expand_limits(y = c(0, 1))
   if (default_axis) {
-    args$xaxt <- "n"
+    p <- p + ggplot2::scale_x_continuous(breaks = at, labels = x$scenarios,
+                                         minor_breaks = NULL)
   }
-  dots <- list(...)
-  args[names(dots)] <- dots
-  do.call(graphics::plot, args)
-  if (default_axis) {
-    graphics::axis(1, at = at, labels = x$scenarios)
+  if (is.null(xlab)) {
+    xlab <- "Scenario"
   }
-  for (j in seq_along(x$models)) {
-    sel <- key$model == x$models[j]
-    xx <- at[match(key$scenario[sel], x$scenarios)]
-    o <- order(xx)
-    graphics::lines(xx[o], p[sel][o], type = "b", lty = j, pch = j, col = j)
+  if (is.null(ylab)) {
+    ylab <- default_ylab
   }
-  graphics::legend("topleft", legend = x$models,
-                   lty = seq_along(x$models), pch = seq_along(x$models),
-                   col = seq_along(x$models), bty = "n")
-  invisible(x)
+  plot_finish(p, title, xlab, ylab, base_size, legend_position)
 }

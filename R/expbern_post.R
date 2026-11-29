@@ -274,7 +274,7 @@ expbern_post <- function(y, t, k = 1, lambda_hp, pt_hp, df = 1,
         g$cdf_rows(ifelse(bg$vrow, exp(lf), z))
       }
       post_cdf <- post_grid(function(x) vapply(x, cdf_r, numeric(1)),
-                            rq[1L], rq[3L], rr0, "log")
+                            rq[1L], rq[3L], rr0)
     }
     list(prob = prob, est = est, inc = inc, rq = rq, post_cdf = post_cdf)
   }

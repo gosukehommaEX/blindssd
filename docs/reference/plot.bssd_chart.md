@@ -1,17 +1,28 @@
 # Plot a control chart of the total event count
 
-Draws the quantiles of the total event count from
+Draws with ggplot2 the quantiles of the total event count from
 [`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
 divided by the number of subjects (or the exposure), against the number
-of subjects: the control charts of Gould (2016, Figure 2). An observed
-overall event rate above the line of the upper quantile suggests more
-events than the priors anticipate.
+of subjects, as step functions: the control charts of Gould (2016,
+Figure 2). An observed overall event rate above the line of the upper
+quantile suggests more events than the priors anticipate.
 
 ## Usage
 
 ``` r
 # S3 method for class 'bssd_chart'
-plot(x, ...)
+plot(
+  x,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  ...
+)
 ```
 
 ## Arguments
@@ -20,15 +31,45 @@ plot(x, ...)
 
   An object of class `bssd_chart`.
 
+- title:
+
+  Title of the plot, or `NULL` for none.
+
+- xlab, ylab:
+
+  Axis labels, or `NULL` for the defaults.
+
+- base_size:
+
+  Base font size in points of
+  [`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html).
+
+- legend_position:
+
+  Position of the legend: `"bottom"`, `"top"`, `"left"`, `"right"` or
+  `"none"`.
+
+- colors:
+
+  Colors of the quantiles, or `NULL` for the Okabe-Ito palette.
+
+- linetypes:
+
+  Line types of the quantiles, or `NULL` for solid, dashed, dotted, ...
+  lines.
+
+- linewidth:
+
+  Width of the lines in millimetres.
+
 - ...:
 
-  Further graphical arguments of
-  [`plot`](https://rdrr.io/r/graphics/plot.default.html), which replace
-  the defaults (for example `ylim` or `main`).
+  Not used.
 
 ## Value
 
-`x`, invisibly.
+A ggplot object, which is drawn when printed and can be changed with
+ggplot2 functions.
 
 ## References
 

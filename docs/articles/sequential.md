@@ -98,9 +98,9 @@ b[b$n %in% c(20, 50, 100, 150, 198), ]
 #> 90 198     24 0.8074069  0.7426870
 ```
 
-The plot method draws the boundary as a step function; a count on or
-above the line gives a signal (with `scale = "proportion"`, the count is
-divided by the number of subjects):
+The plot method draws the boundary as a step function with a point at
+each analysis; a count on or above the line gives a signal (with
+`scale = "proportion"`, the count is divided by the number of subjects):
 
 ``` r
 
@@ -263,14 +263,21 @@ The three approaches in one figure:
 
 ``` r
 
-plot(n, charts[[3]][["q0.95"]] / n, type = "n", ylim = c(0.1, 0.45),
-     xlab = "Number of subjects", ylab = "Total event count / N")
-for (j in 1:3) {
-  lines(n, charts[[j]][["q0.5"]] / n, lty = 1, col = j)
-  lines(n, charts[[j]][["q0.95"]] / n, lty = 2, col = j)
-}
-legend("topright", legend = paste("approach", 1:3), col = 1:3, lty = 1,
-       bty = "n")
+quant <- c("median", "95% quantile")
+d <- do.call(rbind, lapply(1:3, function(j) {
+  data.frame(n = n, approach = paste("approach", j),
+             quantile = factor(rep(quant, each = length(n)), levels = quant),
+             y = c(charts[[j]][["q0.5"]], charts[[j]][["q0.95"]]) / n)
+}))
+ggplot2::ggplot(d, ggplot2::aes(n, y, colour = approach,
+                                linetype = quantile)) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(values = c("#000000", "#E69F00",
+                                          "#56B4E9")) +
+  ggplot2::labs(x = "Number of subjects", y = "Total event count / N",
+                colour = NULL, linetype = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
 ```
 
 ![Control charts of three

@@ -201,10 +201,10 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
     if (quantiles) {
       post_cdf <- if (metric == "difference") {
         post_grid(function(x) vapply(x, b$cdf_m, numeric(1)), q[1L], q[3L],
-                  crit, "linear", c(-1, 1))
+                  crit, c(-1, 1))
       } else {
         post_grid(function(x) vapply(x, b$cdf_m, numeric(1)), q[1L], q[3L],
-                  crit, "log")
+                  crit)
       }
     }
     list(prob = prob, q = q, mean_m = sum(g$wq * mm),

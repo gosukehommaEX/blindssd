@@ -1,0 +1,13 @@
+test_that("print.bssd_sim() shows the summary of the simulation", {
+  oc <- small_sim()
+  out <- capture.output(res <- print(oc))
+  expect_identical(res, oc)
+  expect_match(out[1L], "10 simulated trials")
+  expect_match(out[1L], "posterior probability > 0.95")
+  expect_match(out[1L], "seed 1")
+  expect_true(any(grepl("prob_signal", out)))
+  expect_true(any(grepl("BDRIBS2", out)))
+  expect_false(any(grepl("n_failed", out)))
+  expect_match(out[length(out)], "True cumulative incidence at t_star = 52")
+  expect_match(out[length(out)], "placebo 0.1, study drug 0.3")
+})

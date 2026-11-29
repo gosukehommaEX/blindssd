@@ -58,8 +58,9 @@ Other functions:
 - `compare_oc()`: comparison of the operating characteristics of several
   models under several scenarios, with the same simulated trials.
 
-`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()` and
-`compare_oc()` return objects with `print()` and `plot()` methods.
+`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()`,
+`sim_oc()` and `compare_oc()` return objects with `print()` and `plot()`
+methods. The `plot()` methods use ggplot2 and return ggplot objects.
 `vignette("mcmc")` explains why MCMC is not needed for these models.
 
 ## Installation

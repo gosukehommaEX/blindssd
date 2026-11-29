@@ -66,9 +66,10 @@ b
 #> 4 300     43 0.8087599  0.7649654
 ```
 
-The plot method draws the boundary as a step function, here as the
-proportion of subjects with the event (`scale = "proportion"`); a count
-on or above the line gives a signal:
+The plot method draws the boundary as a step function with a point at
+each number of subjects, here as the proportion of subjects with the
+event (`scale = "proportion"`); a count on or above the line gives a
+signal:
 
 ``` r
 

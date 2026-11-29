@@ -68,7 +68,8 @@
 #' @param keep Logical; if \code{TRUE}, the results of each simulated trial
 #'   are returned.
 #'
-#' @return A list with elements
+#' @return An object of class \code{bssd_sim} (with \code{print} and
+#'   \code{plot} methods), a list with elements
 #' \describe{
 #'   \item{\code{summary}}{Data frame with one row per analysis and model and
 #'     the columns \code{look}, \code{analysis_time}, \code{model},
@@ -85,6 +86,8 @@
 #'     placebo and study drug and their difference.}
 #'   \item{\code{results}}{Data frame of the results of each trial (only when
 #'     \code{keep = TRUE}).}
+#'   \item{\code{models}, \code{n_sim}, \code{rr0}, \code{cutoff},
+#'     \code{t_star}, \code{seed}}{The settings.}
 #' }
 #'
 #' @references
@@ -93,7 +96,8 @@
 #' Biopharmaceutical Statistics}, 36(2), 227--244.
 #' \doi{10.1080/10543406.2024.2395532}
 #'
-#' @seealso \code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
+#' @seealso \code{\link{print.bssd_sim}}, \code{\link{plot.bssd_sim}},
+#'   \code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
 #'   \code{\link{count_oc}} and \code{\link{bppt_oc}} for the exact operating
 #'   characteristics of rules on the pooled count
 #'
@@ -105,7 +109,8 @@
 #'              priors = list(bdribs = list(lambda_hp = -log(0.9) / 52,
 #'                                          pt_hp = 2000)),
 #'              t_star = 52, seed = 1)
-#' oc$summary
+#' oc
+#' plot(oc)
 #'
 #' @export
 sim_oc <- function(n_sim, design,
@@ -260,5 +265,8 @@ sim_oc <- function(n_sim, design,
   if (keep) {
     out$results <- res
   }
+  out[c("models", "n_sim", "rr0", "cutoff", "t_star", "seed")] <-
+    list(models, n_sim, rr0, cutoff, t_star, seed)
+  class(out) <- "bssd_sim"
   out
 }

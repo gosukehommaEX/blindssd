@@ -86,7 +86,8 @@ count_oc(sc$y_crit, sc$n, rate_c = 0.02, rate_d = 0.08)
 #> [1] 0.1259040 0.2990768 0.6115370
 ```
 
-The plot method draws the critical counts as a step function:
+The plot method draws the critical counts as a step function with a
+point at each number of subjects:
 
 ``` r
 

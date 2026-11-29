@@ -45,6 +45,7 @@
 #' @keywords internal
 #' @useDynLib bssd, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
+#' @importFrom ggplot2 .data
 #' @importFrom stats dbinom dnorm integrate optimize pbeta pbinom pgamma
 #' @importFrom stats plnorm plogis pnorm ppois qbeta qgamma qlogis qnorm
 #' @importFrom stats rexp runif uniroot dnbinom dpois qnbinom

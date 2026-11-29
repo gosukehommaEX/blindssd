@@ -1,15 +1,31 @@
 # Plot a comparison of the operating characteristics of the models
 
-Draws the proportion of simulated trials with a signal against the
-scenarios of
+Draws with ggplot2 the proportion of simulated trials with a signal
+against the scenarios of
 [`compare_oc`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md),
-with one line for each model: at any analysis, or at one analysis.
+with one line and points for each model: at any analysis, or at one
+analysis.
 
 ## Usage
 
 ``` r
 # S3 method for class 'bssd_compare'
-plot(x, which = "any", at = NULL, ...)
+plot(
+  x,
+  which = "any",
+  at = NULL,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  point_size = 2,
+  shapes = NULL,
+  ...
+)
 ```
 
 ## Arguments
@@ -28,15 +44,54 @@ plot(x, which = "any", at = NULL, ...)
   example the true rate ratios); by default the scenarios are equally
   spaced and labeled with their names.
 
+- title:
+
+  Title of the plot, or `NULL` for none.
+
+- xlab, ylab:
+
+  Axis labels, or `NULL` for the defaults.
+
+- base_size:
+
+  Base font size in points of
+  [`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html).
+
+- legend_position:
+
+  Position of the legend: `"bottom"`, `"top"`, `"left"`, `"right"` or
+  `"none"`.
+
+- colors:
+
+  Colors of the models, or `NULL` for the Okabe-Ito palette.
+
+- linetypes:
+
+  Line types of the models, or `NULL` for solid, dashed, dotted, ...
+  lines.
+
+- linewidth:
+
+  Width of the lines in millimetres.
+
+- point_size:
+
+  Size of the points.
+
+- shapes:
+
+  Shapes of the points of the models, or `NULL` for filled circles,
+  triangles, squares, ...
+
 - ...:
 
-  Further graphical arguments of
-  [`plot`](https://rdrr.io/r/graphics/plot.default.html), which replace
-  the defaults (for example `xlab` or `main`).
+  Not used.
 
 ## Value
 
-`x`, invisibly.
+A ggplot object, which is drawn when printed and can be changed with
+ggplot2 functions.
 
 ## See also
 

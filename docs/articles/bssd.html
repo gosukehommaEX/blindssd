@@ -337,6 +337,15 @@ probability above it (shaded) and the 95% interval
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit9</span><span class="op">)</span></span></code></pre></div>
 <p><img src="bssd_files/figure-html/aggregate-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio" width="576"></p>
+<p>The plot methods of the package return ggplot objects, to which
+ggplot2 functions can be added. Their arguments set the title, the axis
+labels, the font size (<code>base_size</code>), the position of the
+legend (<code>legend_position</code>, at the bottom by default), and the
+colors, line types and line width, for example:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit9</span>, type <span class="op">=</span> <span class="st">"cdf"</span>, title <span class="op">=</span> <span class="st">"Screening analysis"</span>,</span>
+<span>     legend_position <span class="op">=</span> <span class="st">"right"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bssd_files/figure-html/aggregate-cdf-1.png" class="r-plt" alt="Posterior distribution function of the rate ratio" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="example-with-subject-level-data">Example with subject-level data<a class="anchor" aria-label="anchor" href="#example-with-subject-level-data"></a>
@@ -352,7 +361,7 @@ The cumulative incidence at week 104 is 3.5% on placebo and 18.1% on the
 study drug. The blinded analysis is at week 117, the third interim
 analysis in the simulations of the folder <code>reproduce</code> of the
 installed package.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_blinded.html">sim_blinded</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">150</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">104</span>,</span>
 <span>                 analysis_time <span class="op">=</span> <span class="fl">117</span>, dist <span class="op">=</span> <span class="st">"loglogistic"</span>,</span>
@@ -388,7 +397,7 @@ relative risk is the ratio of the cumulative incidences at the time
 <span class="math inline">\(t^* = 104\)</span>; Duncan (2026) does not
 state which relative risk is used for this model, and
 <code><a href="../reference/llbern_post.html">?llbern_post</a></code> describes this choice and the priors.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lambda_hp</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="../reference/ll_cdf.html">ll_cdf</a></span><span class="op">(</span><span class="fl">104</span>, mu <span class="op">=</span> <span class="fl">7.3</span>, sigma <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">104</span></span>
 <span><span class="va">pt_weeks</span> <span class="op">&lt;-</span> <span class="fl">75</span> <span class="op">*</span> <span class="fl">104</span></span>
 <span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -469,7 +478,7 @@ state which relative risk is used for this model, and
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sig</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">res</span><span class="op">$</span><span class="va">signal</span><span class="op">]</span></span></code></pre></div>
 <p>The column <code>prob</code> is <span class="math inline">\(P(RR &gt;
 1 \mid \mathrm{data})\)</span>. Models with a signal at the threshold
@@ -494,7 +503,7 @@ and Chebyshev quadrature on a region located by a coarse grid
 computation on a finer grid, return the finer result, and report an
 estimate of the integration error of <code>prob</code>, for example for
 the data above:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">fits</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EXP_BERN"</span>, <span class="st">"LL_BERN"</span><span class="op">)</span><span class="op">]</span>, <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="va">f</span><span class="op">$</span><span class="va">integration</span><span class="op">$</span><span class="va">error</span>,</span>
 <span>       <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     EXP_BERN      LL_BERN </span></span>
@@ -516,7 +525,7 @@ the run time short; the column <code>se</code> is the Monte Carlo
 standard error of <code>prob_signal</code>. The cumulative incidence at
 week 52 is 10% on placebo and 20% on the study drug, 350 subjects enter
 over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">ip</span>, <span class="va">t</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ip</span><span class="op">)</span> <span class="op">/</span> <span class="va">t</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">350</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">52</span>,</span>
 <span>               analysis_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">26</span>, <span class="fl">52</span>, <span class="fl">78</span><span class="op">)</span>, dist <span class="op">=</span> <span class="st">"exponential"</span>,</span>
@@ -606,11 +615,35 @@ the folder <code>reproduce</code>
 (<code>system.file("reproduce", package = "bssd")</code>) run the
 simulations of Duncan (2026) for all four models with 1000 trials per
 scenario.</p>
+<p>The print method shows these summaries, and the plot method draws the
+proportion of trials with a signal at each analysis with error bars of
+plus and minus 1.96 standard errors:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">oc</span></span>
+<span><span class="co">#&gt; Operating characteristics from 200 simulated trials (signal: posterior probability &gt; 0.95; rr0 = 1 for the models with a relative risk; seed 1)</span></span>
+<span><span class="co">#&gt;  look analysis_time   model prob_signal     se mean_prob mean_ip_difference</span></span>
+<span><span class="co">#&gt;     1            26 BDRIBS1       0.095 0.0207     0.678             0.0596</span></span>
+<span><span class="co">#&gt;     1            26 BDRIBS2       0.115 0.0226     0.695             0.0670</span></span>
+<span><span class="co">#&gt;     2            52 BDRIBS1       0.050 0.0154     0.744             0.0553</span></span>
+<span><span class="co">#&gt;     2            52 BDRIBS2       0.130 0.0238     0.792             0.0726</span></span>
+<span><span class="co">#&gt;     3            78 BDRIBS1       0.045 0.0147     0.755             0.0539</span></span>
+<span><span class="co">#&gt;     3            78 BDRIBS2       0.120 0.0230     0.818             0.0760</span></span>
+<span><span class="co">#&gt;  mean_n mean_events</span></span>
+<span><span class="co">#&gt;     350        14.2</span></span>
+<span><span class="co">#&gt;     350        14.2</span></span>
+<span><span class="co">#&gt;     350        40.1</span></span>
+<span><span class="co">#&gt;     350        40.1</span></span>
+<span><span class="co">#&gt;     350        52.7</span></span>
+<span><span class="co">#&gt;     350        52.7</span></span>
+<span><span class="co">#&gt; True cumulative incidence at t_star = 52: placebo 0.1, study drug 0.2, difference 0.1</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">oc</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bssd_files/figure-html/oc-plot-1.png" class="r-plt" alt="Proportion of trials with a signal at each analysis" width="576"></p>
 <p><code><a href="../reference/compare_oc.html">compare_oc()</a></code> calls <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with the same
 seed for several scenarios, for example without and with an increased
 risk, so that the models are compared on the same simulated trials. With
 the design above:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                  doubled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_oc.html">compare_oc</a></span><span class="op">(</span>n_sim <span class="op">=</span> <span class="fl">200</span>, <span class="va">design</span>, <span class="va">scenarios</span>,</span>
@@ -629,7 +662,7 @@ the design above:</p>
 above, with the same seed and therefore the same trials. The plot method
 draws the proportion of trials with a signal at any analysis in each
 scenario:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">)</span></span></code></pre></div>
 <p><img src="bssd_files/figure-html/compare-plot-1.png" class="r-plt" alt="Proportion of trials with a signal at any analysis" width="576"></p>
 <p>The models of the pooled count (BINBETA, CANARY and BPPT) can be

@@ -79,7 +79,8 @@ sc
 count_oc(sc$y_crit, sc$n, rate_c = 0.02, rate_d = 0.08)
 ```
 
-The plot method draws the critical counts as a step function:
+The plot method draws the critical counts as a step function with a point
+at each number of subjects:
 
 ```{r rule-plot, fig.alt = "Smallest event count that gives a signal"}
 plot(sc)

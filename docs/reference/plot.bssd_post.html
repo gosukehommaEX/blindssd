@@ -5,21 +5,31 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plot the posterior distribution of the tested quantity — plot.bssd_post"><meta name="description" content='Draws the posterior density (type = "density") or the posterior
-distribution function (type = "cdf") of the quantity that is
-compared with the critical value rr0: the rate ratio, the ratio of
-the cumulative incidences, the study drug rate or probability, the metric
-of canary_post or the pooled proportion or rate of
-bppt_post. The critical value is drawn as a solid vertical
-line, the posterior probability above it as the shaded area under the
-density, and the equal-tailed credible interval as dashed vertical lines.'><meta property="og:description" content='Draws the posterior density (type = "density") or the posterior
-distribution function (type = "cdf") of the quantity that is
-compared with the critical value rr0: the rate ratio, the ratio of
-the cumulative incidences, the study drug rate or probability, the metric
-of canary_post or the pooled proportion or rate of
-bppt_post. The critical value is drawn as a solid vertical
-line, the posterior probability above it as the shaded area under the
-density, and the equal-tailed credible interval as dashed vertical lines.'></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plot the posterior distribution of the tested quantity — plot.bssd_post"><meta name="description" content='Draws with ggplot2 the posterior density (type = "density") or the
+posterior distribution function (type = "cdf") of the quantity
+that is compared with the critical value rr0: the rate ratio, the
+ratio of the cumulative incidences, the study drug rate or probability,
+the metric of canary_post or the pooled proportion or rate
+of bppt_post. The critical value is drawn as a solid
+vertical line and the equal-tailed credible interval as dashed vertical
+lines. The posterior probability above the critical value is the shaded
+area under the density, or the thick segment between the distribution
+function and 1 at the critical value. The axis and the legend write the
+tested quantity as a mathematical expression (for example
+\(\theta_d\) for theta_d or \(RR(t^*)\) for
+RR(t_star)).'><meta property="og:description" content='Draws with ggplot2 the posterior density (type = "density") or the
+posterior distribution function (type = "cdf") of the quantity
+that is compared with the critical value rr0: the rate ratio, the
+ratio of the cumulative incidences, the study drug rate or probability,
+the metric of canary_post or the pooled proportion or rate
+of bppt_post. The critical value is drawn as a solid
+vertical line and the equal-tailed credible interval as dashed vertical
+lines. The posterior probability above the critical value is the shaded
+area under the density, or the thick segment between the distribution
+function and 1 at the critical value. The axis and the legend write the
+tested quantity as a mathematical expression (for example
+\(\theta_d\) for theta_d or \(RR(t^*)\) for
+RR(t_star)).'></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -73,20 +83,38 @@ density, and the equal-tailed credible interval as dashed vertical lines.'></hea
     </div>
 
     <div class="ref-description section level2">
-    <p>Draws the posterior density (<code>type = "density"</code>) or the posterior
-distribution function (<code>type = "cdf"</code>) of the quantity that is
-compared with the critical value <code>rr0</code>: the rate ratio, the ratio of
-the cumulative incidences, the study drug rate or probability, the metric
-of <code><a href="canary_post.html">canary_post</a></code> or the pooled proportion or rate of
-<code><a href="bppt_post.html">bppt_post</a></code>. The critical value is drawn as a solid vertical
-line, the posterior probability above it as the shaded area under the
-density, and the equal-tailed credible interval as dashed vertical lines.</p>
+    <p>Draws with ggplot2 the posterior density (<code>type = "density"</code>) or the
+posterior distribution function (<code>type = "cdf"</code>) of the quantity
+that is compared with the critical value <code>rr0</code>: the rate ratio, the
+ratio of the cumulative incidences, the study drug rate or probability,
+the metric of <code><a href="canary_post.html">canary_post</a></code> or the pooled proportion or rate
+of <code><a href="bppt_post.html">bppt_post</a></code>. The critical value is drawn as a solid
+vertical line and the equal-tailed credible interval as dashed vertical
+lines. The posterior probability above the critical value is the shaded
+area under the density, or the thick segment between the distribution
+function and 1 at the critical value. The axis and the legend write the
+tested quantity as a mathematical expression (for example
+\(\theta_d\) for <code>theta_d</code> or \(RR(t^*)\) for
+<code>RR(t_star)</code>).</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'bssd_post'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"density"</span>, <span class="st">"cdf"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"density"</span>, <span class="st">"cdf"</span><span class="op">)</span>,</span>
+<span>  fill <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  base_size <span class="op">=</span> <span class="fl">11</span>,</span>
+<span>  legend_position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
+<span>  colors <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  linetypes <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  linewidth <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -102,26 +130,73 @@ density, and the equal-tailed credible interval as dashed vertical lines.</p>
 <dd><p><code>"density"</code> or <code>"cdf"</code>.</p></dd>
 
 
+<dt id="arg-fill">fill<a class="anchor" aria-label="anchor" href="#arg-fill"></a></dt>
+<dd><p>Logical; if <code>TRUE</code>, the area under the density above the
+critical value is shaded (not used for <code>type = "cdf"</code>).</p></dd>
+
+
+<dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
+<dd><p>Title of the plot, or <code>NULL</code> for none.</p></dd>
+
+
+<dt id="arg-xlab-ylab">xlab, ylab<a class="anchor" aria-label="anchor" href="#arg-xlab-ylab"></a></dt>
+<dd><p>Axis labels, character strings or expressions;
+<code>NULL</code> for the defaults (the tested quantity, and the posterior
+density or distribution function).</p></dd>
+
+
+<dt id="arg-base-size">base_size<a class="anchor" aria-label="anchor" href="#arg-base-size"></a></dt>
+<dd><p>Base font size in points of
+<code><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></code>.</p></dd>
+
+
+<dt id="arg-legend-position">legend_position<a class="anchor" aria-label="anchor" href="#arg-legend-position"></a></dt>
+<dd><p>Position of the legend: <code>"bottom"</code>,
+<code>"top"</code>, <code>"left"</code>, <code>"right"</code> or <code>"none"</code>.</p></dd>
+
+
+<dt id="arg-colors">colors<a class="anchor" aria-label="anchor" href="#arg-colors"></a></dt>
+<dd><p>Colors of the curve, the critical value, the credible
+interval and the posterior probability above the critical value (in
+this order), or <code>NULL</code> for black and the vermillion, blue and sky
+blue of the Okabe-Ito palette.</p></dd>
+
+
+<dt id="arg-linetypes">linetypes<a class="anchor" aria-label="anchor" href="#arg-linetypes"></a></dt>
+<dd><p>Line types of the curve, the critical value and the
+credible interval, or <code>NULL</code> for <code>"solid"</code>, <code>"solid"</code>
+and <code>"dashed"</code>.</p></dd>
+
+
+<dt id="arg-linewidth">linewidth<a class="anchor" aria-label="anchor" href="#arg-linewidth"></a></dt>
+<dd><p>Width of the lines in millimetres.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Further graphical arguments of <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></code>,
-which replace the defaults (for example <code>xlab</code>, <code>xlim</code>,
-<code>main</code> or <code>log = "x"</code>).</p></dd>
+<dd><p>Not used.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>x</code>, invisibly.</p>
+    <p>A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions (for example
+  <code>plot(fit) + ggplot2::coord_cartesian(xlim = c(0, 3))</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The distribution function is taken from the element <code>post_cdf</code> of
 <code>x</code>, which the posterior functions compute with
-<code>details = TRUE</code> at about 100 points (41 points for
+<code>details = TRUE</code> at about 100 equally spaced points (41 points for
 <code><a href="llbern_post.html">llbern_post</a></code>, whose distribution function takes longer to
 evaluate) on the credible interval widened by half its width on each
-side. The curves are drawn from a monotone interpolating spline of these
-values (<code><a href="https://rdrr.io/r/stats/splinefun.html" class="external-link">splinefun</a></code> with method <code>"monoH.FC"</code>), and
-the density is its derivative.</p>
+side (not below 0 for a positive quantity), together with the critical
+value and the limits of the interval. The curves are drawn from a
+monotone interpolating spline of these values
+(<code><a href="https://rdrr.io/r/stats/splinefun.html" class="external-link">splinefun</a></code> with method <code>"monoH.FC"</code>), and the
+density is its derivative. For the density, a point within <code>1e-6</code>
+times the range of the previous point is not used: a lower limit of the
+interval next to 0, as when part of the posterior is concentrated near 0,
+would otherwise make the density near 0 too steep to show the rest.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -138,7 +213,7 @@ the density is its derivative.</p>
 <span class="r-in"><span>                   pt_hp <span class="op">=</span> <span class="fl">4000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot.bssd_post-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span>, type <span class="op">=</span> <span class="st">"cdf"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span>, type <span class="op">=</span> <span class="st">"cdf"</span>, title <span class="op">=</span> <span class="st">"BDRIBS"</span>, legend_position <span class="op">=</span> <span class="st">"right"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot.bssd_post-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

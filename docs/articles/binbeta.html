@@ -137,10 +137,10 @@ acceptable number.</p>
 <span><span class="co">#&gt; 2 100     16 0.8599635  0.7912753</span></span>
 <span><span class="co">#&gt; 3 200     30 0.8455281  0.7965627</span></span>
 <span><span class="co">#&gt; 4 300     43 0.8087599  0.7649654</span></span></code></pre></div>
-<p>The plot method draws the boundary as a step function, here as the
-proportion of subjects with the event
-(<code>scale = "proportion"</code>); a count on or above the line gives
-a signal:</p>
+<p>The plot method draws the boundary as a step function with a point at
+each number of subjects, here as the proportion of subjects with the
+event (<code>scale = "proportion"</code>); a count on or above the line
+gives a signal:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">b</span>, scale <span class="op">=</span> <span class="st">"proportion"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="binbeta_files/figure-html/boundary-plot-1.png" class="r-plt" alt="Smallest proportion of subjects with the event that gives a signal" width="576"></p>

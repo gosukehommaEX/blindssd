@@ -4,23 +4,53 @@
 \alias{plot.bssd_chart}
 \title{Plot a control chart of the total event count}
 \usage{
-\method{plot}{bssd_chart}(x, ...)
+\method{plot}{bssd_chart}(
+  x,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class \code{bssd_chart}.}
 
-\item{...}{Further graphical arguments of \code{\link[graphics]{plot}},
-which replace the defaults (for example \code{ylim} or \code{main}).}
+\item{title}{Title of the plot, or \code{NULL} for none.}
+
+\item{xlab, ylab}{Axis labels, or \code{NULL} for the defaults.}
+
+\item{base_size}{Base font size in points of
+\code{\link[ggplot2]{theme_bw}}.}
+
+\item{legend_position}{Position of the legend: \code{"bottom"},
+\code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.}
+
+\item{colors}{Colors of the quantiles, or \code{NULL} for the Okabe-Ito
+palette.}
+
+\item{linetypes}{Line types of the quantiles, or \code{NULL} for solid,
+dashed, dotted, ... lines.}
+
+\item{linewidth}{Width of the lines in millimetres.}
+
+\item{...}{Not used.}
 }
 \value{
-\code{x}, invisibly.
+A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions.
 }
 \description{
-Draws the quantiles of the total event count from
+Draws with ggplot2 the quantiles of the total event count from
 \code{\link{count_chart}}, divided by the number of subjects (or the
-exposure), against the number of subjects: the control charts of Gould
-(2016, Figure 2). An observed overall event rate above the line of the
-upper quantile suggests more events than the priors anticipate.
+exposure), against the number of subjects, as step functions: the
+control charts of Gould (2016, Figure 2). An observed overall event rate
+above the line of the upper quantile suggests more events than the priors
+anticipate.
 }
 \examples{
 plot(count_chart(n = seq(200, 2000, by = 100), prior_c = c(52, 348),

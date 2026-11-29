@@ -273,7 +273,7 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
         ci[!valid] <- 0
         1 - pmin(pmax(colSums(ci) / norm, 0), 1)
       }
-      post_cdf <- post_grid(cdf_rr, rq[1L], rq[3L], rr0, "log", n = 41L)
+      post_cdf <- post_grid(cdf_rr, rq[1L], rq[3L], rr0, n = 41L)
     }
     list(prob = prob, est = est, inc = inc, rr_mean = rr_mean, rq = rq,
          post_cdf = post_cdf)

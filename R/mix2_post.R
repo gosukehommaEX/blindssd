@@ -171,11 +171,11 @@ mix2_post <- function(loglik, c_of, u_of, lprior_u, pfun, qfun, lo_u, hi_u,
     if (quantiles) {
       post_cdf <- if (is.null(rate0)) {
         post_grid(function(x) vapply(x, b$cdf_ratio, numeric(1)),
-                  q_ratio[1L], q_ratio[3L], rr0, "log")
+                  q_ratio[1L], q_ratio[3L], rr0)
       } else {
         post_grid(function(x) {
           vapply(x, function(xi) g$cdf_rows(b$s_of(xi)), numeric(1))
-        }, q_d[1L], q_d[3L], rate0, "linear", c(0, d_max))
+        }, q_d[1L], q_d[3L], rate0, c(0, d_max))
       }
     }
     list(prob_rate = p_rate, prob_ratio = p_ratio, means = means,

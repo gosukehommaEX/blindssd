@@ -4,21 +4,50 @@
 \alias{plot.bssd_oc}
 \title{Plot the operating characteristics of monitoring a pooled count}
 \usage{
-\method{plot}{bssd_oc}(x, ...)
+\method{plot}{bssd_oc}(
+  x,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class \code{bssd_oc}.}
 
-\item{...}{Further graphical arguments of \code{\link[graphics]{plot}},
-which replace the defaults (for example \code{xlab} or \code{main}).}
+\item{title}{Title of the plot, or \code{NULL} for none.}
+
+\item{xlab, ylab}{Axis labels, or \code{NULL} for the defaults.}
+
+\item{base_size}{Base font size in points of
+\code{\link[ggplot2]{theme_bw}}.}
+
+\item{legend_position}{Position of the legend: \code{"bottom"},
+\code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.}
+
+\item{colors}{Colors of the scenarios, or \code{NULL} for the Okabe-Ito
+palette.}
+
+\item{linetypes}{Line types of the scenarios, or \code{NULL} for solid,
+dashed, dotted, ... lines.}
+
+\item{linewidth}{Width of the lines in millimetres.}
+
+\item{...}{Not used.}
 }
 \value{
-\code{x}, invisibly.
+A ggplot object, which is drawn when printed and can be changed
+  with ggplot2 functions.
 }
 \description{
-Draws, for each scenario of \code{\link{bppt_oc}}, the probability of a
-signal at or before each analysis against the number of subjects (or the
-exposure).
+Draws with ggplot2, for each scenario of \code{\link{bppt_oc}}, the
+probability of a signal at or before each analysis against the number of
+subjects (or the exposure), as a step function.
 }
 \examples{
 b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18),

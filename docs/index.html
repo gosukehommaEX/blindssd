@@ -197,7 +197,7 @@
 <li>
 <code><a href="reference/compare_oc.html">compare_oc()</a></code>: comparison of the operating characteristics of several models under several scenarios, with the same simulated trials.</li>
 </ul>
-<p><code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/signal_count.html">signal_count()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code> and <code><a href="reference/compare_oc.html">compare_oc()</a></code> return objects with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods. <code><a href="articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these models.</p>
+<p><code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/signal_count.html">signal_count()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/sim_oc.html">sim_oc()</a></code> and <code><a href="reference/compare_oc.html">compare_oc()</a></code> return objects with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods. The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods use ggplot2 and return ggplot objects. <code><a href="articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these models.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -258,7 +258,7 @@
 </h2>
 <ul>
 <li>
-<code>tests/testthat</code> has 70 test files with 185 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
+<code>tests/testthat</code> has 75 test files with 203 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
 <li>
 <a href="https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
 <li>

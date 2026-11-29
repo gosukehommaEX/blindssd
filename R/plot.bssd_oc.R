@@ -1,14 +1,25 @@
 #' Plot the operating characteristics of monitoring a pooled count
 #'
-#' Draws, for each scenario of \code{\link{bppt_oc}}, the probability of a
-#' signal at or before each analysis against the number of subjects (or the
-#' exposure).
+#' Draws with ggplot2, for each scenario of \code{\link{bppt_oc}}, the
+#' probability of a signal at or before each analysis against the number of
+#' subjects (or the exposure), as a step function.
 #'
 #' @param x An object of class \code{bssd_oc}.
-#' @param ... Further graphical arguments of \code{\link[graphics]{plot}},
-#'   which replace the defaults (for example \code{xlab} or \code{main}).
+#' @param title Title of the plot, or \code{NULL} for none.
+#' @param xlab,ylab Axis labels, or \code{NULL} for the defaults.
+#' @param base_size Base font size in points of
+#'   \code{\link[ggplot2]{theme_bw}}.
+#' @param legend_position Position of the legend: \code{"bottom"},
+#'   \code{"top"}, \code{"left"}, \code{"right"} or \code{"none"}.
+#' @param colors Colors of the scenarios, or \code{NULL} for the Okabe-Ito
+#'   palette.
+#' @param linetypes Line types of the scenarios, or \code{NULL} for solid,
+#'   dashed, dotted, ... lines.
+#' @param linewidth Width of the lines in millimetres.
+#' @param ... Not used.
 #'
-#' @return \code{x}, invisibly.
+#' @return A ggplot object, which is drawn when printed and can be changed
+#'   with ggplot2 functions.
 #'
 #' @seealso \code{\link{bppt_oc}}, \code{\link{print.bssd_oc}}
 #'
@@ -18,24 +29,31 @@
 #' plot(bppt_oc(b, rate_c = 0.10, rate_d = c(0.06, 0.10, 0.14, 0.18)))
 #'
 #' @export
-plot.bssd_oc <- function(x, ...) {
+plot.bssd_oc <- function(x, title = NULL, xlab = NULL, ylab = NULL,
+                         base_size = 11, legend_position = "bottom",
+                         colors = NULL, linetypes = NULL, linewidth = 0.6,
+                         ...) {
+  check_dots(...)
+  check_num(linewidth, "linewidth", lower = 0, lower_open = TRUE)
   bl <- x$by_look
   size_name <- names(bl)[2L]
-  scen <- unique(bl$scenario)
-  args <- list(x = range(bl[[size_name]]), y = c(0, 1), type = "n",
-               xlab = if (size_name == "n") "Number of subjects" else
-                 "Exposure",
-               ylab = "Probability of a signal so far")
-  dots <- list(...)
-  args[names(dots)] <- dots
-  do.call(graphics::plot, args)
-  for (i in seq_along(scen)) {
-    b <- bl[bl$scenario == scen[i], ]
-    graphics::lines(b[[size_name]], b$prob_cum, type = "s", lty = i, col = i)
-  }
+  # scenario i of by_look is row i of summary
+  keys <- paste0("scenario", seq_len(nrow(x$summary)))
   lab <- sprintf("control %g, study drug %g", x$summary$rate_c,
                  x$summary$rate_d)
-  graphics::legend("topleft", legend = lab, lty = seq_along(scen),
-                   col = seq_along(scen), bty = "n")
-  invisible(x)
+  d <- data.frame(size = bl[[size_name]], prob = bl$prob_cum,
+                  series = paste0("scenario", bl$scenario))
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$size, y = .data$prob,
+                                       colour = .data$series,
+                                       linetype = .data$series)) +
+    ggplot2::geom_step(direction = "hv", linewidth = linewidth) +
+    series_scales(keys, lab, colors, linetypes, NULL, FALSE) +
+    ggplot2::expand_limits(y = c(0, 1))
+  if (is.null(xlab)) {
+    xlab <- if (size_name == "n") "Number of subjects" else "Exposure"
+  }
+  if (is.null(ylab)) {
+    ylab <- "Probability of a signal so far"
+  }
+  plot_finish(p, title, xlab, ylab, base_size, legend_position)
 }

@@ -1,15 +1,26 @@
 # Plot the operating characteristics of monitoring a pooled count
 
-Draws, for each scenario of
+Draws with ggplot2, for each scenario of
 [`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md),
 the probability of a signal at or before each analysis against the
-number of subjects (or the exposure).
+number of subjects (or the exposure), as a step function.
 
 ## Usage
 
 ``` r
 # S3 method for class 'bssd_oc'
-plot(x, ...)
+plot(
+  x,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  base_size = 11,
+  legend_position = "bottom",
+  colors = NULL,
+  linetypes = NULL,
+  linewidth = 0.6,
+  ...
+)
 ```
 
 ## Arguments
@@ -18,15 +29,45 @@ plot(x, ...)
 
   An object of class `bssd_oc`.
 
+- title:
+
+  Title of the plot, or `NULL` for none.
+
+- xlab, ylab:
+
+  Axis labels, or `NULL` for the defaults.
+
+- base_size:
+
+  Base font size in points of
+  [`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html).
+
+- legend_position:
+
+  Position of the legend: `"bottom"`, `"top"`, `"left"`, `"right"` or
+  `"none"`.
+
+- colors:
+
+  Colors of the scenarios, or `NULL` for the Okabe-Ito palette.
+
+- linetypes:
+
+  Line types of the scenarios, or `NULL` for solid, dashed, dotted, ...
+  lines.
+
+- linewidth:
+
+  Width of the lines in millimetres.
+
 - ...:
 
-  Further graphical arguments of
-  [`plot`](https://rdrr.io/r/graphics/plot.default.html), which replace
-  the defaults (for example `xlab` or `main`).
+  Not used.
 
 ## Value
 
-`x`, invisibly.
+A ggplot object, which is drawn when printed and can be changed with
+ggplot2 functions.
 
 ## See also
 

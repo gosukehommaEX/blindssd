@@ -45,8 +45,7 @@ canary_pois <- function(y, exposure, k, prior_c, metric_prior, crit, level,
     # posterior distribution function of the rate ratio for plot()
     post_cdf <- NULL
     if (quantiles) {
-      post_cdf <- post_grid(function(x) g$cdf(log(x)), q[1L], q[3L], crit,
-                            "log")
+      post_cdf <- post_grid(function(x) g$cdf(log(x)), q[1L], q[3L], crit)
     }
     list(prob = 1 - g$cdf(log(crit)), q = q, mean_m = sum(g$wq * r),
          means = c(lambda_c = sum(g$wq * lam), lambda_d = sum(g$wq * r * lam),

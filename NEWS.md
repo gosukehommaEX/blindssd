@@ -51,6 +51,19 @@
   `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
   class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the
   probability of a signal so far, and the control chart).
+* `sim_oc()` returns an object of class `bssd_sim`, which also contains the
+  settings of the simulation, with `print()` and `plot()` methods (the
+  proportion of trials with a signal at each analysis, with error bars of
+  plus and minus 1.96 Monte Carlo standard errors).
+* The `plot()` methods use ggplot2 (a new dependency, which replaces
+  graphics) and return ggplot objects, which can be changed with ggplot2
+  functions. Their arguments set the title, the axis labels, the base font
+  size, the position of the legend (at the bottom by default), the colors
+  (by default from the Okabe-Ito palette), the line types, the line width,
+  and the size and shape of the points. The axis label and the legend of
+  the posterior plots write the tested quantity as a mathematical
+  expression. The distribution function `post_cdf` is evaluated at points
+  equally spaced on the original scale, also for ratios.
 * `elicit_prior()` also finds Beta and Gamma priors with a given mean and a
   given probability of an interval (the control priors of Gould, 2016).
 * `sim_oc()` and `compare_oc()` also run the models `"EXPTIME"` and
