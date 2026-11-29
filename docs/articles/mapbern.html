@@ -142,11 +142,18 @@ differ.</p>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
 <span><span class="co">#&gt; Posterior of rr: mean Inf, median 1.627, 95% interval (0.6569, 4.263)</span></span>
 <span><span class="co">#&gt; Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)</span></span></code></pre></div>
+<p>The plot method draws the posterior density of the ratio of the event
+probabilities with the critical value (solid line), the posterior
+probability above it (shaded) and the 95% credible interval (dashed
+lines):</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="mapbern_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the ratio of the event probabilities" width="576"></p>
 <p>A prior derived with the RBesT package can be used as well: the rows
 <code>w</code>, <code>a</code> and <code>b</code> of a
 <code>mixbeta</code> object are the columns <code>w</code>,
 <code>shape1</code> and <code>shape2</code> of <code>prior_c</code>.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># mix: a mixbeta object of the RBesT package</span></span>
 <span><span class="va">prior_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>w <span class="op">=</span> <span class="va">mix</span><span class="op">[</span><span class="st">"w"</span>, <span class="op">]</span>, shape1 <span class="op">=</span> <span class="va">mix</span><span class="op">[</span><span class="st">"a"</span>, <span class="op">]</span>,</span>
 <span>                      shape2 <span class="op">=</span> <span class="va">mix</span><span class="op">[</span><span class="st">"b"</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>

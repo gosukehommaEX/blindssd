@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -170,6 +171,15 @@ fit <- llbern_post(y = d$event, t = d$follow_up, k = 1, mu_hp = 7.3,
                    t_star = 104)
 fit
 summary(fit)
+```
+
+The plot method draws the posterior density of $RR(104)$ with the critical
+value (solid line), the posterior probability above it (shaded) and the 95%
+credible interval (dashed lines), from the distribution function at 41
+points (`fit$post_cdf`):
+
+```{r fit-plot, fig.alt = "Posterior density of the relative risk at week 104"}
+plot(fit)
 ```
 
 The posterior probabilities for other critical values of $RR(104)$ are

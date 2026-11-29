@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -172,6 +173,15 @@ posterior is
 fit9 <- bdribs_post(y = 9, exposure = 540, k = 2, lambda_hp = 0.011,
                     pt_hp = Inf, p_prior = c(1, 1))
 fit9
+```
+
+The plot method draws the posterior density of $r$ with the critical value
+(solid line), the posterior probability above it (shaded) and the 95%
+credible interval (dashed lines); `type = "cdf"` draws the distribution
+function:
+
+```{r screening-plot, fig.alt = "Posterior density of the rate ratio r"}
+plot(fit9)
 ```
 
 ### Sensitivity analysis

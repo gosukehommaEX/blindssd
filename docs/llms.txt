@@ -54,7 +54,8 @@ Other functions:
 - [`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md):
   simulation of blinded trial data.
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md):
-  operating characteristics of the models by simulation.
+  operating characteristics of the models by simulation, including the
+  models of the pooled count (BINBETA, CANARY and BPPT).
 - [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md):
   comparison of the operating characteristics of several models under
   several scenarios, with the same simulated trials.
@@ -158,7 +159,7 @@ published results. The documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 69 test files with 181
+- `tests/testthat` has 70 test files with 185
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
@@ -185,7 +186,8 @@ published results. The documentation is also available at
   with the Poisson likelihood) and with independent Python computations;
   the default integration grids with finer grids;
   [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
-  with an independent Python simulation; and
+  with an independent Python simulation and, for the models of the
+  pooled count, with exact probabilities; and
   [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
   [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
   [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md),
@@ -223,6 +225,7 @@ registered reason) or INFO (no value to compare with):
 | validate_methods_python.csv         |  253 |         0 |    0 |    0 |
 | validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
+| validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).

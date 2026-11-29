@@ -168,7 +168,12 @@ simulated trials, and the scenarios use the same random numbers, which
 makes the differences between models and between scenarios more precise
 than with independent simulations. The analysis of the first signal of a
 trial is the first analysis at which its posterior probability exceeds
-<code>cutoff</code>; a failed fit counts as no signal.</p>
+<code>cutoff</code>; a failed fit counts as no signal. The models of the pooled
+count (<code>"BINBETA"</code>, <code>"CANARY"</code> and <code>"BPPT"</code>) are
+compared with the models of subject-level data in the same way; for a
+design with one analysis at which all subjects have been followed up for
+the same time, their exact probabilities of a signal are given by
+<code><a href="count_oc.html">count_oc</a></code> and <code><a href="bppt_oc.html">bppt_oc</a></code>.</p>
 <p>With <code>n_cores &gt; 1</code>, the scenarios are simulated in parallel with
 <code><a href="https://rdrr.io/r/parallel/clusterApply.html" class="external-link">parLapply</a></code>; the workers load the installed package
 (run <code><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">devtools::install()</a></code> first when working with the source).
@@ -194,7 +199,7 @@ The results do not depend on <code>n_cores</code>.</p>
 <span class="r-in"><span>                                              pt_hp <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                  seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cmp</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Proportion of 20 simulated trials per scenario with a signal, P(RR &gt; 1 | data) &gt; 0.95 (seed 1)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Proportion of 20 simulated trials per scenario with a signal (posterior probability &gt; 0.95; rr0 = 1 for the models with a relative risk; seed 1)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  scenario   model look1 look2 any</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      null BDRIBS1     0     0   0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      null BDRIBS2     0     0   0</span>

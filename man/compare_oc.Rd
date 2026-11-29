@@ -73,7 +73,12 @@ simulated trials, and the scenarios use the same random numbers, which
 makes the differences between models and between scenarios more precise
 than with independent simulations. The analysis of the first signal of a
 trial is the first analysis at which its posterior probability exceeds
-\code{cutoff}; a failed fit counts as no signal.
+\code{cutoff}; a failed fit counts as no signal. The models of the pooled
+count (\code{"BINBETA"}, \code{"CANARY"} and \code{"BPPT"}) are
+compared with the models of subject-level data in the same way; for a
+design with one analysis at which all subjects have been followed up for
+the same time, their exact probabilities of a signal are given by
+\code{\link{count_oc}} and \code{\link{bppt_oc}}.
 
 With \code{n_cores > 1}, the scenarios are simulated in parallel with
 \code{\link[parallel]{parLapply}}; the workers load the installed package

@@ -48,7 +48,9 @@ patient-year:
 
 ``` r
 
-bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022, cutoff = 0.8)
+fit_mi <- bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
+                    cutoff = 0.8)
+fit_mi
 #> Model: BPPT 
 #> Tested quantity: proportion theta of subjects with the event, pooled over the arms
 #> P(theta > 0.0022 | data) = 0.8895
@@ -62,6 +64,18 @@ bppt_post(y = 1, exposure = 12.59, prior = c(0.001, 0.001), crit = 0.0045,
 #> Signal (posterior probability > 0.8): yes
 #> Posterior of lambda: mean 0.0795, median 0.05513, 95% interval (0.002019, 0.2931)
 ```
+
+The plot method draws the posterior density of the pooled proportion
+with the critical value (solid line), the posterior probability above it
+(shaded) and the 95% credible interval (dashed lines):
+
+``` r
+
+plot(fit_mi)
+```
+
+![Posterior density of the pooled
+proportion](sequential_files/figure-html/post-plot-1.png)
 
 The posterior probability increases with the count, so the rule is a
 boundary on the count: a signal when at least \\y\_\mathrm{crit}(n)\\ of
@@ -84,6 +98,18 @@ b[b$n %in% c(20, 50, 100, 150, 198), ]
 #> 90 198     24 0.8074069  0.7426870
 ```
 
+The plot method draws the boundary as a step function; a count on or
+above the line gives a signal (with `scale = "proportion"`, the count is
+divided by the number of subjects):
+
+``` r
+
+plot(b)
+```
+
+![Smallest count that gives a
+signal](sequential_files/figure-html/boundary-plot-1.png)
+
 ## Exact operating characteristics
 
 Ball (2011) estimated the probability of a signal and the quartiles of
@@ -99,15 +125,25 @@ signal count as 200 subjects (`n_max`):
 
 oc <- bppt_oc(b, rate_c = 0.10, rate_d = c(0.06, 0.10, 0.14, 0.18),
               n_max = 200)
-knitr::kable(oc$summary, digits = 3)
+oc
+#> Operating characteristics of monitoring the pooled count (90 analyses)
+#>  rate_c rate_d rate_pooled   prob expected q0.25 q0.5 q0.75
+#>     0.1   0.06        0.08 0.1954   170.64   200  200   200
+#>     0.1   0.10        0.10 0.4515   137.10    46  200   200
+#>     0.1   0.14        0.12 0.7305    98.99    26   72   200
+#>     0.1   0.18        0.14 0.9095    67.83    20   42    94
 ```
 
-| rate_c | rate_d | rate_pooled |  prob | expected | q0.25 | q0.5 | q0.75 |
-|-------:|-------:|------------:|------:|---------:|------:|-----:|------:|
-|    0.1 |   0.06 |        0.08 | 0.195 |  170.643 |   200 |  200 |   200 |
-|    0.1 |   0.10 |        0.10 | 0.452 |  137.099 |    46 |  200 |   200 |
-|    0.1 |   0.14 |        0.12 | 0.731 |   98.988 |    26 |   72 |   200 |
-|    0.1 |   0.18 |        0.14 | 0.910 |   67.829 |    20 |   42 |    94 |
+The plot method draws the probability of a signal at or before each
+analysis:
+
+``` r
+
+plot(oc)
+```
+
+![Probability of a signal so
+far](sequential_files/figure-html/oc-plot-1.png)
 
 The element `by_look` gives the probability of the first signal at each
 analysis. The boundary can come from any rule on the pooled count: from
@@ -212,6 +248,19 @@ charts[[1]]
 #> 10 2000  260  259   307
 ```
 
+The plot method draws the median and the upper quantile of one chart,
+divided by the number of subjects:
+
+``` r
+
+plot(charts[[1]])
+```
+
+![Control chart of approach
+1](sequential_files/figure-html/chart-method-1.png)
+
+The three approaches in one figure:
+
 ``` r
 
 plot(n, charts[[3]][["q0.95"]] / n, type = "n", ylim = c(0.1, 0.45),
@@ -224,7 +273,8 @@ legend("topright", legend = paste("approach", 1:3), col = 1:3, lty = 1,
        bty = "n")
 ```
 
-![Control charts](sequential_files/figure-html/chart-plot-1.png)
+![Control charts of three
+approaches](sequential_files/figure-html/chart-plot-1.png)
 
 The solid lines are the medians and the dashed lines the 95% upper
 quantiles. A count above the upper quantile suggests more events than
@@ -242,12 +292,22 @@ bound <- data.frame(n = ch$n, y_crit = ch[["q0.95"]] + 1)
 count_oc(bound$y_crit[10], 2000, rate_c = 0.13,
          rate_d = 0.13 * c(1, 2, 4))
 #> [1] 2.894955e-06 9.997370e-01 1.000000e+00
-bppt_oc(bound, rate_c = 0.13, rate_d = 0.13 * c(1, 2, 4))$summary
-#>   rate_c rate_d rate_pooled       prob  expected q0.25 q0.5 q0.75
-#> 1   0.13   0.13       0.130 0.02125785 1962.9224  2000 2000  2000
-#> 2   0.13   0.26       0.195 0.99991067  303.0732   200  200   400
-#> 3   0.13   0.52       0.325 1.00000000  200.0001   200  200   200
+oc_chart <- bppt_oc(bound, rate_c = 0.13, rate_d = 0.13 * c(1, 2, 4))
+oc_chart
+#> Operating characteristics of monitoring the pooled count (10 analyses)
+#>  rate_c rate_d rate_pooled    prob expected q0.25 q0.5 q0.75
+#>    0.13   0.13       0.130 0.02126   1962.9  2000 2000  2000
+#>    0.13   0.26       0.195 0.99991    303.1   200  200   400
+#>    0.13   0.52       0.325 1.00000    200.0   200  200   200
 ```
+
+``` r
+
+plot(oc_chart)
+```
+
+![Probability of a count above the upper quantile so
+far](sequential_files/figure-html/chart-oc-plot-1.png)
 
 `inst/reproduce/reproduce_Gould2016.R` compares the 24 judged prior
 quantities of Section 4 (the control priors, the priors of approach 2,
@@ -259,6 +319,98 @@ the article agrees with doubling. The binomial prior
 \\\mathrm{Beta}(2.5, 5.14)\\ of approach 3 for Event 1 gives \\P(R \< 2)
 =\\ 0.379, whereas \\\mathrm{Beta}(2.05, 5.14)\\ gives 0.488 and \\P(R
 \> 4) =\\ 0.100.
+
+## Simulation with `sim_oc()` and `compare_oc()`
+
+[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+and
+[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+also apply the models of the pooled count to simulated trials:
+`"BINBETA"`
+([`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+`"CANARY"`
+([`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md))
+and `"BPPT"`
+([`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md)),
+with the number of subjects with the event and the number of enrolled
+subjects at each analysis. They can then be compared with each other and
+with the models of subject-level data on the same trials. In the
+following design, 200 subjects are randomized 2:1 and followed up for 52
+weeks, with one analysis at week 52; the event probability is 0.05 on
+placebo and 0.05, 0.10 or 0.15 on the study drug:
+
+``` r
+
+rate_of <- function(p) -log(1 - p) / 52
+design <- list(n = 200, k = 2, accrual = 0, follow_up = 52,
+               analysis_time = 52, dist = "exponential",
+               par_p = rate_of(0.05), par_d = rate_of(0.05))
+scenarios <- list(null = list(par_d = rate_of(0.05)),
+                  doubled = list(par_d = rate_of(0.10)),
+                  tripled = list(par_d = rate_of(0.15)))
+cmp <- compare_oc(1000, design, scenarios,
+                  models = c("BINBETA", "CANARY", "BPPT"),
+                  priors = list(binbeta = list(prior_c = c(5, 95),
+                                               prior_d = c(1, 1)),
+                                canary = list(prior_c = c(5, 95)),
+                                bppt = list(prior = c(1, 19), crit = 0.05)),
+                  cutoff = 0.9, seed = 1)
+cmp
+#> Proportion of 1000 simulated trials per scenario with a signal (posterior probability > 0.9; rr0 = 1 for the models with a relative risk; seed 1)
+#>  scenario   model look1   any
+#>      null BINBETA 0.032 0.032
+#>      null  CANARY 0.000 0.000
+#>      null    BPPT 0.081 0.081
+#>   doubled BINBETA 0.518 0.518
+#>   doubled  CANARY 0.067 0.067
+#>   doubled    BPPT 0.701 0.701
+#>   tripled BINBETA 0.947 0.947
+#>   tripled  CANARY 0.557 0.557
+#>   tripled    BPPT 0.981 0.981
+```
+
+The plot method draws the proportion of trials with a signal in each
+scenario:
+
+``` r
+
+plot(cmp)
+```
+
+![Proportion of trials with a signal in each
+scenario](sequential_files/figure-html/compare-plot-1.png)
+
+The fit of these models depends only on the count and the number of
+subjects, so each count is fitted once in a simulation. When all
+subjects are followed up for the same time before a single analysis, as
+here, the count is the sum of two binomial counts, and
+[`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+gives the exact probability of a signal with the critical counts of
+[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+and
+[`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md).
+`inst/validation/validate_sim_oc_exact.R` compares these probabilities
+with 4,000 simulated trials per scenario of this design:
+
+| Scenario | Model   |  Exact | Simulation |
+|:---------|:--------|-------:|-----------:|
+| null     | BINBETA | 0.0238 |     0.0220 |
+| null     | CANARY  | 0.0002 |     0.0005 |
+| null     | BPPT    | 0.0781 |     0.0722 |
+| doubled  | BINBETA | 0.5012 |     0.4998 |
+| doubled  | CANARY  | 0.0712 |     0.0745 |
+| doubled  | BPPT    | 0.7010 |     0.6975 |
+| tripled  | BINBETA | 0.9404 |     0.9417 |
+| tripled  | CANARY  | 0.5602 |     0.5603 |
+| tripled  | BPPT    | 0.9802 |     0.9805 |
+
+In all 9 combinations of scenario and model, the signal of every
+simulated trial agrees with the rule that the count is at least the
+critical count (0 differences), and 9 of the 9 proportions agree with
+the exact probabilities within four Monte Carlo standard errors. With
+staggered entry or several analyses, the proportion of subjects with the
+event depends on the follow-up times, which these models do not use, and
+the operating characteristics are obtained by simulation only.
 
 ## Accuracy
 

@@ -116,13 +116,21 @@ difference in cumulative incidence.</p>
 and optionally <code>df_p</code>, <code>mu_d_prior</code> and <code>sigma_d_prior</code> of
 <code><a href="llbern_post.html">llbern_post</a></code>), <code>exptime</code> (arguments <code>prior_c</code>,
 <code>prior_d</code> and optionally <code>rate0</code> of
-<code><a href="exptime_post.html">exptime_post</a></code>) and <code>mapbern</code> (arguments
+<code><a href="exptime_post.html">exptime_post</a></code>), <code>mapbern</code> (arguments
 <code>prior_c</code>, <code>prior_d</code> and optionally <code>rate0</code> of
-<code><a href="mapbern_post.html">mapbern_post</a></code>).</p></dd>
+<code><a href="mapbern_post.html">mapbern_post</a></code>), <code>binbeta</code> (arguments <code>prior_c</code>,
+<code>prior_d</code> and optionally <code>p0</code> of <code><a href="binbeta_post.html">binbeta_post</a></code>),
+<code>canary</code> (arguments <code>prior_c</code> and optionally <code>metric</code>,
+<code>metric_prior</code>, <code>likelihood</code> and <code>crit</code> of
+<code><a href="canary_post.html">canary_post</a></code>; <code>crit</code> is <code>rr0</code> by default, and 0
+for the difference) and <code>bppt</code> (arguments <code>prior</code> and
+<code>crit</code> of <code><a href="bppt_post.html">bppt_post</a></code>, and optionally
+<code>likelihood</code>, <code>"binomial"</code> or <code>"poisson"</code>).</p></dd>
 
 
 <dt id="arg-rr-">rr0<a class="anchor" aria-label="anchor" href="#arg-rr-"></a></dt>
-<dd><p>Critical value of the relative risk.</p></dd>
+<dd><p>Critical value of the relative risk (not used by
+<code>"BPPT"</code>, whose critical value is <code>priors$bppt$crit</code>).</p></dd>
 
 
 <dt id="arg-cutoff">cutoff<a class="anchor" aria-label="anchor" href="#arg-cutoff"></a></dt>
@@ -136,10 +144,12 @@ cumulative incidences are evaluated. Required for <code>"LL_BERN"</code>.</p></d
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
 <dd><p>List with elements <code>EXP_BERN</code>, <code>LL_BERN</code>,
-<code>EXPTIME</code> and <code>MAPBERN</code>, the <code>control</code> arguments of
-<code><a href="expbern_post.html">expbern_post</a></code>, <code><a href="llbern_post.html">llbern_post</a></code>,
-<code><a href="exptime_post.html">exptime_post</a></code> and <code><a href="mapbern_post.html">mapbern_post</a></code>. By default
-the convergence check is turned off.</p></dd>
+<code>EXPTIME</code>, <code>MAPBERN</code>, <code>BINBETA</code> and <code>CANARY</code>, the
+<code>control</code> arguments of <code><a href="expbern_post.html">expbern_post</a></code>,
+<code><a href="llbern_post.html">llbern_post</a></code>, <code><a href="exptime_post.html">exptime_post</a></code>,
+<code><a href="mapbern_post.html">mapbern_post</a></code>, <code><a href="binbeta_post.html">binbeta_post</a></code> and
+<code><a href="canary_post.html">canary_post</a></code>. By default the convergence check is turned
+off.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
@@ -185,8 +195,19 @@ time at risk), <code>"EXP_BERN"</code> (<code><a href="expbern_post.html">expber
 (<code><a href="exptime_post.html">exptime_post</a></code> with the event indicators and the times at
 risk, which is the exponential model for the time to the first event) and
 <code>"MAPBERN"</code> (<code><a href="mapbern_post.html">mapbern_post</a></code> with the event indicators and
-the follow-up times). The posterior functions are called with
-<code>details = FALSE</code>. A fit that fails is recorded as
+the follow-up times). The models of the pooled count use the number of
+subjects with the event and the number of enrolled subjects at the
+analysis: <code>"BINBETA"</code> (<code><a href="binbeta_post.html">binbeta_post</a></code>), <code>"CANARY"</code>
+(<code><a href="canary_post.html">canary_post</a></code>; with <code>likelihood = "poisson"</code> in
+<code>priors$canary</code>, the total time at risk replaces the number of
+subjects) and <code>"BPPT"</code> (<code><a href="bppt_post.html">bppt_post</a></code>; the same for
+<code>likelihood = "poisson"</code> in <code>priors$bppt</code>). These models do not
+use the follow-up time of each subject, so with staggered entry the
+proportion of subjects with the event at an analysis is lower than the
+cumulative incidence at the end of follow-up. Their fits depend only on
+the count and the number of subjects, so each pair is fitted once in a
+simulation (not for the Poisson likelihood). The posterior functions are
+called with <code>details = FALSE</code>. A fit that fails is recorded as
 <code>NA</code> and counted in <code>n_failed</code>, and a warning with the first
 error message is given.</p>
     </div>
@@ -199,7 +220,9 @@ Biopharmaceutical Statistics</em>, 36(2), 227–244.
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="sim_blinded.html">sim_blinded</a></code></p></div>
+    <div class="dont-index"><p><code><a href="sim_blinded.html">sim_blinded</a></code>, <code><a href="compare_oc.html">compare_oc</a></code>, and
+  <code><a href="count_oc.html">count_oc</a></code> and <code><a href="bppt_oc.html">bppt_oc</a></code> for the exact operating
+  characteristics of rules on the pooled count</p></div>
     </div>
 
     <div class="section level2">

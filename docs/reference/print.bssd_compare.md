@@ -47,7 +47,7 @@ cmp <- compare_oc(20, design, list(list(par_d = -log(0.8) / 52)),
                                               pt_hp = 2000)),
                   seed = 1)
 print(cmp)
-#> Proportion of 20 simulated trials per scenario with a signal, P(RR > 1 | data) > 0.95 (seed 1)
+#> Proportion of 20 simulated trials per scenario with a signal (posterior probability > 0.95; rr0 = 1 for the models with a relative risk; seed 1)
 #>   scenario   model look1 any
 #>  scenario1 BDRIBS1     0   0
 ```

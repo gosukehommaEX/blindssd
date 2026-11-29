@@ -114,21 +114,36 @@ proportion is larger than a threshold.</p>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.8): no</span></span>
 <span><span class="co">#&gt; Posterior of rr: mean 1.724, median 1.652, 95% interval (0.7135, 3.151)</span></span>
 <span><span class="co">#&gt; Posterior of theta_d: mean 0.1689, median 0.1677, 95% interval (0.08793, 0.2566)</span></span></code></pre></div>
+<p>The plot method draws the posterior density of the tested quantity,
+here <span class="math inline">\(\theta_d\)</span>, with the critical
+value <code>p0</code> (solid line), the posterior probability above it
+(shaded) and the 95% credible interval (dashed lines):</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="binbeta_files/figure-html/binbeta-plot-1.png" class="r-plt" alt="Posterior density of the study drug proportion" width="576"></p>
 <p>Before the trial, the largest acceptable number of subjects with the
 event can be computed for each number of enrolled subjects (Figure 1 of
 Ball and Schnell, 2016); <code><a href="../reference/signal_count.html">signal_count()</a></code> returns the
 smallest number with a signal, which is one more than the largest
 acceptable number.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/signal_count.html">signal_count</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">300</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"binbeta"</span>,</span>
-<span>             prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">31</span>, <span class="fl">271</span><span class="op">)</span>, prior_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, p0 <span class="op">=</span> <span class="fl">0.15</span>,</span>
-<span>             cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/signal_count.html">signal_count</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">300</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"binbeta"</span>,</span>
+<span>                  prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">31</span>, <span class="fl">271</span><span class="op">)</span>, prior_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, p0 <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>                  cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="va">b</span></span>
 <span><span class="co">#&gt; Smallest event count with a signal (BINBETA)</span></span>
 <span><span class="co">#&gt;     n y_crit      prob prob_below</span></span>
 <span><span class="co">#&gt; 1  50      8 0.8091985  0.6895111</span></span>
 <span><span class="co">#&gt; 2 100     16 0.8599635  0.7912753</span></span>
 <span><span class="co">#&gt; 3 200     30 0.8455281  0.7965627</span></span>
 <span><span class="co">#&gt; 4 300     43 0.8087599  0.7649654</span></span></code></pre></div>
+<p>The plot method draws the boundary as a step function, here as the
+proportion of subjects with the event
+(<code>scale = "proportion"</code>); a count on or above the line gives
+a signal:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">b</span>, scale <span class="op">=</span> <span class="st">"proportion"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="binbeta_files/figure-html/boundary-plot-1.png" class="r-plt" alt="Smallest proportion of subjects with the event that gives a signal" width="576"></p>
 <p>The binomial expansion of the likelihood makes the posterior a finite
 mixture of products of Beta distributions, which gives exact values. The
 largest absolute difference of the 56 compared quantities from these
@@ -149,7 +164,7 @@ separately, so the posterior of <span class="math inline">\(\delta\)</span> is o
 <p>The real data of Goren et al. (2020, Table 3) are eight studies; the
 homogeneous control prior is from 20 events among 1687 control patients
 of a previous trial.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">20</span>, <span class="fl">2</span>, <span class="fl">7</span>, <span class="fl">39</span><span class="op">)</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">354</span>, <span class="fl">305</span>, <span class="fl">307</span>, <span class="fl">582</span>, <span class="fl">244</span>, <span class="fl">68</span>, <span class="fl">307</span>, <span class="fl">1612</span><span class="op">)</span></span>
 <span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span></span>
@@ -160,6 +175,9 @@ of a previous trial.</p>
 <span><span class="co">#&gt; P(delta &gt; 2 | data) = 0.9828</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): yes</span></span>
 <span><span class="co">#&gt; Posterior of delta: median 2.951, 95% interval (2.061, 4.093)</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="binbeta_files/figure-html/multibin-plot-1.png" class="r-plt" alt="Posterior density of the common rate ratio" width="576"></p>
 <p><code>inst/reproduce/reproduce_Goren2020.R</code> compares the
 posterior probabilities of Table 4 (homogeneous and heterogeneous
 priors, all studies and without study 5), which the authors computed by

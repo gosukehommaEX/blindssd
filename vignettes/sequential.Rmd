@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -58,9 +59,19 @@ infarctions against the background proportion 0.0022 and the background
 rate 0.0045 per patient-year:
 
 ```{r post}
-bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022, cutoff = 0.8)
+fit_mi <- bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
+                    cutoff = 0.8)
+fit_mi
 bppt_post(y = 1, exposure = 12.59, prior = c(0.001, 0.001), crit = 0.0045,
           cutoff = 0.8)
+```
+
+The plot method draws the posterior density of the pooled proportion with
+the critical value (solid line), the posterior probability above it
+(shaded) and the 95% credible interval (dashed lines):
+
+```{r post-plot, fig.alt = "Posterior density of the pooled proportion"}
+plot(fit_mi)
 ```
 
 The posterior probability increases with the count, so the rule is a
@@ -76,6 +87,14 @@ b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18), crit = 0.10,
 b[b$n %in% c(20, 50, 100, 150, 198), ]
 ```
 
+The plot method draws the boundary as a step function; a count on or above
+the line gives a signal (with `scale = "proportion"`, the count is divided
+by the number of subjects):
+
+```{r boundary-plot, fig.alt = "Smallest count that gives a signal"}
+plot(b)
+```
+
 ## Exact operating characteristics
 
 Ball (2011) estimated the probability of a signal and the quartiles of the
@@ -89,7 +108,14 @@ count as 200 subjects (`n_max`):
 ```{r oc}
 oc <- bppt_oc(b, rate_c = 0.10, rate_d = c(0.06, 0.10, 0.14, 0.18),
               n_max = 200)
-knitr::kable(oc$summary, digits = 3)
+oc
+```
+
+The plot method draws the probability of a signal at or before each
+analysis:
+
+```{r oc-plot, fig.alt = "Probability of a signal so far"}
+plot(oc)
 ```
 
 The element `by_look` gives the probability of the first signal at each
@@ -176,7 +202,16 @@ charts <- lapply(list(pc, p2$prior_d, p3$prior_d), function(pd) {
 charts[[1]]
 ```
 
-```{r chart-plot, fig.width = 6, fig.height = 4, fig.alt = "Control charts"}
+The plot method draws the median and the upper quantile of one chart,
+divided by the number of subjects:
+
+```{r chart-method, fig.alt = "Control chart of approach 1"}
+plot(charts[[1]])
+```
+
+The three approaches in one figure:
+
+```{r chart-plot, fig.alt = "Control charts of three approaches"}
 plot(n, charts[[3]][["q0.95"]] / n, type = "n", ylim = c(0.1, 0.45),
      xlab = "Number of subjects", ylab = "Total event count / N")
 for (j in 1:3) {
@@ -199,7 +234,12 @@ ch <- charts[[2]]
 bound <- data.frame(n = ch$n, y_crit = ch[["q0.95"]] + 1)
 count_oc(bound$y_crit[10], 2000, rate_c = 0.13,
          rate_d = 0.13 * c(1, 2, 4))
-bppt_oc(bound, rate_c = 0.13, rate_d = 0.13 * c(1, 2, 4))$summary
+oc_chart <- bppt_oc(bound, rate_c = 0.13, rate_d = 0.13 * c(1, 2, 4))
+oc_chart
+```
+
+```{r chart-oc-plot, fig.alt = "Probability of a count above the upper quantile so far"}
+plot(oc_chart)
 ```
 
 ```{r g16, include = FALSE}
@@ -221,6 +261,76 @@ approach 3 for Event 1 gives \(P(R < 2) =\)
 \(\mathrm{Beta}(2.05, 5.14)\) gives
 `r fmt(g$reproduced[g$id == "G16_RATIO_B1_alt_crit"])` and
 \(P(R > 4) =\) `r fmt(g$reproduced[g$id == "G16_RATIO_B1_alt_max"])`.
+
+## Simulation with `sim_oc()` and `compare_oc()`
+
+`sim_oc()` and `compare_oc()` also apply the models of the pooled count to
+simulated trials: `"BINBETA"` (`binbeta_post()`), `"CANARY"`
+(`canary_post()`) and `"BPPT"` (`bppt_post()`), with the number of subjects
+with the event and the number of enrolled subjects at each analysis. They
+can then be compared with each other and with the models of subject-level
+data on the same trials. In the following design, 200 subjects are
+randomized 2:1 and followed up for 52 weeks, with one analysis at week 52;
+the event probability is 0.05 on placebo and 0.05, 0.10 or 0.15 on the
+study drug:
+
+```{r compare}
+rate_of <- function(p) -log(1 - p) / 52
+design <- list(n = 200, k = 2, accrual = 0, follow_up = 52,
+               analysis_time = 52, dist = "exponential",
+               par_p = rate_of(0.05), par_d = rate_of(0.05))
+scenarios <- list(null = list(par_d = rate_of(0.05)),
+                  doubled = list(par_d = rate_of(0.10)),
+                  tripled = list(par_d = rate_of(0.15)))
+cmp <- compare_oc(1000, design, scenarios,
+                  models = c("BINBETA", "CANARY", "BPPT"),
+                  priors = list(binbeta = list(prior_c = c(5, 95),
+                                               prior_d = c(1, 1)),
+                                canary = list(prior_c = c(5, 95)),
+                                bppt = list(prior = c(1, 19), crit = 0.05)),
+                  cutoff = 0.9, seed = 1)
+cmp
+```
+
+The plot method draws the proportion of trials with a signal in each
+scenario:
+
+```{r compare-plot, fig.alt = "Proportion of trials with a signal in each scenario"}
+plot(cmp)
+```
+
+```{r sim-exact, include = FALSE}
+sx <- read_results("validation", "validate_sim_oc_exact.csv")
+sp <- sx[grepl("_PROB$", sx$id), ]
+sr <- sx[grepl("_RULE$", sx$id), ]
+sp$scenario <- sub("^SX_([a-z]+)_.*$", "\\1", sp$id)
+n_trials <- as.integer(sub(".*, ([0-9]+) trials.*", "\\1", sp$note[1L]))
+```
+
+The fit of these models depends only on the count and the number of
+subjects, so each count is fitted once in a simulation. When all subjects
+are followed up for the same time before a single analysis, as here, the
+count is the sum of two binomial counts, and `count_oc()` gives the exact
+probability of a signal with the critical counts of `signal_count()` and
+`bppt_boundary()`. `inst/validation/validate_sim_oc_exact.R` compares these
+probabilities with `r format(n_trials, big.mark = ",")` simulated trials per
+scenario of this design:
+
+```{r sim-exact-table, echo = FALSE}
+knitr::kable(data.frame(Scenario = sp$scenario, Model = sp$source,
+                        Exact = fmt(sp$reference, 4),
+                        Simulation = fmt(sp$bssd, 4)),
+             align = "llrr")
+```
+
+In all `r nrow(sr)` combinations of scenario and model, the signal of every
+simulated trial agrees with the rule that the count is at least the
+critical count (`r sum(sr$bssd)` differences), and
+`r count_of(sp, "PASS")` of the `r nrow(sp)` proportions agree with the
+exact probabilities within four Monte Carlo standard errors. With staggered
+entry or several analyses, the proportion of subjects with the event depends
+on the follow-up times, which these models do not use, and the operating
+characteristics are obtained by simulation only.
 
 ## Accuracy
 

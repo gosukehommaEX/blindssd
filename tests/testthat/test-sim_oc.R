@@ -73,3 +73,42 @@ test_that("sim_oc runs EXPTIME and MAPBERN", {
   expect_error(sim_oc(2, design, models = "EXPTIME", priors = list()),
                "exptime")
 })
+
+test_that("sim_oc runs the models of the pooled count", {
+  design <- list(n = 100, k = 2, accrual = 0, follow_up = 52,
+                 analysis_time = c(26, 52), par_p = -log(0.9) / 52,
+                 par_d = -log(0.8) / 52)
+  pr <- list(binbeta = list(prior_c = c(10, 90), prior_d = c(1, 1)),
+             canary = list(prior_c = c(10, 90)),
+             bppt = list(prior = c(1, 9), crit = 0.1))
+  oc <- sim_oc(30, design, models = c("BINBETA", "CANARY", "BPPT"),
+               priors = pr, cutoff = 0.8, seed = 7, keep = TRUE)
+  expect_identical(oc$summary$model,
+                   rep(c("BINBETA", "CANARY", "BPPT"), 2))
+  expect_true(all(oc$summary$n_ok == 30L))
+  expect_true(all(is.na(oc$summary$mean_ip_difference)))
+  # the fits of equal counts are reused within the simulation; each trial
+  # agrees with a direct fit to its count
+  r <- oc$results
+  for (j in which(r$model == "BPPT")[1:5]) {
+    expect_equal(r$prob[j], bppt_post(r$n_event[j], n = r$n[j],
+                                      prior = c(1, 9), crit = 0.1)$prob)
+  }
+  for (j in which(r$model == "BINBETA")[1:3]) {
+    expect_equal(r$prob[j],
+                 binbeta_post(r$n_event[j], r$n[j], k = 2,
+                              prior_c = c(10, 90), prior_d = c(1, 1),
+                              details = FALSE,
+                              control = list(check = FALSE))$prob)
+  }
+  j <- which(r$model == "CANARY")[1L]
+  expect_equal(r$prob[j],
+               canary_post(r$n_event[j], r$n[j], k = 2, prior_c = c(10, 90),
+                           details = FALSE,
+                           control = list(check = FALSE))$prob)
+  expect_identical(r$signal, r$prob > 0.8)
+  expect_error(sim_oc(2, design, models = "BPPT",
+                      priors = list(bppt = list(prior = c(1, 9)))), "crit")
+  expect_error(sim_oc(2, design, models = "CANARY", priors = list()),
+               "canary")
+})

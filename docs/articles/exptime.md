@@ -67,6 +67,19 @@ fit
 #> Posterior of lambda_d: mean 0.01638, median 0.0163, 95% interval (0.01223, 0.02097)
 ```
 
+The plot method draws the posterior density of the tested quantity, here
+the study drug rate, with the critical value `rate0` (solid line), the
+posterior probability above it (shaded) and the 95% credible interval
+(dashed lines):
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the study drug
+rate](exptime_files/figure-html/fit-plot-1.png)
+
 The posterior probability of the rate ratio is also returned:
 
 ``` r

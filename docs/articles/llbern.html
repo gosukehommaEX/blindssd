@@ -238,11 +238,18 @@ risk is evaluated at the end of follow-up, <span class="math inline">\(t^* = 104
 <span><span class="co">#&gt; 1 LL_BERN 0.6966964  FALSE 3.204699  2.096947 5.798076e-28 13.52066  0.0473919</span></span>
 <span><span class="co">#&gt;      ip_drug ip_difference       error</span></span>
 <span><span class="co">#&gt; 1 0.08355556    0.03616366 0.001012859</span></span></code></pre></div>
+<p>The plot method draws the posterior density of <span class="math inline">\(RR(104)\)</span> with the critical value (solid
+line), the posterior probability above it (shaded) and the 95% credible
+interval (dashed lines), from the distribution function at 41 points
+(<code>fit$post_cdf</code>):</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="llbern_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the relative risk at week 104" width="576"></p>
 <p>The posterior probabilities for other critical values of <span class="math inline">\(RR(104)\)</span> are obtained with
 <code>rr0</code>; <code>details = FALSE</code> skips the quantiles and
 <code>control = list(check = FALSE)</code> skips the repeated
 computation for the error estimate:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">2</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">q</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/llbern_post.html">llbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span>, k <span class="op">=</span> <span class="fl">1</span>, mu_hp <span class="op">=</span> <span class="fl">7.3</span>,</span>
 <span>              sigma_hp <span class="op">=</span> <span class="fl">0.8</span>, pt_hp <span class="op">=</span> <span class="fl">75</span> <span class="op">*</span> <span class="fl">104</span> <span class="op">/</span> <span class="fl">52</span>, df_p <span class="op">=</span> <span class="fl">2</span>,</span>

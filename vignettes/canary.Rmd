@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -43,9 +44,19 @@ integrates the two-dimensional posterior (one-dimensional for the Poisson
 likelihood) numerically.
 
 ```{r fit}
-canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
-canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
-            metric = "difference")
+fit_r <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+fit_r
+fit_d <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+                     metric = "difference")
+fit_d
+```
+
+The plot method draws the posterior density of the metric with the critical
+value (solid line), the posterior probability above it (shaded) and the 95%
+credible interval (dashed lines):
+
+```{r fit-plot, fig.alt = "Posterior density of the ratio R"}
+plot(fit_r)
 ```
 
 ## Decision rules and their operating characteristics
@@ -66,6 +77,12 @@ sc <- signal_count(n = c(100, 200, 500), method = "canary",
                    prior_c = c(20, 980), crit = 2, cutoff = 0.8)
 sc
 count_oc(sc$y_crit, sc$n, rate_c = 0.02, rate_d = 0.08)
+```
+
+The plot method draws the critical counts as a step function:
+
+```{r rule-plot, fig.alt = "Smallest event count that gives a signal"}
+plot(sc)
 ```
 
 ## Reproduction of Gould and Wang (2017)

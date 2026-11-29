@@ -33,11 +33,19 @@ sim_oc(
 and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
 \code{\link{llbern_post}}), \code{exptime} (arguments \code{prior_c},
 \code{prior_d} and optionally \code{rate0} of
-\code{\link{exptime_post}}) and \code{mapbern} (arguments
+\code{\link{exptime_post}}), \code{mapbern} (arguments
 \code{prior_c}, \code{prior_d} and optionally \code{rate0} of
-\code{\link{mapbern_post}}).}
+\code{\link{mapbern_post}}), \code{binbeta} (arguments \code{prior_c},
+\code{prior_d} and optionally \code{p0} of \code{\link{binbeta_post}}),
+\code{canary} (arguments \code{prior_c} and optionally \code{metric},
+\code{metric_prior}, \code{likelihood} and \code{crit} of
+\code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
+for the difference) and \code{bppt} (arguments \code{prior} and
+\code{crit} of \code{\link{bppt_post}}, and optionally
+\code{likelihood}, \code{"binomial"} or \code{"poisson"}).}
 
-\item{rr0}{Critical value of the relative risk.}
+\item{rr0}{Critical value of the relative risk (not used by
+\code{"BPPT"}, whose critical value is \code{priors$bppt$crit}).}
 
 \item{cutoff}{Posterior probability threshold for a signal.}
 
@@ -45,10 +53,12 @@ and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
 cumulative incidences are evaluated. Required for \code{"LL_BERN"}.}
 
 \item{control}{List with elements \code{EXP_BERN}, \code{LL_BERN},
-\code{EXPTIME} and \code{MAPBERN}, the \code{control} arguments of
-\code{\link{expbern_post}}, \code{\link{llbern_post}},
-\code{\link{exptime_post}} and \code{\link{mapbern_post}}. By default
-the convergence check is turned off.}
+\code{EXPTIME}, \code{MAPBERN}, \code{BINBETA} and \code{CANARY}, the
+\code{control} arguments of \code{\link{expbern_post}},
+\code{\link{llbern_post}}, \code{\link{exptime_post}},
+\code{\link{mapbern_post}}, \code{\link{binbeta_post}} and
+\code{\link{canary_post}}. By default the convergence check is turned
+off.}
 
 \item{seed}{Optional seed passed to \code{\link{set.seed}}.}
 
@@ -90,8 +100,19 @@ time at risk), \code{"EXP_BERN"} (\code{\link{expbern_post}}) and
 (\code{\link{exptime_post}} with the event indicators and the times at
 risk, which is the exponential model for the time to the first event) and
 \code{"MAPBERN"} (\code{\link{mapbern_post}} with the event indicators and
-the follow-up times). The posterior functions are called with
-\code{details = FALSE}. A fit that fails is recorded as
+the follow-up times). The models of the pooled count use the number of
+subjects with the event and the number of enrolled subjects at the
+analysis: \code{"BINBETA"} (\code{\link{binbeta_post}}), \code{"CANARY"}
+(\code{\link{canary_post}}; with \code{likelihood = "poisson"} in
+\code{priors$canary}, the total time at risk replaces the number of
+subjects) and \code{"BPPT"} (\code{\link{bppt_post}}; the same for
+\code{likelihood = "poisson"} in \code{priors$bppt}). These models do not
+use the follow-up time of each subject, so with staggered entry the
+proportion of subjects with the event at an analysis is lower than the
+cumulative incidence at the end of follow-up. Their fits depend only on
+the count and the number of subjects, so each pair is fitted once in a
+simulation (not for the Poisson likelihood). The posterior functions are
+called with \code{details = FALSE}. A fit that fails is recorded as
 \code{NA} and counted in \code{n_failed}, and a warning with the first
 error message is given.
 }
@@ -113,5 +134,7 @@ Biopharmaceutical Statistics}, 36(2), 227--244.
 \doi{10.1080/10543406.2024.2395532}
 }
 \seealso{
-\code{\link{sim_blinded}}
+\code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
+  \code{\link{count_oc}} and \code{\link{bppt_oc}} for the exact operating
+  characteristics of rules on the pooled count
 }

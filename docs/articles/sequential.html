@@ -127,7 +127,9 @@ al. (2020, Tables 2 and 3) monitor myocardial infarctions against the
 background proportion 0.0022 and the background rate 0.0045 per
 patient-year:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/bppt_post.html">bppt_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">1</span>, n <span class="op">=</span> <span class="fl">256</span>, prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">0.0022</span>, cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">fit_mi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bppt_post.html">bppt_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">1</span>, n <span class="op">=</span> <span class="fl">256</span>, prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">0.0022</span>,</span>
+<span>                    cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="va">fit_mi</span></span>
 <span><span class="co">#&gt; Model: BPPT </span></span>
 <span><span class="co">#&gt; Tested quantity: proportion theta of subjects with the event, pooled over the arms</span></span>
 <span><span class="co">#&gt; P(theta &gt; 0.0022 | data) = 0.8895</span></span>
@@ -140,12 +142,18 @@ patient-year:</p>
 <span><span class="co">#&gt; P(lambda &gt; 0.0045 | data) = 0.9451</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.8): yes</span></span>
 <span><span class="co">#&gt; Posterior of lambda: mean 0.0795, median 0.05513, 95% interval (0.002019, 0.2931)</span></span></code></pre></div>
+<p>The plot method draws the posterior density of the pooled proportion
+with the critical value (solid line), the posterior probability above it
+(shaded) and the 95% credible interval (dashed lines):</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit_mi</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/post-plot-1.png" class="r-plt" alt="Posterior density of the pooled proportion" width="576"></p>
 <p>The posterior probability increases with the count, so the rule is a
 boundary on the count: a signal when at least <span class="math inline">\(y_\mathrm{crit}(n)\)</span> of the <span class="math inline">\(n\)</span> subjects had the event. In the design
 of Ball (2011, Table 1), the critical rate is 0.10, the prior is <span class="math inline">\(\mathrm{Beta}(2, 18)\)</span> (mean 0.10 and <span class="math inline">\(a + b = m = 20\)</span>), and the rule <span class="math inline">\(P(\theta &gt; 0.10 \mid x_n) &gt; 0.8\)</span> is
 checked for <span class="math inline">\(n = 20, 22, \ldots,
 198\)</span>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bppt_boundary.html">bppt_boundary</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">198</span>, by <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">18</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">0.10</span>,</span>
 <span>                   cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="va">b</span><span class="op">[</span><span class="va">b</span><span class="op">$</span><span class="va">n</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">150</span>, <span class="fl">198</span><span class="op">)</span>, <span class="op">]</span></span>
@@ -156,6 +164,12 @@ checked for <span class="math inline">\(n = 20, 22, \ldots,
 <span><span class="co">#&gt; 41 100     14 0.8632447  0.7911110</span></span>
 <span><span class="co">#&gt; 66 150     19 0.8236403  0.7535690</span></span>
 <span><span class="co">#&gt; 90 198     24 0.8074069  0.7426870</span></span></code></pre></div>
+<p>The plot method draws the boundary as a step function; a count on or
+above the line gives a signal (with <code>scale = "proportion"</code>,
+the count is divided by the number of subjects):</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">b</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/boundary-plot-1.png" class="r-plt" alt="Smallest count that gives a signal" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="exact-operating-characteristics">Exact operating characteristics<a class="anchor" aria-label="anchor" href="#exact-operating-characteristics"></a>
@@ -168,64 +182,21 @@ analysis to the next by adding the binomial counts of the new subjects
 of each arm, and the part at or above the boundary is removed at each
 analysis. Trials without a signal count as 200 subjects
 (<code>n_max</code>):</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">oc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bppt_oc.html">bppt_oc</a></span><span class="op">(</span><span class="va">b</span>, rate_c <span class="op">=</span> <span class="fl">0.10</span>, rate_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.06</span>, <span class="fl">0.10</span>, <span class="fl">0.14</span>, <span class="fl">0.18</span><span class="op">)</span>,</span>
 <span>              n_max <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">oc</span><span class="op">$</span><span class="va">summary</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
-<thead><tr class="header">
-<th align="right">rate_c</th>
-<th align="right">rate_d</th>
-<th align="right">rate_pooled</th>
-<th align="right">prob</th>
-<th align="right">expected</th>
-<th align="right">q0.25</th>
-<th align="right">q0.5</th>
-<th align="right">q0.75</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="right">0.1</td>
-<td align="right">0.06</td>
-<td align="right">0.08</td>
-<td align="right">0.195</td>
-<td align="right">170.643</td>
-<td align="right">200</td>
-<td align="right">200</td>
-<td align="right">200</td>
-</tr>
-<tr class="even">
-<td align="right">0.1</td>
-<td align="right">0.10</td>
-<td align="right">0.10</td>
-<td align="right">0.452</td>
-<td align="right">137.099</td>
-<td align="right">46</td>
-<td align="right">200</td>
-<td align="right">200</td>
-</tr>
-<tr class="odd">
-<td align="right">0.1</td>
-<td align="right">0.14</td>
-<td align="right">0.12</td>
-<td align="right">0.731</td>
-<td align="right">98.988</td>
-<td align="right">26</td>
-<td align="right">72</td>
-<td align="right">200</td>
-</tr>
-<tr class="even">
-<td align="right">0.1</td>
-<td align="right">0.18</td>
-<td align="right">0.14</td>
-<td align="right">0.910</td>
-<td align="right">67.829</td>
-<td align="right">20</td>
-<td align="right">42</td>
-<td align="right">94</td>
-</tr>
-</tbody>
-</table>
+<span><span class="va">oc</span></span>
+<span><span class="co">#&gt; Operating characteristics of monitoring the pooled count (90 analyses)</span></span>
+<span><span class="co">#&gt;  rate_c rate_d rate_pooled   prob expected q0.25 q0.5 q0.75</span></span>
+<span><span class="co">#&gt;     0.1   0.06        0.08 0.1954   170.64   200  200   200</span></span>
+<span><span class="co">#&gt;     0.1   0.10        0.10 0.4515   137.10    46  200   200</span></span>
+<span><span class="co">#&gt;     0.1   0.14        0.12 0.7305    98.99    26   72   200</span></span>
+<span><span class="co">#&gt;     0.1   0.18        0.14 0.9095    67.83    20   42    94</span></span></code></pre></div>
+<p>The plot method draws the probability of a signal at or before each
+analysis:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">oc</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/oc-plot-1.png" class="r-plt" alt="Probability of a signal so far" width="576"></p>
 <p>The element <code>by_look</code> gives the probability of the first
 signal at each analysis. The boundary can come from any rule on the
 pooled count: from <code><a href="../reference/signal_count.html">signal_count()</a></code> for the models of Ball
@@ -344,7 +315,7 @@ is 0.008.</p>
 <p>Gould (2016, Section 4) plans the monitoring of a trial of about 2000
 subjects with equal allocation. For Event 1, the expected control rate
 is 13%, with prior probability 0.85 that it is between 10% and 15%:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/elicit_prior.html">elicit_prior</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">0.15</span><span class="op">)</span>, <span class="fl">0.85</span>, <span class="st">"beta"</span>, mean <span class="op">=</span> <span class="fl">0.13</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    shape1    shape2 </span></span>
 <span><span class="co">#&gt;  51.80952 346.72524</span></span></code></pre></div>
@@ -355,7 +326,7 @@ probabilities of the ratio <span class="math inline">\(R = p_d /
 p_c\)</span>, here <span class="math inline">\(P(R &lt; 2) =
 0.5\)</span> and <span class="math inline">\(P(R &gt; 4) = 0.1\)</span>
 (approach 3):</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">52</span>, <span class="fl">348</span><span class="op">)</span></span>
 <span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rr_prior.html">rr_prior</a></span><span class="op">(</span><span class="va">pc</span>, method <span class="op">=</span> <span class="st">"iqr"</span><span class="op">)</span></span>
 <span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rr_prior.html">rr_prior</a></span><span class="op">(</span><span class="va">pc</span>, method <span class="op">=</span> <span class="st">"ratio"</span><span class="op">)</span></span>
@@ -368,7 +339,7 @@ p_c\)</span>, here <span class="math inline">\(P(R &lt; 2) =
 <p><code><a href="../reference/count_chart.html">count_chart()</a></code> gives the quantiles of the total count
 <span class="math inline">\(S\)</span>, the sum of beta-binomial counts
 of the two arms (Gould, 2016, expression 1):</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">200</span>, <span class="fl">2000</span>, by <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="va">charts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pc</span>, <span class="va">p2</span><span class="op">$</span><span class="va">prior_d</span>, <span class="va">p3</span><span class="op">$</span><span class="va">prior_d</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">pd</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/count_chart.html">count_chart</a></span><span class="op">(</span><span class="va">n</span>, prior_c <span class="op">=</span> <span class="va">pc</span>, prior_d <span class="op">=</span> <span class="va">pd</span><span class="op">)</span></span>
@@ -386,7 +357,13 @@ of the two arms (Gould, 2016, expression 1):</p>
 <span><span class="co">#&gt; 8  1600  208  207   247</span></span>
 <span><span class="co">#&gt; 9  1800  234  233   277</span></span>
 <span><span class="co">#&gt; 10 2000  260  259   307</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>The plot method draws the median and the upper quantile of one chart,
+divided by the number of subjects:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">charts</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/chart-method-1.png" class="r-plt" alt="Control chart of approach 1" width="576"></p>
+<p>The three approaches in one figure:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">charts</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">"q0.95"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="va">n</span>, type <span class="op">=</span> <span class="st">"n"</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.45</span><span class="op">)</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Number of subjects"</span>, ylab <span class="op">=</span> <span class="st">"Total event count / N"</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span> <span class="op">{</span></span>
@@ -395,24 +372,29 @@ of the two arms (Gould, 2016, expression 1):</p>
 <span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"approach"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span>, col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>       bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="sequential_files/figure-html/chart-plot-1.png" class="r-plt" alt="Control charts" width="576"></p>
+<p><img src="sequential_files/figure-html/chart-plot-1.png" class="r-plt" alt="Control charts of three approaches" width="576"></p>
 <p>The solid lines are the medians and the dashed lines the 95% upper
 quantiles. A count above the upper quantile suggests more events than
 the priors anticipate. The chance of such a count under true event
 probabilities follows from <code><a href="../reference/count_oc.html">count_oc()</a></code> with <span class="math inline">\(y_\mathrm{crit} = q_{0.95} + 1\)</span> for one
 analysis, and from <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> for an analysis at each sample
 size of the chart:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ch</span> <span class="op">&lt;-</span> <span class="va">charts</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">bound</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>n <span class="op">=</span> <span class="va">ch</span><span class="op">$</span><span class="va">n</span>, y_crit <span class="op">=</span> <span class="va">ch</span><span class="op">[[</span><span class="st">"q0.95"</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/count_oc.html">count_oc</a></span><span class="op">(</span><span class="va">bound</span><span class="op">$</span><span class="va">y_crit</span><span class="op">[</span><span class="fl">10</span><span class="op">]</span>, <span class="fl">2000</span>, rate_c <span class="op">=</span> <span class="fl">0.13</span>,</span>
 <span>         rate_d <span class="op">=</span> <span class="fl">0.13</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2.894955e-06 9.997370e-01 1.000000e+00</span></span>
-<span><span class="fu"><a href="../reference/bppt_oc.html">bppt_oc</a></span><span class="op">(</span><span class="va">bound</span>, rate_c <span class="op">=</span> <span class="fl">0.13</span>, rate_d <span class="op">=</span> <span class="fl">0.13</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt;   rate_c rate_d rate_pooled       prob  expected q0.25 q0.5 q0.75</span></span>
-<span><span class="co">#&gt; 1   0.13   0.13       0.130 0.02125785 1962.9224  2000 2000  2000</span></span>
-<span><span class="co">#&gt; 2   0.13   0.26       0.195 0.99991067  303.0732   200  200   400</span></span>
-<span><span class="co">#&gt; 3   0.13   0.52       0.325 1.00000000  200.0001   200  200   200</span></span></code></pre></div>
+<span><span class="va">oc_chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bppt_oc.html">bppt_oc</a></span><span class="op">(</span><span class="va">bound</span>, rate_c <span class="op">=</span> <span class="fl">0.13</span>, rate_d <span class="op">=</span> <span class="fl">0.13</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">oc_chart</span></span>
+<span><span class="co">#&gt; Operating characteristics of monitoring the pooled count (10 analyses)</span></span>
+<span><span class="co">#&gt;  rate_c rate_d rate_pooled    prob expected q0.25 q0.5 q0.75</span></span>
+<span><span class="co">#&gt;    0.13   0.13       0.130 0.02126   1962.9  2000 2000  2000</span></span>
+<span><span class="co">#&gt;    0.13   0.26       0.195 0.99991    303.1   200  200   400</span></span>
+<span><span class="co">#&gt;    0.13   0.52       0.325 1.00000    200.0   200  200   200</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">oc_chart</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/chart-oc-plot-1.png" class="r-plt" alt="Probability of a count above the upper quantile so far" width="576"></p>
 <p><code>inst/reproduce/reproduce_Gould2016.R</code> compares the 24
 judged prior quantities of Section 4 (the control priors, the priors of
 approach 2, and the prior probabilities of the ratio under the priors of
@@ -424,6 +406,135 @@ for Event 1 gives <span class="math inline">\(P(R &lt; 2) =\)</span>
 0.379, whereas <span class="math inline">\(\mathrm{Beta}(2.05,
 5.14)\)</span> gives 0.488 and <span class="math inline">\(P(R &gt; 4)
 =\)</span> 0.100.</p>
+</div>
+<div class="section level2">
+<h2 id="simulation-with-sim_oc-and-compare_oc">Simulation with <code>sim_oc()</code> and
+<code>compare_oc()</code><a class="anchor" aria-label="anchor" href="#simulation-with-sim_oc-and-compare_oc"></a>
+</h2>
+<p><code><a href="../reference/sim_oc.html">sim_oc()</a></code> and <code><a href="../reference/compare_oc.html">compare_oc()</a></code> also apply the
+models of the pooled count to simulated trials: <code>"BINBETA"</code>
+(<code><a href="../reference/binbeta_post.html">binbeta_post()</a></code>), <code>"CANARY"</code>
+(<code><a href="../reference/canary_post.html">canary_post()</a></code>) and <code>"BPPT"</code>
+(<code><a href="../reference/bppt_post.html">bppt_post()</a></code>), with the number of subjects with the event
+and the number of enrolled subjects at each analysis. They can then be
+compared with each other and with the models of subject-level data on
+the same trials. In the following design, 200 subjects are randomized
+2:1 and followed up for 52 weeks, with one analysis at week 52; the
+event probability is 0.05 on placebo and 0.05, 0.10 or 0.15 on the study
+drug:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span> <span class="op">/</span> <span class="fl">52</span></span>
+<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">200</span>, k <span class="op">=</span> <span class="fl">2</span>, accrual <span class="op">=</span> <span class="fl">0</span>, follow_up <span class="op">=</span> <span class="fl">52</span>,</span>
+<span>               analysis_time <span class="op">=</span> <span class="fl">52</span>, dist <span class="op">=</span> <span class="st">"exponential"</span>,</span>
+<span>               par_p <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.05</span><span class="op">)</span>, par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.05</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  doubled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  tripled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.15</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_oc.html">compare_oc</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="va">design</span>, <span class="va">scenarios</span>,</span>
+<span>                  models <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BINBETA"</span>, <span class="st">"CANARY"</span>, <span class="st">"BPPT"</span><span class="op">)</span>,</span>
+<span>                  priors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>binbeta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">95</span><span class="op">)</span>,</span>
+<span>                                               prior_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                                canary <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">95</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                                bppt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">19</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  cutoff <span class="op">=</span> <span class="fl">0.9</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">cmp</span></span>
+<span><span class="co">#&gt; Proportion of 1000 simulated trials per scenario with a signal (posterior probability &gt; 0.9; rr0 = 1 for the models with a relative risk; seed 1)</span></span>
+<span><span class="co">#&gt;  scenario   model look1   any</span></span>
+<span><span class="co">#&gt;      null BINBETA 0.032 0.032</span></span>
+<span><span class="co">#&gt;      null  CANARY 0.000 0.000</span></span>
+<span><span class="co">#&gt;      null    BPPT 0.081 0.081</span></span>
+<span><span class="co">#&gt;   doubled BINBETA 0.518 0.518</span></span>
+<span><span class="co">#&gt;   doubled  CANARY 0.067 0.067</span></span>
+<span><span class="co">#&gt;   doubled    BPPT 0.701 0.701</span></span>
+<span><span class="co">#&gt;   tripled BINBETA 0.947 0.947</span></span>
+<span><span class="co">#&gt;   tripled  CANARY 0.557 0.557</span></span>
+<span><span class="co">#&gt;   tripled    BPPT 0.981 0.981</span></span></code></pre></div>
+<p>The plot method draws the proportion of trials with a signal in each
+scenario:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">)</span></span></code></pre></div>
+<p><img src="sequential_files/figure-html/compare-plot-1.png" class="r-plt" alt="Proportion of trials with a signal in each scenario" width="576"></p>
+<p>The fit of these models depends only on the count and the number of
+subjects, so each count is fitted once in a simulation. When all
+subjects are followed up for the same time before a single analysis, as
+here, the count is the sum of two binomial counts, and
+<code><a href="../reference/count_oc.html">count_oc()</a></code> gives the exact probability of a signal with the
+critical counts of <code><a href="../reference/signal_count.html">signal_count()</a></code> and
+<code><a href="../reference/bppt_boundary.html">bppt_boundary()</a></code>.
+<code>inst/validation/validate_sim_oc_exact.R</code> compares these
+probabilities with 4,000 simulated trials per scenario of this
+design:</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Scenario</th>
+<th align="left">Model</th>
+<th align="right">Exact</th>
+<th align="right">Simulation</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">null</td>
+<td align="left">BINBETA</td>
+<td align="right">0.0238</td>
+<td align="right">0.0220</td>
+</tr>
+<tr class="even">
+<td align="left">null</td>
+<td align="left">CANARY</td>
+<td align="right">0.0002</td>
+<td align="right">0.0005</td>
+</tr>
+<tr class="odd">
+<td align="left">null</td>
+<td align="left">BPPT</td>
+<td align="right">0.0781</td>
+<td align="right">0.0722</td>
+</tr>
+<tr class="even">
+<td align="left">doubled</td>
+<td align="left">BINBETA</td>
+<td align="right">0.5012</td>
+<td align="right">0.4998</td>
+</tr>
+<tr class="odd">
+<td align="left">doubled</td>
+<td align="left">CANARY</td>
+<td align="right">0.0712</td>
+<td align="right">0.0745</td>
+</tr>
+<tr class="even">
+<td align="left">doubled</td>
+<td align="left">BPPT</td>
+<td align="right">0.7010</td>
+<td align="right">0.6975</td>
+</tr>
+<tr class="odd">
+<td align="left">tripled</td>
+<td align="left">BINBETA</td>
+<td align="right">0.9404</td>
+<td align="right">0.9417</td>
+</tr>
+<tr class="even">
+<td align="left">tripled</td>
+<td align="left">CANARY</td>
+<td align="right">0.5602</td>
+<td align="right">0.5603</td>
+</tr>
+<tr class="odd">
+<td align="left">tripled</td>
+<td align="left">BPPT</td>
+<td align="right">0.9802</td>
+<td align="right">0.9805</td>
+</tr>
+</tbody>
+</table>
+<p>In all 9 combinations of scenario and model, the signal of every
+simulated trial agrees with the rule that the count is at least the
+critical count (0 differences), and 9 of the 9 proportions agree with
+the exact probabilities within four Monte Carlo standard errors. With
+staggered entry or several analyses, the proportion of subjects with the
+event depends on the follow-up times, which these models do not use, and
+the operating characteristics are obtained by simulation only.</p>
 </div>
 <div class="section level2">
 <h2 id="accuracy">Accuracy<a class="anchor" aria-label="anchor" href="#accuracy"></a>

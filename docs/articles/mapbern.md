@@ -64,6 +64,19 @@ fit
 #> Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)
 ```
 
+The plot method draws the posterior density of the ratio of the event
+probabilities with the critical value (solid line), the posterior
+probability above it (shaded) and the 95% credible interval (dashed
+lines):
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the ratio of the event
+probabilities](mapbern_files/figure-html/fit-plot-1.png)
+
 A prior derived with the RBesT package can be used as well: the rows
 `w`, `a` and `b` of a `mixbeta` object are the columns `w`, `shape1` and
 `shape2` of `prior_c`.

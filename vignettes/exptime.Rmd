@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -80,6 +81,15 @@ fit <- exptime_post(y, t, k = 2, prior_c = c(339, 26064),
                     prior_d = c(339 / 100 + 4, 26064 / 100 + 167),
                     rate0 = 1.2 * 0.013, cutoff = 0.62)
 fit
+```
+
+The plot method draws the posterior density of the tested quantity, here
+the study drug rate, with the critical value `rate0` (solid line), the
+posterior probability above it (shaded) and the 95% credible interval
+(dashed lines):
+
+```{r fit-plot, fig.alt = "Posterior density of the study drug rate"}
+plot(fit)
 ```
 
 The posterior probability of the rate ratio is also returned:

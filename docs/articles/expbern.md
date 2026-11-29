@@ -99,6 +99,19 @@ summary(fit)
 #> 1 0.1637567    0.05433711 1.163648e-10
 ```
 
+The plot method draws the posterior density of \\r\\ with the critical
+value (solid line), the posterior probability above it (shaded) and the
+95% credible interval (dashed lines); `type = "cdf"` draws the
+distribution function:
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the rate ratio
+r](expbern_files/figure-html/fit-plot-1.png)
+
 The posterior probabilities for other critical values of \\r\\ are
 obtained with `rr0`; `details = FALSE` skips the quantiles of \\r\\:
 

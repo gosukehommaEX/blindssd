@@ -321,14 +321,6 @@ knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
 | 78 | BDRIBS1 | 0.045 | 0.015 | 0.054 | 0.093 |
 | 78 | BDRIBS2 | 0.120 | 0.023 | 0.076 | 0.093 |
 
-[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
-calls
-[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
-with the same seed for several scenarios, for example without and with
-an increased risk, so that the models are compared on the same simulated
-trials; its result has [`print()`](https://rdrr.io/r/base/print.html)
-and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
-
 The true difference in the cumulative incidence at week 52 is 0.1. The
 column `mean_observed_difference` is the mean difference between the
 proportions of subjects with the event in the two groups at the
@@ -336,6 +328,52 @@ analysis, computed from the true group assignment. The scripts in the
 folder `reproduce` (`system.file("reproduce", package = "bssd")`) run
 the simulations of Duncan (2026) for all four models with 1000 trials
 per scenario.
+
+[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+calls
+[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+with the same seed for several scenarios, for example without and with
+an increased risk, so that the models are compared on the same simulated
+trials. With the design above:
+
+``` r
+
+scenarios <- list(null = list(par_d = rate_of(0.10, 52)),
+                  doubled = list(par_d = rate_of(0.20, 52)))
+cmp <- compare_oc(n_sim = 200, design, scenarios,
+                  models = c("BDRIBS1", "BDRIBS2"),
+                  priors = list(bdribs = list(lambda_hp = rate_of(0.10, 52),
+                                              pt_hp = 175 * 52, df = 2)),
+                  t_star = 52, seed = 1)
+cmp
+#> Proportion of 200 simulated trials per scenario with a signal (posterior probability > 0.95; rr0 = 1 for the models with a relative risk; seed 1)
+#>  scenario   model look1 look2 look3   any
+#>      null BDRIBS1 0.005  0.00 0.000 0.005
+#>      null BDRIBS2 0.005  0.00 0.000 0.005
+#>   doubled BDRIBS1 0.095  0.05 0.045 0.135
+#>   doubled BDRIBS2 0.115  0.13 0.120 0.235
+```
+
+The scenario `doubled` is the design of the simulation above, with the
+same seed and therefore the same trials. The plot method draws the
+proportion of trials with a signal at any analysis in each scenario:
+
+``` r
+
+plot(cmp)
+```
+
+![Proportion of trials with a signal at any
+analysis](bssd_files/figure-html/compare-plot-1.png)
+
+The models of the pooled count (BINBETA, CANARY and BPPT) can be
+included in
+[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+and
+[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+as well;
+[`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md)
+compares them with their exact operating characteristics.
 
 ## Reproduction and validation
 
@@ -371,6 +409,7 @@ items are
 | validate_methods_python.csv         |  253 |         0 |    0 |    0 |
 | validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
+| validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
 
 The reproduction covers Table 1, the hypothetical examples and the
 operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
@@ -390,11 +429,12 @@ with the Poisson likelihood) and with independent Python computations
 [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md));
 the default integration grids with finer grids;
 [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
-with an independent Python simulation; and the functions for the pooled
-count and the control charts with independent Python computations. The
-number of FAIL items is 43. The files `README.md` and
-`results/SUMMARY.md` in each folder describe the scripts, the tolerances
-and the reasons for the EXPLAINED items.
+with an independent Python simulation and, for the models of the pooled
+count, with exact probabilities; and the functions for the pooled count
+and the control charts with independent Python computations. The number
+of FAIL items is 43. The files `README.md` and `results/SUMMARY.md` in
+each folder describe the scripts, the tolerances and the reasons for the
+EXPLAINED items.
 
 ## References
 

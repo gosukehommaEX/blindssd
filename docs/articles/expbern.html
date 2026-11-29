@@ -221,9 +221,16 @@ the incidence of 10%, discounted by <span class="math inline">\(DF =
 <span><span class="co">#&gt; 1 EXP_BERN 0.7510482  FALSE     Inf  1.625838 0.2321424 5.326323  0.1094196</span></span>
 <span><span class="co">#&gt;     ip_drug ip_difference        error</span></span>
 <span><span class="co">#&gt; 1 0.1637567    0.05433711 1.163648e-10</span></span></code></pre></div>
+<p>The plot method draws the posterior density of <span class="math inline">\(r\)</span> with the critical value (solid line),
+the posterior probability above it (shaded) and the 95% credible
+interval (dashed lines); <code>type = "cdf"</code> draws the
+distribution function:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="expbern_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio r" width="576"></p>
 <p>The posterior probabilities for other critical values of <span class="math inline">\(r\)</span> are obtained with <code>rr0</code>;
 <code>details = FALSE</code> skips the quantiles of <span class="math inline">\(r\)</span>:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">2</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">q</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/expbern_post.html">expbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span>, k <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>               lambda_hp <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span>, pt_hp <span class="op">=</span> <span class="fl">150</span> <span class="op">*</span> <span class="fl">52</span>, df <span class="op">=</span> <span class="fl">2</span>,</span>

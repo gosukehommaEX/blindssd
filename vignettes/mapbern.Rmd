@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -68,6 +69,14 @@ drug <- rbinom(n, 1, 0.75)
 y <- rbinom(n, 1, ifelse(drug == 1, 0.18, 0.095))
 fit <- mapbern_post(y, t = rep(1, n), k = 3, prior_c = prior)
 fit
+```
+
+The plot method draws the posterior density of the ratio of the event
+probabilities with the critical value (solid line), the posterior
+probability above it (shaded) and the 95% credible interval (dashed lines):
+
+```{r fit-plot, fig.alt = "Posterior density of the ratio of the event probabilities"}
+plot(fit)
 ```
 
 A prior derived with the RBesT package can be used as well: the rows `w`,

@@ -26,8 +26,9 @@
 #' @export
 print.bssd_compare <- function(x, digits = 3, ...) {
   cat("Proportion of ", x$n_sim, " simulated trials per scenario with a ",
-      "signal, P(RR > ", format(x$rr0), " | data) > ", format(x$cutoff),
-      " (seed ", x$seed, ")\n", sep = "")
+      "signal (posterior probability > ", format(x$cutoff), "; rr0 = ",
+      format(x$rr0), " for the models with a relative risk; seed ", x$seed,
+      ")\n", sep = "")
   tab <- x$any[, c("scenario", "model")]
   key <- paste(tab$scenario, tab$model, sep = "\t")
   for (l in sort(unique(x$summary$look))) {

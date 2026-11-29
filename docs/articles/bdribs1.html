@@ -259,6 +259,13 @@ the posterior is</p>
 <span><span class="co">#&gt; P(r &gt; 1 | data) = 0.753</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
 <span><span class="co">#&gt; Posterior of r: mean 1.522, median 1.438, 95% interval (0.379, 3.143)</span></span></code></pre></div>
+<p>The plot method draws the posterior density of <span class="math inline">\(r\)</span> with the critical value (solid line),
+the posterior probability above it (shaded) and the 95% credible
+interval (dashed lines); <code>type = "cdf"</code> draws the
+distribution function:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit9</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bdribs1_files/figure-html/screening-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio r" width="576"></p>
 </div>
 <div class="section level3">
 <h3 id="sensitivity-analysis">Sensitivity analysis<a class="anchor" aria-label="anchor" href="#sensitivity-analysis"></a>
@@ -269,7 +276,7 @@ background rate. As in Section 4.3 of the article, the interval is
 computed from the Gamma distribution with the number of historical
 events plus 0.5 as the shape and the historical patient-years plus 0.5
 as the rate.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/GammaDist.html" class="external-link">qgamma</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.95</span><span class="op">)</span>, shape <span class="op">=</span> <span class="fl">33</span> <span class="op">+</span> <span class="fl">0.5</span>, rate <span class="op">=</span> <span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="va">rate_ci</span></span>
 <span><span class="co">#&gt; [1] 0.008192346 0.014515593</span></span>
@@ -321,7 +328,7 @@ by at most 0.003.</p>
 used as the Gamma prior of <span class="math inline">\(\delta\)</span>,
 which gives the posterior probability unconditional on the background
 rate (Mukhopadhyay et al., 2018, Section 4.3):</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_gamma</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bdribs_post.html">bdribs_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">9</span>, exposure <span class="op">=</span> <span class="fl">540</span>, k <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>                         lambda_hp <span class="op">=</span> <span class="op">(</span><span class="fl">33</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span>,</span>
 <span>                         pt_hp <span class="op">=</span> <span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span>, df <span class="op">=</span> <span class="fl">1</span>, p_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -339,7 +346,7 @@ rate (Mukhopadhyay et al., 2018, Section 4.3):</p>
 exposure time (<code>exposure</code>), which BDRIBS(1) uses, and the
 total time at risk, which BDRIBS(2) uses
 (<code><a href="../articles/bdribs2.html">vignette("bdribs2")</a></code>).</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/time_at_risk.html">time_at_risk</a></span><span class="op">(</span>follow_up <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">52</span>, <span class="fl">52</span>, <span class="fl">30</span>, <span class="fl">12</span><span class="op">)</span>, event <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
 <span>             event_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="cn">NA</span>, <span class="fl">25</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     exposure time_at_risk      n_event </span></span>

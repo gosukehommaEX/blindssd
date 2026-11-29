@@ -47,7 +47,8 @@ Other functions:
 - `ll_cdf()` and `ll_mu()`: cumulative incidence and location parameter
   of the log-logistic distribution.
 - `sim_blinded()`: simulation of blinded trial data.
-- `sim_oc()`: operating characteristics of the models by simulation.
+- `sim_oc()`: operating characteristics of the models by simulation,
+  including the models of the pooled count (BINBETA, CANARY and BPPT).
 - `compare_oc()`: comparison of the operating characteristics of several
   models under several scenarios, with the same simulated trials.
 
@@ -132,7 +133,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 69 test files with 181 `testthat::test_that()`
+- `tests/testthat` has 70 test files with 185 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)
@@ -147,7 +148,8 @@ available at <https://gosukehommaex.github.io/bssd/>.
   `mapbern_post()` and `multibin_post()` with MCMC in JAGS (for
   `canary_post()`, with the Poisson likelihood) and with independent
   Python computations; the default integration grids with finer grids;
-  `sim_oc()` with an independent Python simulation; and `bppt_post()`,
+  `sim_oc()` with an independent Python simulation and, for the models
+  of the pooled count, with exact probabilities; and `bppt_post()`,
   `bppt_boundary()`, `bppt_oc()`, `count_chart()`, `rr_prior()` and
   `rr_cdf()` with independent Python computations.
 
@@ -179,6 +181,7 @@ registered reason) or INFO (no value to compare with):
 | validate_methods_python.csv         |  253 |         0 |    0 |    0 |
 | validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
+| validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).

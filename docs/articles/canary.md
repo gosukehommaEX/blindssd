@@ -26,20 +26,34 @@ Poisson likelihood) numerically.
 
 ``` r
 
-canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+fit_r <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+fit_r
 #> Model: CANARY 
 #> Tested quantity: ratio R = p_d / p_c of the event probabilities
 #> P(R > 1 | data) = 0.8417
 #> Signal (posterior probability > 0.95): no
 #> Posterior of R: mean 3.156, median 2.389, 95% interval (0.3521, 10.53)
-canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
-            metric = "difference")
+fit_d <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+                     metric = "difference")
+fit_d
 #> Model: CANARY 
 #> Tested quantity: difference D = p_d - p_c of the event probabilities
 #> P(D > 0 | data) = 0.9956
 #> Signal (posterior probability > 0.95): yes
 #> Posterior of D: mean 0.2108, median 0.2113, 95% interval (0.06536, 0.3504)
 ```
+
+The plot method draws the posterior density of the metric with the
+critical value (solid line), the posterior probability above it (shaded)
+and the 95% credible interval (dashed lines):
+
+``` r
+
+plot(fit_r)
+```
+
+![Posterior density of the ratio
+R](canary_files/figure-html/fit-plot-1.png)
 
 ## Decision rules and their operating characteristics
 
@@ -71,6 +85,16 @@ sc
 count_oc(sc$y_crit, sc$n, rate_c = 0.02, rate_d = 0.08)
 #> [1] 0.1259040 0.2990768 0.6115370
 ```
+
+The plot method draws the critical counts as a step function:
+
+``` r
+
+plot(sc)
+```
+
+![Smallest event count that gives a
+signal](canary_files/figure-html/rule-plot-1.png)
 
 ## Reproduction of Gould and Wang (2017)
 

@@ -146,15 +146,22 @@ control rate 0.013, and the threshold is 0.62.</p>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.62): yes</span></span>
 <span><span class="co">#&gt; Posterior of r: mean 1.262, median 1.253, 95% interval (0.9105, 1.667)</span></span>
 <span><span class="co">#&gt; Posterior of lambda_d: mean 0.01638, median 0.0163, 95% interval (0.01223, 0.02097)</span></span></code></pre></div>
-<p>The posterior probability of the rate ratio is also returned:</p>
+<p>The plot method draws the posterior density of the tested quantity,
+here the study drug rate, with the critical value <code>rate0</code>
+(solid line), the posterior probability above it (shaded) and the 95%
+credible interval (dashed lines):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<p><img src="exptime_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the study drug rate" width="576"></p>
+<p>The posterior probability of the rate ratio is also returned:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="va">probs</span></span>
 <span><span class="co">#&gt;      drug     ratio </span></span>
 <span><span class="co">#&gt; 0.6251912 0.9207968</span></span></code></pre></div>
 <p>Priors can be elicited from two quantiles with
 <code><a href="../reference/elicit_prior.html">elicit_prior()</a></code>; for example, 50% sure that a rate is below
 0.5 and 75% sure that it is below 2:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/elicit_prior.html">elicit_prior</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.75</span><span class="op">)</span>, <span class="st">"gamma"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     shape      rate </span></span>
 <span><span class="co">#&gt; 0.3460050 0.2089832</span></span></code></pre></div>

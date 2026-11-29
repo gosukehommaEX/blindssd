@@ -32,6 +32,19 @@ fit
 #> Posterior of theta_d: mean 0.1689, median 0.1677, 95% interval (0.08793, 0.2566)
 ```
 
+The plot method draws the posterior density of the tested quantity, here
+\\\theta_d\\, with the critical value `p0` (solid line), the posterior
+probability above it (shaded) and the 95% credible interval (dashed
+lines):
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the study drug
+proportion](binbeta_files/figure-html/binbeta-plot-1.png)
+
 Before the trial, the largest acceptable number of subjects with the
 event can be computed for each number of enrolled subjects (Figure 1 of
 Ball and Schnell, 2016);
@@ -41,9 +54,10 @@ largest acceptable number.
 
 ``` r
 
-signal_count(n = c(50, 100, 200, 300), method = "binbeta",
-             prior_c = c(31, 271), prior_d = c(1, 1), p0 = 0.15,
-             cutoff = 0.8)
+b <- signal_count(n = c(50, 100, 200, 300), method = "binbeta",
+                  prior_c = c(31, 271), prior_d = c(1, 1), p0 = 0.15,
+                  cutoff = 0.8)
+b
 #> Smallest event count with a signal (BINBETA)
 #>     n y_crit      prob prob_below
 #> 1  50      8 0.8091985  0.6895111
@@ -51,6 +65,18 @@ signal_count(n = c(50, 100, 200, 300), method = "binbeta",
 #> 3 200     30 0.8455281  0.7965627
 #> 4 300     43 0.8087599  0.7649654
 ```
+
+The plot method draws the boundary as a step function, here as the
+proportion of subjects with the event (`scale = "proportion"`); a count
+on or above the line gives a signal:
+
+``` r
+
+plot(b, scale = "proportion")
+```
+
+![Smallest proportion of subjects with the event that gives a
+signal](binbeta_files/figure-html/boundary-plot-1.png)
 
 The binomial expansion of the likelihood makes the posterior a finite
 mixture of products of Beta distributions, which gives exact values. The
@@ -87,6 +113,14 @@ fit
 #> Signal (posterior probability > 0.95): yes
 #> Posterior of delta: median 2.951, 95% interval (2.061, 4.093)
 ```
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the common rate
+ratio](binbeta_files/figure-html/multibin-plot-1.png)
 
 `inst/reproduce/reproduce_Goren2020.R` compares the posterior
 probabilities of Table 4 (homogeneous and heterogeneous priors, all

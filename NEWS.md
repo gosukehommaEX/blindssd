@@ -45,14 +45,21 @@
   `bssd_post`): the posterior density or distribution function of the
   tested quantity, with the critical value, the posterior probability above
   it and the credible interval. With `details = TRUE`, the results contain
-  this distribution function on a grid (element `post_cdf`).
+  this distribution function on a grid (element `post_cdf`). The vignettes
+  show the results of the `print()` and `plot()` methods.
 * `bppt_boundary()` and `signal_count()` return objects of class
   `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
   class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the
   probability of a signal so far, and the control chart).
 * `elicit_prior()` also finds Beta and Gamma priors with a given mean and a
   given probability of an interval (the control priors of Gould, 2016).
-* `sim_oc()` also runs the models `"EXPTIME"` and `"MAPBERN"`.
+* `sim_oc()` and `compare_oc()` also run the models `"EXPTIME"` and
+  `"MAPBERN"`, and the models of the pooled count `"BINBETA"`, `"CANARY"`
+  and `"BPPT"` with the number of subjects with the event and the number of
+  enrolled subjects at each analysis (each count is fitted once in a
+  simulation). `inst/validation/validate_sim_oc_exact.R` compares their
+  simulated probabilities of a signal with the exact probabilities of
+  `count_oc()`.
 * The two-dimensional integrals of `exptime_post()`, `binbeta_post()`,
   `mapbern_post()` and `canary_post()` (binomial likelihood) locate, for
   each node of the control parameter, the interval of the second coordinate

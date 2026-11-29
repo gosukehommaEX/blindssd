@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -157,6 +158,15 @@ fit <- expbern_post(y = d$event, t = d$follow_up, k = 1,
                     df = 2, t_star = 52)
 fit
 summary(fit)
+```
+
+The plot method draws the posterior density of $r$ with the critical value
+(solid line), the posterior probability above it (shaded) and the 95%
+credible interval (dashed lines); `type = "cdf"` draws the distribution
+function:
+
+```{r fit-plot, fig.alt = "Posterior density of the rate ratio r"}
+plot(fit)
 ```
 
 The posterior probabilities for other critical values of $r$ are obtained

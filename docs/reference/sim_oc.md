@@ -52,14 +52,23 @@ sim_oc(
   `sigma_d_prior` of
   [`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)),
   `exptime` (arguments `prior_c`, `prior_d` and optionally `rate0` of
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md))
-  and `mapbern` (arguments `prior_c`, `prior_d` and optionally `rate0`
-  of
-  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)).
+  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)),
+  `mapbern` (arguments `prior_c`, `prior_d` and optionally `rate0` of
+  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)),
+  `binbeta` (arguments `prior_c`, `prior_d` and optionally `p0` of
+  [`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+  `canary` (arguments `prior_c` and optionally `metric`, `metric_prior`,
+  `likelihood` and `crit` of
+  [`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md);
+  `crit` is `rr0` by default, and 0 for the difference) and `bppt`
+  (arguments `prior` and `crit` of
+  [`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
+  and optionally `likelihood`, `"binomial"` or `"poisson"`).
 
 - rr0:
 
-  Critical value of the relative risk.
+  Critical value of the relative risk (not used by `"BPPT"`, whose
+  critical value is `priors$bppt$crit`).
 
 - cutoff:
 
@@ -72,13 +81,15 @@ sim_oc(
 
 - control:
 
-  List with elements `EXP_BERN`, `LL_BERN`, `EXPTIME` and `MAPBERN`, the
-  `control` arguments of
+  List with elements `EXP_BERN`, `LL_BERN`, `EXPTIME`, `MAPBERN`,
+  `BINBETA` and `CANARY`, the `control` arguments of
   [`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
   [`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md),
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
+  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md),
+  [`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
   and
-  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md).
+  [`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md).
   By default the convergence check is turned off.
 
 - seed:
@@ -130,10 +141,24 @@ and `"LL_BERN"`
 with the event indicators and the times at risk, which is the
 exponential model for the time to the first event) and `"MAPBERN"`
 ([`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
-with the event indicators and the follow-up times). The posterior
-functions are called with `details = FALSE`. A fit that fails is
-recorded as `NA` and counted in `n_failed`, and a warning with the first
-error message is given.
+with the event indicators and the follow-up times). The models of the
+pooled count use the number of subjects with the event and the number of
+enrolled subjects at the analysis: `"BINBETA"`
+([`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+`"CANARY"`
+([`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md);
+with `likelihood = "poisson"` in `priors$canary`, the total time at risk
+replaces the number of subjects) and `"BPPT"`
+([`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md);
+the same for `likelihood = "poisson"` in `priors$bppt`). These models do
+not use the follow-up time of each subject, so with staggered entry the
+proportion of subjects with the event at an analysis is lower than the
+cumulative incidence at the end of follow-up. Their fits depend only on
+the count and the number of subjects, so each pair is fitted once in a
+simulation (not for the Poisson likelihood). The posterior functions are
+called with `details = FALSE`. A fit that fails is recorded as `NA` and
+counted in `n_failed`, and a warning with the first error message is
+given.
 
 ## References
 
@@ -144,7 +169,13 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md)
+[`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md),
+[`compare_oc`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md),
+and
+[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+and
+[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+for the exact operating characteristics of rules on the pooled count
 
 ## Examples
 

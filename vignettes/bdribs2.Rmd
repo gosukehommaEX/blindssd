@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -163,7 +164,18 @@ The last three columns are the posterior means of the cumulative incidences
 at week 52 and of their difference; the true values are 0.30, 0.45 and 0.15.
 The posterior means of the placebo incidence are
 `r fmt(res$ip_placebo[1], 3)` with the total exposure time and
-`r fmt(res$ip_placebo[2], 3)` with the total time at risk.
+`r fmt(res$ip_placebo[2], 3)` with the total time at risk. The print method
+summarizes one fit, and the plot method draws the posterior density of $r$
+with the critical value, the posterior probability above it (shaded) and the
+95% credible interval:
+
+```{r fit-print}
+fits$BDRIBS2
+```
+
+```{r fit-plot, fig.alt = "Posterior density of the rate ratio r under BDRIBS(2)"}
+plot(fits$BDRIBS2)
+```
 
 ## Operating characteristics
 

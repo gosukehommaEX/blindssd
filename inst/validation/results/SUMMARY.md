@@ -13,6 +13,7 @@ this folder.
 | validate_methods_python.csv | 253 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 751 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 |
+| validate_sim_oc_exact.csv | 21 | 0 | 0 | 0 |
 
 ## Items that are not PASS or INFO
 

@@ -260,11 +260,20 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
                  error = function(e) NA_real_)
       }
       rq <- vapply(probs, q_rr, numeric(1))
-      # P(RR(t_star) <= x) for plot(), at fewer points than in the other
-      # models because each evaluation sums over all nodes
-      post_cdf <- post_grid(function(x) {
-        vapply(x, function(xi) 1 - p_exceed(xi), numeric(1))
-      }, rq[1L], rq[3L], rr0, "log", n = 41L)
+      # P(RR(t_star) <= x) for plot(), as 1 - p_exceed(x) but at all points
+      # at once (fewer points than in the other models, because each point
+      # needs the limits of all columns)
+      cdf_rr <- function(x) {
+        arg <- outer(fp_star, x)
+        mstar <- lt_star - tr$sd * qlogis(pmin(arg, 1))
+        valid <- arg < 1 & mstar > 0
+        xs <- matrix(-1, nrow(arg), ncol(arg))
+        xs[valid] <- (log(mstar[valid]) - mid) / half
+        ci <- cheb_cumint_mat(anti, xs) * half
+        ci[!valid] <- 0
+        1 - pmin(pmax(colSums(ci) / norm, 0), 1)
+      }
+      post_cdf <- post_grid(cdf_rr, rq[1L], rq[3L], rr0, "log", n = 41L)
     }
     list(prob = prob, est = est, inc = inc, rr_mean = rr_mean, rq = rq,
          post_cdf = post_cdf)

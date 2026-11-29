@@ -71,7 +71,9 @@
   posterior density or distribution function of the tested quantity,
   with the critical value, the posterior probability above it and the
   credible interval. With `details = TRUE`, the results contain this
-  distribution function on a grid (element `post_cdf`).
+  distribution function on a grid (element `post_cdf`). The vignettes
+  show the results of the [`print()`](https://rdrr.io/r/base/print.html)
+  and [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
 - [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
   and
   [`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
@@ -87,7 +89,15 @@
   also finds Beta and Gamma priors with a given mean and a given
   probability of an interval (the control priors of Gould, 2016).
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
-  also runs the models `"EXPTIME"` and `"MAPBERN"`.
+  and
+  [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+  also run the models `"EXPTIME"` and `"MAPBERN"`, and the models of the
+  pooled count `"BINBETA"`, `"CANARY"` and `"BPPT"` with the number of
+  subjects with the event and the number of enrolled subjects at each
+  analysis (each count is fitted once in a simulation).
+  `inst/validation/validate_sim_oc_exact.R` compares their simulated
+  probabilities of a signal with the exact probabilities of
+  [`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md).
 - The two-dimensional integrals of
   [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
   [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md),

@@ -107,19 +107,27 @@ events, a Poisson likelihood with a Gamma prior of the control rate is
 used instead. <code><a href="../reference/canary_post.html">canary_post()</a></code> integrates the two-dimensional
 posterior (one-dimensional for the Poisson likelihood) numerically.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/canary_post.html">canary_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, k <span class="op">=</span> <span class="fl">1</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">49</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">fit_r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/canary_post.html">canary_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, k <span class="op">=</span> <span class="fl">1</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">49</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit_r</span></span>
 <span><span class="co">#&gt; Model: CANARY </span></span>
 <span><span class="co">#&gt; Tested quantity: ratio R = p_d / p_c of the event probabilities</span></span>
 <span><span class="co">#&gt; P(R &gt; 1 | data) = 0.8417</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
 <span><span class="co">#&gt; Posterior of R: mean 3.156, median 2.389, 95% interval (0.3521, 10.53)</span></span>
-<span><span class="fu"><a href="../reference/canary_post.html">canary_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, k <span class="op">=</span> <span class="fl">1</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">49</span><span class="op">)</span>,</span>
-<span>            metric <span class="op">=</span> <span class="st">"difference"</span><span class="op">)</span></span>
+<span><span class="va">fit_d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/canary_post.html">canary_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, k <span class="op">=</span> <span class="fl">1</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">49</span><span class="op">)</span>,</span>
+<span>                     metric <span class="op">=</span> <span class="st">"difference"</span><span class="op">)</span></span>
+<span><span class="va">fit_d</span></span>
 <span><span class="co">#&gt; Model: CANARY </span></span>
 <span><span class="co">#&gt; Tested quantity: difference D = p_d - p_c of the event probabilities</span></span>
 <span><span class="co">#&gt; P(D &gt; 0 | data) = 0.9956</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): yes</span></span>
 <span><span class="co">#&gt; Posterior of D: mean 0.2108, median 0.2113, 95% interval (0.06536, 0.3504)</span></span></code></pre></div>
+<p>The plot method draws the posterior density of the metric with the
+critical value (solid line), the posterior probability above it (shaded)
+and the 95% credible interval (dashed lines):</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit_r</span><span class="op">)</span></span></code></pre></div>
+<p><img src="canary_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the ratio R" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="decision-rules-and-their-operating-characteristics">Decision rules and their operating characteristics<a class="anchor" aria-label="anchor" href="#decision-rules-and-their-operating-characteristics"></a>
@@ -134,7 +142,7 @@ be close to 1, and the probability of a large ratio falls again;
 control charts of Figure 2), and <code><a href="../reference/count_oc.html">count_oc()</a></code> gives the exact
 probability of reaching it under true event rates (Figure 3 and Table
 V).</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/signal_count.html">signal_count</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">500</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"canary"</span>,</span>
 <span>                   prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">980</span><span class="op">)</span>, crit <span class="op">=</span> <span class="fl">2</span>, cutoff <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
 <span><span class="va">sc</span></span>
@@ -145,6 +153,10 @@ V).</p>
 <span><span class="co">#&gt; 3 500     24 0.8159702  0.7685790</span></span>
 <span><span class="fu"><a href="../reference/count_oc.html">count_oc</a></span><span class="op">(</span><span class="va">sc</span><span class="op">$</span><span class="va">y_crit</span>, <span class="va">sc</span><span class="op">$</span><span class="va">n</span>, rate_c <span class="op">=</span> <span class="fl">0.02</span>, rate_d <span class="op">=</span> <span class="fl">0.08</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.1259040 0.2990768 0.6115370</span></span></code></pre></div>
+<p>The plot method draws the critical counts as a step function:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">sc</span><span class="op">)</span></span></code></pre></div>
+<p><img src="canary_files/figure-html/rule-plot-1.png" class="r-plt" alt="Smallest event count that gives a signal" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="reproduction-of-gould-and-wang-2017">Reproduction of Gould and Wang (2017)<a class="anchor" aria-label="anchor" href="#reproduction-of-gould-and-wang-2017"></a>

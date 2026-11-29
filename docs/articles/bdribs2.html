@@ -190,7 +190,22 @@ of 30%, discounted by <span class="math inline">\(DF = 2\)</span>.</p>
 <p>The last three columns are the posterior means of the cumulative
 incidences at week 52 and of their difference; the true values are 0.30,
 0.45 and 0.15. The posterior means of the placebo incidence are 0.311
-with the total exposure time and 0.308 with the total time at risk.</p>
+with the total exposure time and 0.308 with the total time at risk. The
+print method summarizes one fit, and the plot method draws the posterior
+density of <span class="math inline">\(r\)</span> with the critical
+value, the posterior probability above it (shaded) and the 95% credible
+interval:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fits</span><span class="op">$</span><span class="va">BDRIBS2</span></span>
+<span><span class="co">#&gt; Model: BDRIBS </span></span>
+<span><span class="co">#&gt; Relative risk: rate ratio r of study drug to placebo</span></span>
+<span><span class="co">#&gt; P(r &gt; 1 | data) = 0.9479</span></span>
+<span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Posterior of r: mean 2.141, median 2.012, 95% interval (0.8442, 4.181)</span></span>
+<span><span class="co">#&gt; Cumulative incidence at t_star = 52: placebo 0.3082, study drug 0.5136, difference 0.2055</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fits</span><span class="op">$</span><span class="va">BDRIBS2</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bdribs2_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio r under BDRIBS(2)" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="operating-characteristics">Operating characteristics<a class="anchor" aria-label="anchor" href="#operating-characteristics"></a>

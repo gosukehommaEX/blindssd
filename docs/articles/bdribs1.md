@@ -93,6 +93,19 @@ fit9
 #> Posterior of r: mean 1.522, median 1.438, 95% interval (0.379, 3.143)
 ```
 
+The plot method draws the posterior density of \\r\\ with the critical
+value (solid line), the posterior probability above it (shaded) and the
+95% credible interval (dashed lines); `type = "cdf"` draws the
+distribution function:
+
+``` r
+
+plot(fit9)
+```
+
+![Posterior density of the rate ratio
+r](bdribs1_files/figure-html/screening-plot-1.png)
+
 ### Sensitivity analysis
 
 In the second step, the screening analysis is repeated with background

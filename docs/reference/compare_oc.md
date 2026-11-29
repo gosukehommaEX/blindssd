@@ -104,7 +104,14 @@ random numbers, which makes the differences between models and between
 scenarios more precise than with independent simulations. The analysis
 of the first signal of a trial is the first analysis at which its
 posterior probability exceeds `cutoff`; a failed fit counts as no
-signal.
+signal. The models of the pooled count (`"BINBETA"`, `"CANARY"` and
+`"BPPT"`) are compared with the models of subject-level data in the same
+way; for a design with one analysis at which all subjects have been
+followed up for the same time, their exact probabilities of a signal are
+given by
+[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+and
+[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md).
 
 With `n_cores > 1`, the scenarios are simulated in parallel with
 [`parLapply`](https://rdrr.io/r/parallel/clusterApply.html); the workers
@@ -137,7 +144,7 @@ cmp <- compare_oc(20, design, scenarios, models = c("BDRIBS1", "BDRIBS2"),
                                               pt_hp = 2000)),
                   seed = 1)
 cmp
-#> Proportion of 20 simulated trials per scenario with a signal, P(RR > 1 | data) > 0.95 (seed 1)
+#> Proportion of 20 simulated trials per scenario with a signal (posterior probability > 0.95; rr0 = 1 for the models with a relative risk; seed 1)
 #>  scenario   model look1 look2 any
 #>      null BDRIBS1     0     0   0
 #>      null BDRIBS2     0     0   0

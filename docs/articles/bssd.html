@@ -598,10 +598,6 @@ over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/compare_oc.html">compare_oc()</a></code> calls <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with the same
-seed for several scenarios, for example without and with an increased
-risk, so that the models are compared on the same simulated trials; its
-result has <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods.</p>
 <p>The true difference in the cumulative incidence at week 52 is 0.1.
 The column <code>mean_observed_difference</code> is the mean difference
 between the proportions of subjects with the event in the two groups at
@@ -610,6 +606,36 @@ the folder <code>reproduce</code>
 (<code>system.file("reproduce", package = "bssd")</code>) run the
 simulations of Duncan (2026) for all four models with 1000 trials per
 scenario.</p>
+<p><code><a href="../reference/compare_oc.html">compare_oc()</a></code> calls <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with the same
+seed for several scenarios, for example without and with an increased
+risk, so that the models are compared on the same simulated trials. With
+the design above:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  doubled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_oc.html">compare_oc</a></span><span class="op">(</span>n_sim <span class="op">=</span> <span class="fl">200</span>, <span class="va">design</span>, <span class="va">scenarios</span>,</span>
+<span>                  models <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BDRIBS1"</span>, <span class="st">"BDRIBS2"</span><span class="op">)</span>,</span>
+<span>                  priors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bdribs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lambda_hp <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span>,</span>
+<span>                                              pt_hp <span class="op">=</span> <span class="fl">175</span> <span class="op">*</span> <span class="fl">52</span>, df <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  t_star <span class="op">=</span> <span class="fl">52</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">cmp</span></span>
+<span><span class="co">#&gt; Proportion of 200 simulated trials per scenario with a signal (posterior probability &gt; 0.95; rr0 = 1 for the models with a relative risk; seed 1)</span></span>
+<span><span class="co">#&gt;  scenario   model look1 look2 look3   any</span></span>
+<span><span class="co">#&gt;      null BDRIBS1 0.005  0.00 0.000 0.005</span></span>
+<span><span class="co">#&gt;      null BDRIBS2 0.005  0.00 0.000 0.005</span></span>
+<span><span class="co">#&gt;   doubled BDRIBS1 0.095  0.05 0.045 0.135</span></span>
+<span><span class="co">#&gt;   doubled BDRIBS2 0.115  0.13 0.120 0.235</span></span></code></pre></div>
+<p>The scenario <code>doubled</code> is the design of the simulation
+above, with the same seed and therefore the same trials. The plot method
+draws the proportion of trials with a signal at any analysis in each
+scenario:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">)</span></span></code></pre></div>
+<p><img src="bssd_files/figure-html/compare-plot-1.png" class="r-plt" alt="Proportion of trials with a signal at any analysis" width="576"></p>
+<p>The models of the pooled count (BINBETA, CANARY and BPPT) can be
+included in <code><a href="../reference/sim_oc.html">sim_oc()</a></code> and <code><a href="../reference/compare_oc.html">compare_oc()</a></code> as well;
+<code><a href="../articles/sequential.html">vignette("sequential")</a></code> compares them with their exact
+operating characteristics.</p>
 </div>
 <div class="section level2">
 <h2 id="reproduction-and-validation">Reproduction and validation<a class="anchor" aria-label="anchor" href="#reproduction-and-validation"></a>
@@ -784,6 +810,13 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
+<tr class="odd">
+<td align="left">validate_sim_oc_exact.csv</td>
+<td align="right">21</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
 </tbody>
 </table>
 <p>The reproduction covers Table 1, the hypothetical examples and the
@@ -799,9 +832,10 @@ posterior functions with MCMC in JAGS (for <code><a href="../reference/canary_po
 with the Poisson likelihood) and with independent Python computations
 (an exact finite mixture for <code><a href="../reference/binbeta_post.html">binbeta_post()</a></code>); the default
 integration grids with finer grids; <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with an
-independent Python simulation; and the functions for the pooled count
-and the control charts with independent Python computations. The number
-of FAIL items is 43. The files <code>README.md</code> and
+independent Python simulation and, for the models of the pooled count,
+with exact probabilities; and the functions for the pooled count and the
+control charts with independent Python computations. The number of FAIL
+items is 43. The files <code>README.md</code> and
 <code>results/SUMMARY.md</code> in each folder describe the scripts, the
 tolerances and the reasons for the EXPLAINED items.</p>
 </div>

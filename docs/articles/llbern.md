@@ -110,6 +110,19 @@ summary(fit)
 #> 1 0.08355556    0.03616366 0.001012859
 ```
 
+The plot method draws the posterior density of \\RR(104)\\ with the
+critical value (solid line), the posterior probability above it (shaded)
+and the 95% credible interval (dashed lines), from the distribution
+function at 41 points (`fit$post_cdf`):
+
+``` r
+
+plot(fit)
+```
+
+![Posterior density of the relative risk at week
+104](llbern_files/figure-html/fit-plot-1.png)
+
 The posterior probabilities for other critical values of \\RR(104)\\ are
 obtained with `rr0`; `details = FALSE` skips the quantiles and
 `control = list(check = FALSE)` skips the repeated computation for the

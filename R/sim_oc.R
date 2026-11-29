@@ -14,8 +14,19 @@
 #' (\code{\link{exptime_post}} with the event indicators and the times at
 #' risk, which is the exponential model for the time to the first event) and
 #' \code{"MAPBERN"} (\code{\link{mapbern_post}} with the event indicators and
-#' the follow-up times). The posterior functions are called with
-#' \code{details = FALSE}. A fit that fails is recorded as
+#' the follow-up times). The models of the pooled count use the number of
+#' subjects with the event and the number of enrolled subjects at the
+#' analysis: \code{"BINBETA"} (\code{\link{binbeta_post}}), \code{"CANARY"}
+#' (\code{\link{canary_post}}; with \code{likelihood = "poisson"} in
+#' \code{priors$canary}, the total time at risk replaces the number of
+#' subjects) and \code{"BPPT"} (\code{\link{bppt_post}}; the same for
+#' \code{likelihood = "poisson"} in \code{priors$bppt}). These models do not
+#' use the follow-up time of each subject, so with staggered entry the
+#' proportion of subjects with the event at an analysis is lower than the
+#' cumulative incidence at the end of follow-up. Their fits depend only on
+#' the count and the number of subjects, so each pair is fitted once in a
+#' simulation (not for the Poisson likelihood). The posterior functions are
+#' called with \code{details = FALSE}. A fit that fails is recorded as
 #' \code{NA} and counted in \code{n_failed}, and a warning with the first
 #' error message is given.
 #'
@@ -31,18 +42,28 @@
 #'   and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
 #'   \code{\link{llbern_post}}), \code{exptime} (arguments \code{prior_c},
 #'   \code{prior_d} and optionally \code{rate0} of
-#'   \code{\link{exptime_post}}) and \code{mapbern} (arguments
+#'   \code{\link{exptime_post}}), \code{mapbern} (arguments
 #'   \code{prior_c}, \code{prior_d} and optionally \code{rate0} of
-#'   \code{\link{mapbern_post}}).
-#' @param rr0 Critical value of the relative risk.
+#'   \code{\link{mapbern_post}}), \code{binbeta} (arguments \code{prior_c},
+#'   \code{prior_d} and optionally \code{p0} of \code{\link{binbeta_post}}),
+#'   \code{canary} (arguments \code{prior_c} and optionally \code{metric},
+#'   \code{metric_prior}, \code{likelihood} and \code{crit} of
+#'   \code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
+#'   for the difference) and \code{bppt} (arguments \code{prior} and
+#'   \code{crit} of \code{\link{bppt_post}}, and optionally
+#'   \code{likelihood}, \code{"binomial"} or \code{"poisson"}).
+#' @param rr0 Critical value of the relative risk (not used by
+#'   \code{"BPPT"}, whose critical value is \code{priors$bppt$crit}).
 #' @param cutoff Posterior probability threshold for a signal.
 #' @param t_star Time at which the relative risk of \code{"LL_BERN"} and the
 #'   cumulative incidences are evaluated. Required for \code{"LL_BERN"}.
 #' @param control List with elements \code{EXP_BERN}, \code{LL_BERN},
-#'   \code{EXPTIME} and \code{MAPBERN}, the \code{control} arguments of
-#'   \code{\link{expbern_post}}, \code{\link{llbern_post}},
-#'   \code{\link{exptime_post}} and \code{\link{mapbern_post}}. By default
-#'   the convergence check is turned off.
+#'   \code{EXPTIME}, \code{MAPBERN}, \code{BINBETA} and \code{CANARY}, the
+#'   \code{control} arguments of \code{\link{expbern_post}},
+#'   \code{\link{llbern_post}}, \code{\link{exptime_post}},
+#'   \code{\link{mapbern_post}}, \code{\link{binbeta_post}} and
+#'   \code{\link{canary_post}}. By default the convergence check is turned
+#'   off.
 #' @param seed Optional seed passed to \code{\link{set.seed}}.
 #' @param keep Logical; if \code{TRUE}, the results of each simulated trial
 #'   are returned.
@@ -72,7 +93,9 @@
 #' Biopharmaceutical Statistics}, 36(2), 227--244.
 #' \doi{10.1080/10543406.2024.2395532}
 #'
-#' @seealso \code{\link{sim_blinded}}
+#' @seealso \code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
+#'   \code{\link{count_oc}} and \code{\link{bppt_oc}} for the exact operating
+#'   characteristics of rules on the pooled count
 #'
 #' @examples
 #' design <- list(n = 100, k = 1, accrual = 0, follow_up = 52,
@@ -95,7 +118,7 @@ sim_oc <- function(n_sim, design,
          call. = FALSE)
   }
   all_models <- c("BDRIBS1", "BDRIBS2", "EXP_BERN", "LL_BERN", "EXPTIME",
-                  "MAPBERN")
+                  "MAPBERN", "BINBETA", "CANARY", "BPPT")
   if (!is.character(models) || length(models) == 0L ||
       any(!models %in% all_models)) {
     stop("'models' must be a subset of ",
@@ -108,8 +131,8 @@ sim_oc <- function(n_sim, design,
     priors$expbern <- priors$bdribs
   }
   need <- c(BDRIBS1 = "bdribs", BDRIBS2 = "bdribs", EXP_BERN = "expbern",
-            LL_BERN = "llbern", EXPTIME = "exptime",
-            MAPBERN = "mapbern")[models]
+            LL_BERN = "llbern", EXPTIME = "exptime", MAPBERN = "mapbern",
+            BINBETA = "binbeta", CANARY = "canary", BPPT = "bppt")[models]
   missing_prior <- unique(need[vapply(need, function(p) is.null(priors[[p]]),
                                       logical(1))])
   if (length(missing_prior) > 0L) {
@@ -119,8 +142,12 @@ sim_oc <- function(n_sim, design,
   if ("LL_BERN" %in% models && is.null(t_star)) {
     stop("'t_star' must be given for LL_BERN.", call. = FALSE)
   }
+  if ("BPPT" %in% models && is.null(priors$bppt$crit)) {
+    stop("'priors$bppt' must contain 'crit'.", call. = FALSE)
+  }
   ctrl <- list(EXP_BERN = list(check = FALSE), LL_BERN = list(check = FALSE),
-               EXPTIME = list(check = FALSE), MAPBERN = list(check = FALSE))
+               EXPTIME = list(check = FALSE), MAPBERN = list(check = FALSE),
+               BINBETA = list(check = FALSE), CANARY = list(check = FALSE))
   ctrl[names(control)] <- control
   k <- if (is.null(design$k)) 1 else design$k
   if (!is.null(seed)) {
@@ -139,6 +166,16 @@ sim_oc <- function(n_sim, design,
                     stringsAsFactors = FALSE)
   i <- 0L
   first_error <- NULL
+  # the fits of the models of the pooled count depend only on the count and
+  # the number of subjects (binomial likelihood); each pair is fitted once
+  memo <- new.env(hash = TRUE, parent = emptyenv())
+  count_key <- function(m, d) {
+    pooled <- m %in% c("BINBETA", "CANARY", "BPPT")
+    if (!pooled || identical(priors[[tolower(m)]]$likelihood, "poisson")) {
+      return(NULL)
+    }
+    paste(m, sum(d$event), nrow(d))
+  }
   for (s in seq_len(n_sim)) {
     dat <- do.call(sim_blinded, design)
     for (j in seq_len(n_look)) {
@@ -147,14 +184,21 @@ sim_oc <- function(n_sim, design,
         mean(d$event[d$group == "placebo"])
       for (m in models) {
         i <- i + 1L
-        fit <- tryCatch(fit_oc_model(m, d, k, priors, rr0, cutoff, t_star,
-                                     ctrl),
-                        error = function(e) {
-                          if (is.null(first_error)) {
-                            first_error <<- conditionMessage(e)
-                          }
-                          NULL
-                        })
+        key <- count_key(m, d)
+        fit <- if (!is.null(key)) memo[[key]] else NULL
+        if (is.null(fit)) {
+          fit <- tryCatch(fit_oc_model(m, d, k, priors, rr0, cutoff, t_star,
+                                       ctrl),
+                          error = function(e) {
+                            if (is.null(first_error)) {
+                              first_error <<- conditionMessage(e)
+                            }
+                            NULL
+                          })
+          if (!is.null(key) && !is.null(fit)) {
+            assign(key, fit, envir = memo)
+          }
+        }
         res$sim[i] <- s
         res$look[i] <- j
         res$analysis_time[i] <- if (nrow(d) > 0L) d$analysis_time[1L] else

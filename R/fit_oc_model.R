@@ -1,13 +1,15 @@
 #' Fit one model to one simulated blinded data set
 #'
 #' @param model One of \code{"BDRIBS1"}, \code{"BDRIBS2"}, \code{"EXP_BERN"},
-#'   \code{"LL_BERN"}, \code{"EXPTIME"} and \code{"MAPBERN"}.
+#'   \code{"LL_BERN"}, \code{"EXPTIME"}, \code{"MAPBERN"}, \code{"BINBETA"},
+#'   \code{"CANARY"} and \code{"BPPT"}.
 #' @param d Data frame of one analysis from \code{sim_blinded}.
 #' @param k Randomization ratio.
 #' @param priors List of prior settings (see \code{sim_oc}).
 #' @param rr0,cutoff,t_star Settings passed to the posterior function.
 #' @param control List of \code{control} arguments for \code{"EXP_BERN"},
-#'   \code{"LL_BERN"}, \code{"EXPTIME"} and \code{"MAPBERN"}.
+#'   \code{"LL_BERN"}, \code{"EXPTIME"}, \code{"MAPBERN"}, \code{"BINBETA"}
+#'   and \code{"CANARY"}.
 #'
 #' @return An object of class \code{bssd_post}.
 #' @keywords internal
@@ -42,5 +44,38 @@ fit_oc_model <- function(model, d, k, priors, rr0, cutoff, t_star, control) {
          MAPBERN = do.call(mapbern_post,
                            c(list(y = d$event, t = d$follow_up), common2,
                              list(control = ctrl_of("MAPBERN")),
-                             priors$mapbern)))
+                             priors$mapbern)),
+         # the models of the pooled count: the number of subjects with the
+         # event among the enrolled subjects (or in the total time at risk
+         # for a Poisson likelihood)
+         BINBETA = do.call(binbeta_post,
+                           c(list(y = sum(d$event), n = nrow(d)), common2,
+                             list(control = ctrl_of("BINBETA")),
+                             priors$binbeta)),
+         CANARY = {
+           pc <- priors$canary
+           pois <- identical(pc$likelihood, "poisson")
+           # crit is rr0 unless it is given, or the default of canary_post()
+           # for the difference
+           if (is.null(pc$crit) && !identical(pc$metric, "difference")) {
+             pc$crit <- rr0
+           }
+           do.call(canary_post,
+                   c(list(y = sum(d$event),
+                          n = if (pois) sum(d$time_at_risk) else nrow(d)),
+                     common[c("k", "cutoff", "details")],
+                     list(control = ctrl_of("CANARY")), pc))
+         },
+         BPPT = {
+           pb <- priors$bppt
+           pois <- identical(pb$likelihood, "poisson")
+           pb$likelihood <- NULL
+           size <- if (pois) {
+             list(exposure = sum(d$time_at_risk))
+           } else {
+             list(n = nrow(d))
+           }
+           do.call(bppt_post, c(list(y = sum(d$event)), size,
+                                list(cutoff = cutoff), pb))
+         })
 }

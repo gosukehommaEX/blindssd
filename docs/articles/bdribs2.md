@@ -92,7 +92,29 @@ knitr::kable(res[, c("model", "prob", "signal", "rr_median", "ip_placebo",
 The last three columns are the posterior means of the cumulative
 incidences at week 52 and of their difference; the true values are 0.30,
 0.45 and 0.15. The posterior means of the placebo incidence are 0.311
-with the total exposure time and 0.308 with the total time at risk.
+with the total exposure time and 0.308 with the total time at risk. The
+print method summarizes one fit, and the plot method draws the posterior
+density of \\r\\ with the critical value, the posterior probability
+above it (shaded) and the 95% credible interval:
+
+``` r
+
+fits$BDRIBS2
+#> Model: BDRIBS 
+#> Relative risk: rate ratio r of study drug to placebo
+#> P(r > 1 | data) = 0.9479
+#> Signal (posterior probability > 0.95): no
+#> Posterior of r: mean 2.141, median 2.012, 95% interval (0.8442, 4.181)
+#> Cumulative incidence at t_star = 52: placebo 0.3082, study drug 0.5136, difference 0.2055
+```
+
+``` r
+
+plot(fits$BDRIBS2)
+```
+
+![Posterior density of the rate ratio r under
+BDRIBS(2)](bdribs2_files/figure-html/fit-plot-1.png)
 
 ## Operating characteristics
 

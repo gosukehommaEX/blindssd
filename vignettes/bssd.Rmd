@@ -8,7 +8,8 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
 ```
 
 ```{r setup}
@@ -124,7 +125,7 @@ The plot method draws the posterior density of $r$ with the critical value,
 the posterior probability above it (shaded) and the 95% interval
 (`type = "cdf"` draws the distribution function):
 
-```{r aggregate-plot, fig.width = 6, fig.height = 4, fig.alt = "Posterior density of the rate ratio"}
+```{r aggregate-plot, fig.alt = "Posterior density of the rate ratio"}
 plot(fit9)
 ```
 
@@ -257,11 +258,6 @@ knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
              digits = 3, row.names = FALSE)
 ```
 
-`compare_oc()` calls `sim_oc()` with the same seed for several scenarios,
-for example without and with an increased risk, so that the models are
-compared on the same simulated trials; its result has `print()` and
-`plot()` methods.
-
 The true difference in the cumulative incidence at week 52 is
 `r round(oc$truth[["difference"]], 3)`. The column
 `mean_observed_difference` is the mean difference between the proportions of
@@ -269,6 +265,33 @@ subjects with the event in the two groups at the analysis, computed from the
 true group assignment. The scripts in the folder `reproduce`
 (`system.file("reproduce", package = "bssd")`) run the simulations of
 Duncan (2026) for all four models with 1000 trials per scenario.
+
+`compare_oc()` calls `sim_oc()` with the same seed for several scenarios,
+for example without and with an increased risk, so that the models are
+compared on the same simulated trials. With the design above:
+
+```{r compare}
+scenarios <- list(null = list(par_d = rate_of(0.10, 52)),
+                  doubled = list(par_d = rate_of(0.20, 52)))
+cmp <- compare_oc(n_sim = 200, design, scenarios,
+                  models = c("BDRIBS1", "BDRIBS2"),
+                  priors = list(bdribs = list(lambda_hp = rate_of(0.10, 52),
+                                              pt_hp = 175 * 52, df = 2)),
+                  t_star = 52, seed = 1)
+cmp
+```
+
+The scenario `doubled` is the design of the simulation above, with the same
+seed and therefore the same trials. The plot method draws the proportion of
+trials with a signal at any analysis in each scenario:
+
+```{r compare-plot, fig.alt = "Proportion of trials with a signal at any analysis"}
+plot(cmp)
+```
+
+The models of the pooled count (BINBETA, CANARY and BPPT) can be included
+in `sim_oc()` and `compare_oc()` as well; `vignette("sequential")` compares
+them with their exact operating characteristics.
 
 ## Reproduction and validation
 
@@ -309,7 +332,8 @@ compares `bdribs_post()` with the bdribs package; the other posterior
 functions with MCMC in JAGS (for `canary_post()`, with the Poisson
 likelihood) and with independent Python computations (an exact finite
 mixture for `binbeta_post()`); the default integration grids
-with finer grids; `sim_oc()` with an independent Python simulation; and the
+with finer grids; `sim_oc()` with an independent Python simulation and, for
+the models of the pooled count, with exact probabilities; and the
 functions for the pooled count and the control charts with independent
 Python computations. The
 number of FAIL items is
