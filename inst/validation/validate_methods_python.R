@@ -8,7 +8,7 @@
 # that conflict with informative priors (E3, B3 to B5, M3, G3, G4, X1 to X3),
 # all subjects with the event (C5), MAP priors from historical arms with few
 # events (MS1 to MS7) and control priors with a shape parameter below 1
-# (BS1, ES1). The reference values are collected in python/ref_methods.csv
+# (BS1, ES1, CS1 to CS3). The reference values are collected in python/ref_methods.csv
 # and the data in python/data_methods.csv.
 #
 # Run from the package root after devtools::load_all() or library(bssd):
@@ -230,6 +230,23 @@ add("PY_EXPTIME_ES1_prob_rate", f$probs[["drug"]])
 add("PY_EXPTIME_ES1_prob_ratio", f$probs[["ratio"]])
 add("PY_EXPTIME_ES1_mean_lambda_c", f$estimates[["lambda_c"]])
 add("PY_EXPTIME_ES1_mean_lambda_d", f$estimates[["lambda_d"]])
+
+# CS1 to CS3: canary_post() (binomial likelihood, ratio) with a control
+# prior whose first shape parameter is below 1, integrated over the normal
+# quantile of the prior (python/ref_canary_shape_below1.py: a dense rule on
+# (log p_c, log R), with the prior mass of p_c below exp(-60) added
+# analytically when there is no event, as in CS1)
+for (cs in list(list(id = "CS1", y = 0, n = 100, k = 1, a = 0.01, b = 20,
+                     crit = 1),
+                list(id = "CS2", y = 3, n = 100, k = 1, a = 0.01, b = 20,
+                     crit = 1),
+                list(id = "CS3", y = 2, n = 150, k = 2, a = 0.5, b = 50,
+                     crit = 2))) {
+  f <- canary_post(cs$y, cs$n, k = cs$k, prior_c = c(cs$a, cs$b),
+                   crit = cs$crit, details = FALSE)
+  add(sprintf("PY_CANARY_%s_prob", cs$id), f$prob)
+  add(sprintf("PY_CANARY_%s_mean_p_c", cs$id), f$estimates[["p_c"]])
+}
 
 # MULTIBIN ----------------------------------------------------------------
 f <- multibin_post(c(6, 10, 25, 47), c(200, 400, 800, 1600), k = 1,

@@ -20,6 +20,23 @@
   of subjects (`canary_post()` or `binbeta_post()`), `count_oc()` the exact
   probability that the event count reaches it, and `elicit_prior()` the
   parameters of a Gamma, Beta or lognormal prior from two quantiles.
+* Methods that monitor the pooled count of the blinded arms:
+  * `bppt_post()`: the Bayesian posterior probability threshold (BPPT)
+    method of Ball (2011) and Ye et al. (2020) for the pooled event
+    proportion (Beta prior) or rate (Gamma prior), in closed form.
+  * `bppt_boundary()`: the smallest pooled count with a BPPT signal for each
+    number of subjects or exposure.
+  * `bppt_oc()`: the exact probability of a signal at some analysis and the
+    distribution of the sample size at the first signal when the pooled
+    count is monitored with a boundary, which Ball (2011) estimated by
+    simulation.
+  * `count_chart()`: the control charts of Gould (2016), the quantiles of
+    the prior predictive distribution of the total event count.
+  * `rr_prior()` and `rr_cdf()`: the study drug priors of approaches 2 and 3
+    of Gould (2016) and the distribution function of the ratio of the study
+    drug and control parameters.
+* `elicit_prior()` also finds Beta and Gamma priors with a given mean and a
+  given probability of an interval (the control priors of Gould, 2016).
 * `sim_oc()` also runs the models `"EXPTIME"` and `"MAPBERN"`.
 * The two-dimensional integrals of `exptime_post()`, `binbeta_post()`,
   `mapbern_post()` and `canary_post()` (binomial likelihood) locate, for
@@ -48,6 +65,13 @@
   of the prior of the control parameter when its shape parameter is below 1.
   The coordinate is shown in `integration$coordinate`; with other priors
   the results are unchanged.
+* `canary_post()` with the binomial likelihood also integrates over the
+  normal quantile of the prior of `p_c` when a shape parameter of the prior
+  is below 1. Before, the integration over the logit of `p_c`, limited to
+  [-40, 40], left out the part of the posterior in the far tail of such a
+  prior when there were no or few events (cases CS1 to CS3 of
+  `inst/validation/validate_methods_python.R`). With other priors the
+  results are unchanged.
 * The posterior mean of the ratio of `exptime_post()`, `binbeta_post()` and
   `mapbern_post()` is `Inf` when the shape parameter of the control prior
   (the smallest `shape1` of a mixture) is at most 1, because the posterior
@@ -77,14 +101,16 @@
 * The README, `vignette("bssd")`, the reference index and the articles of
   the website list all models together.
 * Vignettes `vignette("exptime")`, `vignette("binbeta")`,
-  `vignette("canary")`, `vignette("mapbern")` and
-  `vignette("bdribs-monitoring")`; `vignette("bssd")` lists the methods, and
+  `vignette("canary")`, `vignette("mapbern")`,
+  `vignette("bdribs-monitoring")` and `vignette("sequential")`;
+  `vignette("bssd")` lists the methods, and
   `vignette("llbern")` explains that the lower limit of the credible
   interval of the relative risk can be unstable.
 * `inst/reproduce` reproduces results of Schnell and Ball (2016), Gould and
-  Wang (2017), Brock et al. (2023), Goren et al. (2020) and Waterhouse et
-  al. (2022), and `inst/validation` compares the new functions with
-  independent Python computations and with MCMC in JAGS.
+  Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al.
+  (2022), Ball (2011), Ye et al. (2020) and Gould (2016), and
+  `inst/validation` compares the new functions with independent Python
+  computations and with MCMC in JAGS.
 
 # bssd 0.1.0
 

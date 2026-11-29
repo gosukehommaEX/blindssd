@@ -38,7 +38,8 @@ print(x, digits = 4, ...)
 [`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
 [`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md),
 [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
-[`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md),
+[`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md)
 
 ## Examples
 

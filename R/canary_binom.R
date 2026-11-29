@@ -23,6 +23,9 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
   lc_x <- lchoose(n1, xs) + lchoose(n0, y - xs)
   ac <- prior_c[[1L]]
   bc <- prior_c[[2L]]
+  # first coordinate: logit(p_c), or the normal quantile of the prior of p_c
+  # when a shape parameter is below 1 (as in binbeta_post())
+  coord <- beta_coord(data.frame(w = 1, shape1 = ac, shape2 = bc), ctrl$eps)
   mu <- metric_prior[[1L]]
   s <- metric_prior[[2L]]
   xlog <- function(x, l) if (x == 0) 0 else x * l
@@ -32,8 +35,9 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
   logpost <- function(u, V) {
     nu <- nrow(V)
     nv <- ncol(V)
-    lpc <- plogis(u, log.p = TRUE)
-    l1pc <- plogis(-u, log.p = TRUE)
+    x <- coord$x_of(u)
+    lpc <- plogis(x, log.p = TRUE)
+    l1pc <- plogis(-x, log.p = TRUE)
     valid <- NULL
     if (metric == "ratio") {
       lpt <- lpc + V
@@ -42,7 +46,7 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
       lpt <- pmin(lpt, 0)
       l1pt <- log1p(-exp(lpt))
     } else if (metric == "odds") {
-      lt <- u + V
+      lt <- x + V
       lpt <- plogis(lt, log.p = TRUE)
       l1pt <- plogis(-lt, log.p = TRUE)
     } else {
@@ -59,7 +63,7 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
       d[is.nan(d)] <- -Inf
       acc <- m + log1p(exp(d))
     }
-    lp <- acc + (ac * lpc + bc * l1pc - lbeta(ac, bc))
+    lp <- acc + coord$lprior_u(u)
     if (metric == "ratio") {
       lp <- lp + dnorm(V, mu, s, log = TRUE) -
         pnorm((-lpc - mu) / s, log.p = TRUE)
@@ -70,8 +74,8 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
     lp
   }
 
-  lo_u <- max(qlogis(qbeta(1e-10, ac, bc)), -40)
-  hi_u <- min(qlogis(qbeta(1 - 1e-10, ac, bc)), 40)
+  lo_u <- coord$lo_u
+  hi_u <- coord$hi_u
   if (metric == "difference") {
     lo <- c(lo_u, 0)
     hi <- c(hi_u, 1)
@@ -92,7 +96,8 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
   row_lim <- function(u) {
     nu <- length(u)
     switch(metric,
-           ratio = list(lo = rep(-Inf, nu), hi = -plogis(u, log.p = TRUE)),
+           ratio = list(lo = rep(-Inf, nu),
+                        hi = -plogis(coord$x_of(u), log.p = TRUE)),
            odds = list(lo = rep(-Inf, nu), hi = rep(Inf, nu)),
            difference = list(lo = rep(0, nu), hi = rep(1, nu)))
   }
@@ -101,9 +106,9 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
   # or p_c = -crit for the difference
   u_split <- numeric(0)
   if (metric == "ratio" && crit > 1) {
-    u_split <- qlogis(1 / crit)
+    u_split <- coord$u_of(1 / crit)
   } else if (metric == "difference" && crit != 0) {
-    u_split <- if (crit > 0) qlogis(1 - crit) else qlogis(-crit)
+    u_split <- coord$u_of(if (crit > 0) 1 - crit else -crit)
   }
   probs <- c((1 - level) / 2, 0.5, (1 + level) / 2)
 
@@ -121,7 +126,7 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
       V <- pmin(pmax(V, 0), 1)
     }
     g <- post2d(logpost(u, V), u, gq$w, rb$lo, rb$hi)
-    pc <- plogis(u)
+    pc <- plogis(coord$x_of(u))
     # P(metric <= x)
     cdf_m <- if (metric == "difference") {
       function(x) g$cdf_rows(pc + x)
@@ -131,17 +136,22 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
     list(g = g, u = u, V = V, pc = pc, cdf_m = cdf_m, lo = rb$lo,
          hi = rb$hi, nu = nu)
   }
-  # value of logit(p_c) at which P(metric <= x) has a kink, or NA
+  # value of the first coordinate at which P(metric <= x) has a kink, or NA
   kink_of <- function(x) {
+    p <- rep(NA_real_, length(x))
     if (metric == "ratio") {
-      ifelse(is.finite(x) & x > 1, qlogis(1 / pmax(x, 1)), NA_real_)
+      sel <- is.finite(x) & x > 1
+      p[sel] <- 1 / x[sel]
     } else if (metric == "difference") {
-      ifelse(is.finite(x) & x > 0, qlogis(1 - pmin(abs(x), 1)),
-             ifelse(is.finite(x) & x < 0, qlogis(pmin(abs(x), 1)),
-                    NA_real_))
-    } else {
-      rep(NA_real_, length(x))
+      pos <- is.finite(x) & x > 0
+      neg <- is.finite(x) & x < 0
+      p[pos] <- 1 - pmin(x[pos], 1)
+      p[neg] <- pmin(-x[neg], 1)
     }
+    out <- rep(NA_real_, length(x))
+    ok <- !is.na(p)
+    out[ok] <- coord$u_of(p[ok])
+    out
   }
 
   fine <- function(n_u, n_v, quantiles) {
@@ -158,7 +168,7 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
       }
     } else {
       mm <- exp(b$V)
-      pt <- if (metric == "ratio") pc * mm else plogis(b$u + b$V)
+      pt <- if (metric == "ratio") pc * mm else plogis(coord$x_of(b$u) + b$V)
       if (quantiles) {
         q <- exp(inv_cdf(function(lv) b$cdf_m(exp(lv)), probs, min(b$lo),
                          max(b$hi)))
@@ -204,6 +214,6 @@ canary_binom <- function(y, n, k, prior_c, metric, metric_prior, crit, level,
   nodes <- c(u = res$n_u, v = n_v)
   res$n_u <- NULL
   c(res, list(method = "Gauss-Legendre and Chebyshev quadrature",
-              nodes = nodes,
+              coordinate = coord$coordinate, nodes = nodes,
               box = rbind(lower = box$lo, upper = box$hi), error = err))
 }

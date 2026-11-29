@@ -20,3 +20,5 @@
   model](https://gosukehommaex.github.io/bssd/articles/exptime.md):
 - [MAPBERN: meta-analytic predictive prior and mixture
   likelihood](https://gosukehommaex.github.io/bssd/articles/mapbern.md):
+- [BPPT and control charts: monitoring the pooled
+  count](https://gosukehommaex.github.io/bssd/articles/sequential.md):

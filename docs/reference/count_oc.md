@@ -73,7 +73,11 @@ mine. *Statistics in Medicine*, 36(1), 92–104.
 
 ## See also
 
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md),
+[`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+for the boundaries of control charts,
+[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+for several analyses.
 
 ## Examples
 

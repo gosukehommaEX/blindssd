@@ -96,7 +96,7 @@ summary(fit)
 #>      model      prob signal rr_mean rr_median  rr_lower rr_upper ip_placebo
 #> 1 EXP_BERN 0.7510482  FALSE     Inf  1.625838 0.2321424 5.326323  0.1094196
 #>     ip_drug ip_difference        error
-#> 1 0.1637567    0.05433711 1.163647e-10
+#> 1 0.1637567    0.05433711 1.163648e-10
 ```
 
 The posterior probabilities for other critical values of \\r\\ are

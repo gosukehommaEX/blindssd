@@ -136,7 +136,7 @@ conditional posterior; for the ratio the interval ends at the truncation
 point \\R = 1 / p_c\\, where the density of \\\log R\\ can be largest
 when many subjects had the event. Against independent Python
 computations on dense grids split exactly at the thresholds, the largest
-absolute difference of the 27 compared quantities (five data sets: the
+absolute difference of the 33 compared quantities (five data sets: the
 ratio, the difference, the odds ratio, the Poisson likelihood, and the
 ratio when all 100 subjects had the event) is 5.8e-07. For the Poisson
 likelihood, MCMC in JAGS gives 0.2214 for \\P(R \> 2 \mid X)\\ against

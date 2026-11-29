@@ -83,7 +83,9 @@ mine. *Statistics in Medicine*, 36(1), 92–104.
 
 ## See also
 
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md),
+[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+for the operating characteristics of continuous monitoring.
 
 ## Examples
 

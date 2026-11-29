@@ -24,6 +24,8 @@ on a random seed and are fast enough for simulation studies.
 | EXPTIME (Schnell and Ball, 2016) | number of events and follow-up time of each subject | `exptime_post()` | study drug rate or rate ratio |
 | MAPBERN (Brock et al., 2023) | event indicator and time at risk of each subject, historical control arms | `mapbern_post()`, `map_beta()` | ratio of the event probabilities |
 | BDRIBS monitoring (Waterhouse et al., 2022) | as BDRIBS, on grids of data and for pooled trials | `bdribs_grid()`, `pooled_ratio()` | rate ratio |
+| BPPT (Ball, 2011; Ye et al., 2020) | pooled number of subjects with the event, or of events and exposure | `bppt_post()`, `bppt_boundary()`, `bppt_oc()` | pooled proportion or rate |
+| Control charts (Gould, 2016) | total event count | `count_chart()`, `rr_prior()`, `rr_cdf()` | total event count |
 
 BDRIBS is the Poisson-based model of Mukhopadhyay et al. (2018), with
 the total exposure time or the total time at risk as specified by Duncan
@@ -39,7 +41,7 @@ Other functions:
 - `count_oc()`: exact probability that the event count reaches the
   boundary.
 - `elicit_prior()`: parameters of a Gamma, Beta or lognormal prior from
-  two quantiles.
+  two quantiles, or from a mean and the probability of an interval.
 - `time_at_risk()`: total exposure time and total time at risk from
   subject-level data.
 - `ll_cdf()` and `ll_mu()`: cumulative incidence and location parameter
@@ -116,29 +118,32 @@ example and the simulation of the operating characteristics. The
 articles `vignette("bdribs1")`, `vignette("bdribs2")`,
 `vignette("bdribs-monitoring")`, `vignette("binbeta")`,
 `vignette("canary")`, `vignette("expbern")`, `vignette("llbern")`,
-`vignette("exptime")` and `vignette("mapbern")` describe each model,
-with examples, the accuracy of the numerical integration, the comparison
-with MCMC and the reproduction of the published results. The
-documentation is also available at
-<https://gosukehommaex.github.io/bssd/>.
+`vignette("exptime")`, `vignette("mapbern")` and
+`vignette("sequential")` describe each model, with examples, the
+accuracy of the numerical integration, the comparison with MCMC and the
+reproduction of the published results. The documentation is also
+available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 49 test files with 123 `testthat::test_that()`
+- `tests/testthat` has 59 test files with 159 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)
   reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan
   (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al.
-  (2023), Goren et al. (2020) and Waterhouse et al. (2022): tables,
-  worked examples and simulations.
+  (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye
+  et al. (2020) and Gould (2016): tables, worked examples and
+  simulations.
 - [`inst/validation`](https://github.com/gosukehommaEX/bssd/tree/main/inst/validation)
   compares `bdribs_post()` with the bdribs package; `expbern_post()`,
   `llbern_post()`, `exptime_post()`, `binbeta_post()`, `canary_post()`,
   `mapbern_post()` and `multibin_post()` with MCMC in JAGS (for
   `canary_post()`, with the Poisson likelihood) and with independent
   Python computations; the default integration grids with finer grids;
-  and `sim_oc()` with an independent Python simulation.
+  `sim_oc()` with an independent Python simulation; and `bppt_post()`,
+  `bppt_boundary()`, `bppt_oc()`, `count_chart()`, `rr_prior()` and
+  `rr_cdf()` with independent Python computations.
 
 Each item is judged as PASS (agreement within the tolerance), EXPLAINED
 (a difference whose reason is registered), FAIL (a difference without a
@@ -146,29 +151,38 @@ registered reason) or INFO (no value to compare with):
 
 | file                                | PASS | EXPLAINED | FAIL | INFO |
 |:------------------------------------|-----:|----------:|-----:|-----:|
+| reproduce_Ball2011.csv              |  240 |         0 |    0 |    0 |
 | reproduce_Brock2023.csv             |   55 |         0 |   41 |    0 |
 | reproduce_Duncan2026.csv            |   15 |         6 |    0 |    7 |
 | reproduce_Duncan2026_prior.csv      |   23 |         6 |    0 |    0 |
 | reproduce_Duncan2026_simulation.csv |   14 |         4 |    0 |  113 |
 | reproduce_Goren2020.csv             |   12 |         0 |    0 |    0 |
 | reproduce_Goren2020_table2.csv      |  120 |         0 |    0 |    0 |
+| reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
 | reproduce_Schnell2016.csv           |   27 |         3 |    1 |   16 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
 | reproduce_Waterhouse2022.csv        |   11 |         0 |    1 |    2 |
+| reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
 | validate_gould2017_author_grid.csv  |   28 |         0 |    0 |    0 |
 | validate_jags.csv                   |   24 |         0 |    0 |    3 |
 | validate_jags_methods.csv           |   16 |         0 |    0 |    1 |
-| validate_methods_python.csv         |  247 |         0 |    0 |    0 |
+| validate_methods_python.csv         |  253 |         0 |    0 |    0 |
+| validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).
 
 ## References
+
+Ball, G. (2011). Continuous safety monitoring for randomized controlled
+clinical trials with blinded treatment information. Part 4: One method.
+*Contemporary Clinical Trials*, 32(Suppl. 1), S11-S17.
+<https://doi.org/10.1016/j.cct.2011.05.008>
 
 Ball, G. and Schnell, P. M. (2016). Blinded safety signal monitoring for
 the FDA IND reporting final rule. In J. Lin et al. (eds.), *Statistical
@@ -191,6 +205,11 @@ meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557-1565.
 <https://doi.org/10.1007/s43441-020-00183-7>
 
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+*Statistics in Medicine*, 35(30), 5561-5578.
+<https://doi.org/10.1002/sim.7073>
+
 Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event
 rate differences using data from blinded trials: the canary in the coal
 mine. *Statistics in Medicine*, 36(1), 92-104.
@@ -211,3 +230,9 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential
 risk using inference on blinded safety data (BDRIBS) method to support
 the decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative
+safety monitoring in clinical trials: application of multiple
+statistical methodologies for infrequent events. *Therapeutic Innovation
+& Regulatory Science*, 54, 1175-1184.
+<https://doi.org/10.1007/s43441-020-00142-2>

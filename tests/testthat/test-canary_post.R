@@ -88,3 +88,23 @@ test_that("canary_post checks its input", {
   expect_error(canary_post(y = 12, n = 100, prior_c = c(1, 49),
                            metric = "difference", crit = 2), "'crit'")
 })
+
+test_that("canary_post uses a normal quantile for a shape parameter below 1", {
+  # cases CS1 and CS2 of inst/validation/python/ref_canary_shape_below1.py;
+  # in CS1 (no event) more than half of the posterior mass of p_c lies below
+  # exp(-60), in the tail of the prior Beta(0.01, 20)
+  fit <- canary_post(y = 0, n = 100, k = 1, prior_c = c(0.01, 20),
+                     details = FALSE)
+  expect_identical(fit$integration$coordinate, "normal")
+  expect_equal(fit$prob, 0.29903576009387767, tolerance = 1e-5)
+  expect_failure(expect_equal(fit$prob, 0.29903576009387767 * (1 + 1e-4),
+                              tolerance = 1e-5))
+  expect_equal(unname(fit$estimates["p_c"]), 9.634739681703941e-05,
+               tolerance = 1e-3)
+  fit <- canary_post(y = 3, n = 100, k = 1, prior_c = c(0.01, 20),
+                     details = FALSE)
+  expect_equal(fit$prob, 0.3792276385259743, tolerance = 1e-5)
+  fit <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+                     details = FALSE)
+  expect_identical(fit$integration$coordinate, "logit")
+})

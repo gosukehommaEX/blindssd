@@ -11,12 +11,15 @@
 # With n_cores > 1 the settings run in parallel, which needs the installed
 # package (run devtools::install() first). n_cores and n_rep (data sets per
 # setting, default 1000) can be set before sourcing this script, for
-# example n_cores <- parallel::detectCores() - 2.
-# Output: inst/reproduce/results/Goren2020_simulation.rds (read by
-#   reproduce_Goren2020_table2.R). Do not rerun unless the model code changes.
-# Run time: about two to three hours on one core (multibin_post() takes
-#   about 0.2 seconds per data set, measured on 2026-11-26), or about ten
-#   minutes with 20 cores.
+# example n_cores <- parallel::detectCores() - 2. For a short run that
+# measures the run time, set n_rep to a small number and goren_out_file to
+# a temporary file.
+# Output: inst/reproduce/results/Goren2020_simulation.rds (goren_out_file;
+#   read by reproduce_Goren2020_table2.R). Do not rerun unless the model code
+#   changes.
+# Run time: about 30 minutes with 20 cores (extrapolated from two short
+#   runs on 2026-11-28), or one to two hours on one core (multibin_post()
+#   takes about 0.1 to 0.15 seconds per data set).
 #
 # Design: four studies of 200, 400, 800 and 1600 subjects with
 # randomization 1:1 (the number on control is Binomial(N, 1/2), Table 1 of
@@ -31,6 +34,9 @@
 
 if (!exists("n_cores")) n_cores <- 1L
 if (!exists("n_rep")) n_rep <- 1000
+if (!exists("goren_out_file")) {
+  goren_out_file <- "inst/reproduce/results/Goren2020_simulation.rds"
+}
 sizes <- c(200, 400, 800, 1600)
 scen <- list(c(0.01, 0.01, 0.01, 0.01), c(0.01, 0.01, 0.03, 0.03),
              c(0.02, 0.02, 0.02, 0.02), c(0.03, 0.01, 0.03, 0.01),
@@ -87,8 +93,8 @@ design$above <- out[, "above"]
 design$n_failed <- as.integer(out[, "n_failed"])
 run_time <- proc.time()[["elapsed"]] - t0
 cat(sprintf("all %d settings done (%.0f s)\n", nrow(design), run_time))
-dir.create("inst/reproduce/results", showWarnings = FALSE, recursive = TRUE)
+dir.create(dirname(goren_out_file), showWarnings = FALSE, recursive = TRUE)
 saveRDS(list(design = design, n_rep = n_rep, run_time = run_time,
              n_cores = n_cores),
-        "inst/reproduce/results/Goren2020_simulation.rds")
+        goren_out_file)
 print(design)

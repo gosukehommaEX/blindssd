@@ -33,6 +33,8 @@ studies of the operating characteristics
 | EXPTIME (Schnell and Ball, 2016) | [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md) | number of events and follow-up time of each subject | study drug rate or rate ratio | [`vignette("exptime")`](https://gosukehommaex.github.io/bssd/articles/exptime.md) |
 | MAPBERN (Brock et al., 2023) | [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md) | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | [`vignette("mapbern")`](https://gosukehommaex.github.io/bssd/articles/mapbern.md) |
 | BDRIBS monitoring (Waterhouse et al., 2022) | [`bdribs_grid()`](https://gosukehommaex.github.io/bssd/reference/bdribs_grid.md), [`pooled_ratio()`](https://gosukehommaex.github.io/bssd/reference/pooled_ratio.md) | as BDRIBS, for grids of data and pooled trials | rate ratio | [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md) |
+| BPPT (Ball, 2011; Ye et al., 2020) | [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md), [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md), [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md) | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | [`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md) |
+| Control charts (Gould, 2016) | [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md), [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md), [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md) | total event count | total event count | [`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md) |
 
 Each article describes the model and its numerical integration, with
 examples and comparisons with MCMC or with the published results.
@@ -63,6 +65,18 @@ Gould and Wang, 2017),
 the exact probability that the count reaches it, and
 [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
 the parameters of a prior from two quantiles.
+
+BPPT and the control charts do not separate the arms: they compare the
+pooled proportion or rate, or the total event count, with what
+historical control data lead one to expect
+([`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md)).
+[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+gives the exact operating characteristics when the pooled count is
+monitored continuously with a boundary, from
+[`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
+[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+or
+[`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md).
 
 ## Example with aggregate data
 
@@ -314,33 +328,38 @@ items are
 
 | file                                | PASS | EXPLAINED | FAIL | INFO |
 |:------------------------------------|-----:|----------:|-----:|-----:|
+| reproduce_Ball2011.csv              |  240 |         0 |    0 |    0 |
 | reproduce_Brock2023.csv             |   55 |         0 |   41 |    0 |
 | reproduce_Duncan2026.csv            |   15 |         6 |    0 |    7 |
 | reproduce_Duncan2026_prior.csv      |   23 |         6 |    0 |    0 |
 | reproduce_Duncan2026_simulation.csv |   14 |         4 |    0 |  113 |
 | reproduce_Goren2020.csv             |   12 |         0 |    0 |    0 |
 | reproduce_Goren2020_table2.csv      |  120 |         0 |    0 |    0 |
+| reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
 | reproduce_Schnell2016.csv           |   27 |         3 |    1 |   16 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
 | reproduce_Waterhouse2022.csv        |   11 |         0 |    1 |    2 |
+| reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
 | validate_gould2017_author_grid.csv  |   28 |         0 |    0 |    0 |
 | validate_jags.csv                   |   24 |         0 |    0 |    3 |
 | validate_jags_methods.csv           |   16 |         0 |    0 |    1 |
-| validate_methods_python.csv         |  246 |         0 |    1 |    0 |
+| validate_methods_python.csv         |  253 |         0 |    0 |    0 |
+| validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
 
 The reproduction covers Table 1, the hypothetical examples and the
 operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 1 and the simulations of Figures 2 to 10 of Duncan (2026), and the
 published results of Schnell and Ball (2016), Gould and Wang (2017),
-Brock et al. (2023), Goren et al. (2020) and Waterhouse et al. (2022).
-Many simulation results are INFO, because the articles do not report all
-settings of the simulations and some published values are read from the
-figures. The validation compares
+Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
+(2011), Ye et al. (2020) and Gould (2016). Many simulation results are
+INFO, because the articles do not report all settings of the simulations
+and some published values are read from the figures. The validation
+compares
 [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
 with the bdribs package; the other posterior functions with MCMC in JAGS
 (for
@@ -348,13 +367,20 @@ with the bdribs package; the other posterior functions with MCMC in JAGS
 with the Poisson likelihood) and with independent Python computations
 (an exact finite mixture for
 [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md));
-the default integration grids with finer grids; and
+the default integration grids with finer grids;
 [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
-with an independent Python simulation. The number of FAIL items is 44.
-The files `README.md` and `results/SUMMARY.md` in each folder describe
-the scripts, the tolerances and the reasons for the EXPLAINED items.
+with an independent Python simulation; and the functions for the pooled
+count and the control charts with independent Python computations. The
+number of FAIL items is 43. The files `README.md` and
+`results/SUMMARY.md` in each folder describe the scripts, the tolerances
+and the reasons for the EXPLAINED items.
 
 ## References
+
+Ball, G. (2011). Continuous safety monitoring for randomized controlled
+clinical trials with blinded treatment information. Part 4: One method.
+*Contemporary Clinical Trials*, 32(Suppl. 1), S11-S17.
+<https://doi.org/10.1016/j.cct.2011.05.008>
 
 Ball, G. and Schnell, P. M. (2016). Blinded safety signal monitoring for
 the FDA IND reporting final rule. In J. Lin et al. (eds.), *Statistical
@@ -377,6 +403,11 @@ meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557-1565.
 <https://doi.org/10.1007/s43441-020-00183-7>
 
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+*Statistics in Medicine*, 35(30), 5561-5578.
+<https://doi.org/10.1002/sim.7073>
+
 Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event
 rate differences using data from blinded trials: the canary in the coal
 mine. *Statistics in Medicine*, 36(1), 92-104.
@@ -397,3 +428,9 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential
 risk using inference on blinded safety data (BDRIBS) method to support
 the decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative
+safety monitoring in clinical trials: application of multiple
+statistical methodologies for infrequent events. *Therapeutic Innovation
+& Regulatory Science*, 54, 1175-1184.
+<https://doi.org/10.1007/s43441-020-00142-2>

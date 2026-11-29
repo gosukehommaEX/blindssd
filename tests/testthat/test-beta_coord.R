@@ -4,6 +4,7 @@ test_that("beta_coord uses the logit when no component has a heavy tail", {
   expect_identical(cd$coordinate, "logit")
   u <- c(-4, -2.2, -1)
   expect_identical(cd$c_of(u), plogis(u))
+  expect_identical(cd$x_of(u), u)
   expect_identical(cd$lprior_u(u), lmix_dens(u, mix))
 })
 
@@ -14,6 +15,7 @@ test_that("beta_coord uses a normal quantile for a shape parameter below 1", {
   expect_equal(cd$c_of(u), qbeta(pnorm(u), 0.5, 5), tolerance = 1e-10)
   expect_equal(cd$lprior_u(u), dnorm(u, log = TRUE), tolerance = 1e-12)
   expect_equal(cd$u_of(cd$c_of(u)), u, tolerance = 1e-9)
+  expect_identical(plogis(cd$x_of(u)), cd$c_of(u))
   # MAP prior from few historical events: the prior density of u
   # integrates to 1
   cd <- beta_coord(map_beta(events = c(1, 1, 0), n = c(40, 40, 40)), 1e-8)

@@ -38,9 +38,9 @@
 # installed package (run devtools::install() first); each scenario has its
 # own seed, so the results do not depend on n_cores.
 # Output: inst/reproduce/results/Duncan2026_prior.rds
-# Run time with n_sim_prior = 2000: about 35 minutes with n_cores >= 7
-# (measured on 2026-11-27), or about 100 minutes on one core (extrapolated
-# from a run with n_sim_prior = 40); EXP_BERN takes most of it.
+# Run time with n_sim_prior = 2000: about ten minutes with n_cores >= 7
+# (extrapolated from two short runs on 2026-11-28); EXP_BERN takes most of
+# it.
 # n_sim_prior and n_cores can be set before sourcing this script, and
 # out_dir (default inst/reproduce/results) can be set to a temporary
 # directory for a short run that measures the run time.

@@ -30,6 +30,27 @@ for their results.
 - [`summary(`*`<bssd_post>`*`)`](https://gosukehommaex.github.io/bssd/reference/summary.bssd_post.md)
   : Summarize a posterior for safety signal detection as a data frame
 
+## Monitoring the pooled count
+
+The BPPT method with its boundaries and the exact operating
+characteristics of continuous monitoring, and the control charts of the
+total event count with the priors of the study drug parameter.
+
+- [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md)
+  : Posterior of the pooled event proportion or rate (BPPT)
+- [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
+  : Smallest pooled count with a BPPT signal
+- [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+  : Exact operating characteristics of continuous monitoring of a pooled
+  count
+- [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+  : Control chart of the blinded total event count
+- [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md)
+  : Prior of the study drug parameter for control charts
+- [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)
+  : Distribution function of the ratio of the study drug and control
+  parameters
+
 ## Monitoring tools
 
 Grids of BDRIBS results, pooled trials, decision boundaries for event

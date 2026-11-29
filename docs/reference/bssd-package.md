@@ -30,10 +30,22 @@ blinded clinical trial data with published Bayesian methods:
 - the meta-analytic predictive prior and mixture likelihood of Brock et
   al. (2023)
   ([`map_beta`](https://gosukehommaex.github.io/bssd/reference/map_beta.md),
-  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)).
+  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md));
 
-All posterior quantities are obtained by numerical integration, so no
-Markov chain Monte Carlo sampling is needed.
+- the Bayesian posterior probability threshold (BPPT) method for the
+  pooled event proportion or rate of Ball (2011) and Ye et al. (2020),
+  with the exact operating characteristics of continuous monitoring
+  ([`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
+  [`bppt_boundary`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
+  [`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md));
+
+- the control charts of the total event count of Gould (2016)
+  ([`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
+  [`rr_prior`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md),
+  [`rr_cdf`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)).
+
+All posterior quantities are obtained by numerical integration or in
+closed form, so no Markov chain Monte Carlo sampling is needed.
 
 ## References
 

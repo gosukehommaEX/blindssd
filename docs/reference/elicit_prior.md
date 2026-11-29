@@ -1,8 +1,8 @@
 # Prior parameters from two quantiles
 
 Finds the parameters of a Gamma, Beta or lognormal distribution with two
-given quantiles, or of a lognormal distribution with a given mean and a
-given probability content of an interval.
+given quantiles, or with a given mean and a given probability content of
+an interval.
 
 ## Usage
 
@@ -27,7 +27,7 @@ elicit_prior(q, p, family = c("gamma", "beta", "lnorm"), mean = NULL)
 
 - mean:
 
-  Optional mean of the lognormal distribution.
+  Optional mean of the distribution (see Details).
 
 ## Value
 
@@ -50,12 +50,23 @@ Gould and Wang (2017, Table I) elicit their priors in this way; their
 own software minimizes the squared differences of the probabilities
 instead.
 
-For `family = "lnorm"` with `mean` given, `q` is an interval
-`c(lower, upper)` and `p` is its probability content: the lognormal
-distribution has mean `mean` and probability `p` between `lower` and
-`upper`. This is the prior of the risk ratio of Gould and Wang (2017).
+With `mean` given, `q` is an interval `c(lower, upper)` and `p` is its
+probability content: the distribution has mean `mean` and probability
+`p` between `lower` and `upper`. For the lognormal distribution, this is
+the prior of the risk ratio of Gould and Wang (2017); for the Beta and
+Gamma distributions, these are the priors of the control event
+probability and rate of Gould (2016, Section 4), for example an expected
+rate of 13% with probability 0.85 between 10% and 15%. The mean fixes
+the ratio of the two Beta parameters (or of the Gamma shape and rate),
+and their sum (or the shape) is found by
+[`uniroot`](https://rdrr.io/r/stats/uniroot.html).
 
 ## References
+
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+*Statistics in Medicine*, 35(30), 5561–5578.
+[doi:10.1002/sim.7073](https://doi.org/10.1002/sim.7073)
 
 Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event
 rate differences using data from blinded trials: the canary in the coal
@@ -83,4 +94,9 @@ elicit_prior(c(0.02, 0.04), c(0.5, 0.95), "beta")
 elicit_prior(c(0.1, 10), 0.95, "lnorm", mean = 1)
 #>    meanlog      sdlog 
 #> -0.5475868  1.0465054 
+# expected rate 0.13 with probability 0.85 between 0.10 and 0.15 (Gould,
+# 2016)
+elicit_prior(c(0.10, 0.15), 0.85, "beta", mean = 0.13)
+#>    shape1    shape2 
+#>  51.80952 346.72524 
 ```

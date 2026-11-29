@@ -19,10 +19,18 @@
 #'   \item the exposure-time Poisson model of Schnell and Ball (2016)
 #'     (\code{\link{exptime_post}});
 #'   \item the meta-analytic predictive prior and mixture likelihood of Brock
-#'     et al. (2023) (\code{\link{map_beta}}, \code{\link{mapbern_post}}).
+#'     et al. (2023) (\code{\link{map_beta}}, \code{\link{mapbern_post}});
+#'   \item the Bayesian posterior probability threshold (BPPT) method for the
+#'     pooled event proportion or rate of Ball (2011) and Ye et al. (2020),
+#'     with the exact operating characteristics of continuous monitoring
+#'     (\code{\link{bppt_post}}, \code{\link{bppt_boundary}},
+#'     \code{\link{bppt_oc}});
+#'   \item the control charts of the total event count of Gould (2016)
+#'     (\code{\link{count_chart}}, \code{\link{rr_prior}},
+#'     \code{\link{rr_cdf}}).
 #' }
-#' All posterior quantities are obtained by numerical integration, so no
-#' Markov chain Monte Carlo sampling is needed.
+#' All posterior quantities are obtained by numerical integration or in
+#' closed form, so no Markov chain Monte Carlo sampling is needed.
 #'
 #' @references
 #' Duncan, B. (2026). Robust safety monitoring and signal detection using
@@ -39,5 +47,5 @@
 #' @importFrom Rcpp sourceCpp
 #' @importFrom stats dbinom dnorm integrate optimize pbeta pbinom pgamma
 #' @importFrom stats plnorm plogis pnorm ppois qbeta qgamma qlogis qnorm
-#' @importFrom stats rexp runif uniroot
+#' @importFrom stats rexp runif uniroot dnbinom dpois qnbinom
 "_PACKAGE"

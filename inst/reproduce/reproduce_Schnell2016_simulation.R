@@ -10,13 +10,15 @@
 # With n_cores > 1 the trials run in parallel, which needs the installed
 # package (run devtools::install() first). n_cores and n_sim (trials per
 # setting, default 1000) can be set before sourcing this script, for example
-# n_cores <- parallel::detectCores() - 2.
-# Output: inst/reproduce/results/Schnell2016_simulation.rds (read by
-#   reproduce_Schnell2016_table1.R). Do not rerun unless the model code changes.
-# Run time: about 20 hours on one core (the first two treatment rates took
-#   11778 and 13620 seconds on 2026-11-25; exptime_post() takes 2 to 7
-#   seconds per analysis with 1500 subjects), or about one hour with 20
-#   cores.
+# n_cores <- parallel::detectCores() - 2. For a short run that measures the
+# run time, set n_sim to a small number and schnell_out_file to a temporary
+# file.
+# Output: inst/reproduce/results/Schnell2016_simulation.rds
+#   (schnell_out_file; read by reproduce_Schnell2016_table1.R). Do not rerun
+#   unless the model code changes.
+# Run time: about two hours with 20 cores (extrapolated from two short runs
+#   on 2026-11-28), or about 20 hours on one core (exptime_post() takes
+#   about 2 to 5 seconds per analysis with 1000 to 1500 subjects).
 #
 # The design follows the authors' script example/2-simulation-study.R: 1500
 # subjects accrued uniformly over 6 months, 18 months of follow-up, interim
@@ -32,6 +34,9 @@
 source("inst/reproduce/schnell2016_data.R")
 if (!exists("n_cores")) n_cores <- 1L
 if (!exists("n_sim")) n_sim <- 1000
+if (!exists("schnell_out_file")) {
+  schnell_out_file <- "inst/reproduce/results/Schnell2016_simulation.rds"
+}
 rate_c <- 0.013
 rate_d <- c(0.9, 1, 1.1, 1.2, 1.3) * rate_c
 interim <- c(4, 8, 12, 16)
@@ -94,8 +99,8 @@ res <- list(rate_c = rate_c, rate_d = rate_d, n_sim = n_sim,
             signal_rate_own_threshold = colMeans(max_prob > threshold),
             n_failed = n_failed,
             run_time = proc.time()[["elapsed"]] - t0, n_cores = n_cores)
-dir.create("inst/reproduce/results", showWarnings = FALSE, recursive = TRUE)
-saveRDS(res, "inst/reproduce/results/Schnell2016_simulation.rds")
+dir.create(dirname(schnell_out_file), showWarnings = FALSE, recursive = TRUE)
+saveRDS(res, schnell_out_file)
 print(data.frame(rate_d = rate_d, signal_rate = signal_rate))
 cat("threshold:", threshold, "\n")
 if (n_failed > 0L) {

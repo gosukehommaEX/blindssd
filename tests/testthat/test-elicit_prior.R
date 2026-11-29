@@ -32,8 +32,31 @@ test_that("elicit_prior finds Beta and lognormal priors", {
 
 test_that("elicit_prior checks its input", {
   expect_error(elicit_prior(c(2, 1), c(0.5, 0.75)), "increasing")
-  expect_error(elicit_prior(c(0.1, 10), 0.95, "gamma", mean = 1), "lnorm")
+  expect_error(elicit_prior(c(0.5, 1.2), 0.9, "beta", mean = 0.8),
+               "below 1")
   expect_error(elicit_prior(c(0.1, 0.5), 0.95, "lnorm", mean = 1),
                "contains")
   expect_error(elicit_prior(c(0.2, 2), c(0.5, 0.75), "beta"), "'q'")
+})
+
+test_that("elicit_prior finds Beta and Gamma priors with a given mean", {
+  # inst/validation/python/ref_sequential.py (scipy.optimize.brentq); the
+  # control priors of Gould (2016, Section 4)
+  p <- elicit_prior(c(0.10, 0.15), 0.85, "beta", mean = 0.13)
+  expect_identical(names(p), c("shape1", "shape2"))
+  expect_equal(unname(p), c(51.809518117368519, 346.72523663162008),
+               tolerance = 1e-9)
+  expect_equal(p[["shape1"]] / sum(p), 0.13)
+  expect_equal(pbeta(0.15, p[[1L]], p[[2L]]) - pbeta(0.10, p[[1L]], p[[2L]]),
+               0.85, tolerance = 1e-10)
+  p <- elicit_prior(c(0.015, 0.03), 0.95, "beta", mean = 0.02)
+  expect_equal(unname(p), c(38.780399646012818, 1900.2395826546281),
+               tolerance = 1e-9)
+  p <- elicit_prior(c(0.10, 0.15), 0.85, "gamma", mean = 0.13)
+  expect_identical(names(p), c("shape", "rate"))
+  expect_equal(unname(p), c(59.27987846951261, 455.99906515009701),
+               tolerance = 1e-9)
+  p <- elicit_prior(c(0.015, 0.03), 0.95, "gamma", mean = 0.02)
+  expect_equal(unname(p), c(39.514462436558794, 1975.7231218279396),
+               tolerance = 1e-9)
 })

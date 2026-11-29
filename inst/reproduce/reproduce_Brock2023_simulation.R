@@ -17,8 +17,9 @@
 # Output: inst/reproduce/results/Brock2023_simulation.rds (read by
 #   reproduce_Brock2023.R; out_file). Do not rerun unless the model code
 #   changes.
-# Run time: about 1.5 hours with 20 cores (96 settings of 1000 trials,
-#   about one second per trial; measured on 2026-11-27).
+# Run time: about one hour with 20 cores (96 settings of 1000 trials;
+#   extrapolated from two short runs on 2026-11-28), or about four hours on
+#   one core (estimated from the times per trial on 2026-11-28).
 #
 # Design (Section 2.4): constant hazards with complete follow-up of one year
 # in the historical and the ongoing studies; control hazard 0.1 (common

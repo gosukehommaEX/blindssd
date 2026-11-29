@@ -1,6 +1,7 @@
 """Collect the reference values of ref_exptime.json, ref_binbeta.json,
 ref_canary.json, ref_mapbern.json, ref_multibin.json,
-ref_mapbern_sparse.json, ref_shape_below1.json and ref_expbern_rows.json
+ref_mapbern_sparse.json, ref_shape_below1.json, ref_expbern_rows.json
+and ref_canary_shape_below1.json
 into ref_methods.csv (columns id, quantity, reference), which
 inst/validation/validate_methods_python.R reads.
 """
@@ -69,6 +70,12 @@ for r in json.load(open("ref_shape_below1.json"))["results"]:
         pre = "PY_EXPTIME"
     for key, label in keys:
         rows.append(["%s_%s_%s" % (pre, r["id"], key), label, r[key]])
+for r in json.load(open("ref_canary_shape_below1.json"))["results"]:
+    if r.get("check_only"):
+        continue
+    rows.append(["PY_CANARY_%s_prob" % r["id"], "P(M > crit)", r["prob"]])
+    rows.append(["PY_CANARY_%s_mean_p_c" % r["id"], "posterior mean of p_c",
+                 r["mean_p_c"]])
 mb = json.load(open("ref_mapbern.json"))
 for r in mb["map_results"]:
     rows.append(["PY_MAP_%s_mean" % r["id"], "MAP prior mean", r["mean"]])

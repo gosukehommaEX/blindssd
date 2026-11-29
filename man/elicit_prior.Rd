@@ -15,7 +15,7 @@ interval when \code{mean} is given.}
 
 \item{family}{One of \code{"gamma"}, \code{"beta"} and \code{"lnorm"}.}
 
-\item{mean}{Optional mean of the lognormal distribution.}
+\item{mean}{Optional mean of the distribution (see Details).}
 }
 \value{
 A named numeric vector: \code{c(shape, rate)} for the Gamma
@@ -24,8 +24,8 @@ A named numeric vector: \code{c(shape, rate)} for the Gamma
 }
 \description{
 Finds the parameters of a Gamma, Beta or lognormal distribution with two
-given quantiles, or of a lognormal distribution with a given mean and a
-given probability content of an interval.
+given quantiles, or with a given mean and a given probability content of
+an interval.
 }
 \details{
 With \code{q = c(q1, q2)} and \code{p = c(p1, p2)}, the parameters solve
@@ -40,11 +40,16 @@ to about 10 significant digits. Schnell and Ball (2016) and Gould and
 Wang (2017, Table I) elicit their priors in this way; their own software
 minimizes the squared differences of the probabilities instead.
 
-For \code{family = "lnorm"} with \code{mean} given, \code{q} is an
-interval \code{c(lower, upper)} and \code{p} is its probability content:
-the lognormal distribution has mean \code{mean} and probability \code{p}
-between \code{lower} and \code{upper}. This is the prior of the risk ratio
-of Gould and Wang (2017).
+With \code{mean} given, \code{q} is an interval \code{c(lower, upper)}
+and \code{p} is its probability content: the distribution has mean
+\code{mean} and probability \code{p} between \code{lower} and
+\code{upper}. For the lognormal distribution, this is the prior of the
+risk ratio of Gould and Wang (2017); for the Beta and Gamma distributions,
+these are the priors of the control event probability and rate of Gould
+(2016, Section 4), for example an expected rate of 13\% with probability
+0.85 between 10\% and 15\%. The mean fixes the ratio of the two Beta
+parameters (or of the Gamma shape and rate), and their sum (or the shape)
+is found by \code{\link[stats]{uniroot}}.
 }
 \examples{
 # 50 percent sure that the rate is below 0.5 and 75 percent sure that it
@@ -54,9 +59,17 @@ elicit_prior(c(0.5, 2), c(0.5, 0.75), "gamma")
 elicit_prior(c(0.02, 0.04), c(0.5, 0.95), "beta")
 # lognormal prior of the risk ratio of Gould and Wang (2017)
 elicit_prior(c(0.1, 10), 0.95, "lnorm", mean = 1)
+# expected rate 0.13 with probability 0.85 between 0.10 and 0.15 (Gould,
+# 2016)
+elicit_prior(c(0.10, 0.15), 0.85, "beta", mean = 0.13)
 
 }
 \references{
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+\emph{Statistics in Medicine}, 35(30), 5561--5578.
+\doi{10.1002/sim.7073}
+
 Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event
 rate differences using data from blinded trials: the canary in the coal
 mine. \emph{Statistics in Medicine}, 36(1), 92--104.

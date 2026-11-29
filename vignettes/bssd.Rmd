@@ -42,6 +42,8 @@ they are fast enough for simulation studies of the operating characteristics
 | EXPTIME (Schnell and Ball, 2016) | `exptime_post()` | number of events and follow-up time of each subject | study drug rate or rate ratio | `vignette("exptime")` |
 | MAPBERN (Brock et al., 2023) | `mapbern_post()`, `map_beta()` | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | `vignette("mapbern")` |
 | BDRIBS monitoring (Waterhouse et al., 2022) | `bdribs_grid()`, `pooled_ratio()` | as BDRIBS, for grids of data and pooled trials | rate ratio | `vignette("bdribs-monitoring")` |
+| BPPT (Ball, 2011; Ye et al., 2020) | `bppt_post()`, `bppt_boundary()`, `bppt_oc()` | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | `vignette("sequential")` |
+| Control charts (Gould, 2016) | `count_chart()`, `rr_prior()`, `rr_cdf()` | total event count | total event count | `vignette("sequential")` |
 
 Each article describes the model and its numerical integration, with
 examples and comparisons with MCMC or with the published results.
@@ -67,6 +69,13 @@ of subjects (the boundaries of Ball and Schnell, 2016, and the control
 charts of Gould and Wang, 2017), `count_oc()` the exact probability that the
 count reaches it, and `elicit_prior()` the parameters of a prior from two
 quantiles.
+
+BPPT and the control charts do not separate the arms: they compare the
+pooled proportion or rate, or the total event count, with what historical
+control data lead one to expect (`vignette("sequential")`). `bppt_oc()`
+gives the exact operating characteristics when the pooled count is
+monitored continuously with a boundary, from `bppt_boundary()`,
+`signal_count()` or `count_chart()`.
 
 ## Example with aggregate data
 
@@ -279,20 +288,28 @@ The reproduction covers Table 1, the hypothetical examples and the operating
 characteristics of Mukhopadhyay et al. (2018), Table 1, Figure 1 and the
 simulations of Figures 2 to 10 of Duncan (2026), and the published results
 of Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren
-et al. (2020) and Waterhouse et al. (2022). Many simulation results are
+et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and
+Gould (2016). Many simulation results are
 INFO, because the articles do not report all settings of the simulations
 and some published values are read from the figures. The validation
 compares `bdribs_post()` with the bdribs package; the other posterior
 functions with MCMC in JAGS (for `canary_post()`, with the Poisson
 likelihood) and with independent Python computations (an exact finite
 mixture for `binbeta_post()`); the default integration grids
-with finer grids; and `sim_oc()` with an independent Python simulation. The
+with finer grids; `sim_oc()` with an independent Python simulation; and the
+functions for the pooled count and the control charts with independent
+Python computations. The
 number of FAIL items is
 `r sum(judgements$FAIL)`. The files
 `README.md` and `results/SUMMARY.md` in each folder describe the scripts,
 the tolerances and the reasons for the EXPLAINED items.
 
 ## References
+
+Ball, G. (2011). Continuous safety monitoring for randomized controlled
+clinical trials with blinded treatment information. Part 4: One method.
+*Contemporary Clinical Trials*, 32(Suppl. 1), S11-S17.
+<https://doi.org/10.1016/j.cct.2011.05.008>
 
 Ball, G. and Schnell, P. M. (2016). Blinded safety signal monitoring for the
 FDA IND reporting final rule. In J. Lin et al. (eds.), *Statistical
@@ -315,6 +332,11 @@ meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557-1565.
 <https://doi.org/10.1007/s43441-020-00183-7>
 
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+*Statistics in Medicine*, 35(30), 5561-5578.
+<https://doi.org/10.1002/sim.7073>
+
 Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event rate
 differences using data from blinded trials: the canary in the coal mine.
 *Statistics in Medicine*, 36(1), 92-104. <https://doi.org/10.1002/sim.7129>
@@ -334,3 +356,8 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential risk
 using inference on blinded safety data (BDRIBS) method to support the
 decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative safety
+monitoring in clinical trials: application of multiple statistical
+methodologies for infrequent events. *Therapeutic Innovation & Regulatory
+Science*, 54, 1175-1184. <https://doi.org/10.1007/s43441-020-00142-2>

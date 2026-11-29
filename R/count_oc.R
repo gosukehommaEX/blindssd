@@ -36,7 +36,9 @@
 #' mine. \emph{Statistics in Medicine}, 36(1), 92--104.
 #' \doi{10.1002/sim.7129}
 #'
-#' @seealso \code{\link{signal_count}}
+#' @seealso \code{\link{signal_count}}, \code{\link{count_chart}} for the
+#'   boundaries of control charts, \code{\link{bppt_oc}} for several
+#'   analyses.
 #'
 #' @examples
 #' # probability of 6 or more events among 100 subjects when the true

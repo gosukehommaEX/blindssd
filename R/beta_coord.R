@@ -27,8 +27,10 @@
 #'   below 1 for which the logit is used.
 #'
 #' @return List with the functions \code{c_of} (probability of \eqn{u}{u}),
-#'   \code{u_of} (its inverse) and \code{lprior_u} (log prior density of
-#'   \eqn{u}{u}), the initial limits \code{lo_u} and \code{hi_u}, and
+#'   \code{u_of} (its inverse), \code{x_of} (logit of the probability of
+#'   \eqn{u}{u}, finite where the probability underflows) and
+#'   \code{lprior_u} (log prior density of \eqn{u}{u}), the initial limits
+#'   \code{lo_u} and \code{hi_u}, and
 #'   \code{coordinate} (\code{"logit"} or \code{"normal"}).
 #' @keywords internal
 #' @noRd
@@ -36,7 +38,7 @@ beta_coord <- function(mix, eps) {
   heavy <- pmin(mix$shape1, mix$shape2) < 1
   if (sum(mix$w[heavy]) <= eps) {
     return(list(
-      c_of = plogis, u_of = qlogis,
+      c_of = plogis, u_of = qlogis, x_of = function(u) u,
       lprior_u = function(u) lmix_dens(u, mix),
       lo_u = max(min(qlogis(qbeta(1e-10, mix$shape1, mix$shape2))), -40),
       hi_u = min(max(qlogis(qbeta(1 - 1e-10, mix$shape1, mix$shape2))), 40),
@@ -54,6 +56,7 @@ beta_coord <- function(mix, eps) {
   }
   list(
     c_of = function(u) plogis(x_of(u)),
+    x_of = x_of,
     u_of = function(p) {
       x <- qlogis(p)
       lf <- lmix_cdf(x, env, lower = TRUE)

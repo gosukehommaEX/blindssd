@@ -28,9 +28,15 @@
 #' The two-dimensional posterior is integrated on
 #' \eqn{\mathrm{logit}(p_c)}{logit(p_c)} (Gauss-Legendre quadrature) and the
 #' logarithm of the metric, or \eqn{p_d}{p_d} for the difference (Chebyshev
-#' interpolation). For each node of \eqn{\mathrm{logit}(p_c)}{logit(p_c)},
-#' the interval of the second coordinate that holds the conditional
-#' posterior mass is located separately; for the ratio it ends at the
+#' interpolation). When a shape parameter of the prior of \eqn{p_c}{p_c} is
+#' below 1, the first coordinate is the normal quantile
+#' \eqn{\Phi^{-1}(F(p_c))}{qnorm(F(p_c))} of its prior distribution function
+#' instead, as in \code{\link{binbeta_post}}: the prior density of the logit
+#' then decreases slowly in a tail, and with few events the posterior keeps
+#' that tail. The coordinate is shown in \code{integration$coordinate}. For
+#' each node of the first coordinate, the interval of the second coordinate
+#' that holds the conditional posterior mass is located separately; for the
+#' ratio it ends at the
 #' truncation point \eqn{R = 1 / p_c}{R = 1 / p_c}. The Gauss-Legendre rule
 #' is split where the posterior probability of the metric has a kink
 #' (\eqn{p_c = 1 / crit}{p_c = 1 / crit} for the ratio,
@@ -179,7 +185,13 @@ canary_post <- function(y, n, k = 1, prior_c,
     data = list(n = n, n_event = y, k = k, likelihood = likelihood),
     prior = list(prior_c = prior_c, metric = metric,
                  metric_prior = metric_prior),
-    integration = list(method = res$method, nodes = res$nodes,
+    integration = list(method = res$method,
+                       coordinate = if (is.null(res$coordinate)) {
+                         NA_character_
+                       } else {
+                         res$coordinate
+                       },
+                       nodes = res$nodes,
                        box = res$box, error = res$error)
   )
   class(out) <- "bssd_post"

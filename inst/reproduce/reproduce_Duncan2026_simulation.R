@@ -18,8 +18,10 @@
 #     results of every simulated trial
 #   inst/reproduce/results/Duncan2026_simulation_design.csv
 #     settings of every scenario
-# Run time with n_sim = 1000: about 2 hours with 20 cores (about 22 hours
-# of computation; measured on 2026-11-27).
+# Run time with n_sim = 1000: about one hour with 20 cores (extrapolated
+# from two short runs on 2026-11-28; the scenarios of Figures 7 and 8 take
+# the longest), or about five hours on one core (estimated from the times
+# per trial on 2026-11-28).
 #
 # The article does not report the accrual, the times of the interim analyses,
 # the historical patient time, the discount factors or the number of

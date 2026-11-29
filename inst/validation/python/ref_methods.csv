@@ -200,6 +200,12 @@ PY_EXPTIME_ES1_prob_rate,P(lambda_d > rate0),0.11664340474647406
 PY_EXPTIME_ES1_prob_ratio,P(r > rr0),0.6377937902090893
 PY_EXPTIME_ES1_mean_lambda_c,posterior mean of lambda_c,0.022179090114955228
 PY_EXPTIME_ES1_mean_lambda_d,posterior mean of lambda_d,0.028480153947061018
+PY_CANARY_CS1_prob,P(M > crit),0.29903576009387767
+PY_CANARY_CS1_mean_p_c,posterior mean of p_c,9.634739681703941e-05
+PY_CANARY_CS2_prob,P(M > crit),0.3792276385259743
+PY_CANARY_CS2_mean_p_c,posterior mean of p_c,0.02723392345225813
+PY_CANARY_CS3_prob,P(M > crit),0.12170817752402452
+PY_CANARY_CS3_mean_p_c,posterior mean of p_c,0.014781153709121803
 PY_MAP_P1_mean,MAP prior mean,0.10334757285043465
 PY_MAP_P1_sd,MAP prior SD,0.03403531432783694
 PY_MAP_P1_cdf_0.05,MAP prior distribution function at 0.05,0.03943187847234971

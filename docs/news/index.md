@@ -36,6 +36,31 @@
   the exact probability that the event count reaches it, and
   [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
   the parameters of a Gamma, Beta or lognormal prior from two quantiles.
+- Methods that monitor the pooled count of the blinded arms:
+  - [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md):
+    the Bayesian posterior probability threshold (BPPT) method of
+    Ball (2011) and Ye et al. (2020) for the pooled event proportion
+    (Beta prior) or rate (Gamma prior), in closed form.
+  - [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md):
+    the smallest pooled count with a BPPT signal for each number of
+    subjects or exposure.
+  - [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md):
+    the exact probability of a signal at some analysis and the
+    distribution of the sample size at the first signal when the pooled
+    count is monitored with a boundary, which Ball (2011) estimated by
+    simulation.
+  - [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md):
+    the control charts of Gould (2016), the quantiles of the prior
+    predictive distribution of the total event count.
+  - [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md)
+    and
+    [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md):
+    the study drug priors of approaches 2 and 3 of Gould (2016) and the
+    distribution function of the ratio of the study drug and control
+    parameters.
+- [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
+  also finds Beta and Gamma priors with a given mean and a given
+  probability of an interval (the control priors of Gould, 2016).
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
   also runs the models `"EXPTIME"` and `"MAPBERN"`.
 - The two-dimensional integrals of
@@ -80,6 +105,14 @@
   parameter when its shape parameter is below 1. The coordinate is shown
   in `integration$coordinate`; with other priors the results are
   unchanged.
+- [`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md)
+  with the binomial likelihood also integrates over the normal quantile
+  of the prior of `p_c` when a shape parameter of the prior is below 1.
+  Before, the integration over the logit of `p_c`, limited to \[-40,
+  40\], left out the part of the posterior in the far tail of such a
+  prior when there were no or few events (cases CS1 to CS3 of
+  `inst/validation/validate_methods_python.R`). With other priors the
+  results are unchanged.
 - The posterior mean of the ratio of
   [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
   [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
@@ -93,6 +126,36 @@
   [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
   says that `control$n_outer` limits the accuracy when there are many
   events, and that the error estimate refers to `prob`.
+- Faster computation with the same results up to rounding errors: the
+  likelihoods of
+  [`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+  and
+  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+  are computed once for each group of subjects with the same event
+  indicator and follow-up time (as in
+  [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+  and
+  [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)),
+  and the C++ code of
+  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+  accumulates the product over the subjects in four parts. The coarse
+  grid that locates the integration region of
+  [`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
+  [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
+  [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
+  and
+  [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+  computes the second coordinate once per column, the summaries of
+  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+  compute the cumulative incidence of the study drug once for each pair
+  of its parameters, and the normal quantile coordinate of
+  [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+  and
+  [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
+  needs fewer Newton steps. On Windows, where the exponential functions
+  of the C library are slow, the C++ likelihoods use their own exp and
+  expm1 (errors of about two units in the last place); on other systems
+  they use those of the C library.
 - [`print()`](https://rdrr.io/r/base/print.html) shows the tested
   quantity of the new models and, for
   [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
@@ -111,18 +174,20 @@
   [`vignette("exptime")`](https://gosukehommaex.github.io/bssd/articles/exptime.md),
   [`vignette("binbeta")`](https://gosukehommaex.github.io/bssd/articles/binbeta.md),
   [`vignette("canary")`](https://gosukehommaex.github.io/bssd/articles/canary.md),
-  [`vignette("mapbern")`](https://gosukehommaex.github.io/bssd/articles/mapbern.md)
+  [`vignette("mapbern")`](https://gosukehommaex.github.io/bssd/articles/mapbern.md),
+  [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md)
   and
-  [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md);
+  [`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md);
   [`vignette("bssd")`](https://gosukehommaex.github.io/bssd/articles/bssd.md)
   lists the methods, and
   [`vignette("llbern")`](https://gosukehommaex.github.io/bssd/articles/llbern.md)
   explains that the lower limit of the credible interval of the relative
   risk can be unstable.
 - `inst/reproduce` reproduces results of Schnell and Ball (2016), Gould
-  and Wang (2017), Brock et al. (2023), Goren et al. (2020) and
-  Waterhouse et al. (2022), and `inst/validation` compares the new
-  functions with independent Python computations and with MCMC in JAGS.
+  and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse
+  et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016), and
+  `inst/validation` compares the new functions with independent Python
+  computations and with MCMC in JAGS.
 
 ## bssd 0.1.0
 

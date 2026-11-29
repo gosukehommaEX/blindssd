@@ -17,14 +17,19 @@ Description: Computes the posterior probability of a safety signal from
     method of Gould and Wang (2017) <doi:10.1002/sim.7129>; the
     exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan
     (2026) <doi:10.1080/10543406.2024.2395532>; the exposure-time Poisson
-    model of Schnell and Ball (2016) <doi:10.1177/2168479016656702>; and the
+    model of Schnell and Ball (2016) <doi:10.1177/2168479016656702>; the
     meta-analytic predictive prior and mixture likelihood of Brock et al.
-    (2023) <doi:10.1002/pst.2278>. All posterior quantities are obtained by
-    numerical integration instead of Markov chain Monte Carlo sampling.
-    Functions to simulate blinded trial data, to estimate the operating
-    characteristics of the models by simulation, and to compute decision
-    boundaries for event counts and their exact operating characteristics
-    are included.
+    (2023) <doi:10.1002/pst.2278>; the Bayesian posterior probability
+    threshold method for the pooled event proportion or rate of Ball (2011)
+    <doi:10.1016/j.cct.2011.05.008> and Ye et al. (2020)
+    <doi:10.1007/s43441-020-00142-2>; and the control charts of the total
+    event count of Gould (2016) <doi:10.1002/sim.7073>. All posterior
+    quantities are obtained by numerical integration or in closed form
+    instead of Markov chain Monte Carlo sampling. Functions to simulate
+    blinded trial data, to estimate the operating characteristics of the
+    models by simulation, and to compute decision boundaries for event
+    counts and their exact operating characteristics, also for continuous
+    monitoring, are included.
 License: GPL (>= 2)
 URL: https://github.com/gosukehommaEX/bssd,
     https://gosukehommaex.github.io/bssd/

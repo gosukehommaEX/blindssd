@@ -50,7 +50,8 @@
 #' mine. \emph{Statistics in Medicine}, 36(1), 92--104.
 #' \doi{10.1002/sim.7129}
 #'
-#' @seealso \code{\link{count_oc}}
+#' @seealso \code{\link{count_oc}}, \code{\link{bppt_oc}} for the operating
+#'   characteristics of continuous monitoring.
 #'
 #' @examples
 #' # Gould and Wang (2017), Table III: control prior Beta(20, 980), signal if

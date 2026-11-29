@@ -1,0 +1,263 @@
+---
+title: "BPPT and control charts: monitoring the pooled count"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{BPPT and control charts: monitoring the pooled count}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+```{r setup}
+library(bssd)
+```
+
+```{r helpers, include = FALSE}
+read_results <- function(folder, name) {
+  read.csv(system.file(folder, "results", name, package = "bssd",
+                       mustWork = TRUE), stringsAsFactors = FALSE)
+}
+fmt <- function(x, digits = 3) formatC(x, format = "f", digits = digits)
+count_of <- function(tab, j) sum(tab$judgement == j)
+```
+
+## Two methods for the pooled count
+
+The other models of bssd separate the two blinded arms through the
+randomization ratio and an informative prior of the control parameter, and
+they test a ratio or a difference of the arms. The methods of this article
+use only the pooled data: they ask whether the pooled event proportion or
+rate, or the total event count, is higher than expected from historical
+data of the control treatment. A signal does not tell whether the study
+drug causes the excess, or whether the event is more frequent than expected
+in both arms; it calls for a closer look at the data (Ball, 2011; Gould,
+2016).
+
+* The Bayesian posterior probability threshold (BPPT) method of Ball (2011)
+  and Ye et al. (2020) updates a Beta prior of the pooled proportion
+  \(\theta\) (or a Gamma prior of the pooled rate) with the pooled count and
+  signals when \(P(\theta > \theta_c \mid x_n) > P\) for a critical value
+  \(\theta_c\) from historical data. Ball (2011) applies the rule
+  continuously, after every pair of subjects, from a minimum sample size
+  \(m\) on: `bppt_post()`, `bppt_boundary()` and `bppt_oc()`.
+* The control charts of Gould (2016) compare the total count with the
+  quantiles of its prior predictive distribution, which follows from Beta
+  (or Gamma) priors of the control and study drug parameters:
+  `count_chart()`, with the priors from `elicit_prior()` and `rr_prior()`.
+
+## BPPT
+
+With \(y\) of \(n\) subjects with the event and the prior
+\(\theta \sim \mathrm{Beta}(a, b)\), the posterior is
+\(\mathrm{Beta}(a + y, b + n - y)\), so the posterior probability needs no
+integration. Ye et al. (2020, Tables 2 and 3) monitor myocardial
+infarctions against the background proportion 0.0022 and the background
+rate 0.0045 per patient-year:
+
+```{r post}
+bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022, cutoff = 0.8)
+bppt_post(y = 1, exposure = 12.59, prior = c(0.001, 0.001), crit = 0.0045,
+          cutoff = 0.8)
+```
+
+The posterior probability increases with the count, so the rule is a
+boundary on the count: a signal when at least \(y_\mathrm{crit}(n)\) of the
+\(n\) subjects had the event. In the design of Ball (2011, Table 1), the
+critical rate is 0.10, the prior is \(\mathrm{Beta}(2, 18)\) (mean 0.10 and
+\(a + b = m = 20\)), and the rule \(P(\theta > 0.10 \mid x_n) > 0.8\) is
+checked for \(n = 20, 22, \ldots, 198\):
+
+```{r boundary}
+b <- bppt_boundary(n = seq(20, 198, by = 2), prior = c(2, 18), crit = 0.10,
+                   cutoff = 0.8)
+b[b$n %in% c(20, 50, 100, 150, 198), ]
+```
+
+## Exact operating characteristics
+
+Ball (2011) estimated the probability of a signal and the quartiles of the
+sample size at the first signal from 10,000 simulated trials. `bppt_oc()`
+computes them exactly: the distribution of the count among the trials
+without a signal so far is carried from one analysis to the next by adding
+the binomial counts of the new subjects of each arm, and the part at or
+above the boundary is removed at each analysis. Trials without a signal
+count as 200 subjects (`n_max`):
+
+```{r oc}
+oc <- bppt_oc(b, rate_c = 0.10, rate_d = c(0.06, 0.10, 0.14, 0.18),
+              n_max = 200)
+knitr::kable(oc$summary, digits = 3)
+```
+
+The element `by_look` gives the probability of the first signal at each
+analysis. The boundary can come from any rule on the pooled count: from
+`signal_count()` for the models of Ball and Schnell (2016) and Gould and
+Wang (2017), or from the sequential probability ratio test (SPRT), whose
+boundary is linear in \(n\). bssd does not include the frequentist SPRT and
+the maximized SPRT (MaxSPRT) that Ye et al. (2020) compare with BPPT; the
+critical values of MaxSPRT can be computed with the Sequential package
+(for example `Sequential::CV.Poisson()`).
+
+## Reproduction of Ball (2011) and Ye et al. (2020)
+
+```{r repro, include = FALSE}
+ball <- read_results("reproduce", "reproduce_Ball2011.csv")
+bp <- ball[grepl("_prob$", ball$id), ]
+bq <- ball[!grepl("_prob$", ball$id), ]
+t1 <- ball[grepl("^B_T1_.*_prob$", ball$id), ]
+ye <- read_results("reproduce", "reproduce_Ye2020.csv")
+yu <- ye[grepl("^Y_T[26]_U", ye$id), ]
+yf <- ye[grepl("^Y_T[26]_[0-9]", ye$id), ]
+yg <- ye[grepl("^Y_T[26]_G", ye$id), ]
+grid_best <- ye$reproduced[ye$id == "Y_BIN_GRID"]
+```
+
+`inst/reproduce/reproduce_Ball2011.R` compares the exact values of
+`bppt_oc()` with the `r nrow(bp)` proportions with a signal and the
+`r nrow(bq)` quartiles of the sample size at the first signal of Tables 1
+to 5 (Table 5 is the modified SPRT, with its boundary passed to
+`bppt_oc()`), allowing for the Monte Carlo error of 10,000 simulated
+trials: `r count_of(bp, "PASS")` and `r count_of(bq, "PASS")` PASS. The
+analyses are at \(n = m, m + 2, \ldots, 198\), because the rule of the
+article applies for \(m \le n < 200\). For Table 1:
+
+```{r table1, echo = FALSE}
+knitr::kable(data.frame(
+  scenario = sub("^proportion with a signal, ", "", t1$quantity),
+  published = 100 * t1$published, exact = round(100 * t1$reproduced, 1),
+  judgement = t1$judgement), align = "lrrl")
+```
+
+`inst/reproduce/reproduce_Ye2020.R` compares the posterior probabilities of
+Tables 2, 3 and 6. The Poisson values are reproduced with the prior
+\(\mathrm{Gamma}(0.001, 0.001)\) of the footnotes
+(`r count_of(yg, "PASS")` of `r nrow(yg)` PASS). The binomial values are
+reproduced within 0.01 by the uniform prior \(\mathrm{Beta}(1, 1)\)
+(`r count_of(yu, "PASS")` of `r nrow(yu)` PASS), but not by the prior
+\(\mathrm{Beta}(0.1, 0.1)\) of the footnotes (`r count_of(yf, "EXPLAINED")`
+EXPLAINED). Over a grid of Beta priors, the smallest largest difference
+from the nine published values is `r fmt(grid_best)`.
+
+## Control charts
+
+Gould (2016, Section 4) plans the monitoring of a trial of about 2000
+subjects with equal allocation. For Event 1, the expected control rate is
+13%, with prior probability 0.85 that it is between 10% and 15%:
+
+```{r prior-c}
+elicit_prior(c(0.10, 0.15), 0.85, "beta", mean = 0.13)
+```
+
+The article rounds this to \(\mathrm{Beta}(52, 348)\). The study drug prior
+is the control prior (approach 1), a prior with the same mean and twice its
+interquartile range (approach 2), or a prior with given probabilities of the
+ratio \(R = p_d / p_c\), here \(P(R < 2) = 0.5\) and \(P(R > 4) = 0.1\)
+(approach 3):
+
+```{r prior-d}
+pc <- c(52, 348)
+p2 <- rr_prior(pc, method = "iqr")
+p3 <- rr_prior(pc, method = "ratio")
+rbind(approach2 = p2$prior_d, approach3 = p3$prior_d)
+rr_cdf(c(1, 2, 4), p3$prior_d, pc)
+```
+
+`count_chart()` gives the quantiles of the total count \(S\), the sum of
+beta-binomial counts of the two arms (Gould, 2016, expression 1):
+
+```{r chart}
+n <- seq(200, 2000, by = 200)
+charts <- lapply(list(pc, p2$prior_d, p3$prior_d), function(pd) {
+  count_chart(n, prior_c = pc, prior_d = pd)
+})
+charts[[1]]
+```
+
+```{r chart-plot, fig.width = 6, fig.height = 4, fig.alt = "Control charts"}
+plot(n, charts[[3]][["q0.95"]] / n, type = "n", ylim = c(0.1, 0.45),
+     xlab = "Number of subjects", ylab = "Total event count / N")
+for (j in 1:3) {
+  lines(n, charts[[j]][["q0.5"]] / n, lty = 1, col = j)
+  lines(n, charts[[j]][["q0.95"]] / n, lty = 2, col = j)
+}
+legend("topright", legend = paste("approach", 1:3), col = 1:3, lty = 1,
+       bty = "n")
+```
+
+The solid lines are the medians and the dashed lines the 95% upper
+quantiles. A count above the upper quantile suggests more events than
+the priors anticipate. The chance of such a count under true event
+probabilities follows from `count_oc()` with
+\(y_\mathrm{crit} = q_{0.95} + 1\) for one analysis, and from `bppt_oc()`
+for an analysis at each sample size of the chart:
+
+```{r chart-oc}
+ch <- charts[[2]]
+bound <- data.frame(n = ch$n, y_crit = ch[["q0.95"]] + 1)
+count_oc(bound$y_crit[10], 2000, rate_c = 0.13,
+         rate_d = 0.13 * c(1, 2, 4))
+bppt_oc(bound, rate_c = 0.13, rate_d = 0.13 * c(1, 2, 4))$summary
+```
+
+```{r g16, include = FALSE}
+g <- read_results("reproduce", "reproduce_Gould2016.csv")
+gj <- g[g$judgement != "INFO", ]
+```
+
+`inst/reproduce/reproduce_Gould2016.R` compares the `r nrow(gj)` judged
+prior quantities of Section 4 (the control priors, the priors of approach 2,
+and the prior probabilities of the ratio under the priors of approach 3):
+`r count_of(gj, "PASS")` PASS and `r count_of(gj, "EXPLAINED")` EXPLAINED.
+The binomial prior \(\mathrm{Beta}(11, 539)\) of approach 2 for Event 2 has
+an interquartile range
+`r fmt(g$reproduced[g$id == "G16_IQR_B2_ratio"], 2)` times that of the
+control prior, not twice; the corresponding Poisson prior of the article
+agrees with doubling. The binomial prior \(\mathrm{Beta}(2.5, 5.14)\) of
+approach 3 for Event 1 gives \(P(R < 2) =\)
+`r fmt(g$reproduced[g$id == "G16_RATIO_B1_crit"])`, whereas
+\(\mathrm{Beta}(2.05, 5.14)\) gives
+`r fmt(g$reproduced[g$id == "G16_RATIO_B1_alt_crit"])` and
+\(P(R > 4) =\) `r fmt(g$reproduced[g$id == "G16_RATIO_B1_alt_max"])`.
+
+## Accuracy
+
+```{r check, include = FALSE}
+v <- read_results("validation", "validate_sequential_python.csv")
+```
+
+The posterior probabilities and boundaries of BPPT are closed forms, the
+operating characteristics and the control charts are exact finite sums,
+and `rr_cdf()` integrates one dimension numerically. Against independent
+Python computations (`inst/validation/validate_sequential_python.R`),
+`r count_of(v, "PASS")` of the `r nrow(v)` compared values are PASS, with
+tolerance `r format(1e-10)` for the probabilities and equal counts.
+
+## References
+
+Ball, G. (2011). Continuous safety monitoring for randomized controlled
+clinical trials with blinded treatment information. Part 4: One method.
+*Contemporary Clinical Trials*, 32(Suppl. 1), S11--S17.
+<https://doi.org/10.1016/j.cct.2011.05.008>
+
+Ball, G. and Schnell, P. M. (2016). Blinded safety signal monitoring for the
+FDA IND reporting final rule. In J. Lin et al. (eds.), *Statistical
+Applications from Clinical Trials and Personalized Medicine to Finance and
+Business Analytics*, ICSA Book Series in Statistics, 201--209. Springer,
+Cham. <https://doi.org/10.1007/978-3-319-42568-9_17>
+
+Gould, A. L. (2016). Control charts for monitoring accumulating adverse
+event count frequencies from single and multiple blinded trials.
+*Statistics in Medicine*, 35(30), 5561--5578.
+<https://doi.org/10.1002/sim.7073>
+
+Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event rate
+differences using data from blinded trials: the canary in the coal mine.
+*Statistics in Medicine*, 36(1), 92--104. <https://doi.org/10.1002/sim.7129>
+
+Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative safety
+monitoring in clinical trials: application of multiple statistical
+methodologies for infrequent events. *Therapeutic Innovation & Regulatory
+Science*, 54, 1175--1184. <https://doi.org/10.1007/s43441-020-00142-2>
