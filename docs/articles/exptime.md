@@ -144,8 +144,8 @@ gives the following results for a data set of 60 subjects.
 
 `inst/reproduce/reproduce_Schnell2016.R` generates the simulated case
 study with the data generation of the authors’ code and seed 1, and
-compares Table 2 and the prior elicitation example: 27 PASS, 3
-EXPLAINED, 1 FAIL and 16 INFO. The posterior summaries in Table 2 are
+compares Table 2 and the prior elicitation example: 27 PASS, 4
+EXPLAINED, 0 FAIL and 18 INFO. The posterior summaries in Table 2 are
 Monte Carlo estimates of the authors’ Gibbs sampler, whose Metropolis
 step uses Poisson probabilities of the arm totals; bssd computes the
 posterior of the subject-level model above. The reasons for the items

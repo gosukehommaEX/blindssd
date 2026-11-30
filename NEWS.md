@@ -147,6 +147,12 @@
   (2022), Ball (2011), Ye et al. (2020) and Gould (2016), and
   `inst/validation` compares the new functions with independent Python
   computations and with MCMC in JAGS.
+* The reproduction of Example 3 of Waterhouse et al. (2022) uses the Gamma
+  prior of the background rate shown in Figure 9 of the article instead of
+  the fixed rate of Example 1, and the prior probability in Table 2 of
+  Schnell and Ball (2016) is explained as a Monte Carlo error. The items of
+  Brock et al. (2023) that are not reproduced are described in
+  `inst/reproduce/README.md`.
 
 # bssd 0.1.0
 

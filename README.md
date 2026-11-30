@@ -134,7 +134,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 75 test files with 203 `testthat::test_that()`
+- `tests/testthat` has 76 test files with 205 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)
@@ -170,9 +170,9 @@ registered reason) or INFO (no value to compare with):
 | reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
-| reproduce_Schnell2016.csv           |   27 |         3 |    1 |   16 |
+| reproduce_Schnell2016.csv           |   27 |         4 |    0 |   18 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
-| reproduce_Waterhouse2022.csv        |   11 |         0 |    1 |    2 |
+| reproduce_Waterhouse2022.csv        |   13 |         0 |    0 |    3 |
 | reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
@@ -186,6 +186,12 @@ registered reason) or INFO (no value to compare with):
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).
+The 41 FAIL items are means of the posterior probability over the
+simulated trials of Brock et al. (2023). Their reason has not been
+identified;
+[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md)
+describes the checks of `mapbern_post()` that rule out errors of its
+numerical integration.
 
 ## References
 

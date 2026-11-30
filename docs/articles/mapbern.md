@@ -126,6 +126,16 @@ levels None and High (1000 trials per setting), and
 `inst/reproduce/reproduce_Brock2023.R` compares the mean of the
 posterior probability: 55 PASS, 0 EXPLAINED and 41 FAIL of 96 settings.
 
+In the FAIL settings, the mean of bssd minus the published mean is
+between -0.15 and 0.19. For single data sets, the posterior probability
+of
+[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+agrees with the independent Python computation without the mixture
+approximation of the MAP prior and with JAGS (previous section), so the
+differences are not errors of the numerical integration. Their reason
+has not been identified, and they are kept as FAIL; the simulation code
+of the authors, which the article offers on request, was not obtained.
+
 ## References
 
 Brock, K., Chen, C., Ho, S., Fuller, G., Woolfolk, J., McShea, C. and

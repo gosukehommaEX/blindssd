@@ -258,7 +258,7 @@
 </h2>
 <ul>
 <li>
-<code>tests/testthat</code> has 75 test files with 203 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
+<code>tests/testthat</code> has 76 test files with 205 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
 <li>
 <a href="https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
 <li>
@@ -347,9 +347,9 @@
 <tr>
 <td align="left">reproduce_Schnell2016.csv</td>
 <td align="right">27</td>
-<td align="right">3</td>
-<td align="right">1</td>
-<td align="right">16</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">18</td>
 </tr>
 <tr>
 <td align="left">reproduce_Schnell2016_table1.csv</td>
@@ -360,10 +360,10 @@
 </tr>
 <tr>
 <td align="left">reproduce_Waterhouse2022.csv</td>
-<td align="right">11</td>
+<td align="right">13</td>
 <td align="right">0</td>
-<td align="right">1</td>
-<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">3</td>
 </tr>
 <tr>
 <td align="left">reproduce_Ye2020.csv</td>
@@ -437,7 +437,7 @@
 </tr>
 </tbody>
 </table>
-<p>The reasons for the EXPLAINED items are listed in <a href="https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a>.</p>
+<p>The reasons for the EXPLAINED items are listed in <a href="https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a>. The 41 FAIL items are means of the posterior probability over the simulated trials of Brock et al. (2023). Their reason has not been identified; <a href="https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md" class="external-link"><code>inst/reproduce/README.md</code></a> describes the checks of <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> that rule out errors of its numerical integration.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

@@ -11,10 +11,17 @@
 # Output: inst/reproduce/results/reproduce_Waterhouse2022.csv
 # Run time: seconds.
 #
-# The examples use a fixed background rate (pt_hp = Inf) and "a
+# Examples 1 and 2 use a fixed background rate (pt_hp = Inf) and "a
 # non-informative prior on p centered on 0.5"; the Jeffreys prior Beta(0.5,
-# 0.5), the default named in the documentation of the bdribs package, is
-# used (Beta(1, 1) gives probabilities that differ by up to 0.02). The
+# 0.5) is used, which the header of Figure 9 names (Beta(1, 1) gives
+# probabilities that differ by up to 0.02). Figure 9, the output of the
+# application for Example 3, also names the prior of the control rate,
+# Gamma(a = 496, b = 15,730) from the historical data of Figure 5b, and the
+# randomization ratio 1.17582417582418. Its points are taken as the
+# probabilities under this prior (item W_EX3_2; with the rate fixed at the
+# prior mean they are 0.002 to 0.004 higher), and its error bars as the
+# probabilities with the rate fixed at the limits of the 90% interval of
+# this prior (item W_EX3_3). The
 # published values were read from an R Shiny application that samples by
 # MCMC, so the tolerance is 0.01 for values given in percent and 0.02 for
 # values given as "about" or "approximately". Statements of the form "greater
@@ -77,14 +84,30 @@ add("W_EX2_1", "Example 2, Figure 7",
 # Example 3: pooled trials A (250 PY, 1:1) and B (80 PY, 2:1)
 kp <- pooled_ratio(c(250, 80), c(1, 2))
 add("W_EX3_1", "Example 3", "pooled randomization ratio", 1.18, kp, 0.005)
-add("W_EX3_2", "Example 3", "P(RR > 1), 16 events, 330 PY, pooled ratio",
-    0.90, prob(16, 330, kp, 0.031), 0.01)
+prob_gamma <- function(y, exposure, k, events, pt) {
+  bdribs_post(y = y, exposure = exposure, k = k, lambda_hp = events / pt,
+              pt_hp = pt, df = 1, p_prior = c(0.5, 0.5),
+              details = FALSE)$prob
+}
+add("W_EX3_2", "Example 3, Figure 9",
+    paste("P(RR > 1), 16 events, 330 PY, pooled ratio,",
+          "control rate Gamma(496, 15730)"),
+    0.90, prob_gamma(16, 330, kp, 496, 15730), 0.01)
 add("W_EX3_3", "Example 3, Figure 9",
     "P(RR > 1), 16 events, 330 PY, lower limit of the background rate",
     0.85, prob(16, 330, kp, bg[2]), 0.02,
     paste("published as 'about 0.85' for the lower bound of the",
           "sensitivity analysis, which is the upper limit of the",
           "background rate"))
+add("W_EX3_5", "Example 3, Figure 9",
+    "pooled randomization ratio in the header of Figure 9",
+    1.17582417582418, kp, 1e-12)
+add("W_EX3_6", "Example 3",
+    "P(RR > 1), 16 events, 330 PY, pooled ratio, rate fixed at 0.031",
+    0.90, prob(16, 330, kp, 0.031), NA,
+    paste("the background rate of Example 1, which this script used before;",
+          "Figure 9 shows that the application used the Gamma prior of",
+          "item W_EX3_2 (INFO)"))
 add("W_EX3_4", "Example 3", "P(RR > 1) before pooling (trial A alone)",
     0.80, prob(12, 250, 1, 0.031), NA,
     paste("the probability 'had risen from 0.80'; the paper does not say",

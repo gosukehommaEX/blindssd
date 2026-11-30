@@ -134,6 +134,19 @@ if (nzchar(f)) {
       "posterior probability: ", count_of(b, "PASS"), " PASS, ",
       count_of(b, "EXPLAINED"), " EXPLAINED and ", count_of(b, "FAIL"),
       " FAIL of ", nrow(b), " settings.\n", sep = "")
+  fl <- b[b$judgement == "FAIL", ]
+  if (nrow(fl) > 0L) {
+    d <- fl$reproduced - fl$published
+    cat("\nIn the FAIL settings, the mean of bssd minus the published mean ",
+        "is between ", fmt(min(d), 2), " and ", fmt(max(d), 2), ". For ",
+        "single data sets, the posterior probability of `mapbern_post()` ",
+        "agrees with the independent Python computation without the ",
+        "mixture approximation of the MAP prior and with JAGS (previous ",
+        "section), so the differences are not errors of the numerical ",
+        "integration. Their reason has not been identified, and they are ",
+        "kept as FAIL; the simulation code of the authors, which the ",
+        "article offers on request, was not obtained.\n", sep = "")
+  }
 } else {
   cat("The simulation of Tables 1 and 3 (`inst/reproduce/",
       "reproduce_Brock2023_simulation.R`) has not been run for this ",

@@ -55,8 +55,26 @@ add("S_T2_P0_MC", "Table 2", "prior mean of the control rate", 0.0130,
     prior_c[1] / prior_c[2], 0.00005)
 add("S_T2_P0_MD", "Table 2", "prior mean of the treatment rate", 0.0173,
     prior_d[1] / prior_d[2], 0.00005)
+p0 <- pgamma(critical, prior_d[1], prior_d[2], lower.tail = FALSE)
 add("S_T2_P0_PR", "Table 2", "prior P(treatment rate > 0.0156)", 0.551,
-    pgamma(critical, prior_d[1], prior_d[2], lower.tail = FALSE), 0.0005)
+    p0, 0.0005)
+# Without data, the authors' Gibbs sampler draws the two rates independently
+# from their priors, so an estimate of p0 from its 1000 draws is a binomial
+# proportion. Its standard error, and the probability that it is at least as
+# far from p0 as the published value, show whether the difference of
+# S_T2_P0_PR is a Monte Carlo error (explained.csv).
+n_draw <- 1000
+dev <- abs(0.551 - p0) * n_draw
+mc_tail <- stats::pbinom(floor(n_draw * p0 - dev + 1e-9), n_draw, p0) +
+  stats::pbinom(ceiling(n_draw * p0 + dev - 1e-9) - 1, n_draw, p0,
+                lower.tail = FALSE)
+add("S_T2_P0_PR_SE", "Table 2",
+    "Monte Carlo standard error of S_T2_P0_PR from 1000 independent draws",
+    NA, sqrt(p0 * (1 - p0) / n_draw), NA, "INFO")
+add("S_T2_P0_PR_MC", "Table 2",
+    paste("probability that an estimate from 1000 independent draws is at",
+          "least as far from the exact value as the published 0.551"),
+    NA, mc_tail, NA, "INFO")
 
 # Table 2: interim analyses of the simulated case study --------------------
 interim <- c(4, 8, 12, 16)

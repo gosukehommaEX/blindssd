@@ -181,6 +181,12 @@ knitr::kable(judgements, row.names = FALSE)
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).
+The `r sum(judgements$FAIL)` FAIL items are means of the posterior
+probability over the simulated trials of Brock et al. (2023). Their reason
+has not been identified;
+[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md)
+describes the checks of `mapbern_post()` that rule out errors of its
+numerical integration.
 
 ## References
 

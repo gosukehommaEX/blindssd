@@ -13,8 +13,8 @@ in ongoing blinded trials: a contour plot of the posterior probability
 exposure prepared before the first patient enters the trial, a
 sensitivity analysis over the background rate, and pooling of blinded
 data from several trials with different randomization ratios. The
-examples use a fixed background rate and the Jeffreys prior Beta(0.5,
-0.5) for \\p\\.
+examples use the Jeffreys prior Beta(0.5, 0.5) for \\p\\, and a fixed
+background rate except in the pooled analysis of Example 3.
 
 ## Contour plot
 
@@ -69,45 +69,50 @@ value (`pt_hp` in
 
 Example 3: trial A with 250 patient-years at 1:1 and trial B with 80
 patient-years at 2:1 are pooled; the effective randomization ratio is
-the ratio of the expected exposures on study drug and on control.
+the ratio of the expected exposures on study drug and on control. The
+output of the application in Figure 9 of the article shows this ratio
+and, for the background rate, the Gamma prior from 496 events in 15,730
+patient-years (the historical data of the sensitivity analysis) instead
+of a fixed rate:
 
 ``` r
 
 k <- pooled_ratio(c(250, 80), c(1, 2))
 k
 #> [1] 1.175824
-bdribs_post(y = 16, exposure = 330, k = k, lambda_hp = 0.031, pt_hp = Inf,
-            p_prior = c(0.5, 0.5))
+bdribs_post(y = 16, exposure = 330, k = k, lambda_hp = 496 / 15730,
+            pt_hp = 15730, p_prior = c(0.5, 0.5))
 #> Model: BDRIBS 
 #> Relative risk: rate ratio r of study drug to placebo
-#> P(r > 1 | data) = 0.9101
+#> P(r > 1 | data) = 0.8966
 #> Signal (posterior probability > 0.95): no
-#> Posterior of r: mean 1.905, median 1.846, 95% interval (0.6727, 3.469)
+#> Posterior of r: mean 1.858, median 1.797, 95% interval (0.6322, 3.43)
 ```
 
 ## Reproduction of Waterhouse et al. (2022)
 
 `inst/reproduce/reproduce_Waterhouse2022.R` compares the probabilities,
 exposures and the pooled randomization ratio given in the text and
-figures (11 PASS, 1 FAIL). The published values were read from an R
+figures (13 PASS, 0 FAIL). The published values were read from an R
 Shiny application that samples by MCMC; the tolerance is 0.01 for
 probabilities given in percent and 0.02 for those given as “about” (the
 other tolerances are in the table).
 
 | quantity | published | bssd | tolerance | judgement |
 |:---|---:|---:|---:|:---|
-| P(RR \> 1), 6 events, 80 patient-years | 0.90 | 0.904 | 0.020 | PASS |
-| patient-years at which P(RR \> 1) falls to 0.80 with 6 events | 100.00 | 101.390 | 5.000 | PASS |
-| patient-years at which P(RR \> 1) falls to 0.80 with 7 events | 125.00 | 126.954 | 5.000 | PASS |
-| P(RR \> 1), 7 events, 140 patient-years | 0.74 | 0.732 | 0.010 | PASS |
-| indicator P(RR \> 1) \> 0.80, 10 events, 200 patient-years | 1.00 | 1.000 | 0.500 | PASS |
-| P(RR \> 1), 10 events, 200 PY, lower limit of the background rate | 0.86 | 0.865 | 0.020 | PASS |
-| P(RR \> 1), 10 events, 200 PY, upper limit of the background rate | 0.76 | 0.755 | 0.020 | PASS |
-| P(RR \> 1), 22 events, 504 patient-years, k = 2 | 0.70 | 0.697 | 0.020 | PASS |
-| pooled randomization ratio | 1.18 | 1.176 | 0.005 | PASS |
-| P(RR \> 1), 16 events, 330 PY, pooled ratio | 0.90 | 0.910 | 0.010 | FAIL |
-| P(RR \> 1), 16 events, 330 PY, lower limit of the background rate | 0.85 | 0.847 | 0.020 | PASS |
-| max \|bdribs_grid - bdribs_post\| on the grid of Figure 3 | 0.00 | 0.000 | 0.000 | PASS |
+| P(RR \> 1), 6 events, 80 patient-years | 0.900000 | 0.904 | 0.020 | PASS |
+| patient-years at which P(RR \> 1) falls to 0.80 with 6 events | 100.000000 | 101.390 | 5.000 | PASS |
+| patient-years at which P(RR \> 1) falls to 0.80 with 7 events | 125.000000 | 126.954 | 5.000 | PASS |
+| P(RR \> 1), 7 events, 140 patient-years | 0.740000 | 0.732 | 0.010 | PASS |
+| indicator P(RR \> 1) \> 0.80, 10 events, 200 patient-years | 1.000000 | 1.000 | 0.500 | PASS |
+| P(RR \> 1), 10 events, 200 PY, lower limit of the background rate | 0.860000 | 0.865 | 0.020 | PASS |
+| P(RR \> 1), 10 events, 200 PY, upper limit of the background rate | 0.760000 | 0.755 | 0.020 | PASS |
+| P(RR \> 1), 22 events, 504 patient-years, k = 2 | 0.700000 | 0.697 | 0.020 | PASS |
+| pooled randomization ratio | 1.180000 | 1.176 | 0.005 | PASS |
+| P(RR \> 1), 16 events, 330 PY, pooled ratio, control rate Gamma(496, 15730) | 0.900000 | 0.897 | 0.010 | PASS |
+| P(RR \> 1), 16 events, 330 PY, lower limit of the background rate | 0.850000 | 0.847 | 0.020 | PASS |
+| pooled randomization ratio in the header of Figure 9 | 1.175824 | 1.176 | 0.000 | PASS |
+| max \|bdribs_grid - bdribs_post\| on the grid of Figure 3 | 0.000000 | 0.000 | 0.000 | PASS |
 
 ## References
 

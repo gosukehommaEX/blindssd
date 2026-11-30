@@ -445,9 +445,9 @@ items are
 | reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
-| reproduce_Schnell2016.csv           |   27 |         3 |    1 |   16 |
+| reproduce_Schnell2016.csv           |   27 |         4 |    0 |   18 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
-| reproduce_Waterhouse2022.csv        |   11 |         0 |    1 |    2 |
+| reproduce_Waterhouse2022.csv        |   13 |         0 |    0 |    3 |
 | reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
@@ -480,7 +480,7 @@ the default integration grids with finer grids;
 with an independent Python simulation and, for the models of the pooled
 count, with exact probabilities; and the functions for the pooled count
 and the control charts with independent Python computations. The number
-of FAIL items is 43. The files `README.md` and `results/SUMMARY.md` in
+of FAIL items is 41. The files `README.md` and `results/SUMMARY.md` in
 each folder describe the scripts, the tolerances and the reasons for the
 EXPLAINED items.
 

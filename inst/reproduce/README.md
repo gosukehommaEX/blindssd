@@ -65,3 +65,18 @@ FAIL, so that the tolerances are not too loose to detect a difference. The
 self-check also stops when no item is PASS (for example, when all tolerances
 are NA by mistake), because the judgement is then vacuous.
 `judge.R` contains the shared functions.
+
+## Items that are not reproduced
+
+The FAIL items in `results/SUMMARY.md` are means of the posterior
+probability over the simulated trials of Brock et al. (2023) in some
+settings of Tables 1 and 3. They are kept as FAIL, because their reason has
+not been identified. For single data sets, the posterior probability of
+`mapbern_post()` agrees with an independent Python computation that
+integrates the model over the parameters of the meta-analytic predictive
+prior without the mixture approximation (items `PY_MAPBERN_MS1_*` to
+`PY_MAPBERN_MS7_*` of `inst/validation/validate_methods_python.R`) and with
+MCMC in JAGS (items `J2_MAPBERN_*` of
+`inst/validation/validate_jags_methods.R`), so the differences are not
+errors of the numerical integration of bssd. The article offers the R code
+of its simulations on request; it was not obtained.
