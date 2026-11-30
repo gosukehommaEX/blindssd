@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml)
+[![License: GPL (>= 2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![pkgdown site](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://gosukehommaex.github.io/bssd/)
 [![Codecov test coverage](https://codecov.io/gh/gosukehommaEX/bssd/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/bssd)
 <!-- badges: end -->
 
