@@ -38,7 +38,7 @@ black.}
 
 \item{linetypes}{Line type, or \code{NULL} for \code{"solid"}.}
 
-\item{linewidth}{Width of the line in millimetres.}
+\item{linewidth}{Width of the line in millimeters.}
 
 \item{point_size}{Size of the points.}
 

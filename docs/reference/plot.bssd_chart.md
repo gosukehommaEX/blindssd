@@ -60,7 +60,7 @@ plot(
 
 - linewidth:
 
-  Width of the lines in millimetres.
+  Width of the lines in millimeters.
 
 - ...:
 

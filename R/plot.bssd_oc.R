@@ -15,7 +15,7 @@
 #'   palette.
 #' @param linetypes Line types of the scenarios, or \code{NULL} for solid,
 #'   dashed, dotted, ... lines.
-#' @param linewidth Width of the lines in millimetres.
+#' @param linewidth Width of the lines in millimeters.
 #' @param ... Not used.
 #'
 #' @return A ggplot object, which is drawn when printed and can be changed

@@ -49,7 +49,7 @@ blue of the Okabe-Ito palette.}
 credible interval, or \code{NULL} for \code{"solid"}, \code{"solid"}
 and \code{"dashed"}.}
 
-\item{linewidth}{Width of the lines in millimetres.}
+\item{linewidth}{Width of the lines in millimeters.}
 
 \item{...}{Not used.}
 }

@@ -5,7 +5,8 @@ This is the first submission of bssd to CRAN.
 ## Test environments
 
 * Local: Windows 11 x64 (build 26200), R version 4.6.1 (2026-06-24 ucrt)
-* win-builder: R Under development (unstable) (2026-11-17 r90926 ucrt)
+* win-builder: R Under development (unstable) (2026-11-17 r90926 ucrt) and
+  R version 4.6.2 (2026-10-29 ucrt)
 * GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel,
   release and oldrel-1)
 

@@ -51,7 +51,7 @@
 #' @param linetypes Line types of the curve, the critical value and the
 #'   credible interval, or \code{NULL} for \code{"solid"}, \code{"solid"}
 #'   and \code{"dashed"}.
-#' @param linewidth Width of the lines in millimetres.
+#' @param linewidth Width of the lines in millimeters.
 #' @param ... Not used.
 #'
 #' @return A ggplot object, which is drawn when printed and can be changed

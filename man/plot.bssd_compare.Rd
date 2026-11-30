@@ -47,7 +47,7 @@ palette.}
 \item{linetypes}{Line types of the models, or \code{NULL} for solid,
 dashed, dotted, ... lines.}
 
-\item{linewidth}{Width of the lines in millimetres.}
+\item{linewidth}{Width of the lines in millimeters.}
 
 \item{point_size}{Size of the points.}
 

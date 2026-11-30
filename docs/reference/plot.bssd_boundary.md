@@ -62,7 +62,7 @@ plot(
 
 - linewidth:
 
-  Width of the line in millimetres.
+  Width of the line in millimeters.
 
 - point_size:
 

@@ -20,7 +20,7 @@
 #'   palette.
 #' @param linetypes Line types of the models, or \code{NULL} for solid,
 #'   dashed, dotted, ... lines.
-#' @param linewidth Width of the lines in millimetres.
+#' @param linewidth Width of the lines in millimeters.
 #' @param point_size Size of the points.
 #' @param shapes Shapes of the points of the models, or \code{NULL} for
 #'   filled circles, triangles, squares, ...

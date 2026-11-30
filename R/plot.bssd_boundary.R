@@ -16,7 +16,7 @@
 #' @param colors Color of the line and the points, or \code{NULL} for
 #'   black.
 #' @param linetypes Line type, or \code{NULL} for \code{"solid"}.
-#' @param linewidth Width of the line in millimetres.
+#' @param linewidth Width of the line in millimeters.
 #' @param point_size Size of the points.
 #' @param shapes Shape of the points, or \code{NULL} for a filled circle
 #'   (16).
