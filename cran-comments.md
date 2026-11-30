@@ -31,3 +31,8 @@ This is the first submission of bssd to CRAN.
   R CMD check. Some validation scripts compare the results with MCMC in JAGS
   and need the packages rjags, coda and bdribs, which the package itself
   does not use.
+* When the argument `seed` of `sim_oc()` is given, the function calls
+  `set.seed()` and restores the random number state of the caller
+  (`.Random.seed` in the global environment) on exit, as
+  `withr::local_seed()` does, so that it does not change the random numbers
+  of later code. It does not otherwise modify the global environment.
