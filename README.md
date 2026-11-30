@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit README.Rmd. -->
 
-# bssd
+# bssd <img src="man/figures/logo.png" align="right" height="139" alt="bssd hex sticker" />
 
 <!-- badges: start -->
 

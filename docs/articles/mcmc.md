@@ -143,9 +143,9 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.08 | 0.7909 |
-| EXP_BERN |    0.34 | 0.8203 |
-| LL_BERN  |    7.11 | 0.9351 |
+| BDRIBS1  |    0.09 | 0.7909 |
+| EXP_BERN |    0.33 | 0.8203 |
+| LL_BERN  |    7.13 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,

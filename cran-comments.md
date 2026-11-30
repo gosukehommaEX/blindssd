@@ -5,10 +5,21 @@ This is the first submission of bssd to CRAN.
 ## Test environments
 
 * Local: Windows 11 x64 (build 26200), R version 4.6.1 (2026-06-24 ucrt)
+* win-builder: R Under development (unstable) (2026-11-17 r90926 ucrt)
+* GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel,
+  release and oldrel-1)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
+
+* checking CRAN incoming feasibility ... NOTE
+  New submission
+  Possibly misspelled words in DESCRIPTION:
+    Mukhopadhyay, Schnell, Waterhouse, al, et
+
+  This is a new submission. The flagged words are the names of the authors
+  of the implemented methods and the parts of "et al.".
 
 ## Other notes
 

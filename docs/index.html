@@ -6,6 +6,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Bayesian Safety Signal Detection for Blinded Clinical Trial Data • bssd</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
   window.MathJax = {
     chtml: {
@@ -19,6 +24,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Bayesian Safety Signal Detection for Blinded Clinical Trial Data">
 <meta name="description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
 <meta property="og:description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
+<meta property="og:image" content="https://gosukehommaex.github.io/bssd/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -74,8 +80,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="bssd">bssd<a class="anchor" aria-label="anchor" href="#bssd"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="bssd-">bssd <a class="anchor" aria-label="anchor" href="#bssd-"></a>
+</h1>
+</div>
 <!-- badges: start -->
 
 <p>bssd computes the posterior probability of a safety signal from blinded clinical trial data, in which the treatment groups of the subjects with an adverse event are unknown, with published Bayesian methods. The posterior quantities are obtained by numerical integration instead of Markov chain Monte Carlo (MCMC) sampling, so the results do not depend on a random seed and are fast enough for simulation studies.</p>
