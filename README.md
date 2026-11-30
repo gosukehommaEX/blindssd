@@ -3,6 +3,13 @@
 
 # bssd
 
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml)
+[![Codecov test
+coverage](https://codecov.io/gh/gosukehommaEX/bssd/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/bssd)
+<!-- badges: end -->
+
 bssd computes the posterior probability of a safety signal from blinded
 clinical trial data, in which the treatment groups of the subjects with
 an adverse event are unknown, with published Bayesian methods. The
@@ -134,7 +141,7 @@ available at <https://gosukehommaex.github.io/bssd/>.
 
 ## Validation
 
-- `tests/testthat` has 76 test files with 205 `testthat::test_that()`
+- `tests/testthat` has 76 test files with 206 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)

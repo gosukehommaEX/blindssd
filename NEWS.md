@@ -51,6 +51,8 @@
   `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
   class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the
   probability of a signal so far, and the control chart).
+* `sim_oc()` with `seed` restores the random number state of the caller when
+  it returns, so that it does not change the random numbers of later code.
 * `sim_oc()` returns an object of class `bssd_sim`, which also contains the
   settings of the simulation, with `print()` and `plot()` methods (the
   proportion of trials with a signal at each analysis, with error bars of

@@ -95,7 +95,8 @@ sim_oc(
 - seed:
 
   Optional seed passed to
-  [`set.seed`](https://rdrr.io/r/base/Random.html).
+  [`set.seed`](https://rdrr.io/r/base/Random.html). The random number
+  state of the caller is restored when the function returns.
 
 - keep:
 

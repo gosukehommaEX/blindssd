@@ -60,7 +60,8 @@ cumulative incidences are evaluated. Required for \code{"LL_BERN"}.}
 \code{\link{canary_post}}. By default the convergence check is turned
 off.}
 
-\item{seed}{Optional seed passed to \code{\link{set.seed}}.}
+\item{seed}{Optional seed passed to \code{\link{set.seed}}. The random
+number state of the caller is restored when the function returns.}
 
 \item{keep}{Logical; if \code{TRUE}, the results of each simulated trial
 are returned.}

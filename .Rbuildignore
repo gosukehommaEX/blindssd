@@ -10,5 +10,7 @@
 ^docs$
 ^pkgdown$
 ^cran-comments\.md$
+^\.github$
+^codecov\.yml$
 ^doc$
 ^Meta$

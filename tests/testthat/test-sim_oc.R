@@ -134,3 +134,20 @@ test_that("sim_oc returns an object of class bssd_sim with its settings", {
   expect_null(o2$seed)
   expect_null(o2$truth)
 })
+
+test_that("sim_oc restores the random number state when a seed is given", {
+  design <- list(n = 20, k = 1, accrual = 0, follow_up = 52,
+                 analysis_time = 52, par_p = -log(0.9) / 52,
+                 par_d = -log(0.8) / 52)
+  pr <- list(bdribs = list(lambda_hp = -log(0.9) / 52, pt_hp = 2000))
+  set.seed(123)
+  before <- get(".Random.seed", envir = globalenv())
+  oc1 <- sim_oc(2, design, models = "BDRIBS1", priors = pr, seed = 1)
+  expect_identical(get(".Random.seed", envir = globalenv()), before)
+  # the seed still determines the results
+  oc2 <- sim_oc(2, design, models = "BDRIBS1", priors = pr, seed = 1)
+  expect_identical(oc1$summary, oc2$summary)
+  # without a seed, the random numbers of the caller are used
+  oc3 <- sim_oc(2, design, models = "BDRIBS1", priors = pr)
+  expect_false(identical(get(".Random.seed", envir = globalenv()), before))
+})

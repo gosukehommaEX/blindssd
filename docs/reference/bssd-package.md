@@ -71,10 +71,10 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Gosuke Homma <gosuke.homma@astellas.com>
+**Maintainer**: Gosuke Homma <my.name.is.gosuke@gmail.com>
 ([ORCID](https://orcid.org/0000-0002-6854-5627))
 
 Authors:
 
-- Gosuke Homma <gosuke.homma@astellas.com>
+- Gosuke Homma <my.name.is.gosuke@gmail.com>
   ([ORCID](https://orcid.org/0000-0002-6854-5627))

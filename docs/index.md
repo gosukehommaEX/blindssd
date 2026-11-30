@@ -162,7 +162,7 @@ published results. The documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 76 test files with 205
+- `tests/testthat` has 76 test files with 206
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).

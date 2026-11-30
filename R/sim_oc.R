@@ -64,7 +64,8 @@
 #'   \code{\link{mapbern_post}}, \code{\link{binbeta_post}} and
 #'   \code{\link{canary_post}}. By default the convergence check is turned
 #'   off.
-#' @param seed Optional seed passed to \code{\link{set.seed}}.
+#' @param seed Optional seed passed to \code{\link{set.seed}}. The random
+#'   number state of the caller is restored when the function returns.
 #' @param keep Logical; if \code{TRUE}, the results of each simulated trial
 #'   are returned.
 #'
@@ -156,6 +157,14 @@ sim_oc <- function(n_sim, design,
   ctrl[names(control)] <- control
   k <- if (is.null(design$k)) 1 else design$k
   if (!is.null(seed)) {
+    # restore the random number state of the caller on exit
+    if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+      old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+      on.exit(assign(".Random.seed", old_seed, envir = globalenv()),
+              add = TRUE)
+    } else {
+      on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
+    }
     set.seed(seed)
   }
 

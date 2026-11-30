@@ -86,6 +86,9 @@
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods (the
   boundary, the probability of a signal so far, and the control chart).
 - [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+  with `seed` restores the random number state of the caller when it
+  returns, so that it does not change the random numbers of later code.
+- [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
   returns an object of class `bssd_sim`, which also contains the
   settings of the simulation, with
   [`print()`](https://rdrr.io/r/base/print.html) and

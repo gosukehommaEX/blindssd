@@ -57,11 +57,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Gosuke Homma \email{gosuke.homma@astellas.com} (\href{https://orcid.org/0000-0002-6854-5627}{ORCID})
+\strong{Maintainer}: Gosuke Homma \email{my.name.is.gosuke@gmail.com} (\href{https://orcid.org/0000-0002-6854-5627}{ORCID})
 
 Authors:
 \itemize{
-  \item Gosuke Homma \email{gosuke.homma@astellas.com} (\href{https://orcid.org/0000-0002-6854-5627}{ORCID})
+  \item Gosuke Homma \email{my.name.is.gosuke@gmail.com} (\href{https://orcid.org/0000-0002-6854-5627}{ORCID})
 }
 
 }
