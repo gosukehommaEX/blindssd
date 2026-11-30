@@ -20,13 +20,16 @@
 #' \code{\link{llbern_post}}, whose distribution function takes longer to
 #' evaluate) on the credible interval widened by half its width on each
 #' side (not below 0 for a positive quantity), together with the critical
-#' value and the limits of the interval. The curves are drawn from a
-#' monotone interpolating spline of these values
-#' (\code{\link[stats]{splinefun}} with method \code{"monoH.FC"}), and the
-#' density is its derivative. For the density, a point within \code{1e-6}
-#' times the range of the previous point is not used: a lower limit of the
-#' interval next to 0, as when part of the posterior is concentrated near 0,
-#' would otherwise make the density near 0 too steep to show the rest.
+#' value and the limits of the interval. The curves are drawn from the
+#' monotone interpolating cubic spline of these values of
+#' \code{\link[stats]{splinefun}} with method \code{"hyman"}, which is
+#' smooth where its slopes are not adjusted to keep it monotone, and the
+#' density is its derivative. The equally spaced points within half their
+#' spacing of the critical value or a limit of the interval are not used,
+#' because unevenly spaced points make the derivative wiggle. This also
+#' drops the point 0 next to a lower limit of the interval near 0 (as when
+#' part of the posterior is concentrated near 0, for example with
+#' \code{\link{llbern_post}}), so that the curves start at that limit.
 #'
 #' @param x An object of class \code{bssd_post}, computed with
 #'   \code{details = TRUE}.
@@ -96,16 +99,19 @@ plot.bssd_post <- function(x, type = c("density", "cdf"), fill = TRUE,
   ci <- unname((if (tested_rate) x$rate else x$rr)[c("lower", "upper")])
   x0 <- x$rr0
   density <- type == "density"
-  # for the density, a point next to the previous one (0 and a tiny lower
-  # limit of the interval) is not used, whose steep distribution function
-  # would dominate the plot
-  use <- rep(TRUE, nrow(pc))
-  if (density) {
-    use <- c(TRUE, diff(pc$x) > 1e-6 * diff(range(pc$x)))
-  }
-  f <- stats::splinefun(pc$x[use], pc$cdf[use], method = "monoH.FC")
-  xx <- sort(unique(c(seq(min(pc$x), max(pc$x), length.out = 501L), x0,
-                      ci)))
+  # the points of post_cdf nearest to the critical value and the limits of
+  # the interval are used, and the equally spaced points within half their
+  # spacing of these are not: unevenly spaced points make the derivative of
+  # the spline wiggle, and 0 next to a tiny lower limit of the interval
+  # would make it steep
+  key <- vapply(c(x0, ci), function(v) which.min(abs(pc$x - v)), integer(1))
+  h <- stats::median(diff(pc$x))
+  near <- rowSums(abs(outer(pc$x, pc$x[key], "-")) < h / 2) > 0
+  use <- !near | seq_len(nrow(pc)) %in% key
+  f <- stats::splinefun(pc$x[use], pc$cdf[use], method = "hyman")
+  lim <- range(pc$x[use])
+  xx <- sort(unique(c(seq(lim[1L], lim[2L], length.out = 501L), x0, ci)))
+  xx <- xx[xx >= lim[1L] & xx <= lim[2L]]
   yy <- if (density) pmax(f(xx, deriv = 1L), 0) else
     pmin(pmax(f(xx), 0), 1)
   d <- data.frame(x = xx, y = yy)

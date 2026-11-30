@@ -47,7 +47,8 @@ plot.bssd_oc <- function(x, title = NULL, xlab = NULL, ylab = NULL,
                                        colour = .data$series,
                                        linetype = .data$series)) +
     ggplot2::geom_step(direction = "hv", linewidth = linewidth) +
-    series_scales(keys, lab, colors, linetypes, NULL, FALSE) +
+    series_scales(keys, lab, colors, linetypes, NULL, FALSE,
+                  legend_position) +
     ggplot2::expand_limits(y = c(0, 1))
   if (is.null(xlab)) {
     xlab <- if (size_name == "n") "Number of subjects" else "Exposure"

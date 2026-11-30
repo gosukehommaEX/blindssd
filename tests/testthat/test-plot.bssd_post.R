@@ -8,6 +8,7 @@ test_that("plot.bssd_post() draws the posterior density with ggplot2", {
   expect_identical(p$labels$y, "Posterior density")
   expect_null(p$labels$title)
   expect_identical(p$theme$legend.position, "bottom")
+  expect_identical(p$theme$legend.box, "vertical")
   # the shaded area above the critical value is the integral of the density
   # from rr0 to the end of the grid
   a <- ggplot2::layer_data(p, 1L)
@@ -130,15 +131,33 @@ test_that("plot.bssd_post() shows a density with a lower limit next to 0", {
   p <- plot(fit)
   expect_silent(render_plot(p))
   expect_identical(p$labels$x[[1L]], quote(RR(t^"*")))
-  # the density follows the continuous part (maximum 0.33) instead of the
-  # slope 3e26 of the distribution function between 0 and 1e-28
-  dens <- ggplot2::layer_data(p, 2L)$y
+  # the point 0 is not used, so that the density follows the continuous part
+  # (maximum 0.33) instead of the slope 3e26 of the distribution function
+  # between 0 and 1e-28
+  dens <- ggplot2::layer_data(p, 2L)
   top <- 0.97 * dlnorm(exp(0.7 - 0.8^2), 0.7, 0.8)
-  expect_equal(max(dens), top, tolerance = 0.05)
-  # the distribution function keeps the jump at 0
+  expect_equal(max(dens$y), top, tolerance = 0.05)
+  expect_identical(min(dens$x), 1e-28)
+  # the distribution function starts at the lower limit with the mass at 0
   l <- ggplot2::layer_data(plot(fit, type = "cdf"), 1L)
-  expect_equal(l$y[1L], 0)
-  expect_equal(l$y[l$x == 1e-28], 0.03)
+  expect_identical(min(l$x), 1e-28)
+  expect_equal(l$y[1L], 0.03)
+})
+
+test_that("plot.bssd_post() draws the density from the distribution function", {
+  # the posterior of bppt_post() is Beta(2, 256): the plotted density is
+  # within 1% of the maximum of the closed form; a slightly different
+  # density is not
+  b <- bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
+                 cutoff = 0.8)
+  l <- ggplot2::layer_data(plot(b, fill = FALSE), 1L)
+  top <- dbeta(1 / 256, 2, 256)
+  expect_lt(max(abs(l$y - dbeta(l$x, 2, 256))) / top, 0.01)
+  expect_gt(max(abs(l$y - dbeta(l$x, 2, 250))) / top, 0.01)
+  # the distribution function is monotone and within 1e-4 of the closed form
+  g <- ggplot2::layer_data(plot(b, type = "cdf"), 1L)
+  expect_true(all(diff(g$y) >= -1e-12))
+  expect_lt(max(abs(g$y - pbeta(g$x, 2, 256))), 1e-4)
 })
 
 test_that("plot.bssd_post() needs the distribution function of details", {

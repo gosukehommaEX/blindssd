@@ -55,7 +55,8 @@ plot.bssd_chart <- function(x, title = NULL, xlab = NULL, ylab = NULL,
                                        colour = .data$series,
                                        linetype = .data$series)) +
     ggplot2::geom_step(direction = "hv", linewidth = linewidth) +
-    series_scales(q_cols, lab, colors, linetypes, NULL, FALSE)
+    series_scales(q_cols, lab, colors, linetypes, NULL, FALSE,
+                  legend_position)
   if (is.null(xlab)) {
     xlab <- if (poisson) "Exposure" else "Number of subjects"
   }

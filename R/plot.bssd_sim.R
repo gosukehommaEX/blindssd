@@ -85,7 +85,8 @@ plot.bssd_sim <- function(x, ci = TRUE, title = NULL, xlab = NULL,
   p <- p +
     ggplot2::geom_line(linewidth = linewidth, position = pos, na.rm = TRUE) +
     ggplot2::geom_point(size = point_size, position = pos, na.rm = TRUE) +
-    series_scales(models, models, colors, linetypes, shapes, TRUE) +
+    series_scales(models, models, colors, linetypes, shapes, TRUE,
+                  legend_position) +
     ggplot2::expand_limits(y = c(0, 1))
   if (is.null(xlab)) {
     xlab <- "Analysis time"

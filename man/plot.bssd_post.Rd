@@ -80,13 +80,16 @@ The distribution function is taken from the element \code{post_cdf} of
 \code{\link{llbern_post}}, whose distribution function takes longer to
 evaluate) on the credible interval widened by half its width on each
 side (not below 0 for a positive quantity), together with the critical
-value and the limits of the interval. The curves are drawn from a
-monotone interpolating spline of these values
-(\code{\link[stats]{splinefun}} with method \code{"monoH.FC"}), and the
-density is its derivative. For the density, a point within \code{1e-6}
-times the range of the previous point is not used: a lower limit of the
-interval next to 0, as when part of the posterior is concentrated near 0,
-would otherwise make the density near 0 too steep to show the rest.
+value and the limits of the interval. The curves are drawn from the
+monotone interpolating cubic spline of these values of
+\code{\link[stats]{splinefun}} with method \code{"hyman"}, which is
+smooth where its slopes are not adjusted to keep it monotone, and the
+density is its derivative. The equally spaced points within half their
+spacing of the critical value or a limit of the interval are not used,
+because unevenly spaced points make the derivative wiggle. This also
+drops the point 0 next to a lower limit of the interval near 0 (as when
+part of the posterior is concentrated near 0, for example with
+\code{\link{llbern_post}}), so that the curves start at that limit.
 }
 \examples{
 fit <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,

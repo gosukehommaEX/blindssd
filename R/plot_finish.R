@@ -2,7 +2,9 @@
 #'
 #' Adds the title, the axis labels and the theme to a plot: the black and
 #' white theme of ggplot2 with the given base font size and the legend at
-#' the given position.
+#' the given position. Several legends (as of \code{plot.bssd_post()}) are
+#' stacked, so that a legend at the bottom or the top is not wider than the
+#' plot.
 #'
 #' @param p A ggplot object.
 #' @param title Title, or \code{NULL} for none.
@@ -23,5 +25,6 @@ plot_finish <- function(p, title, xlab, ylab, base_size,
   p + ggplot2::labs(title = title, x = xlab, y = ylab) +
     ggplot2::theme_bw(base_size = base_size) +
     ggplot2::theme(legend.position = legend_position,
+                   legend.box = "vertical",
                    legend.key.width = ggplot2::unit(2, "lines"))
 }

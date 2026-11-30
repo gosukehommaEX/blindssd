@@ -81,7 +81,8 @@ plot.bssd_compare <- function(x, which = "any", at = NULL, title = NULL,
                                        shape = .data$model)) +
     ggplot2::geom_line(linewidth = linewidth) +
     ggplot2::geom_point(size = point_size) +
-    series_scales(x$models, x$models, colors, linetypes, shapes, TRUE) +
+    series_scales(x$models, x$models, colors, linetypes, shapes, TRUE,
+                  legend_position) +
     ggplot2::expand_limits(y = c(0, 1))
   if (default_axis) {
     p <- p + ggplot2::scale_x_continuous(breaks = at, labels = x$scenarios,
