@@ -4,7 +4,7 @@
 # the package because the code has no stated license) wrote its counts to
 # python/ref_gould2017_author_grid.csv. It evaluates the posterior on
 # the fixed grids of the authors' code; the differences between these counts
-# and the exact counts of bssd (inst/reproduce/reproduce_Gould2017.R) are
+# and the exact counts of blindssd (inst/reproduce/reproduce_Gould2017.R) are
 # therefore explained by the grids.
 #
 # Run from the package root:
@@ -25,7 +25,7 @@ tab <- judge(tab, explained)
 print_counts(tab, "validate_gould2017_author_grid")
 out <- tab
 names(out)[names(out) == "published"] <- "reference"
-names(out)[names(out) == "reproduced"] <- "bssd"
+names(out)[names(out) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(out,
                  "inst/validation/results/validate_gould2017_author_grid.csv",

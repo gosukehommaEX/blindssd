@@ -1,7 +1,7 @@
 # Operating characteristics of the signal detection models by simulation
 
 Simulates blinded trials with
-[`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md),
+[`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md),
 applies the selected models at each analysis, and summarizes the
 probability of declaring a signal (power, or the false positive rate
 when the study drug and placebo have the same distribution) and the
@@ -33,7 +33,7 @@ sim_oc(
 - design:
 
   List of arguments of
-  [`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md).
+  [`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md).
 
 - models:
 
@@ -43,26 +43,26 @@ sim_oc(
 
   List of prior settings: `bdribs` (arguments `lambda_hp`, `pt_hp` and
   optionally `df` and `p_prior` of
-  [`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md),
+  [`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
   used by `"BDRIBS1"` and `"BDRIBS2"`), `expbern` (the same arguments
   for
-  [`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md);
+  [`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md);
   `bdribs` is used when it is not given) `llbern` (arguments `mu_hp`,
   `sigma_hp`, `pt_hp` and optionally `df_p`, `mu_d_prior` and
   `sigma_d_prior` of
-  [`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)),
+  [`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)),
   `exptime` (arguments `prior_c`, `prior_d` and optionally `rate0` of
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)),
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)),
   `mapbern` (arguments `prior_c`, `prior_d` and optionally `rate0` of
-  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)),
+  [`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)),
   `binbeta` (arguments `prior_c`, `prior_d` and optionally `p0` of
-  [`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+  [`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)),
   `canary` (arguments `prior_c` and optionally `metric`, `metric_prior`,
   `likelihood` and `crit` of
-  [`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md);
+  [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md);
   `crit` is `rr0` by default, and 0 for the difference) and `bppt`
   (arguments `prior` and `crit` of
-  [`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
+  [`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
   and optionally `likelihood`, `"binomial"` or `"poisson"`).
 
 - rr0:
@@ -83,13 +83,13 @@ sim_oc(
 
   List with elements `EXP_BERN`, `LL_BERN`, `EXPTIME`, `MAPBERN`,
   `BINBETA` and `CANARY`, the `control` arguments of
-  [`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
-  [`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md),
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
-  [`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md),
-  [`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
+  [`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md),
+  [`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md),
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
+  [`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md),
+  [`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)
   and
-  [`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md).
+  [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md).
   By default the convergence check is turned off.
 
 - seed:
@@ -104,8 +104,8 @@ sim_oc(
 
 ## Value
 
-An object of class `bssd_sim` (with `print` and `plot` methods), a list
-with elements
+An object of class `blindssd_sim` (with `print` and `plot` methods), a
+list with elements
 
 - `summary`:
 
@@ -135,27 +135,27 @@ with elements
 ## Details
 
 The models are `"BDRIBS1"`
-([`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+([`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with the total exposure time), `"BDRIBS2"`
-([`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+([`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with the total time at risk), `"EXP_BERN"`
-([`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md))
+([`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md))
 and `"LL_BERN"`
-([`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)),
+([`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)),
 `"EXPTIME"`
-([`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+([`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)
 with the event indicators and the times at risk, which is the
 exponential model for the time to the first event) and `"MAPBERN"`
-([`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+([`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 with the event indicators and the follow-up times). The models of the
 pooled count use the number of subjects with the event and the number of
 enrolled subjects at the analysis: `"BINBETA"`
-([`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+([`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)),
 `"CANARY"`
-([`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md);
+([`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md);
 with `likelihood = "poisson"` in `priors$canary`, the total time at risk
 replaces the number of subjects) and `"BPPT"`
-([`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md);
+([`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md);
 the same for `likelihood = "poisson"` in `priors$bppt`). These models do
 not use the follow-up time of each subject, so with staggered entry the
 proportion of subjects with the event at an analysis is lower than the
@@ -175,14 +175,14 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`print.bssd_sim`](https://gosukehommaex.github.io/bssd/reference/print.bssd_sim.md),
-[`plot.bssd_sim`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_sim.md),
-[`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md),
-[`compare_oc`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md),
+[`print.blindssd_sim`](https://gosukehommaex.github.io/blindssd/reference/print.blindssd_sim.md),
+[`plot.blindssd_sim`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_sim.md),
+[`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md),
+[`compare_oc`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md),
 and
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 and
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 for the exact operating characteristics of rules on the pooled count
 
 ## Examples

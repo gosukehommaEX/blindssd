@@ -4,7 +4,7 @@
 # Requirements: JAGS 4.x (https://mcmc-jags.sourceforge.io/) and the R
 # packages rjags, coda and bdribs. The rjags 4-x package on CRAN does not work
 # with JAGS 5.
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_bdribs_package.R")
 # Output: inst/validation/results/validate_bdribs_package.csv
 # Run time: a few minutes.
@@ -14,9 +14,9 @@
 # del0 ~ Gamma(bg.events + 0.001, bg.pyr + 0.001), which is bdribs_post()
 # with lambda_hp = (bg.events + 0.001) / (bg.pyr + 0.001),
 # pt_hp = bg.pyr + 0.001 and df = 1. adj.k = FALSE (the default) uses
-# r = p / (k (1 - p)) as in bssd.
+# r = p / (k (1 - p)) as in blindssd.
 #
-# An item is PASS when the bssd value is within four Monte Carlo standard
+# An item is PASS when the blindssd value is within four Monte Carlo standard
 # errors of the MCMC value; the standard errors use the effective sample
 # size of the draws (coda::effectiveSize).
 
@@ -44,11 +44,11 @@ n_iter <- 100000
 n_chain <- 2  # bdribs() supports two chains only
 
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
 
@@ -86,12 +86,12 @@ for (i in seq_len(nrow(cases))) {
   }
   fit <- bdribs_post(y = cs$y, exposure = cs$pyr, k = cs$k, lambda_hp = lam,
                      pt_hp = pt, df = 1, p_prior = c(cs$a, cs$b))
-  # the bssd median is checked by the MCMC proportion of draws below it
+  # the blindssd median is checked by the MCMC proportion of draws below it
   ind <- as.numeric(r <= fit$rr[["median"]])
   ess <- coda::effectiveSize(ind)
   se <- sqrt(0.25 / ess)
   add(sprintf("V_%s_MED", cs$id), "bdribs package",
-      sprintf("MCMC proportion of r below the bssd median, %s", label),
+      sprintf("MCMC proportion of r below the blindssd median, %s", label),
       0.5, mean(ind), 4 * se, sprintf("MCMC SE %.4f", se))
   if (cs$b + cs$bg_events > 1) {
     ess <- coda::effectiveSize(r)
@@ -106,7 +106,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_bdribs_package")
 self_check(tab)
 names(tab)[names(tab) == "published"] <- "reference"
-names(tab)[names(tab) == "reproduced"] <- "bssd"
+names(tab)[names(tab) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(tab, "inst/validation/results/validate_bdribs_package.csv",
                  row.names = FALSE)

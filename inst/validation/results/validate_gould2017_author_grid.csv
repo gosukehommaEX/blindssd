@@ -1,4 +1,4 @@
-"id","source","quantity","reference","bssd","abs_diff","tolerance","judgement","note"
+"id","source","quantity","reference","blindssd","abs_diff","tolerance","judgement","note"
 "AG_G_T3_S1_1","Gould and Wang (2017)","critical count of the authors' code (Python transcription)",12,12,0,0.5,"PASS",""
 "AG_G_T3_S1_2","Gould and Wang (2017)","critical count of the authors' code (Python transcription)",11,11,0,0.5,"PASS",""
 "AG_G_T3_S1_3","Gould and Wang (2017)","critical count of the authors' code (Python transcription)",18,18,0,0.5,"PASS",""

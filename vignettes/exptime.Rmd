@@ -13,16 +13,16 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 # results of the installed reproduction and validation scripts
 res_file <- function(folder, name) {
-  system.file(folder, "results", name, package = "bssd")
+  system.file(folder, "results", name, package = "blindssd")
 }
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 4) formatC(x, format = "f", digits = digits)
@@ -152,7 +152,7 @@ the following results for a data set of 60 subjects.
 
 ```{r mcmc-table, echo = FALSE}
 knitr::kable(data.frame(quantity = je$quantity, MCMC = fmt(je$reference),
-                        bssd = fmt(je$bssd), judgement = je$judgement),
+                        blindssd = fmt(je$blindssd), judgement = je$judgement),
              align = "lrrl")
 ```
 
@@ -168,7 +168,7 @@ Table 2 and the prior elicitation example: `r count_of(r2, "PASS")` PASS,
 `r count_of(r2, "EXPLAINED")` EXPLAINED, `r count_of(r2, "FAIL")` FAIL and
 `r count_of(r2, "INFO")` INFO. The posterior summaries in Table 2 are
 Monte Carlo estimates of the authors' Gibbs sampler, whose Metropolis step
-uses Poisson probabilities of the arm totals; bssd computes the posterior of
+uses Poisson probabilities of the arm totals; blindssd computes the posterior of
 the subject-level model above. The reasons for the items that are not PASS
 are in `inst/reproduce/results/SUMMARY.md`.
 
@@ -186,7 +186,7 @@ if (nzchar(fa)) {
     authors_code = fmt(a$author_prob, 3),
     authors_sampler = fmt(a$author_long_prob, 3),
     subject_level_sampler = fmt(a$subject_long_prob, 3),
-    bssd = fmt(a$bssd_prob, 3)), align = "rrrrrr"))
+    blindssd = fmt(a$blindssd_prob, 3)), align = "rrrrrr"))
 }
 ```
 

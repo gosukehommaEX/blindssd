@@ -16,7 +16,7 @@ or \code{exposure}.}
 probability threshold, as in \code{\link{bppt_post}}.}
 }
 \value{
-A data frame of class \code{bssd_boundary} (with \code{print} and
+A data frame of class \code{blindssd_boundary} (with \code{print} and
   \code{plot} methods) with columns \code{n} (or \code{exposure}),
   \code{y_crit} (the smallest count with a signal, \code{NA} if there is
   none), \code{prob} (the posterior probability at \code{y_crit}, or at

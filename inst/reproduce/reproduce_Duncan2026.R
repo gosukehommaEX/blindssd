@@ -4,7 +4,7 @@
 #   Biopharmaceutical Statistics 36(2):227-244.
 #   doi:10.1080/10543406.2024.2395532
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Duncan2026.R")
 # Output (inst/reproduce/results/):
 #   reproduce_Duncan2026.csv   judgement of each item

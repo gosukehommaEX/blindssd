@@ -3,11 +3,11 @@
 #   A Bayesian method for safety signal detection in ongoing blinded
 #   randomised controlled trials. Pharmaceutical Statistics 22(2):378-395.
 #   doi:10.1002/pst.2278
-# with map_beta() and mapbern_post() of the bssd package, for the columns
+# with map_beta() and mapbern_post() of the blindssd package, for the columns
 # "None" and "High" of across-study heterogeneity.
 #
 # Run from the package root:
-#   devtools::load_all()            # or library(bssd)
+#   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Brock2023_simulation.R")
 # With n_cores > 1 the settings run in parallel, which needs the installed
 # package (run devtools::install() first). n_cores and n_rep (trials per
@@ -66,9 +66,9 @@ run_setting <- function(i) {
     p <- 1 - exp(-ifelse(drug == 1, design$hr[i] * lam_c, lam_c))
     y <- rbinom(design$n[i], 1, p)
     gam[s] <- tryCatch({
-      prior <- bssd::map_beta(events = hist_events, n = sizes,
+      prior <- blindssd::map_beta(events = hist_events, n = sizes,
                               control = list(check = FALSE))
-      bssd::mapbern_post(y, rep(1, design$n[i]), k = 3, prior_c = prior,
+      blindssd::mapbern_post(y, rep(1, design$n[i]), k = 3, prior_c = prior,
                          details = FALSE, control = list(check = FALSE))$prob
     }, error = function(e) {
       if (is.na(first_error)) {
@@ -87,7 +87,7 @@ run_setting <- function(i) {
 t0 <- proc.time()[["elapsed"]]
 out <- if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
-  invisible(parallel::clusterEvalQ(cl, library(bssd)))
+  invisible(parallel::clusterEvalQ(cl, library(blindssd)))
   parallel::clusterExport(cl, c("design", "arm_sizes", "mult", "n_rep"))
   res_par <- parallel::parLapplyLB(cl, seq_len(nrow(design)), run_setting)
   parallel::stopCluster(cl)

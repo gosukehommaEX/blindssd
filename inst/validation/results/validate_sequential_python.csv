@@ -1,4 +1,4 @@
-"id","source","quantity","reference","bssd","abs_diff","tolerance","judgement","note"
+"id","source","quantity","reference","blindssd","abs_diff","tolerance","judgement","note"
 "PY_BPPT_P1_prob","Python","bppt_post prob",0.88950920108132,0.88950920108132,0,1e-10,"PASS",""
 "PY_BPPT_P1_mean","Python","bppt_post mean",0.00775193798449612,0.00775193798449612,0,1e-10,"PASS",""
 "PY_BPPT_P1_median","Python","bppt_post median",0.00652192184763572,0.00652192184763572,8.67361737988404e-19,1e-10,"PASS",""

@@ -1,4 +1,4 @@
-"id","source","quantity","reference","bssd","abs_diff","tolerance","judgement","note"
+"id","source","quantity","reference","blindssd","abs_diff","tolerance","judgement","note"
 "SX_null_BINBETA_RULE","BINBETA","trials whose signal differs from count >= 17, scenario null (p_c = 0.05, p_d = 0.05)",0,0,0,0.5,"PASS","4000 trials"
 "SX_null_BINBETA_PROB","BINBETA","probability of a signal, count_oc() vs simulation, scenario null (p_c = 0.05, p_d = 0.05)",0.0237994597471728,0.022,0.00179945974717279,0.00964013391253783,"PASS","y_crit = 17, 4000 trials, tolerance 4 SE"
 "SX_null_CANARY_RULE","CANARY","trials whose signal differs from count >= 23, scenario null (p_c = 0.05, p_d = 0.05)",0,0,0,0.5,"PASS","4000 trials"

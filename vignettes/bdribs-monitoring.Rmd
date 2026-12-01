@@ -13,12 +13,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 3) formatC(x, format = "f", digits = digits)
@@ -99,7 +99,7 @@ given as "about" (the other tolerances are in the table).
 
 ```{r repro-table, echo = FALSE}
 knitr::kable(data.frame(quantity = w$quantity, published = w$published,
-                        bssd = fmt(w$reproduced), tolerance = w$tolerance,
+                        blindssd = fmt(w$reproduced), tolerance = w$tolerance,
                         judgement = w$judgement), align = "lrrrl")
 ```
 

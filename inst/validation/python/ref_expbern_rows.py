@@ -3,7 +3,7 @@ informative prior of p (cases X1 to X3).
 
 The posterior is integrated on the coordinates u = log(lambda_p) and
 z = logit(p) = log(k r), not on the prior distribution function of p used by
-bssd, and no Chebyshev interpolation is used:
+blindssd, and no Chebyshev interpolation is used:
 
 - u: composite Gauss-Legendre rules on the range where the maximum of the
   log posterior density over z is within `drop` of the overall maximum

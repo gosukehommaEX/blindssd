@@ -32,7 +32,7 @@
 # the main simulation but is not an independent reproduction.
 #
 # Run from the package root:
-#   devtools::load_all()            # or library(bssd)
+#   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Duncan2026_prior_simulation.R")
 # With n_cores > 1 the seven scenarios run in parallel, which needs the
 # installed package (run devtools::install() first); each scenario has its
@@ -81,7 +81,7 @@ for (i in 1:3) {
 
 run_prior_task <- function(j) {
   tk <- tasks[[j]]
-  bssd::sim_oc(n_sim_prior, tk$design, models = tk$models,
+  blindssd::sim_oc(n_sim_prior, tk$design, models = tk$models,
                priors = tk$priors, rr0 = 1, cutoff = cutoff, t_star = 52,
                seed = 20271105L + j, keep = TRUE)$results
 }
@@ -89,7 +89,7 @@ run_prior_task <- function(j) {
 t_wall <- proc.time()[["elapsed"]]
 if (n_cores > 1L) {
   cl <- parallel::makeCluster(min(n_cores, length(tasks)))
-  invisible(parallel::clusterEvalQ(cl, library(bssd)))
+  invisible(parallel::clusterEvalQ(cl, library(blindssd)))
   parallel::clusterExport(cl, c("tasks", "n_sim_prior", "cutoff"))
   out <- parallel::parLapplyLB(cl, seq_along(tasks), run_prior_task)
   parallel::stopCluster(cl)

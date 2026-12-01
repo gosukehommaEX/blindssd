@@ -5,7 +5,7 @@
 test_that("mapbern_post matches the reference values", {
   d <- data_m1()
   fit <- mapbern_post(d$y, d$t, k = 3, prior_c = mix_m1())
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_identical(fit$model, "MAPBERN")
   expect_identical(fit$integration$coordinate, "logit")
   expect_equal(fit$prob, 0.956972148630543, tolerance = 2e-6)

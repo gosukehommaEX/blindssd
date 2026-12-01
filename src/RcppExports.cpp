@@ -12,7 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // bernmix_loglik_cpp
 Rcpp::NumericMatrix bernmix_loglik_cpp(const Rcpp::NumericVector& t, const Rcpp::NumericVector& y, const Rcpp::NumericVector& w, const double wc, const Rcpp::NumericVector& hc, const Rcpp::NumericVector& hd);
-RcppExport SEXP _bssd_bernmix_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wcSEXP, SEXP hcSEXP, SEXP hdSEXP) {
+RcppExport SEXP _blindssd_bernmix_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wcSEXP, SEXP hcSEXP, SEXP hdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -28,7 +28,7 @@ END_RCPP
 }
 // expbern_loglik_cpp
 Rcpp::NumericMatrix expbern_loglik_cpp(const Rcpp::NumericVector& t, const Rcpp::NumericVector& y, const Rcpp::NumericVector& w, const double wp, const Rcpp::NumericVector& lambda, const Rcpp::NumericVector& r);
-RcppExport SEXP _bssd_expbern_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wpSEXP, SEXP lambdaSEXP, SEXP rSEXP) {
+RcppExport SEXP _blindssd_expbern_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wpSEXP, SEXP lambdaSEXP, SEXP rSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -44,7 +44,7 @@ END_RCPP
 }
 // fast_exp_cpp
 Rcpp::NumericVector fast_exp_cpp(const Rcpp::NumericVector& x, const bool m1);
-RcppExport SEXP _bssd_fast_exp_cpp(SEXP xSEXP, SEXP m1SEXP) {
+RcppExport SEXP _blindssd_fast_exp_cpp(SEXP xSEXP, SEXP m1SEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -56,7 +56,7 @@ END_RCPP
 }
 // llbern_loglik_cpp
 Rcpp::NumericMatrix llbern_loglik_cpp(const Rcpp::NumericVector& t, const Rcpp::NumericVector& y, const Rcpp::NumericVector& w, const double wp, const Rcpp::NumericVector& mu_p, const Rcpp::NumericVector& sigma_p, const Rcpp::NumericVector& mu_d, const Rcpp::NumericVector& sigma_d);
-RcppExport SEXP _bssd_llbern_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wpSEXP, SEXP mu_pSEXP, SEXP sigma_pSEXP, SEXP mu_dSEXP, SEXP sigma_dSEXP) {
+RcppExport SEXP _blindssd_llbern_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wpSEXP, SEXP mu_pSEXP, SEXP sigma_pSEXP, SEXP mu_dSEXP, SEXP sigma_dSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -74,7 +74,7 @@ END_RCPP
 }
 // mixpois_loglik_cpp
 Rcpp::NumericMatrix mixpois_loglik_cpp(const Rcpp::NumericVector& t, const Rcpp::NumericVector& y, const Rcpp::NumericVector& w, const double wc, const Rcpp::NumericVector& lc, const Rcpp::NumericVector& ld);
-RcppExport SEXP _bssd_mixpois_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wcSEXP, SEXP lcSEXP, SEXP ldSEXP) {
+RcppExport SEXP _blindssd_mixpois_loglik_cpp(SEXP tSEXP, SEXP ySEXP, SEXP wSEXP, SEXP wcSEXP, SEXP lcSEXP, SEXP ldSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -90,15 +90,15 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_bssd_bernmix_loglik_cpp", (DL_FUNC) &_bssd_bernmix_loglik_cpp, 6},
-    {"_bssd_expbern_loglik_cpp", (DL_FUNC) &_bssd_expbern_loglik_cpp, 6},
-    {"_bssd_fast_exp_cpp", (DL_FUNC) &_bssd_fast_exp_cpp, 2},
-    {"_bssd_llbern_loglik_cpp", (DL_FUNC) &_bssd_llbern_loglik_cpp, 8},
-    {"_bssd_mixpois_loglik_cpp", (DL_FUNC) &_bssd_mixpois_loglik_cpp, 6},
+    {"_blindssd_bernmix_loglik_cpp", (DL_FUNC) &_blindssd_bernmix_loglik_cpp, 6},
+    {"_blindssd_expbern_loglik_cpp", (DL_FUNC) &_blindssd_expbern_loglik_cpp, 6},
+    {"_blindssd_fast_exp_cpp", (DL_FUNC) &_blindssd_fast_exp_cpp, 2},
+    {"_blindssd_llbern_loglik_cpp", (DL_FUNC) &_blindssd_llbern_loglik_cpp, 8},
+    {"_blindssd_mixpois_loglik_cpp", (DL_FUNC) &_blindssd_mixpois_loglik_cpp, 6},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_bssd(DllInfo *dll) {
+RcppExport void R_init_blindssd(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

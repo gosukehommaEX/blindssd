@@ -50,13 +50,13 @@ control probability, default 12), \code{check} (default \code{TRUE}),
 \code{eps} (default 1e-8) and \code{max_iter} (default 12).}
 }
 \value{
-An object of class \code{bssd_post} with model
+An object of class \code{blindssd_post} with model
   \code{"MULTIBIN"}, \code{prob}, \code{signal}, \code{rr} (posterior
   median and credible interval of \eqn{\delta}{delta}; the mean is
   \code{NA}), \code{estimates} (posterior mean of
   \eqn{\log \delta}{log(delta)}), \code{post_cdf} (the posterior
   distribution function of \eqn{\delta}{delta} on a grid, used by
-  \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+  \code{\link{plot.blindssd_post}}; \code{NULL} with \code{details = FALSE}),
   labels and settings, \code{data}, \code{prior} and \code{integration}.
 }
 \description{

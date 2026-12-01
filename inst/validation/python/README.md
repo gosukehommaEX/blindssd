@@ -32,7 +32,7 @@ the package (NumPy 2.5 and SciPy 1.18 were used).
 | `ref_methods_table.py` | collects the JSON files of the scripts above | `validate_methods_python.R`; outputs `ref_methods.csv` and `data_methods.csv` (the data sets of `ref_common.py`) |
 
 `ref_common.py` contains the integration rules and the data sets (fixed
-seeds) shared by the scripts for the functions added in bssd 0.2.0.
+seeds) shared by the scripts for the functions added in blindssd 0.2.0.
 `ref_gould2017_author_grid.csv` contains the critical counts of Gould and
 Wang (2017) computed by a transcription of the authors' code, which is kept
 outside the package because the code has no stated license; it is read by

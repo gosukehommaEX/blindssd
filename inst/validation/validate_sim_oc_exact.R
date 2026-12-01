@@ -8,7 +8,7 @@
 # when its count is at least the critical count of signal_count() or
 # bppt_boundary(), and count_oc() gives the probability of a signal.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_sim_oc_exact.R")
 # Output: inst/validation/results/validate_sim_oc_exact.csv
 # Run time: about a minute.
@@ -58,11 +58,11 @@ n_d <- round(n * k / (k + 1))
 n_c <- n - n_d
 
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
 
@@ -100,7 +100,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_sim_oc_exact")
 self_check(tab)
 names(tab)[names(tab) == "published"] <- "reference"
-names(tab)[names(tab) == "reproduced"] <- "bssd"
+names(tab)[names(tab) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(tab, "inst/validation/results/validate_sim_oc_exact.csv",
                  row.names = FALSE)

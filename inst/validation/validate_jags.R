@@ -1,20 +1,20 @@
 # Validation of expbern_post() and llbern_post() against MCMC with JAGS.
 # The JAGS models below are written directly from the model specifications
-# of Duncan (2026, Sections 3.3 and 3.4) and share no code with bssd.
+# of Duncan (2026, Sections 3.3 and 3.4) and share no code with blindssd.
 #
 # Requirements: JAGS 4.x (https://mcmc-jags.sourceforge.io/) and the R
 # packages rjags and coda. The rjags 4-x package on CRAN does not work with
 # JAGS 5.
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_jags.R")
 # Output: inst/validation/results/validate_jags.csv
 # Run time: about 10 to 20 minutes.
 #
 # The data sets are simulated with sim_blinded() with fixed seeds. For each
 # data set, the posterior probability of a signal, the MCMC proportion of
-# draws below the bssd posterior median of the relative risk, and the
+# draws below the blindssd posterior median of the relative risk, and the
 # posterior means of the cumulative incidences at t_star are compared. An
-# item is PASS when the bssd value is within four Monte Carlo standard errors
+# item is PASS when the blindssd value is within four Monte Carlo standard errors
 # of the MCMC value (standard errors from coda::effectiveSize).
 
 for (pkg in c("rjags", "coda")) {
@@ -74,16 +74,16 @@ mc_mean <- function(x) {
 }
 
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
 # [[ ]] stops with an error when a name is missing ([ ] would return NA)
-add_mc <- function(id, model, quantity, mc, bssd) {
-  add(id, model, quantity, mc[["value"]], bssd, 4 * mc[["se"]],
+add_mc <- function(id, model, quantity, mc, blindssd) {
+  add(id, model, quantity, mc[["value"]], blindssd, 4 * mc[["se"]],
       sprintf("MCMC SE %.4f, ESS %.0f", mc[["se"]], mc[["ess"]]))
 }
 
@@ -123,7 +123,7 @@ for (cs in exp_cases) {
          sprintf("P(r > %g | data), %s", cs$rr0, lab),
          mc_prop(as.numeric(dr$r > cs$rr0)), fit$prob)
   add_mc(sprintf("J_%s_MED", cs$id), "EXP_BERN",
-         sprintf("MCMC proportion of r below the bssd median, %s", lab),
+         sprintf("MCMC proportion of r below the blindssd median, %s", lab),
          c(value = 0.5, mc_prop(as.numeric(dr$r <= fit$rr[["median"]]))[-1]),
          mean(dr$r <= fit$rr[["median"]]))
   add_mc(sprintf("J_%s_IPP", cs$id), "EXP_BERN",
@@ -182,7 +182,7 @@ for (cs in ll_cases) {
          sprintf("P(RR(t_star) > %g | data), %s", cs$rr0, lab),
          mc_prop(as.numeric(rr > cs$rr0)), fit$prob)
   add_mc(sprintf("J_%s_MED", cs$id), "LL_BERN",
-         sprintf("MCMC proportion of RR below the bssd median, %s", lab),
+         sprintf("MCMC proportion of RR below the blindssd median, %s", lab),
          c(value = 0.5, mc_prop(as.numeric(rr <= fit$rr[["median"]]))[-1]),
          mean(rr <= fit$rr[["median"]]))
   add_mc(sprintf("J_%s_IPP", cs$id), "LL_BERN",
@@ -192,7 +192,7 @@ for (cs in ll_cases) {
          sprintf("posterior mean of the study drug incidence at t_star, %s",
                  lab), mc_mean(fd), fit$incidence[["drug"]])
   add(sprintf("J_%s_ERR", cs$id), "LL_BERN",
-      sprintf("integration error estimate of bssd, %s", lab), NA,
+      sprintf("integration error estimate of blindssd, %s", lab), NA,
       fit$integration$error, NA)
 }
 
@@ -200,7 +200,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_jags")
 self_check(tab)
 names(tab)[names(tab) == "published"] <- "reference"
-names(tab)[names(tab) == "reproduced"] <- "bssd"
+names(tab)[names(tab) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(tab, "inst/validation/results/validate_jags.csv",
                  row.names = FALSE)

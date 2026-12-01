@@ -43,7 +43,7 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 
 ## Examples
 

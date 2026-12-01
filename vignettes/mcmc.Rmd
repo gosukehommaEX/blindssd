@@ -12,12 +12,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 read_results <- function(name) {
-  read.csv(system.file("validation", "results", name, package = "bssd",
+  read.csv(system.file("validation", "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt_e <- function(x) formatC(x, format = "e", digits = 1)
@@ -26,7 +26,7 @@ fmt <- function(x, digits = 1) formatC(x, format = "f", digits = digits)
 
 ## The posteriors are low-dimensional
 
-Several of the methods implemented in bssd were published with Markov
+Several of the methods implemented in blindssd were published with Markov
 chain Monte Carlo (MCMC) sampling. MCMC is a general way to explore a
 posterior distribution with many parameters, but its results carry Monte
 Carlo error, depend on the seed, need convergence checks and, for
@@ -209,4 +209,4 @@ The approach relies on the small number of parameters. Models with many
 parameters, such as hierarchical models over several adverse events,
 study-specific random effects for many studies, or covariates, cannot be
 integrated on grids, and MCMC (or other approximations) is then the tool
-of choice. The models of bssd are not of this kind.
+of choice. The models of blindssd are not of this kind.

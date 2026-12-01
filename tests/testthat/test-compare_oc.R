@@ -1,6 +1,6 @@
 test_that("compare_oc() applies sim_oc() to each scenario with the same seed", {
   cmp <- small_compare()
-  expect_s3_class(cmp, "bssd_compare")
+  expect_s3_class(cmp, "blindssd_compare")
   expect_identical(cmp$scenarios, c("null", "harm"))
   expect_identical(names(cmp$summary)[1:4],
                    c("scenario", "look", "analysis_time", "model"))

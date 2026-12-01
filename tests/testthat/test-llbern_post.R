@@ -23,7 +23,7 @@ test_that("llbern_post matches the reference values", {
   d <- make_data()
   fit <- llbern_post(d$y, d$t, k = 1, mu_hp = 6, sigma_hp = 0.8, pt_hp = 200,
                      df_p = 1, t_star = 104)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.6964229, tolerance = 1e-3)
   # the comparison is not vacuous: a shifted reference value fails
   expect_failure(expect_equal(fit$prob, 0.6964229 * (1 + 1e-2),

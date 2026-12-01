@@ -2,7 +2,7 @@
 # implementation in Python (python/ref_sim_oc.py). The Python script
 # simulates the trials with NumPy from the same design and computes the
 # posterior quantities of BDRIBS and EXP_BERN without the code of the
-# package. The bssd values are the results of
+# package. The blindssd values are the results of
 # inst/reproduce/reproduce_Duncan2026_simulation.R
 # (inst/reproduce/results/Duncan2026_simulation.rds, 1000 simulated trials
 # per scenario).
@@ -42,11 +42,11 @@ se_prop <- function(x, n) {
 }
 
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
 
@@ -74,14 +74,14 @@ for (i in seq_len(nrow(py))) {
               q$quantity),
       sprintf("Figure %s, point %d, look %d", q$figure, q$point, q$look),
       lab, q$value, v_b, 4 * sqrt(se_b^2 + se_p^2),
-      sprintf("Python %d trials, bssd %d trials", q$n_sim, n_b))
+      sprintf("Python %d trials, blindssd %d trials", q$n_sim, n_b))
 }
 
 tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_sim_oc")
 self_check(tab)
 names(tab)[names(tab) == "published"] <- "reference"
-names(tab)[names(tab) == "reproduced"] <- "bssd"
+names(tab)[names(tab) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(tab, "inst/validation/results/validate_sim_oc.csv",
                  row.names = FALSE)

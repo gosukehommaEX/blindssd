@@ -113,9 +113,9 @@ test_that("sim_oc runs the models of the pooled count", {
                "canary")
 })
 
-test_that("sim_oc returns an object of class bssd_sim with its settings", {
+test_that("sim_oc returns an object of class blindssd_sim with its settings", {
   oc <- small_sim(keep = TRUE)
-  expect_s3_class(oc, "bssd_sim")
+  expect_s3_class(oc, "blindssd_sim")
   expect_identical(names(oc)[1:3], c("summary", "truth", "results"))
   expect_identical(oc$models, c("BDRIBS1", "BDRIBS2"))
   expect_identical(oc$n_sim, 10)

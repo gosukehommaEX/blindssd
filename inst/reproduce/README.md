@@ -1,7 +1,7 @@
 # Reproduction of published results
 
 The scripts in this folder reproduce numerical results of the articles whose
-methods are implemented in bssd, with the functions of the package.
+methods are implemented in blindssd, with the functions of the package.
 
 | Script | Article | Run time |
 |---|---|---|
@@ -40,7 +40,7 @@ model code changes; the scripts that judge their results read the saved
 `results/*_simulation.rds`.
 
 Run the scripts from the package root after `devtools::load_all()` (or
-`library(bssd)`), in the order of the table, for example
+`library(blindssd)`), in the order of the table, for example
 `source("inst/reproduce/reproduce_Duncan2026.R")`.
 
 Each script writes `results/reproduce_<Article>.csv` with one row per item and
@@ -78,5 +78,5 @@ prior without the mixture approximation (items `PY_MAPBERN_MS1_*` to
 `PY_MAPBERN_MS7_*` of `inst/validation/validate_methods_python.R`) and with
 MCMC in JAGS (items `J2_MAPBERN_*` of
 `inst/validation/validate_jags_methods.R`), so the differences are not
-errors of the numerical integration of bssd. The article offers the R code
+errors of the numerical integration of blindssd. The article offers the R code
 of its simulations on request; it was not obtained.

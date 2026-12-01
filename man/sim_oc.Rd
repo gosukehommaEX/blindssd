@@ -67,7 +67,7 @@ number state of the caller is restored when the function returns.}
 are returned.}
 }
 \value{
-An object of class \code{bssd_sim} (with \code{print} and
+An object of class \code{blindssd_sim} (with \code{print} and
   \code{plot} methods), a list with elements
 \describe{
   \item{\code{summary}}{Data frame with one row per analysis and model and
@@ -139,7 +139,7 @@ Biopharmaceutical Statistics}, 36(2), 227--244.
 \doi{10.1080/10543406.2024.2395532}
 }
 \seealso{
-\code{\link{print.bssd_sim}}, \code{\link{plot.bssd_sim}},
+\code{\link{print.blindssd_sim}}, \code{\link{plot.blindssd_sim}},
   \code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
   \code{\link{count_oc}} and \code{\link{bppt_oc}} for the exact operating
   characteristics of rules on the pooled count

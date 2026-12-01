@@ -5,7 +5,7 @@
 #   doi:10.1002/pst.2278
 # from the simulation results of reproduce_Brock2023_simulation.R.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Brock2023.R")
 # Output: inst/reproduce/results/reproduce_Brock2023.csv
 # Run time: seconds.
@@ -15,7 +15,7 @@
 # plus three standard errors of the difference of the two Monte Carlo means
 # (a published standard error of 0.00 is taken as 0.005). Brock et al.
 # fitted the model by MCMC (Stan) and approximated the MAP prior by a
-# mixture fitted to the draws (RBesT); bssd integrates both numerically.
+# mixture fitted to the draws (RBesT); blindssd integrates both numerically.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()
@@ -73,7 +73,7 @@ for (rate in c("Common", "Rare")) {
           tolower(rate), tolower(het), grid$N[j], grid$n[j], grid$hr[j]),
         published = pub[[rate]][[het]][j],
         reproduced = sim$mean_gamma[sel], tolerance = tol,
-        note = sprintf("bssd Monte Carlo SE %.4f; failed fits: %d",
+        note = sprintf("blindssd Monte Carlo SE %.4f; failed fits: %d",
                        sim$se_gamma[sel], sim$n_failed[sel]),
         stringsAsFactors = FALSE)
     }

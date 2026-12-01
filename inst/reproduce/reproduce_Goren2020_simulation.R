@@ -3,10 +3,10 @@
 #   safety outcomes using blinded clinical trial data. Therapeutic
 #   Innovation & Regulatory Science 54:1557-1565.
 #   doi:10.1007/s43441-020-00183-7
-# with multibin_post() of the bssd package.
+# with multibin_post() of the blindssd package.
 #
 # Run from the package root:
-#   devtools::load_all()            # or library(bssd)
+#   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Goren2020_simulation.R")
 # With n_cores > 1 the settings run in parallel, which needs the installed
 # package (run devtools::install() first). n_cores and n_rep (data sets per
@@ -55,7 +55,7 @@ run_setting <- function(i) {
   for (s in seq_len(n_rep)) {
     n0 <- rbinom(4, sizes, 0.5)
     y <- rbinom(4, n0, th) + rbinom(4, sizes - n0, dl * th)
-    fit <- tryCatch(bssd::multibin_post(y, sizes, k = 1, prior_c = pc,
+    fit <- tryCatch(blindssd::multibin_post(y, sizes, k = 1, prior_c = pc,
                                         control = list(check = FALSE)),
                     error = function(e) NULL)
     if (!is.null(fit)) {
@@ -72,7 +72,7 @@ run_setting <- function(i) {
 t0 <- proc.time()[["elapsed"]]
 out <- if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
-  invisible(parallel::clusterEvalQ(cl, library(bssd)))
+  invisible(parallel::clusterEvalQ(cl, library(blindssd)))
   parallel::clusterExport(cl, c("design", "scen", "priors", "sizes",
                                 "n_rep"))
   res_par <- parallel::parLapplyLB(cl, seq_len(nrow(design)), run_setting)

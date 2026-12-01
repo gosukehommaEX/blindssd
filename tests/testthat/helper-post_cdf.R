@@ -1,5 +1,5 @@
 # Checks of the posterior distribution function post_cdf of a result with
-# details = TRUE, which plot.bssd_post() draws. The expected values follow
+# details = TRUE, which plot.blindssd_post() draws. The expected values follow
 # from the definition: the grid contains the critical value and the limits
 # of the credible interval ci, where the distribution function is 1 - prob
 # and (1 - level) / 2 and (1 + level) / 2; it is nondecreasing, and the grid

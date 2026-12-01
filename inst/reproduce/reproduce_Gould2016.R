@@ -2,11 +2,11 @@
 #   Gould AL (2016). Control charts for monitoring accumulating adverse
 #   event count frequencies from single and multiple blinded trials.
 #   Statistics in Medicine 35(30):5561-5578. doi:10.1002/sim.7073
-# with elicit_prior(), rr_prior() and rr_cdf() of the bssd package. The
+# with elicit_prior(), rr_prior() and rr_cdf() of the blindssd package. The
 # control charts themselves are shown only in figures (count_chart()
 # computes them).
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Gould2016.R")
 # Output: inst/reproduce/results/reproduce_Gould2016.csv
 # Run time: about ten seconds.

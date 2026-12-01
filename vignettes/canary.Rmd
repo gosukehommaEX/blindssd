@@ -13,12 +13,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 4) formatC(x, format = "f", digits = digits)
@@ -118,7 +118,7 @@ code has no stated license, reproduces `r count_of(a, "PASS")` of the
 itself, run by a script outside the package, gives
 `r sum(ac$author_code == ac$published)` of the `r nrow(ac)` published counts
 (`inst/validation/results/gould2017_author_code.csv`). The differences
-from the exact counts of bssd come from the grids (100 values of \(R\) in
+from the exact counts of blindssd come from the grids (100 values of \(R\) in
 \((0, 10)\), with the threshold 2 evaluated at the grid point 1.98, for the
 binomial model; a coarse grid of the expected control count for the Poisson
 model). The binomial counts of
@@ -127,7 +127,7 @@ default of the authors' code, which is used here as well.
 
 ```{r table3, echo = FALSE}
 knitr::kable(data.frame(quantity = sub("^X_crit, ", "", t3$quantity),
-                        published = t3$published, bssd = t3$reproduced,
+                        published = t3$published, blindssd = t3$reproduced,
                         judgement = t3$judgement), align = "lrrl")
 ```
 
@@ -151,7 +151,7 @@ difference of the `r nrow(vc)` compared quantities (five data sets: the
 ratio, the difference, the odds ratio, the Poisson likelihood, and the
 ratio when all 100 subjects had the event) is `r fmt_e(max(vc$abs_diff))`. For the Poisson
 likelihood, MCMC in JAGS gives `r fmt(jc$reference[1])` for
-\(P(R > 2 \mid X)\) against `r fmt(jc$bssd[1])` from bssd
+\(P(R > 2 \mid X)\) against `r fmt(jc$blindssd[1])` from blindssd
 (`r jc$judgement[1]`).
 
 ## References

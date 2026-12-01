@@ -4,7 +4,7 @@
 test_that("bppt_post() gives the Beta posterior of the pooled proportion", {
   f <- bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
                  cutoff = 0.8)
-  expect_s3_class(f, "bssd_post")
+  expect_s3_class(f, "blindssd_post")
   expect_identical(f$model, "BPPT")
   expect_identical(f$rr_label, "theta")
   expect_identical(names(f$rr), c("mean", "median", "lower", "upper"))

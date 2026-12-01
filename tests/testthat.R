@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(bssd)
+library(blindssd)
 
-test_check("bssd")
+test_check("blindssd")

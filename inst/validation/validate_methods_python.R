@@ -1,4 +1,4 @@
-# Validation of the functions added in bssd 0.2.0 (exptime_post(),
+# Validation of the functions added in blindssd 0.2.0 (exptime_post(),
 # binbeta_post(), canary_post(), mapbern_post(), map_beta() and
 # multibin_post()), and of expbern_post() for data that conflict with an
 # informative prior of p, against independent Python computations
@@ -11,7 +11,7 @@
 # (BS1, ES1, CS1 to CS3). The reference values are collected in python/ref_methods.csv
 # and the data in python/data_methods.csv.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_methods_python.R")
 # Output: inst/validation/results/validate_methods_python.csv
 # Run time: about two minutes.
@@ -307,7 +307,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_methods_python")
 out <- tab
 names(out)[names(out) == "published"] <- "reference"
-names(out)[names(out) == "reproduced"] <- "bssd"
+names(out)[names(out) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(out, "inst/validation/results/validate_methods_python.csv",
                  row.names = FALSE)

@@ -1,8 +1,8 @@
 # Validation
 
-The scripts in this folder compare the functions of bssd with independent
+The scripts in this folder compare the functions of blindssd with independent
 computations. Run them from the package root after `devtools::load_all()` (or
-`library(bssd)`), for example `source("inst/validation/validate_jags.R")`.
+`library(blindssd)`), for example `source("inst/validation/validate_jags.R")`.
 
 | Script | Comparison | Requirements | Run time |
 |---|---|---|---|
@@ -14,14 +14,14 @@ computations. Run them from the package root after `devtools::load_all()` (or
 | `validate_methods_python.R` | the functions added in 0.2.0 (`exptime_post()`, `binbeta_post()`, `canary_post()`, `mapbern_post()`, `map_beta()`, `multibin_post()`), and `expbern_post()` for data that conflict with an informative prior of p, against independent Python computations (`python/ref_*.py`, collected in `python/ref_methods.csv`): composite Gauss-Legendre rules split exactly at the thresholds, an exact finite mixture of Beta products for `binbeta_post()` and nested adaptive quadrature for `multibin_post()`, including data that conflict with informative priors, data in which all subjects had the event, MAP priors from historical control arms with few events and control priors with a shape parameter below 1; tolerance 2e-6 for probabilities and 1e-5 relative for means and quantiles | none (reads `python/ref_methods.csv`) | about two minutes |
 | `validate_sequential_python.R` | `bppt_post()`, `bppt_boundary()`, `bppt_oc()`, `count_chart()`, `rr_cdf()`, `rr_prior()` and `elicit_prior()` with a given mean against independent Python computations (`python/ref_sequential.py`, values in `python/ref_sequential.csv`): the Beta and Gamma distributions of SciPy, boundaries from every count, the distribution of the pooled count carried over the analyses, beta-binomial and negative binomial probabilities on the full support, adaptive quadrature and root finding, for the designs of Ball (2011), the examples of Ye et al. (2020) and the priors of Gould (2016); tolerance 1e-10 for probabilities, 1e-8 for the distribution function of the ratio, 1e-6 relative for prior parameters, and equal counts | none (reads `python/ref_sequential.csv`) | about a minute |
 | `validate_jags_methods.R` | `exptime_post()`, `binbeta_post()`, `mapbern_post()`, `multibin_post()` and `canary_post()` (Poisson likelihood) against MCMC with JAGS models written from the model specifications of the articles | JAGS 4.x, rjags, coda | 5 to 10 minutes |
-| `validate_gould2017_author_grid.R` | the critical counts of Tables III and V of Gould and Wang (2017) computed by a transcription of the authors' grid computations (`python/ref_gould2017_author_grid.csv`) against the published counts, which explains the differences from the exact counts of bssd in `inst/reproduce/reproduce_Gould2017.R` | none | seconds |
+| `validate_gould2017_author_grid.R` | the critical counts of Tables III and V of Gould and Wang (2017) computed by a transcription of the authors' grid computations (`python/ref_gould2017_author_grid.csv`) against the published counts, which explains the differences from the exact counts of blindssd in `inst/reproduce/reproduce_Gould2017.R` | none | seconds |
 | `summarize.R` | collects the judgements into `results/SUMMARY.md` | none | seconds |
 
 The rjags 4-x package on CRAN does not work with JAGS 5, so JAGS 4.x is
 needed.
 
 Each script writes `results/validate_<name>.csv` with one row per item: the
-reference value, the bssd value, the tolerance and the judgement (PASS,
+reference value, the blindssd value, the tolerance and the judgement (PASS,
 EXPLAINED, FAIL or INFO, as in `inst/reproduce`). Reasons for EXPLAINED items
 are registered in `explained.csv`. For the MCMC comparisons the tolerance is
 four Monte Carlo standard errors computed from the effective sample size.
@@ -43,7 +43,7 @@ Gould and Wang (2017) is run by scripts outside the package
 (`Rpackage/tools/external/` of the project). Their results are copied to
 `results/schnell2016_author_code.csv` (posterior summaries of Table 2 from
 the authors' sampler with the published seed and with long chains, from a
-sampler with the subject-level likelihood, and from bssd) and
+sampler with the subject-level likelihood, and from blindssd) and
 `results/gould2017_author_code.csv` (critical counts of Tables III and V
 from the authors' code). They support the explanations in
 `inst/reproduce/explained.csv`.

@@ -3,9 +3,9 @@
 #   differences using data from blinded trials: the canary in the coal mine.
 #   Statistics in Medicine 36(1):92-104. doi:10.1002/sim.7129
 # with elicit_prior(), signal_count(), canary_post() and count_oc() of the
-# bssd package.
+# blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Gould2017.R")
 # Output: inst/reproduce/results/reproduce_Gould2017.csv
 # Run time: about ten minutes (the critical counts for N = 1000).
@@ -19,7 +19,7 @@
 # integers, so the tolerance is 0.5 (equal counts).
 # Table V: critical counts of the Poisson model with the Gamma(75.71, 0.85)
 # prior of the expected number of control events (10,000 patients per arm,
-# so 20,000 patient-years in bssd and a Gamma(75.71, 8500) prior of the rate)
+# so 20,000 patient-years in blindssd and a Gamma(75.71, 8500) prior of the rate)
 # and the default lognormal prior (0.1, 10) of the authors' Poisson code; and
 # the probabilities that X exceeds the published X_crit under the true
 # control counts 70, 90, 110 and rate ratios 1, 2, 4. The table does not say
@@ -32,7 +32,7 @@
 # gould2017_author_grid.py, outside the package because the code has no
 # stated license; its counts are in inst/validation/python/
 # ref_gould2017_author_grid.csv) reproduces all of them; differences from
-# the exact counts of bssd are registered in explained.csv.
+# the exact counts of blindssd are registered in explained.csv.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()

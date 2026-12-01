@@ -58,7 +58,7 @@ and \code{incidence} are computed, \code{rr} and \code{estimates} are
 used in \code{\link{sim_oc}}.}
 }
 \value{
-An object of class \code{bssd_post}, a list with elements
+An object of class \code{blindssd_post}, a list with elements
 \describe{
   \item{\code{model}}{\code{"BDRIBS"}.}
   \item{\code{prob}}{Posterior probability \eqn{P(r > rr_0 \mid Y)}{P(r > rr0 | Y)}.}
@@ -73,7 +73,7 @@ An object of class \code{bssd_post}, a list with elements
     \code{NULL} when \code{t_star} is not given.}
   \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
     the posterior distribution function \code{cdf} of the tested quantity
-    at the points \code{x}, used by \code{\link{plot.bssd_post}};
+    at the points \code{x}, used by \code{\link{plot.blindssd_post}};
     otherwise \code{NULL}.}
   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
     \code{t_star}}{Settings used.}

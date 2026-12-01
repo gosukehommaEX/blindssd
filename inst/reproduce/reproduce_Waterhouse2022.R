@@ -4,9 +4,9 @@
 #   on blinded safety data (BDRIBS) method to support the decision to refer
 #   an event for unblinded evaluation. Pharmaceutical Statistics
 #   21(2):372-385. doi:10.1002/pst.2175
-# with bdribs_post(), bdribs_grid() and pooled_ratio() of the bssd package.
+# with bdribs_post(), bdribs_grid() and pooled_ratio() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Waterhouse2022.R")
 # Output: inst/reproduce/results/reproduce_Waterhouse2022.csv
 # Run time: seconds.

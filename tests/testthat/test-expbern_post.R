@@ -19,7 +19,7 @@ test_that("expbern_post matches the reference values with Beta(0.5, 0.5) prior",
   d <- make_data()
   fit <- expbern_post(d$y, d$t, k = 1, lambda_hp = 0.004, pt_hp = 2000,
                       df = 2, rr0 = 1, t_star = 52)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.6313681141356096, tolerance = 1e-6)
   # the comparison is not vacuous: a shifted reference value fails
   expect_failure(expect_equal(fit$prob, 0.6313681141356096 * (1 + 1e-4),
@@ -42,7 +42,7 @@ test_that("expbern_post matches the reference values with k = 2 and rr0 = 1.5", 
   d <- make_data()
   fit <- expbern_post(d$y, d$t, k = 2, lambda_hp = 0.005, pt_hp = 3000,
                       df = 1, p_prior = c(1, 1), rr0 = 1.5, t_star = 26)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.26752577330727506, tolerance = 1e-6)
   expect_equal(unname(fit$rr[c("median", "lower", "upper")]),
                c(1.0411213957847538, 0.1920458923174792,
@@ -62,7 +62,7 @@ test_that("expbern_post matches the reference values with Beta(1, 3) prior", {
   d <- make_data()
   fit <- expbern_post(d$y, d$t, k = 1, lambda_hp = 0.004, pt_hp = 1000,
                       df = 1, p_prior = c(1, 3), rr0 = 1, t_star = 52)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.29560487790378887, tolerance = 1e-6)
   expect_equal(unname(fit$rr[c("median", "lower", "upper")]),
                c(0.5934364836828607, 0.026881672076536658,

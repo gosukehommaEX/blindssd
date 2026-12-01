@@ -1,4 +1,4 @@
-"id","source","quantity","reference","bssd","abs_diff","tolerance","judgement","note"
+"id","source","quantity","reference","blindssd","abs_diff","tolerance","judgement","note"
 "PY_EXPTIME_E1_prob_rate","Python","P(lambda_d > rate0)",0.391249621404906,0.391249622711006,1.30609989490438e-09,2e-06,"PASS",""
 "PY_EXPTIME_E1_prob_ratio","Python","P(r > rr0)",0.638482595338933,0.638482598209924,2.87099166662586e-09,2e-06,"PASS",""
 "PY_EXPTIME_E1_mean_lambda_c","Python","posterior mean of lambda_c",0.0203580863606436,0.0203580863666699,6.02630445545316e-12,2.03580863606436e-07,"PASS",""

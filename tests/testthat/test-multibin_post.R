@@ -4,7 +4,7 @@
 test_that("multibin_post matches the reference values for four studies", {
   fit <- multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600),
                        k = 1, prior_c = c(2, 98))
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_identical(fit$model, "MULTIBIN")
   expect_equal(fit$prob, 0.7692121710498092, tolerance = 1e-6)
   expect_failure(expect_equal(fit$prob, 0.7692121710498092 * (1 + 1e-4),

@@ -2,9 +2,9 @@
 #   Mukhopadhyay S, Waterhouse B, Hartford A (2018). Bayesian detection of
 #   potential risk using inference on blinded safety data. Pharmaceutical
 #   Statistics 17(6):823-834. doi:10.1002/pst.1898
-# with bdribs_post() of the bssd package.
+# with bdribs_post() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Mukhopadhyay2018.R")
 # Output: inst/reproduce/results/reproduce_Mukhopadhyay2018.csv
 # Run time: about one minute.

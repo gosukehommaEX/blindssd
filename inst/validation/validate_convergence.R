@@ -9,7 +9,7 @@
 # result and the finer grid are also compared with an independent reference
 # computed in Python (python/ref_llbern_breakpoints.py).
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_convergence.R")
 # Output: inst/validation/results/validate_convergence.csv
 # Run time: a few minutes; the finer LL_BERN grids need about 1 GB of memory.
@@ -25,11 +25,11 @@ source("inst/reproduce/judge.R")
 explained <- read_explained("inst/validation/explained.csv")
 
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
 
@@ -127,7 +127,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_convergence")
 self_check(tab)
 names(tab)[names(tab) == "published"] <- "reference"
-names(tab)[names(tab) == "reproduced"] <- "bssd"
+names(tab)[names(tab) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(tab, "inst/validation/results/validate_convergence.csv",
                  row.names = FALSE)

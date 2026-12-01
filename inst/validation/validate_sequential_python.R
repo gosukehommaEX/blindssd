@@ -13,7 +13,7 @@
 # examples of Ye et al. (2020) and the priors of Gould (2016). The
 # reference values are in python/ref_sequential.csv.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_sequential_python.R")
 # Output: inst/validation/results/validate_sequential_python.csv
 # Run time: about a minute.
@@ -210,7 +210,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_sequential_python")
 out <- tab
 names(out)[names(out) == "published"] <- "reference"
-names(out)[names(out) == "reproduced"] <- "bssd"
+names(out)[names(out) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(out, "inst/validation/results/validate_sequential_python.csv",
                  row.names = FALSE)

@@ -7,7 +7,7 @@ test_that("exptime_post matches the reference values with rate0", {
   d <- data_e1()
   fit <- exptime_post(d$y, d$t, k = 2, prior_c = c(30, 1500),
                       prior_d = c(2, 70), rate0 = 0.03, rr0 = 1.2)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_identical(fit$model, "EXPTIME")
   expect_equal(fit$prob, 0.3912496214049057, tolerance = 1e-6)
   # the comparison is not vacuous: a shifted reference value fails

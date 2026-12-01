@@ -4,9 +4,9 @@
 #   monitoring in clinical trials: application of multiple statistical
 #   methodologies for infrequent events. Therapeutic Innovation & Regulatory
 #   Science 54:1175-1184. doi:10.1007/s43441-020-00142-2
-# with bppt_post() of the bssd package.
+# with bppt_post() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Ye2020.R")
 # Output: inst/reproduce/results/reproduce_Ye2020.csv
 # Run time: a few seconds.
@@ -30,7 +30,7 @@
 # (Appendix 2 with alpha = 0.05, beta = 0.1 and the alternative twice the
 # background proportion, rounded down) and the MaxSPRT log likelihood
 # ratios of Tables 3 and 6 (Methods). They are computed with the formulas of
-# the article in this script, because bssd does not include these
+# the article in this script, because blindssd does not include these
 # frequentist methods.
 
 source("inst/reproduce/judge.R")
@@ -93,14 +93,14 @@ for (tb in tabs) {
     add(sprintf("Y_%s_SPRT%d", tb$name, i), tb$label,
         sprintf("SPRT critical number of events, %s", lab), d$sprt[i],
         floor(sprt_bound(d$n[i], tb$p0)), NA,
-        sprintf("boundary %.3f (formula of Appendix 2, not in bssd)",
+        sprintf("boundary %.3f (formula of Appendix 2, not in blindssd)",
                 sprt_bound(d$n[i], tb$p0)))
     add(sprintf("Y_%s_LLR%d", tb$name, i), tb$label_rate,
         sprintf("MaxSPRT log likelihood ratio, %d events in %g PY", d$y[i],
                 d$py[i]),
         d$llr[i], max_llr(d$y[i], tb$r0 * d$py[i]), NA,
         paste0(if (is.na(d$llr[i])) "published as < 0.01; " else "",
-               "formula of the Methods, not in bssd"))
+               "formula of the Methods, not in blindssd"))
   }
 }
 

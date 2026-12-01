@@ -21,10 +21,10 @@ for (f in files) {
   sel <- tab[tab$judgement %in% c("EXPLAINED", "FAIL"), ]
   for (i in seq_len(nrow(sel))) {
     details <- c(details,
-                 sprintf("- %s (%s, %s): reference %s, bssd %s. %s",
+                 sprintf("- %s (%s, %s): reference %s, blindssd %s. %s",
                          sel$id[i], basename(f), sel$judgement[i],
                          format(sel$reference[i], digits = 4),
-                         format(sel$bssd[i], digits = 4), sel$note[i]))
+                         format(sel$blindssd[i], digits = 4), sel$note[i]))
   }
 }
 out <- c(out, "", "## Items that are not PASS or INFO", "",

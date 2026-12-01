@@ -1,4 +1,4 @@
-"""Reference values for the functions of bssd for sequential monitoring of
+"""Reference values for the functions of blindssd for sequential monitoring of
 pooled counts and for control charts: bppt_post(), bppt_boundary(),
 bppt_oc(), count_chart(), rr_prior(), rr_cdf() and elicit_prior() with a
 given mean.

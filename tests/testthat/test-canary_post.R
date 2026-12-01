@@ -5,7 +5,7 @@
 
 test_that("canary_post matches the reference values for the ratio", {
   fit <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_identical(fit$model, "CANARY")
   expect_identical(fit$rr_label, "R")
   expect_equal(fit$prob, 0.8416853521605938, tolerance = 1e-6)

@@ -1,5 +1,5 @@
 """Shared tools and data sets of the Python reference computations for the
-models added in bssd 0.2.0 (ref_exptime.py, ref_mapbern.py, ref_canary.py,
+models added in blindssd 0.2.0 (ref_exptime.py, ref_mapbern.py, ref_canary.py,
 ref_binbeta.py, ref_multibin.py, ref_misc.py).
 
 The reference integrals do not use the algorithms of the package: they use

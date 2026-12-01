@@ -13,7 +13,7 @@
 #
 # The published signal rates and threshold are from 1000 simulated trials
 # analyzed with the authors' Gibbs sampler (1000 draws at each analysis);
-# bssd uses the same data (seeds 1 to 1000) and the exact posterior of the
+# blindssd uses the same data (seeds 1 to 1000) and the exact posterior of the
 # subject-level model. The tolerance of a signal rate is three standard
 # errors of the difference of two proportions from 1000 trials, plus 0.0005
 # for rounding; that of the threshold is 0.03.

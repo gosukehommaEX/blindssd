@@ -3,9 +3,9 @@
 #   safety outcomes using blinded clinical trial data. Therapeutic
 #   Innovation & Regulatory Science 54:1557-1565.
 #   doi:10.1007/s43441-020-00183-7
-# with multibin_post() of the bssd package.
+# with multibin_post() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Goren2020.R")
 # Table 2 (simulation) is judged by reproduce_Goren2020_table2.R.
 # Output: inst/reproduce/results/reproduce_Goren2020.csv

@@ -13,15 +13,15 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 res_file <- function(folder, name) {
-  system.file(folder, "results", name, package = "bssd")
+  system.file(folder, "results", name, package = "blindssd")
 }
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 4) formatC(x, format = "f", digits = digits)
@@ -123,7 +123,7 @@ study 5), which the authors computed by Hamiltonian Monte Carlo:
 
 ```{r goren-table, echo = FALSE}
 knitr::kable(data.frame(quantity = g$quantity, published = fmt(g$published, 3),
-                        bssd = fmt(g$reproduced, 3),
+                        blindssd = fmt(g$reproduced, 3),
                         tolerance = fmt(g$tolerance, 4),
                         judgement = g$judgement), align = "lrrrl")
 ```
@@ -160,7 +160,7 @@ j <- j[grepl("^J2_(BINBETA|MULTIBIN)", j$id) & j$judgement != "INFO", ]
 
 ```{r mcmc-table, echo = FALSE}
 knitr::kable(data.frame(model = j$source, quantity = j$quantity,
-                        MCMC = fmt(j$reference), bssd = fmt(j$bssd),
+                        MCMC = fmt(j$reference), blindssd = fmt(j$blindssd),
                         judgement = j$judgement), align = "llrrl")
 ```
 

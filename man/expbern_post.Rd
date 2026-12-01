@@ -65,7 +65,8 @@ default 41), \code{n_lambda} (Gauss-Legendre nodes, default 48),
 \code{max_iter} (default 12).}
 }
 \value{
-An object of class \code{bssd_post}; see \code{\link{bdribs_post}}.
+An object of class \code{blindssd_post}; see
+  \code{\link{bdribs_post}}.
   The element \code{model} is \code{"EXP_BERN"}, \code{estimates} contains
   the posterior means of \eqn{p}{p}, \eqn{r}{r}, \eqn{\lambda_p}{lambda_p}
   and \eqn{r \lambda_p}{r * lambda_p} (\code{lambda_d}), and

@@ -2,10 +2,10 @@
 #   Schnell PM, Ball G (2016). A Bayesian exposure-time method for clinical
 #   trial safety monitoring with blinded data. Therapeutic Innovation &
 #   Regulatory Science 50(6):833-838. doi:10.1177/2168479016656702
-# with exptime_post() of the bssd package, for the control rate 0.0130.
+# with exptime_post() of the blindssd package, for the control rate 0.0130.
 #
 # Run from the package root:
-#   devtools::load_all()            # or library(bssd)
+#   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Schnell2016_simulation.R")
 # With n_cores > 1 the trials run in parallel, which needs the installed
 # package (run devtools::install() first). n_cores and n_sim (trials per
@@ -51,7 +51,7 @@ run_trial <- function(s, rate_d_j) {
   vapply(interim, function(a) {
     d <- schnell_data_at(dat, a)
     tryCatch(
-      bssd::exptime_post(d$y, d$t, k = 2, prior_c = prior_c,
+      blindssd::exptime_post(d$y, d$t, k = 2, prior_c = prior_c,
                          prior_d = prior_d, rate0 = critical,
                          details = FALSE,
                          control = list(check = FALSE))$prob,
@@ -61,7 +61,7 @@ run_trial <- function(s, rate_d_j) {
 
 if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
-  invisible(parallel::clusterEvalQ(cl, library(bssd)))
+  invisible(parallel::clusterEvalQ(cl, library(blindssd)))
   parallel::clusterExport(cl, c("schnell_generate", "schnell_data_at",
                                 "rate_c", "interim", "prior_c", "prior_d",
                                 "critical"))

@@ -80,8 +80,8 @@ event count frequencies from single and multiple blinded trials.
 
 ## See also
 
-[`rr_prior`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md),
-[`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+[`rr_prior`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md),
+[`count_chart`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)
 
 ## Examples
 

@@ -1,4 +1,4 @@
-# Data sets shared by the tests of the models added in bssd 0.2.0. They were
+# Data sets shared by the tests of the models added in blindssd 0.2.0. They were
 # generated in Python (inst/validation/python/ref_common.py, make_data())
 # and are the data of the reference values in
 # inst/validation/python/ref_*.json.

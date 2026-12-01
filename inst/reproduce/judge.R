@@ -1,6 +1,6 @@
 # Shared helpers for the reproduction scripts in inst/reproduce.
 # Source this file from the package root after devtools::load_all() or
-# library(bssd).
+# library(blindssd).
 
 # Judge reproduced values against published values.
 #   tab: data frame with columns id, source, quantity, published, reproduced,

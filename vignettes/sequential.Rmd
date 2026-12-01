@@ -13,12 +13,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 3) formatC(x, format = "f", digits = digits)
@@ -27,7 +27,7 @@ count_of <- function(tab, j) sum(tab$judgement == j)
 
 ## Two methods for the pooled count
 
-The other models of bssd separate the two blinded arms through the
+The other models of blindssd separate the two blinded arms through the
 randomization ratio and an informative prior of the control parameter, and
 they test a ratio or a difference of the arms. The methods of this article
 use only the pooled data: they ask whether the pooled event proportion or
@@ -122,7 +122,7 @@ The element `by_look` gives the probability of the first signal at each
 analysis. The boundary can come from any rule on the pooled count: from
 `signal_count()` for the models of Ball and Schnell (2016) and Gould and
 Wang (2017), or from the sequential probability ratio test (SPRT), whose
-boundary is linear in \(n\). bssd does not include the frequentist SPRT and
+boundary is linear in \(n\). blindssd does not include the frequentist SPRT and
 the maximized SPRT (MaxSPRT) that Ye et al. (2020) compare with BPPT; the
 critical values of MaxSPRT can be computed with the Sequential package
 (for example `Sequential::CV.Poisson()`).
@@ -326,13 +326,13 @@ scenario of this design:
 ```{r sim-exact-table, echo = FALSE}
 knitr::kable(data.frame(Scenario = sp$scenario, Model = sp$source,
                         Exact = fmt(sp$reference, 4),
-                        Simulation = fmt(sp$bssd, 4)),
+                        Simulation = fmt(sp$blindssd, 4)),
              align = "llrr")
 ```
 
 In all `r nrow(sr)` combinations of scenario and model, the signal of every
 simulated trial agrees with the rule that the count is at least the
-critical count (`r sum(sr$bssd)` differences), and
+critical count (`r sum(sr$blindssd)` differences), and
 `r count_of(sp, "PASS")` of the `r nrow(sp)` proportions agree with the
 exact probabilities within four Monte Carlo standard errors. With staggered
 entry or several analyses, the proportion of subjects with the event depends

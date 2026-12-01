@@ -5,7 +5,7 @@
 test_that("bdribs_post matches the reference values for case A (k = 2)", {
   fit <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,
                      pt_hp = 4000, df = 1, rr0 = 1, t_star = 1)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.8198879688642029, tolerance = 1e-7)
   # the comparison is not vacuous: a shifted reference value fails
   expect_failure(expect_equal(fit$prob, 0.8198879688642029 * (1 + 1e-5),
@@ -26,7 +26,7 @@ test_that("bdribs_post matches the reference values for case A (k = 2)", {
 test_that("bdribs_post matches the reference values for case B (rr0 = 1.2, df = 2)", {
   fit <- bdribs_post(y = 30, exposure = 8000, k = 1, lambda_hp = 0.002,
                      pt_hp = 10000, df = 2, rr0 = 1.2, t_star = 52)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.8989448489448683, tolerance = 1e-7)
   expect_equal(unname(fit$rr), c(2.7703125402513282, 2.480943072102248,
                               0.7265536698551257, 6.499772815937226),
@@ -45,7 +45,7 @@ test_that("bdribs_post matches the reference values for case C (no events, unifo
   fit <- bdribs_post(y = 0, exposure = 300, k = 1, lambda_hp = 0.01,
                      pt_hp = 500, df = 1, p_prior = c(1, 1), rr0 = 1,
                      t_star = 10)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_equal(fit$prob, 0.13823124712087123, tolerance = 1e-7)
   expect_equal(unname(fit$rr), c(0.5120391977307874, 0.3006361296511069,
                               0.010103644553785414, 2.2616702781822595),

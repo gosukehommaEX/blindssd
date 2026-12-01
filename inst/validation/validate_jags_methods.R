@@ -4,15 +4,15 @@
 # specifications of Schnell and Ball (2016), Ball and Schnell (2016), Brock
 # et al. (2023), Goren et al. (2020) and Gould and Wang (2017), with the
 # treatment assignments of the subjects as latent variables where the papers
-# define them, and share no code with bssd.
+# define them, and share no code with blindssd.
 #
 # Requirements: JAGS 4.x and the R packages rjags and coda.
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_jags_methods.R")
 # Output: inst/validation/results/validate_jags_methods.csv
 # Run time: about five to ten minutes.
 #
-# An item is PASS when the bssd value is within four Monte Carlo standard
+# An item is PASS when the blindssd value is within four Monte Carlo standard
 # errors of the MCMC value (standard errors from coda::effectiveSize).
 
 for (pkg in c("rjags", "coda")) {
@@ -47,19 +47,19 @@ mc_mean <- function(x) {
   c(value = mean(x), se = stats::sd(x) / sqrt(ess), ess = ess)
 }
 rows <- list()
-add <- function(id, source, quantity, reference, bssd, tolerance,
+add <- function(id, source, quantity, reference, blindssd, tolerance,
                 note = "") {
   rows[[length(rows) + 1L]] <<- data.frame(
     id = id, source = source, quantity = quantity, published = reference,
-    reproduced = bssd, tolerance = tolerance, note = note,
+    reproduced = blindssd, tolerance = tolerance, note = note,
     stringsAsFactors = FALSE)
 }
-add_mc <- function(id, model, quantity, mc, bssd) {
-  add(id, model, quantity, mc[["value"]], bssd, 4 * mc[["se"]],
+add_mc <- function(id, model, quantity, mc, blindssd) {
+  add(id, model, quantity, mc[["value"]], blindssd, 4 * mc[["se"]],
       sprintf("MCMC SE %.4f, ESS %.0f", mc[["se"]], mc[["ess"]]))
 }
 add_median <- function(id, model, x, med) {
-  add_mc(id, model, "MCMC proportion below the bssd posterior median",
+  add_mc(id, model, "MCMC proportion below the blindssd posterior median",
          c(value = 0.5, mc_prop(as.numeric(x <= med))[-1]), mean(x <= med))
 }
 inits_of <- function(seed, ...) {
@@ -212,7 +212,7 @@ tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "validate_jags_methods")
 out <- tab
 names(out)[names(out) == "published"] <- "reference"
-names(out)[names(out) == "reproduced"] <- "bssd"
+names(out)[names(out) == "reproduced"] <- "blindssd"
 dir.create("inst/validation/results", showWarnings = FALSE, recursive = TRUE)
 utils::write.csv(out, "inst/validation/results/validate_jags_methods.csv",
                  row.names = FALSE)

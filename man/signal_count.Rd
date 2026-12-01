@@ -29,7 +29,7 @@ are set here.}
 down). It must be given for the Poisson likelihood.}
 }
 \value{
-A data frame of class \code{bssd_boundary} (with \code{print} and
+A data frame of class \code{blindssd_boundary} (with \code{print} and
   \code{plot} methods) with columns \code{n}, \code{y_crit} (the smallest
   count with a signal, \code{NA} if none of the evaluated counts up to
   \code{y_max} gives one), \code{prob} (the posterior probability at

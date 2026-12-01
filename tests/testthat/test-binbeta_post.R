@@ -5,7 +5,7 @@
 test_that("binbeta_post matches the exact values with p0", {
   fit <- binbeta_post(y = 40, n = 300, k = 1, prior_c = c(31, 271),
                       prior_d = c(1, 1), p0 = 0.15)
-  expect_s3_class(fit, "bssd_post")
+  expect_s3_class(fit, "blindssd_post")
   expect_identical(fit$model, "BINBETA")
   expect_equal(fit$prob, 0.6614733754153749, tolerance = 1e-7)
   expect_failure(expect_equal(fit$prob, 0.6614733754153749 * (1 + 1e-5),

@@ -3,16 +3,16 @@
 #   clinical trials with blinded treatment information. Part 4: One method.
 #   Contemporary Clinical Trials 32(Suppl. 1):S11-S17.
 #   doi:10.1016/j.cct.2011.05.008
-# with bppt_boundary() and bppt_oc() of the bssd package.
+# with bppt_boundary() and bppt_oc() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Ball2011.R")
 # Output: inst/reproduce/results/reproduce_Ball2011.csv
 # Run time: a few seconds.
 #
 # Design (Section 2): critical SAE rate 0.10; prior Beta(0.1 m, 0.9 m), with
 # the minimum sample size m = 20 or 40 as alpha_0 + beta_0 and mean 0.10;
-# signal if P(theta > 0.10 | x_n) is at least P = 0.80 or 0.90 (bssd signals
+# signal if P(theta > 0.10 | x_n) is at least P = 0.80 or 0.90 (blindssd signals
 # if it is greater; equality has probability 0). The rule applies for
 # m <= n < M = 200, and the simulated patients enter in pairs of one patient
 # of each arm, so the analyses are at n = m, m + 2, ..., 198 (allocation

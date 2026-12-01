@@ -1,5 +1,5 @@
-#ifndef BSSD_FAST_EXP_H
-#define BSSD_FAST_EXP_H
+#ifndef BLINDSSD_FAST_EXP_H
+#define BLINDSSD_FAST_EXP_H
 
 #include <cmath>
 #include <cstdint>

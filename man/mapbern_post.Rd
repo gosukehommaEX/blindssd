@@ -54,7 +54,7 @@ computed.}
 \code{\link{exptime_post}}.}
 }
 \value{
-An object of class \code{bssd_post} as described in
+An object of class \code{blindssd_post} as described in
   \code{\link{exptime_post}}, with model \code{"MAPBERN"}, the
   probabilities \code{pi_c} and \code{pi_d}, and their ratio \code{rr}.
   \code{prob} is \eqn{\gamma}{gamma}.

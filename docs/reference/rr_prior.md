@@ -89,7 +89,7 @@ With `method = "ratio"`, the prior satisfies \\P(R \< r\_{crit}) =
 q\_{crit}\\ and \\P(R \> r\_{max}) = q\_{max}\\ for the ratio \\R = p_d
 / p_c\\ of the independent study drug and control parameters (Gould,
 2016, Section 3.3), computed by
-[`rr_cdf`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md).
+[`rr_cdf`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md).
 For each value of the first parameter, the second parameter (Beta shape2
 or Gamma rate) solves the first equation; the first parameter then
 solves the second equation. It is located on a grid of its logarithm
@@ -100,7 +100,7 @@ search.
 
 Approach 1 of Gould (2016) uses the control prior for the study drug as
 well (`prior_d = prior_c` in
-[`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)).
+[`count_chart`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)).
 
 ## References
 
@@ -111,8 +111,8 @@ event count frequencies from single and multiple blinded trials.
 
 ## See also
 
-[`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
-[`rr_cdf`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)
+[`count_chart`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md),
+[`rr_cdf`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md)
 
 ## Examples
 

@@ -13,18 +13,18 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 # results and settings of the installed reproduction and validation scripts
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 # value assigned at the top level of an installed validation script
 script_value <- function(script, name) {
-  exprs <- parse(system.file("validation", script, package = "bssd",
+  exprs <- parse(system.file("validation", script, package = "blindssd",
                              mustWork = TRUE))
   for (e in exprs) {
     if (is.call(e) && identical(e[[1L]], as.name("<-")) &&
@@ -39,7 +39,7 @@ fmt_e <- function(x) formatC(x, format = "e", digits = 1)
 fmt_n <- function(x) formatC(x, format = "d", big.mark = ",")
 # MCMC comparisons of a validation script. The tolerance of each item is four
 # Monte Carlo standard errors. For the median, the reference is 0.5 and the
-# compared value is the MCMC proportion of draws below the bssd median.
+# compared value is the MCMC proportion of draws below the blindssd median.
 mcmc_table <- function(v, rr = "r") {
   v <- v[v$judgement != "INFO", ]
   stat <- sub("^.*_", "", v$id)
@@ -49,20 +49,20 @@ mcmc_table <- function(v, rr = "r") {
   quantity[is_p] <- sprintf("P(%s > %s)", rr, sub("^P", "", stat[is_p]))
   quantity[stat == "PROB"] <- sub(" [|] data[)].*$", ")",
                                   v$quantity[stat == "PROB"])
-  quantity[med] <- sprintf("P(%s <= bssd median)", rr)
+  quantity[med] <- sprintf("P(%s <= blindssd median)", rr)
   quantity[stat == "MEAN"] <- sprintf("mean of %s", rr)
   quantity[stat == "IPP"] <- "placebo incidence"
   quantity[stat == "IPD"] <- "study drug incidence"
-  bssd_value <- ifelse(med, v$reference, v$bssd)
-  mcmc_value <- ifelse(med, v$bssd, v$reference)
+  blindssd_value <- ifelse(med, v$reference, v$blindssd)
+  mcmc_value <- ifelse(med, v$blindssd, v$reference)
   data.frame(data = sub("^[A-Z]+_([A-Z][0-9]+)_.*$", "\\1", v$id),
-             quantity = quantity, bssd = bssd_value, mcmc = mcmc_value,
-             difference = bssd_value - mcmc_value, se = v$tolerance / 4,
+             quantity = quantity, blindssd = blindssd_value, mcmc = mcmc_value,
+             difference = blindssd_value - mcmc_value, se = v$tolerance / 4,
              stringsAsFactors = FALSE)
 }
 show_mcmc <- function(m) {
   knitr::kable(data.frame(Data = m$data, Quantity = m$quantity,
-                          bssd = fmt(m$bssd), MCMC = fmt(m$mcmc),
+                          blindssd = fmt(m$blindssd), MCMC = fmt(m$mcmc),
                           Difference = fmt_e(m$difference),
                           SE = fmt_e(m$se),
                           Ratio = fmt(abs(m$difference) / m$se, 2)),
@@ -84,7 +84,7 @@ show_convergence <- function(v) {
   knitr::kable(data.frame(Data = parts[, 4], Comparison = parts[, 3],
                           Quantity = sub(" [|] data[)]$", ")", parts[, 2]),
                           Reference = fmt(v$reference, 6),
-                          bssd = fmt(v$bssd, 6),
+                          blindssd = fmt(v$blindssd, 6),
                           Difference = fmt_e(v$abs_diff),
                           `Error estimate` = ifelse(is.na(err), "",
                                                     fmt_e(err)),
@@ -232,7 +232,7 @@ cases <- script_value("validate_bdribs_package.R", "cases")
 n_iter <- script_value("validate_bdribs_package.R", "n_iter")
 n_chain <- script_value("validate_bdribs_package.R", "n_chain")
 src <- readLines(system.file("validation", "validate_bdribs_package.R",
-                             package = "bssd", mustWork = TRUE))
+                             package = "blindssd", mustWork = TRUE))
 n_burn <- as.numeric(sub("^.*burn = ([0-9]+).*$", "\\1",
                          grep("burn = [0-9]+", src, value = TRUE)[1L]))
 ess <- ess_range(v)
@@ -265,14 +265,14 @@ the draws
 (`coda::effectiveSize()`); for the posterior probabilities, the effective
 sample sizes are between `r fmt_n(ess[1])` and `r fmt_n(ess[2])`. For the
 median, the table shows the MCMC proportion of draws below the posterior
-median computed by bssd, which should be 0.5. The column Ratio is the
+median computed by blindssd, which should be 0.5. The column Ratio is the
 absolute difference divided by the SE.
 
 ```{r mcmc-table, echo = FALSE}
 show_mcmc(m)
 ```
 
-In all `r nrow(m)` items, the bssd value is within
+In all `r nrow(m)` items, the blindssd value is within
 `r fmt(max(abs(m$difference) / m$se), 1)` standard errors of the MCMC value,
 and `r sum(abs(m$difference) / m$se <= 2)` items are within two standard
 errors. The largest absolute difference in a posterior probability is
@@ -280,7 +280,7 @@ errors. The largest absolute difference in a posterior probability is
 probabilities are between `r fmt(min(m$se[is_prob]))` and
 `r fmt(max(m$se[is_prob]))`. Differences of this size are expected from the
 Monte Carlo error of MCMC alone, so the difference between the numerical
-integration of bssd and MCMC is negligible in practice. The validation script
+integration of blindssd and MCMC is negligible in practice. The validation script
 judges an item PASS when the difference is at most four standard errors;
 `r sum(v$judgement == "PASS")` of the `r nrow(v)` items are PASS.
 

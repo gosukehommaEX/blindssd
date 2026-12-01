@@ -74,7 +74,7 @@ Subjects enter the trial uniformly over `[0, accrual]`, and
 study drug. The time to the first occurrence of the event follows the
 exponential distribution (`dist = "exponential"`; `par_p` and `par_d`
 are the hazard rates) or the log-logistic distribution of
-[`ll_cdf`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)
+[`ll_cdf`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md)
 (`dist = "loglogistic"`; `par_p` and `par_d` are `c(mu, sigma)`). When
 `dropout > 0`, the time to dropout follows the exponential distribution
 with rate `dropout`.
@@ -95,8 +95,8 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md),
-[`ll_mu`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md)
+[`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md),
+[`ll_mu`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md)
 
 ## Examples
 

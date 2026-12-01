@@ -13,15 +13,15 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 ```
 
 ```{r setup}
-library(bssd)
+library(blindssd)
 ```
 
 ```{r helpers, include = FALSE}
 res_file <- function(folder, name) {
-  system.file(folder, "results", name, package = "bssd")
+  system.file(folder, "results", name, package = "blindssd")
 }
 read_results <- function(folder, name) {
-  read.csv(system.file(folder, "results", name, package = "bssd",
+  read.csv(system.file(folder, "results", name, package = "blindssd",
                        mustWork = TRUE), stringsAsFactors = FALSE)
 }
 fmt <- function(x, digits = 4) formatC(x, format = "f", digits = digits)
@@ -117,7 +117,7 @@ treatment assignments gives:
 
 ```{r mcmc-table, echo = FALSE}
 knitr::kable(data.frame(quantity = jm$quantity, MCMC = fmt(jm$reference),
-                        bssd = fmt(jm$bssd), judgement = jm$judgement),
+                        blindssd = fmt(jm$blindssd), judgement = jm$judgement),
              align = "lrrl")
 ```
 
@@ -137,7 +137,7 @@ if (nzchar(f)) {
   fl <- b[b$judgement == "FAIL", ]
   if (nrow(fl) > 0L) {
     d <- fl$reproduced - fl$published
-    cat("\nIn the FAIL settings, the mean of bssd minus the published mean ",
+    cat("\nIn the FAIL settings, the mean of blindssd minus the published mean ",
         "is between ", fmt(min(d), 2), " and ", fmt(max(d), 2), ". For ",
         "single data sets, the posterior probability of `mapbern_post()` ",
         "agrees with the independent Python computation without the ",

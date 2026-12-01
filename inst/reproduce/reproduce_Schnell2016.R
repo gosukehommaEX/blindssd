@@ -2,9 +2,9 @@
 #   Schnell PM, Ball G (2016). A Bayesian exposure-time method for clinical
 #   trial safety monitoring with blinded data. Therapeutic Innovation &
 #   Regulatory Science 50(6):833-838. doi:10.1177/2168479016656702
-# with elicit_prior() and exptime_post() of the bssd package.
+# with elicit_prior() and exptime_post() of the blindssd package.
 #
-# Run from the package root after devtools::load_all() or library(bssd):
+# Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Schnell2016.R")
 # Table 1 (simulation) is judged by reproduce_Schnell2016_table1.R.
 # Output: inst/reproduce/results/reproduce_Schnell2016.csv
@@ -22,7 +22,7 @@
 # treatment assignments uses Poisson probabilities of the arm totals
 # instead of the subject-level likelihood of the model (see
 # Rpackage/tools/external/schnell2016_author_code.R, outside the package).
-# bssd computes the posterior of the subject-level model exactly. The
+# blindssd computes the posterior of the subject-level model exactly. The
 # tolerances are 0.001 for the posterior means (four decimals published) and
 # 0.03 for the probabilities (about three Monte Carlo standard errors of a
 # proportion from 1000 dependent draws). Counts are integers and are compared
@@ -122,7 +122,7 @@ for (rate_d in c(0.016, 0.02)) {
           sprintf("P(treatment rate > 0.0156), month %d", interim[j]),
           pub$prob[j], fit$prob, 0.03)
       add(sprintf("S_T2_%s_ER%d", tag, j), "Table 2",
-          sprintf("integration error estimate of bssd, month %d",
+          sprintf("integration error estimate of blindssd, month %d",
                   interim[j]), NA, fit$integration$error, NA)
     }
   }

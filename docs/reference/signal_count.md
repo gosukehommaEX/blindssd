@@ -23,14 +23,14 @@ signal_count(
 - n:
 
   Numbers of subjects (or exposures for the Poisson likelihood of
-  [`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md)).
+  [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md)).
 
 - method:
 
   `"canary"`
-  ([`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md))
+  ([`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md))
   or `"binbeta"`
-  ([`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)).
+  ([`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)).
 
 - ...:
 
@@ -48,11 +48,11 @@ signal_count(
 
 ## Value
 
-A data frame of class `bssd_boundary` (with `print` and `plot` methods)
-with columns `n`, `y_crit` (the smallest count with a signal, `NA` if
-none of the evaluated counts up to `y_max` gives one), `prob` (the
-posterior probability at `y_crit`, or at `y_max` if `y_crit` is `NA`)
-and `prob_below` (at `y_crit - 1`, `NA` if `y_crit` is 0).
+A data frame of class `blindssd_boundary` (with `print` and `plot`
+methods) with columns `n`, `y_crit` (the smallest count with a signal,
+`NA` if none of the evaluated counts up to `y_max` gives one), `prob`
+(the posterior probability at `y_crit`, or at `y_max` if `y_crit` is
+`NA`) and `prob_below` (at `y_crit - 1`, `NA` if `y_crit` is 0).
 
 ## Details
 
@@ -84,8 +84,8 @@ mine. *Statistics in Medicine*, 36(1), 92–104.
 
 ## See also
 
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md),
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md),
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 for the operating characteristics of continuous monitoring.
 
 ## Examples

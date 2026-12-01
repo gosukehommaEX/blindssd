@@ -8,7 +8,7 @@
 # and the judgements are made by reproduce_Duncan2026_figures.R.
 #
 # Run from the package root:
-#   devtools::load_all()            # or library(bssd)
+#   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Duncan2026_simulation.R")
 # With n_cores > 1 the scenarios run in parallel, which needs the installed
 # package (run devtools::install() first).
@@ -169,7 +169,7 @@ run_task <- function(task, n_sim) {
 t_wall <- proc.time()[["elapsed"]]
 if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
-  invisible(parallel::clusterEvalQ(cl, library(bssd)))
+  invisible(parallel::clusterEvalQ(cl, library(blindssd)))
   out <- parallel::parLapplyLB(cl, tasks, run_task, n_sim = n_sim)
   parallel::stopCluster(cl)
 } else {

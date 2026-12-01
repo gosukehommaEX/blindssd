@@ -58,13 +58,13 @@ computed.}
 likelihood).}
 }
 \value{
-An object of class \code{bssd_post} with model \code{"CANARY"},
+An object of class \code{blindssd_post} with model \code{"CANARY"},
   \code{prob} (posterior probability that the metric exceeds \code{crit}),
   \code{signal}, \code{rr} (posterior mean, median and credible interval of
   the metric), \code{estimates} (posterior means of the control and study
   drug probabilities or rates and of the metric), \code{post_cdf} (the
   posterior distribution function of the metric on a grid, used by
-  \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+  \code{\link{plot.blindssd_post}}; \code{NULL} with \code{details = FALSE}),
   labels and settings, \code{data}, \code{prior} and \code{integration}.
 }
 \description{

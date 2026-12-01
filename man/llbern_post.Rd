@@ -69,7 +69,8 @@ relative risk.}
 (default 12).}
 }
 \value{
-An object of class \code{bssd_post}; see \code{\link{bdribs_post}}.
+An object of class \code{blindssd_post}; see
+  \code{\link{bdribs_post}}.
   The element \code{model} is \code{"LL_BERN"}, \code{rr} summarizes
   \eqn{RR(t^*)}{RR(t_star)}, \code{estimates} contains the posterior means
   of \eqn{\mu_p}{mu_p}, \eqn{\sigma_p}{sigma_p}, \eqn{\mu_d}{mu_d} and
