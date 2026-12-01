@@ -4,7 +4,7 @@ Computes the effective randomization ratio of study drug to control for
 blinded data pooled from studies with different randomization ratios, as
 described by Waterhouse et al. (2022, Appendix A). The pooled numbers of
 events and the pooled exposure can then be analyzed with
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 and this ratio as `k`.
 
 ## Usage
@@ -46,8 +46,8 @@ Statistics*, 21(2), 372–385.
 
 ## See also
 
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md),
-[`bdribs_grid`](https://gosukehommaex.github.io/bssd/reference/bdribs_grid.md)
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
+[`bdribs_grid`](https://gosukehommaex.github.io/blindssd/reference/bdribs_grid.md)
 
 ## Examples
 

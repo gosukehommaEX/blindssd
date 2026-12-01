@@ -6,7 +6,7 @@ Duncan (2026). With the total exposure time as `exposure`, the model is
 BDRIBS(1); with the total time at risk (time after the first occurrence
 of the event removed), it is BDRIBS(2). Both can be computed from
 subject-level data with
-[`time_at_risk`](https://gosukehommaex.github.io/bssd/reference/time_at_risk.md).
+[`time_at_risk`](https://gosukehommaex.github.io/blindssd/reference/time_at_risk.md).
 
 ## Usage
 
@@ -83,11 +83,11 @@ bdribs_post(
   Logical; if `FALSE`, only `prob`, `signal` and `incidence` are
   computed, `rr` and `estimates` are `NA`, and `post_cdf` is `NULL`.
   This is faster and is used in
-  [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md).
+  [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md).
 
 ## Value
 
-An object of class `bssd_post`, a list with elements
+An object of class `blindssd_post`, a list with elements
 
 - `model`:
 
@@ -121,7 +121,7 @@ An object of class `bssd_post`, a list with elements
 
   With `details = TRUE`, a data frame with the posterior distribution
   function `cdf` of the tested quantity at the points `x`, used by
-  [`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+  [`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md);
   otherwise `NULL`.
 
 - `rr_label`, `rr0`, `cutoff`, `level`, `t_star`:
@@ -189,9 +189,9 @@ detection of potential risk using inference on blinded safety data.
 
 ## See also
 
-[`time_at_risk`](https://gosukehommaex.github.io/bssd/reference/time_at_risk.md),
-[`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
-[`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`time_at_risk`](https://gosukehommaex.github.io/blindssd/reference/time_at_risk.md),
+[`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md),
+[`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 
 ## Examples
 

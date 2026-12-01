@@ -1,4 +1,4 @@
-url: https://gosukehommaex.github.io/bssd/
+url: https://gosukehommaex.github.io/blindssd/
 
 template:
   bootstrap: 5
@@ -19,9 +19,9 @@ reference:
   - exptime_post
   - mapbern_post
   - map_beta
-  - print.bssd_post
-  - plot.bssd_post
-  - summary.bssd_post
+  - print.blindssd_post
+  - plot.blindssd_post
+  - summary.blindssd_post
 - title: Monitoring the pooled count
   desc: >
     The BPPT method with its boundaries and the exact operating
@@ -34,12 +34,12 @@ reference:
   - count_chart
   - rr_prior
   - rr_cdf
-  - print.bssd_boundary
-  - plot.bssd_boundary
-  - print.bssd_oc
-  - plot.bssd_oc
-  - print.bssd_chart
-  - plot.bssd_chart
+  - print.blindssd_boundary
+  - plot.blindssd_boundary
+  - print.blindssd_oc
+  - plot.blindssd_oc
+  - print.blindssd_chart
+  - plot.blindssd_chart
 - title: Monitoring tools
   desc: >
     Grids of BDRIBS results, pooled trials, decision boundaries for event
@@ -60,11 +60,11 @@ reference:
   contents:
   - sim_blinded
   - sim_oc
-  - print.bssd_sim
-  - plot.bssd_sim
+  - print.blindssd_sim
+  - plot.blindssd_sim
   - compare_oc
-  - print.bssd_compare
-  - plot.bssd_compare
+  - print.blindssd_compare
+  - plot.blindssd_compare
 
 articles:
 - title: Models

@@ -55,12 +55,12 @@ bppt_post(
 
 ## Value
 
-An object of class `bssd_post` with model `"BPPT"`: the posterior
+An object of class `blindssd_post` with model `"BPPT"`: the posterior
 probability `prob`, the logical `signal`, the posterior summary `rr`
 (mean, median and credible interval) of the pooled proportion `theta` or
 rate `lambda`, the parameters of the posterior in `posterior`, its
 distribution function on a grid in `post_cdf` (used by
-[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md)),
+[`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md)),
 and the elements `rr_label`, `rr0` (`crit`), `cutoff`, `level`, `data`,
 `prior` and `integration` (the closed form, with error 0) as in the
 other models.
@@ -97,9 +97,9 @@ statistical methodologies for infrequent events. *Therapeutic Innovation
 
 ## See also
 
-[`bppt_boundary`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
+[`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md)
 for the smallest count with a signal,
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 for the operating characteristics of continuous monitoring.
 
 ## Examples

@@ -1,33 +1,33 @@
-# bssd
+# blindssd
 
-bssd computes the posterior probability of a safety signal from blinded
-clinical trial data, in which the treatment groups of the subjects with
-an adverse event are unknown, with published Bayesian methods. The
-posterior quantities are obtained by numerical integration instead of
-Markov chain Monte Carlo (MCMC) sampling, so the results do not depend
-on a random seed and are fast enough for simulation studies.
+blindssd computes the posterior probability of a safety signal from
+blinded clinical trial data, in which the treatment groups of the
+subjects with an adverse event are unknown, with published Bayesian
+methods. The posterior quantities are obtained by numerical integration
+instead of Markov chain Monte Carlo (MCMC) sampling, so the results do
+not depend on a random seed and are fast enough for simulation studies.
 
 ## Models and functions
 
 | Model | Blinded data | Function | Tested quantity |
 |----|----|----|----|
-| BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total exposure time | [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md) | rate ratio |
-| BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total time at risk | [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md) | rate ratio |
-| BINBETA (Ball and Schnell, 2016) | numbers of subjects and of subjects with the event | [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md) | study drug proportion or ratio |
-| MULTIBIN (Goren et al., 2020) | the same, for each of several studies | [`multibin_post()`](https://gosukehommaex.github.io/bssd/reference/multibin_post.md) | common rate ratio |
-| CANARY (Gould and Wang, 2017) | total event count, with external control data | [`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md) | ratio, difference or odds ratio |
-| EXP_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | [`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md) | rate ratio |
-| LL_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md) | ratio of the cumulative incidences at `t_star` |
-| EXPTIME (Schnell and Ball, 2016) | number of events and follow-up time of each subject | [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md) | study drug rate or rate ratio |
-| MAPBERN (Brock et al., 2023) | event indicator and time at risk of each subject, historical control arms | [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md) | ratio of the event probabilities |
-| BDRIBS monitoring (Waterhouse et al., 2022) | as BDRIBS, on grids of data and for pooled trials | [`bdribs_grid()`](https://gosukehommaex.github.io/bssd/reference/bdribs_grid.md), [`pooled_ratio()`](https://gosukehommaex.github.io/bssd/reference/pooled_ratio.md) | rate ratio |
-| BPPT (Ball, 2011; Ye et al., 2020) | pooled number of subjects with the event, or of events and exposure | [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md), [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md), [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md) | pooled proportion or rate |
-| Control charts (Gould, 2016) | total event count | [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md), [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md), [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md) | total event count |
+| BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total exposure time | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) | rate ratio |
+| BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total time at risk | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) | rate ratio |
+| BINBETA (Ball and Schnell, 2016) | numbers of subjects and of subjects with the event | [`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md) | study drug proportion or ratio |
+| MULTIBIN (Goren et al., 2020) | the same, for each of several studies | [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md) | common rate ratio |
+| CANARY (Gould and Wang, 2017) | total event count, with external control data | [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md) | ratio, difference or odds ratio |
+| EXP_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md) | rate ratio |
+| LL_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md) | ratio of the cumulative incidences at `t_star` |
+| EXPTIME (Schnell and Ball, 2016) | number of events and follow-up time of each subject | [`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md) | study drug rate or rate ratio |
+| MAPBERN (Brock et al., 2023) | event indicator and time at risk of each subject, historical control arms | [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md) | ratio of the event probabilities |
+| BDRIBS monitoring (Waterhouse et al., 2022) | as BDRIBS, on grids of data and for pooled trials | [`bdribs_grid()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_grid.md), [`pooled_ratio()`](https://gosukehommaex.github.io/blindssd/reference/pooled_ratio.md) | rate ratio |
+| BPPT (Ball, 2011; Ye et al., 2020) | pooled number of subjects with the event, or of events and exposure | [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md), [`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md), [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md) | pooled proportion or rate |
+| Control charts (Gould, 2016) | total event count | [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md), [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md), [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md) | total event count |
 
 BDRIBS is the Poisson-based model of Mukhopadhyay et al. (2018), with
 the total exposure time or the total time at risk as specified by Duncan
 (2026); with `pt_hp = Inf`,
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 performs the screening analysis of Mukhopadhyay et al. (2018) with a
 known background rate. The posterior functions (`*_post()`) return
 objects with [`print()`](https://rdrr.io/r/base/print.html),
@@ -36,42 +36,42 @@ objects with [`print()`](https://rdrr.io/r/base/print.html),
 
 Other functions:
 
-- [`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md):
+- [`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md):
   smallest event count with a signal for a number of subjects (decision
   boundaries and control charts).
-- [`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md):
+- [`count_oc()`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md):
   exact probability that the event count reaches the boundary.
-- [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md):
+- [`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md):
   parameters of a Gamma, Beta or lognormal prior from two quantiles, or
   from a mean and the probability of an interval.
-- [`time_at_risk()`](https://gosukehommaex.github.io/bssd/reference/time_at_risk.md):
+- [`time_at_risk()`](https://gosukehommaex.github.io/blindssd/reference/time_at_risk.md):
   total exposure time and total time at risk from subject-level data.
-- [`ll_cdf()`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)
+- [`ll_cdf()`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md)
   and
-  [`ll_mu()`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md):
+  [`ll_mu()`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md):
   cumulative incidence and location parameter of the log-logistic
   distribution.
-- [`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md):
+- [`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md):
   simulation of blinded trial data.
-- [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md):
+- [`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md):
   operating characteristics of the models by simulation, including the
   models of the pooled count (BINBETA, CANARY and BPPT).
-- [`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md):
+- [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md):
   comparison of the operating characteristics of several models under
   several scenarios, with the same simulated trials.
 
-[`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md),
-[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md),
-[`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
-[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+[`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md),
+[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md),
+[`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md),
+[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
 and
-[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+[`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
 return objects with [`print()`](https://rdrr.io/r/base/print.html) and
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods. The
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods use
 ggplot2 and return ggplot objects.
-[`vignette("mcmc")`](https://gosukehommaex.github.io/bssd/articles/mcmc.md)
+[`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
 explains why MCMC is not needed for these models.
 
 ## Installation
@@ -79,7 +79,7 @@ explains why MCMC is not needed for these models.
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("gosukehommaEX/bssd")
+remotes::install_github("gosukehommaEX/blindssd")
 ```
 
 ## Examples
@@ -91,7 +91,7 @@ placebo.
 
 ``` r
 
-library(bssd)
+library(blindssd)
 fit <- bdribs_post(y = 9, exposure = 540, k = 2, lambda_hp = 0.011,
                    pt_hp = Inf, p_prior = c(1, 1))
 fit
@@ -141,24 +141,24 @@ res[, c("model", "prob", "signal", "rr_median", "error")]
 #> LL_BERN   LL_BERN 0.9351465  FALSE  4.217216 3.733315e-04
 ```
 
-[`vignette("bssd")`](https://gosukehommaex.github.io/bssd/articles/bssd.md)
+[`vignette("blindssd")`](https://gosukehommaex.github.io/blindssd/articles/blindssd.md)
 gives an overview of the models, the priors of this example and the
 simulation of the operating characteristics. The articles
-[`vignette("bdribs1")`](https://gosukehommaex.github.io/bssd/articles/bdribs1.md),
-[`vignette("bdribs2")`](https://gosukehommaex.github.io/bssd/articles/bdribs2.md),
-[`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/bssd/articles/bdribs-monitoring.md),
-[`vignette("binbeta")`](https://gosukehommaex.github.io/bssd/articles/binbeta.md),
-[`vignette("canary")`](https://gosukehommaex.github.io/bssd/articles/canary.md),
-[`vignette("expbern")`](https://gosukehommaex.github.io/bssd/articles/expbern.md),
-[`vignette("llbern")`](https://gosukehommaex.github.io/bssd/articles/llbern.md),
-[`vignette("exptime")`](https://gosukehommaex.github.io/bssd/articles/exptime.md),
-[`vignette("mapbern")`](https://gosukehommaex.github.io/bssd/articles/mapbern.md)
+[`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md),
+[`vignette("bdribs2")`](https://gosukehommaex.github.io/blindssd/articles/bdribs2.md),
+[`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/blindssd/articles/bdribs-monitoring.md),
+[`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md),
+[`vignette("canary")`](https://gosukehommaex.github.io/blindssd/articles/canary.md),
+[`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md),
+[`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md),
+[`vignette("exptime")`](https://gosukehommaex.github.io/blindssd/articles/exptime.md),
+[`vignette("mapbern")`](https://gosukehommaex.github.io/blindssd/articles/mapbern.md)
 and
-[`vignette("sequential")`](https://gosukehommaex.github.io/bssd/articles/sequential.md)
+[`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md)
 describe each model, with examples, the accuracy of the numerical
 integration, the comparison with MCMC and the reproduction of the
 published results. The documentation is also available at
-<https://gosukehommaex.github.io/bssd/>.
+<https://gosukehommaex.github.io/blindssd/>.
 
 ## Validation
 
@@ -166,38 +166,38 @@ published results. The documentation is also available at
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
-- [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)
+- [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan
   (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al.
   (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye
   et al. (2020) and Gould (2016): tables, worked examples and
   simulations.
-- [`inst/validation`](https://github.com/gosukehommaEX/bssd/tree/main/inst/validation)
+- [`inst/validation`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation)
   compares
-  [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+  [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
   with the bdribs package;
-  [`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md),
-  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md),
-  [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
-  [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md),
-  [`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md),
-  [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+  [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md),
+  [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md),
+  [`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
+  [`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md),
+  [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md),
+  [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
   and
-  [`multibin_post()`](https://gosukehommaex.github.io/bssd/reference/multibin_post.md)
+  [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
   with MCMC in JAGS (for
-  [`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md),
+  [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md),
   with the Poisson likelihood) and with independent Python computations;
   the default integration grids with finer grids;
-  [`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+  [`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
   with an independent Python simulation and, for the models of the
   pooled count, with exact probabilities; and
-  [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
-  [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
-  [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md),
-  [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
-  [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md)
+  [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
+  [`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
+  [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md),
+  [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md),
+  [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md)
   and
-  [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)
+  [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md)
   with independent Python computations.
 
 Each item is judged as PASS (agreement within the tolerance), EXPLAINED
@@ -231,13 +231,13 @@ registered reason) or INFO (no value to compare with):
 | validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
-[`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).
+[`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md).
 The 41 FAIL items are means of the posterior probability over the
 simulated trials of Brock et al. (2023). Their reason has not been
 identified;
-[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md)
+[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/README.md)
 describes the checks of
-[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 that rule out errors of its numerical integration.
 
 ## References

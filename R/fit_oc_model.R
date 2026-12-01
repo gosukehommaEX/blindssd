@@ -11,7 +11,7 @@
 #'   \code{"LL_BERN"}, \code{"EXPTIME"}, \code{"MAPBERN"}, \code{"BINBETA"}
 #'   and \code{"CANARY"}.
 #'
-#' @return An object of class \code{bssd_post}.
+#' @return An object of class \code{blindssd_post}.
 #' @keywords internal
 #' @noRd
 fit_oc_model <- function(model, d, k, priors, rr0, cutoff, t_star, control) {

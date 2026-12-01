@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
@@ -26,7 +26,7 @@ occurred on the study drug. A signal is declared when \\P(r \> \theta_c
 \mid Y) \> P\_{\mathrm{cutoff}}\\.
 
 The arguments of
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 correspond to the symbols as follows.
 
 | Symbol | Argument | Description |
@@ -70,16 +70,16 @@ screen$prob <- mapply(function(y, rr0, cutoff) {
 screen$signal <- screen$prob > screen$cutoff
 ```
 
-| Events | rr0 | Boundary |  bssd | Signal | Mukhopadhyay et al. |
-|-------:|----:|---------:|------:|:-------|--------------------:|
-|      8 | 1.0 |    0.600 | 0.619 | TRUE   |               0.622 |
-|      8 | 1.3 |    0.536 | 0.433 | FALSE  |               0.434 |
-|      9 | 1.0 |    0.600 | 0.753 | TRUE   |               0.756 |
-|      9 | 1.3 |    0.536 | 0.580 | TRUE   |               0.584 |
+| Events | rr0 | Boundary | blindssd | Signal | Mukhopadhyay et al. |
+|-------:|----:|---------:|---------:|:-------|--------------------:|
+|      8 | 1.0 |    0.600 |    0.619 | TRUE   |               0.622 |
+|      8 | 1.3 |    0.536 |    0.433 | FALSE  |               0.434 |
+|      9 | 1.0 |    0.600 |    0.753 | TRUE   |               0.756 |
+|      9 | 1.3 |    0.536 |    0.580 | TRUE   |               0.584 |
 
 The published values were computed by MCMC with the bdribs package, and
-they differ from the values of bssd by at most 0.004. With 9 events, the
-posterior is
+they differ from the values of blindssd by at most 0.004. With 9 events,
+the posterior is
 
 ``` r
 
@@ -127,12 +127,12 @@ sens$prob <- mapply(function(lambda_hp, rr0) {
 }, sens$lambda_hp, sens$rr0)
 ```
 
-| Background rate | rr0 |  bssd | Mukhopadhyay et al. |
-|----------------:|----:|------:|--------------------:|
-|          0.0082 | 1.0 | 0.920 |                0.92 |
-|          0.0082 | 1.3 | 0.833 |                0.83 |
-|          0.0145 | 1.0 | 0.478 |                0.48 |
-|          0.0145 | 1.3 | 0.280 |                0.28 |
+| Background rate | rr0 | blindssd | Mukhopadhyay et al. |
+|----------------:|----:|---------:|--------------------:|
+|          0.0082 | 1.0 |    0.920 |                0.92 |
+|          0.0082 | 1.3 |    0.833 |                0.83 |
+|          0.0145 | 1.0 |    0.478 |                0.48 |
+|          0.0145 | 1.3 |    0.280 |                0.28 |
 
 The interval (0.0082, 0.0145) agrees with the interval (0.0082, 0.0145)
 of Section 4.4 of the article. The posterior probabilities differ from
@@ -160,10 +160,10 @@ fit_gamma
 ### Total exposure time from subject-level data
 
 For subject-level data,
-[`time_at_risk()`](https://gosukehommaex.github.io/bssd/reference/time_at_risk.md)
+[`time_at_risk()`](https://gosukehommaex.github.io/blindssd/reference/time_at_risk.md)
 returns the total exposure time (`exposure`), which BDRIBS(1) uses, and
 the total time at risk, which BDRIBS(2) uses
-([`vignette("bdribs2")`](https://gosukehommaex.github.io/bssd/articles/bdribs2.md)).
+([`vignette("bdribs2")`](https://gosukehommaex.github.io/blindssd/articles/bdribs2.md)).
 
 ``` r
 
@@ -177,13 +177,13 @@ time_at_risk(follow_up = c(52, 52, 30, 12), event = c(1, 0, 1, 0),
 
 Because the Gamma prior of \\\delta\\ is conjugate to the Poisson
 likelihood,
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 integrates \\\delta\\ out analytically. The remaining posterior
 quantities are one-dimensional integrals over \\\mathrm{logit}(p)\\,
 which are computed by adaptive quadrature
 ([`stats::integrate()`](https://rdrr.io/r/stats/integrate.html)) with a
 relative tolerance of \\10^{-10}\\ (see
-[`?bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)).
+[`?bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)).
 The expected values of the tests in `tests/testthat` were computed
 beforehand by independent Python implementations
 (`inst/validation/python/ref_bdribs.py` and `ref_bdribs_fixed.py`).
@@ -193,7 +193,7 @@ beforehand by independent Python implementations
 The bdribs package of Mukhopadhyay et al. (2018) samples the same model
 by MCMC with JAGS. The script
 `inst/validation/validate_bdribs_package.R` compares
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with [`bdribs::bdribs()`](https://rdrr.io/pkg/bdribs/man/bdribs.html)
 for the settings below. The results in this section are read from the
 output of that script (`validate_bdribs_package.csv` in the folder
@@ -214,11 +214,11 @@ With `inf.type = 1`,
 [`bdribs::bdribs()`](https://rdrr.io/pkg/bdribs/man/bdribs.html) fixes
 the background rate at the historical events divided by the historical
 patient-years, which is
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with `pt_hp = Inf`. With `inf.type = 2`, it uses the Gamma prior with
 the shape (historical events + 0.001) and the rate (historical
 patient-years + 0.001), which is
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with these values as `lambda_hp * pt_hp` and `pt_hp` and `df = 1`.
 [`bdribs::bdribs()`](https://rdrr.io/pkg/bdribs/man/bdribs.html) was run
 with 2 chains, 5,000 burn-in iterations and 100,000 iterations (the
@@ -228,53 +228,53 @@ of the draws
 ([`coda::effectiveSize()`](https://rdrr.io/pkg/coda/man/effectiveSize.html));
 for the posterior probabilities, the effective sample sizes are between
 46,649 and 115,901. For the median, the table shows the MCMC proportion
-of draws below the posterior median computed by bssd, which should be
-0.5. The column Ratio is the absolute difference divided by the SE.
+of draws below the posterior median computed by blindssd, which should
+be 0.5. The column Ratio is the absolute difference divided by the SE.
 
-| Data | Quantity             |   bssd |   MCMC | Difference |      SE | Ratio |
-|:-----|:---------------------|-------:|-------:|-----------:|--------:|------:|
-| B1   | P(r \> 1)            | 0.8154 | 0.8163 |   -8.9e-04 | 1.6e-03 |  0.55 |
-| B1   | P(r \> 1.2)          | 0.7523 | 0.7526 |   -2.8e-04 | 1.7e-03 |  0.16 |
-| B1   | P(r \> 1.5)          | 0.6520 | 0.6518 |    1.9e-04 | 1.8e-03 |  0.11 |
-| B1   | P(r \<= bssd median) | 0.5000 | 0.5006 |   -5.5e-04 | 1.7e-03 |  0.33 |
-| B1   | mean of r            | 2.1834 | 2.1842 |   -7.7e-04 | 4.4e-03 |  0.17 |
-| B2   | P(r \> 1)            | 0.7850 | 0.7859 |   -9.3e-04 | 1.7e-03 |  0.55 |
-| B2   | P(r \> 1.2)          | 0.7195 | 0.7202 |   -7.4e-04 | 1.8e-03 |  0.41 |
-| B2   | P(r \> 1.5)          | 0.6196 | 0.6209 |   -1.3e-03 | 1.8e-03 |  0.69 |
-| B2   | P(r \<= bssd median) | 0.5000 | 0.4985 |    1.5e-03 | 1.8e-03 |  0.85 |
-| B2   | mean of r            | 2.1907 | 2.1929 |   -2.2e-03 | 5.5e-03 |  0.40 |
-| B3   | P(r \> 1)            | 0.8461 | 0.8465 |   -4.6e-04 | 1.6e-03 |  0.28 |
-| B3   | P(r \> 1.2)          | 0.7933 | 0.7930 |    3.0e-04 | 1.8e-03 |  0.17 |
-| B3   | P(r \> 1.5)          | 0.7056 | 0.7052 |    3.7e-04 | 1.9e-03 |  0.20 |
-| B3   | P(r \<= bssd median) | 0.5000 | 0.5005 |   -5.4e-04 | 1.7e-03 |  0.31 |
-| B3   | mean of r            | 2.3919 | 2.3897 |    2.2e-03 | 5.0e-03 |  0.44 |
-| B4   | P(r \> 1)            | 0.7530 | 0.7550 |   -2.0e-03 | 1.5e-03 |  1.30 |
-| B4   | P(r \> 1.2)          | 0.6392 | 0.6411 |   -1.9e-03 | 1.6e-03 |  1.21 |
-| B4   | P(r \> 1.5)          | 0.4647 | 0.4670 |   -2.3e-03 | 1.5e-03 |  1.57 |
-| B4   | P(r \<= bssd median) | 0.5000 | 0.4975 |    2.5e-03 | 1.5e-03 |  1.67 |
-| B4   | mean of r            | 1.5218 | 1.5259 |   -4.1e-03 | 2.2e-03 |  1.84 |
-| B5   | P(r \> 1)            | 0.7192 | 0.7181 |    1.1e-03 | 1.7e-03 |  0.66 |
-| B5   | P(r \> 1.2)          | 0.6089 | 0.6072 |    1.8e-03 | 1.7e-03 |  1.04 |
-| B5   | P(r \> 1.5)          | 0.4485 | 0.4464 |    2.0e-03 | 1.6e-03 |  1.27 |
-| B5   | P(r \<= bssd median) | 0.5000 | 0.5015 |   -1.5e-03 | 1.7e-03 |  0.87 |
-| B5   | mean of r            | 1.5231 | 1.5205 |    2.6e-03 | 2.9e-03 |  0.90 |
-| B6   | P(r \> 1)            | 0.8152 | 0.8130 |    2.2e-03 | 1.5e-03 |  1.46 |
-| B6   | P(r \> 1.2)          | 0.7580 | 0.7558 |    2.3e-03 | 1.6e-03 |  1.40 |
-| B6   | P(r \> 1.5)          | 0.6679 | 0.6644 |    3.6e-03 | 1.7e-03 |  2.05 |
-| B6   | P(r \<= bssd median) | 0.5000 | 0.5028 |   -2.8e-03 | 1.7e-03 |  1.61 |
-| B6   | mean of r            | 2.3795 | 2.3646 |    1.5e-02 | 5.8e-03 |  2.57 |
-| B7   | P(r \> 1)            | 0.8777 | 0.8752 |    2.5e-03 | 1.5e-03 |  1.68 |
-| B7   | P(r \> 1.2)          | 0.7999 | 0.7971 |    2.9e-03 | 1.8e-03 |  1.57 |
-| B7   | P(r \> 1.5)          | 0.6582 | 0.6548 |    3.5e-03 | 2.2e-03 |  1.58 |
-| B7   | P(r \<= bssd median) | 0.5000 | 0.5017 |   -1.7e-03 | 2.3e-03 |  0.74 |
-| B7   | mean of r            | 1.9489 | 1.9450 |    3.9e-03 | 4.8e-03 |  0.82 |
+| Data | Quantity                 | blindssd |   MCMC | Difference |      SE | Ratio |
+|:-----|:-------------------------|---------:|-------:|-----------:|--------:|------:|
+| B1   | P(r \> 1)                |   0.8154 | 0.8163 |   -8.9e-04 | 1.6e-03 |  0.55 |
+| B1   | P(r \> 1.2)              |   0.7523 | 0.7526 |   -2.8e-04 | 1.7e-03 |  0.16 |
+| B1   | P(r \> 1.5)              |   0.6520 | 0.6518 |    1.9e-04 | 1.8e-03 |  0.11 |
+| B1   | P(r \<= blindssd median) |   0.5000 | 0.5006 |   -5.5e-04 | 1.7e-03 |  0.33 |
+| B1   | mean of r                |   2.1834 | 2.1842 |   -7.7e-04 | 4.4e-03 |  0.17 |
+| B2   | P(r \> 1)                |   0.7850 | 0.7859 |   -9.3e-04 | 1.7e-03 |  0.55 |
+| B2   | P(r \> 1.2)              |   0.7195 | 0.7202 |   -7.4e-04 | 1.8e-03 |  0.41 |
+| B2   | P(r \> 1.5)              |   0.6196 | 0.6209 |   -1.3e-03 | 1.8e-03 |  0.69 |
+| B2   | P(r \<= blindssd median) |   0.5000 | 0.4985 |    1.5e-03 | 1.8e-03 |  0.85 |
+| B2   | mean of r                |   2.1907 | 2.1929 |   -2.2e-03 | 5.5e-03 |  0.40 |
+| B3   | P(r \> 1)                |   0.8461 | 0.8465 |   -4.6e-04 | 1.6e-03 |  0.28 |
+| B3   | P(r \> 1.2)              |   0.7933 | 0.7930 |    3.0e-04 | 1.8e-03 |  0.17 |
+| B3   | P(r \> 1.5)              |   0.7056 | 0.7052 |    3.7e-04 | 1.9e-03 |  0.20 |
+| B3   | P(r \<= blindssd median) |   0.5000 | 0.5005 |   -5.4e-04 | 1.7e-03 |  0.31 |
+| B3   | mean of r                |   2.3919 | 2.3897 |    2.2e-03 | 5.0e-03 |  0.44 |
+| B4   | P(r \> 1)                |   0.7530 | 0.7550 |   -2.0e-03 | 1.5e-03 |  1.30 |
+| B4   | P(r \> 1.2)              |   0.6392 | 0.6411 |   -1.9e-03 | 1.6e-03 |  1.21 |
+| B4   | P(r \> 1.5)              |   0.4647 | 0.4670 |   -2.3e-03 | 1.5e-03 |  1.57 |
+| B4   | P(r \<= blindssd median) |   0.5000 | 0.4975 |    2.5e-03 | 1.5e-03 |  1.67 |
+| B4   | mean of r                |   1.5218 | 1.5259 |   -4.1e-03 | 2.2e-03 |  1.84 |
+| B5   | P(r \> 1)                |   0.7192 | 0.7181 |    1.1e-03 | 1.7e-03 |  0.66 |
+| B5   | P(r \> 1.2)              |   0.6089 | 0.6072 |    1.8e-03 | 1.7e-03 |  1.04 |
+| B5   | P(r \> 1.5)              |   0.4485 | 0.4464 |    2.0e-03 | 1.6e-03 |  1.27 |
+| B5   | P(r \<= blindssd median) |   0.5000 | 0.5015 |   -1.5e-03 | 1.7e-03 |  0.87 |
+| B5   | mean of r                |   1.5231 | 1.5205 |    2.6e-03 | 2.9e-03 |  0.90 |
+| B6   | P(r \> 1)                |   0.8152 | 0.8130 |    2.2e-03 | 1.5e-03 |  1.46 |
+| B6   | P(r \> 1.2)              |   0.7580 | 0.7558 |    2.3e-03 | 1.6e-03 |  1.40 |
+| B6   | P(r \> 1.5)              |   0.6679 | 0.6644 |    3.6e-03 | 1.7e-03 |  2.05 |
+| B6   | P(r \<= blindssd median) |   0.5000 | 0.5028 |   -2.8e-03 | 1.7e-03 |  1.61 |
+| B6   | mean of r                |   2.3795 | 2.3646 |    1.5e-02 | 5.8e-03 |  2.57 |
+| B7   | P(r \> 1)                |   0.8777 | 0.8752 |    2.5e-03 | 1.5e-03 |  1.68 |
+| B7   | P(r \> 1.2)              |   0.7999 | 0.7971 |    2.9e-03 | 1.8e-03 |  1.57 |
+| B7   | P(r \> 1.5)              |   0.6582 | 0.6548 |    3.5e-03 | 2.2e-03 |  1.58 |
+| B7   | P(r \<= blindssd median) |   0.5000 | 0.5017 |   -1.7e-03 | 2.3e-03 |  0.74 |
+| B7   | mean of r                |   1.9489 | 1.9450 |    3.9e-03 | 4.8e-03 |  0.82 |
 
-In all 35 items, the bssd value is within 2.6 standard errors of the
+In all 35 items, the blindssd value is within 2.6 standard errors of the
 MCMC value, and 33 items are within two standard errors. The largest
 absolute difference in a posterior probability is 0.0036, while the SEs
 of the MCMC probabilities are between 0.0015 and 0.0023. Differences of
 this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of bssd and MCMC is
+difference between the numerical integration of blindssd and MCMC is
 negligible in practice. The validation script judges an item PASS when
 the difference is at most four standard errors; 35 of the 35 items are
 PASS.

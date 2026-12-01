@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
@@ -20,7 +20,7 @@ distribution with mean 1 and probability 0.95 between 0.1 and 10,
 truncated to \\R \le 1 / p_c\\. For large trials and rare events, a
 Poisson likelihood with a Gamma prior of the control rate is used
 instead.
-[`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md)
+[`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md)
 integrates the two-dimensional posterior (one-dimensional for the
 Poisson likelihood) numerically.
 
@@ -63,12 +63,12 @@ R\_\mathrm{crit} \mid X) \> \gamma\_\mathrm{crit}\\” is equivalent to
 \\X \ge X\_\mathrm{crit}\\. (For counts close to \\N\\, both event
 probabilities must be close to 1, and the probability of a large ratio
 falls again;
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 therefore searches upward from 0.)
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 finds \\X\_\mathrm{crit}\\ for each sample size (the control charts of
 Figure 2), and
-[`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc()`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 gives the exact probability of reaching it under true event rates
 (Figure 3 and Table V).
 
@@ -102,14 +102,14 @@ signal](canary_files/figure-html/rule-plot-1.png)
 `inst/reproduce/reproduce_Gould2017.R` compares
 
 - the 24 prior parameters of Table I, from
-  [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md):
+  [`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md):
   24 PASS;
 - the 24 critical counts of Table III (binomial likelihood): 11 PASS and
   13 EXPLAINED;
 - the 4 critical counts of Table V (Poisson likelihood): 0 PASS and 4
   EXPLAINED;
 - the 36 probabilities of Table V, from
-  [`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md):
+  [`count_oc()`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md):
   36 PASS.
 
 The published critical counts were computed by the authors’ R code on
@@ -119,14 +119,14 @@ published counts
 (`inst/validation/python/ref_gould2017_author_grid.csv`). The authors’
 code itself, run by a script outside the package, gives 28 of the 28
 published counts (`inst/validation/results/gould2017_author_code.csv`).
-The differences from the exact counts of bssd come from the grids (100
-values of \\R\\ in \\(0, 10)\\, with the threshold 2 evaluated at the
-grid point 1.98, for the binomial model; a coarse grid of the expected
-control count for the Poisson model). The binomial counts of Table III
-were computed with the lognormal prior between 0.1 and 8, the default of
-the authors’ code, which is used here as well.
+The differences from the exact counts of blindssd come from the grids
+(100 values of \\R\\ in \\(0, 10)\\, with the threshold 2 evaluated at
+the grid point 1.98, for the binomial model; a coarse grid of the
+expected control count for the Poisson model). The binomial counts of
+Table III were computed with the lognormal prior between 0.1 and 8, the
+default of the authors’ code, which is used here as well.
 
-| quantity | published | bssd | judgement |
+| quantity | published | blindssd | judgement |
 |:---|---:|---:|:---|
 | prior (1, 49), N = 100, R_crit = 1, gamma = 0.8 | 12 | 12 | PASS |
 | prior (1, 49), N = 100, R_crit = 2, gamma = 0.5 | 11 | 11 | PASS |
@@ -166,7 +166,7 @@ absolute difference of the 33 compared quantities (five data sets: the
 ratio, the difference, the odds ratio, the Poisson likelihood, and the
 ratio when all 100 subjects had the event) is 5.8e-07. For the Poisson
 likelihood, MCMC in JAGS gives 0.2214 for \\P(R \> 2 \mid X)\\ against
-0.2213 from bssd (PASS).
+0.2213 from blindssd (PASS).
 
 ## References
 

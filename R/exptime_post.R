@@ -82,7 +82,7 @@
 #'   49), \code{check} (default \code{TRUE}), \code{eps} (default 1e-8) and
 #'   \code{max_iter} (default 12).
 #'
-#' @return An object of class \code{bssd_post}, a list with elements
+#' @return An object of class \code{blindssd_post}, a list with elements
 #' \describe{
 #'   \item{\code{model}}{\code{"EXPTIME"}.}
 #'   \item{\code{prob}}{Posterior probability of the tested quantity
@@ -100,7 +100,7 @@
 #'     \eqn{\lambda_d - \lambda_c}{lambda_d - lambda_c}.}
 #'   \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
 #'     the posterior distribution function \code{cdf} of the tested quantity
-#'     at the points \code{x}, used by \code{\link{plot.bssd_post}};
+#'     at the points \code{x}, used by \code{\link{plot.blindssd_post}};
 #'     otherwise \code{NULL}.}
 #'   \item{\code{rr_label}, \code{rr0}, \code{rr_name}, \code{rate_name},
 #'     \code{description}, \code{cutoff}, \code{level}}{Labels and settings

@@ -73,7 +73,7 @@
 #'   \code{NA}, and \code{post_cdf} is \code{NULL}. This is faster and is
 #'   used in \code{\link{sim_oc}}.
 #'
-#' @return An object of class \code{bssd_post}, a list with elements
+#' @return An object of class \code{blindssd_post}, a list with elements
 #' \describe{
 #'   \item{\code{model}}{\code{"BDRIBS"}.}
 #'   \item{\code{prob}}{Posterior probability \eqn{P(r > rr_0 \mid Y)}{P(r > rr0 | Y)}.}
@@ -88,7 +88,7 @@
 #'     \code{NULL} when \code{t_star} is not given.}
 #'   \item{\code{post_cdf}}{With \code{details = TRUE}, a data frame with
 #'     the posterior distribution function \code{cdf} of the tested quantity
-#'     at the points \code{x}, used by \code{\link{plot.bssd_post}};
+#'     at the points \code{x}, used by \code{\link{plot.blindssd_post}};
 #'     otherwise \code{NULL}.}
 #'   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
 #'     \code{t_star}}{Settings used.}
@@ -262,6 +262,6 @@ bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
     integration = list(method = "adaptive quadrature (stats::integrate)",
                        error = NA_real_)
   )
-  class(out) <- "bssd_post"
+  class(out) <- "blindssd_post"
   out
 }

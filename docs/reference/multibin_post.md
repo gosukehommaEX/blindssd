@@ -74,12 +74,12 @@ multibin_post(
 
 ## Value
 
-An object of class `bssd_post` with model `"MULTIBIN"`, `prob`,
+An object of class `blindssd_post` with model `"MULTIBIN"`, `prob`,
 `signal`, `rr` (posterior median and credible interval of \\\delta\\;
 the mean is `NA`), `estimates` (posterior mean of \\\log \delta\\),
 `post_cdf` (the posterior distribution function of \\\delta\\ on a grid,
 used by
-[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+[`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md);
 `NULL` with `details = FALSE`), labels and settings, `data`, `prior` and
 `integration`.
 
@@ -105,7 +105,7 @@ same posterior by Hamiltonian Monte Carlo.
 
 A signal is declared when \\P(\delta \> rr_0 \mid \mathrm{data}) \> \\
 `cutoff`. With a single study, the likelihood is that of
-[`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
+[`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)
 with \\\theta_d = \delta \theta_c\\.
 
 The posterior mean of \\\delta\\ is not reported, because with the vague

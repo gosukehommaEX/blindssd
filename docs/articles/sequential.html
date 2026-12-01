@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>BPPT and control charts: monitoring the pooled count • bssd</title>
+<title>BPPT and control charts: monitoring the pooled count • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -29,7 +29,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">bssd</a>
+    <a class="navbar-brand me-2" href="../index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -40,7 +40,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -68,7 +68,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -84,26 +84,26 @@
       <img src="../logo.png" class="logo" alt=""><h1>BPPT and control charts: monitoring the pooled count</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/bssd/blob/HEAD/vignettes/sequential.Rmd" class="external-link"><code>vignettes/sequential.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/sequential.Rmd" class="external-link"><code>vignettes/sequential.Rmd</code></a></small>
       <div class="d-none name"><code>sequential.Rmd</code></div>
     </div>
 
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="two-methods-for-the-pooled-count">Two methods for the pooled count<a class="anchor" aria-label="anchor" href="#two-methods-for-the-pooled-count"></a>
 </h2>
-<p>The other models of bssd separate the two blinded arms through the
-randomization ratio and an informative prior of the control parameter,
-and they test a ratio or a difference of the arms. The methods of this
-article use only the pooled data: they ask whether the pooled event
-proportion or rate, or the total event count, is higher than expected
-from historical data of the control treatment. A signal does not tell
-whether the study drug causes the excess, or whether the event is more
-frequent than expected in both arms; it calls for a closer look at the
-data (Ball, 2011; Gould, 2016).</p>
+<p>The other models of blindssd separate the two blinded arms through
+the randomization ratio and an informative prior of the control
+parameter, and they test a ratio or a difference of the arms. The
+methods of this article use only the pooled data: they ask whether the
+pooled event proportion or rate, or the total event count, is higher
+than expected from historical data of the control treatment. A signal
+does not tell whether the study drug causes the excess, or whether the
+event is more frequent than expected in both arms; it calls for a closer
+look at the data (Ball, 2011; Gould, 2016).</p>
 <ul>
 <li>The Bayesian posterior probability threshold (BPPT) method of Ball
 (2011) and Ye et al. (2020) updates a Beta prior of the pooled
@@ -206,10 +206,11 @@ analysis:</p>
 signal at each analysis. The boundary can come from any rule on the
 pooled count: from <code><a href="../reference/signal_count.html">signal_count()</a></code> for the models of Ball
 and Schnell (2016) and Gould and Wang (2017), or from the sequential
-probability ratio test (SPRT), whose boundary is linear in <span class="math inline">\(n\)</span>. bssd does not include the frequentist
-SPRT and the maximized SPRT (MaxSPRT) that Ye et al. (2020) compare with
-BPPT; the critical values of MaxSPRT can be computed with the Sequential
-package (for example <code>Sequential::CV.Poisson()</code>).</p>
+probability ratio test (SPRT), whose boundary is linear in <span class="math inline">\(n\)</span>. blindssd does not include the
+frequentist SPRT and the maximized SPRT (MaxSPRT) that Ye et al. (2020)
+compare with BPPT; the critical values of MaxSPRT can be computed with
+the Sequential package (for example
+<code>Sequential::CV.Poisson()</code>).</p>
 </div>
 <div class="section level2">
 <h2 id="reproduction-of-ball-2011-and-ye-et-al--2020">Reproduction of Ball (2011) and Ye et al. (2020)<a class="anchor" aria-label="anchor" href="#reproduction-of-ball-2011-and-ye-et-al--2020"></a>

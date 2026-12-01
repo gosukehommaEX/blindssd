@@ -70,7 +70,8 @@
 #'   (default \code{TRUE}), \code{eps} (default \code{1e-8}) and
 #'   \code{max_iter} (default 12).
 #'
-#' @return An object of class \code{bssd_post}; see \code{\link{bdribs_post}}.
+#' @return An object of class \code{blindssd_post}; see
+#'   \code{\link{bdribs_post}}.
 #'   The element \code{model} is \code{"EXP_BERN"}, \code{estimates} contains
 #'   the posterior means of \eqn{p}{p}, \eqn{r}{r}, \eqn{\lambda_p}{lambda_p}
 #'   and \eqn{r \lambda_p}{r * lambda_p} (\code{lambda_d}), and
@@ -315,6 +316,6 @@ expbern_post <- function(y, t, k = 1, lambda_hp, pt_hp, df = 1,
                        box = rbind(lower = box$lo, upper = box$hi),
                        error = err)
   )
-  class(out) <- "bssd_post"
+  class(out) <- "blindssd_post"
   out
 }

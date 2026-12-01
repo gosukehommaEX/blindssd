@@ -57,8 +57,8 @@ bppt_oc(
 
 ## Value
 
-An object of class `bssd_oc` (with `print` and `plot` methods), a list
-of two data frames:
+An object of class `blindssd_oc` (with `print` and `plot` methods), a
+list of two data frames:
 
 - summary:
 
@@ -100,9 +100,9 @@ new count is binomial with the pooled probability \\(p_c + k p_d) / (k +
 the pooled rate \\(\lambda_c + k \lambda_d) / (k + 1)\\.
 
 The boundary can come from
-[`bppt_boundary`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
+[`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
 from
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 or from any other rule on the pooled count, such as the boundary of a
 sequential probability ratio test.
 
@@ -115,8 +115,8 @@ clinical trials with blinded treatment information. Part 4: One method.
 
 ## See also
 
-[`bppt_boundary`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md),
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 for one analysis.
 
 ## Examples

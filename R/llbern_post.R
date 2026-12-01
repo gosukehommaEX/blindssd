@@ -95,7 +95,8 @@
 #'   \code{TRUE}), \code{eps} (default \code{1e-8}) and \code{max_iter}
 #'   (default 12).
 #'
-#' @return An object of class \code{bssd_post}; see \code{\link{bdribs_post}}.
+#' @return An object of class \code{blindssd_post}; see
+#'   \code{\link{bdribs_post}}.
 #'   The element \code{model} is \code{"LL_BERN"}, \code{rr} summarizes
 #'   \eqn{RR(t^*)}{RR(t_star)}, \code{estimates} contains the posterior means
 #'   of \eqn{\mu_p}{mu_p}, \eqn{\sigma_p}{sigma_p}, \eqn{\mu_d}{mu_d} and
@@ -317,6 +318,6 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
                        box = rbind(lower = box$lo, upper = box$hi),
                        error = err)
   )
-  class(out) <- "bssd_post"
+  class(out) <- "blindssd_post"
   out
 }

@@ -2,22 +2,22 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 bernmix_loglik_cpp <- function(t, y, w, wc, hc, hd) {
-    .Call(`_bssd_bernmix_loglik_cpp`, t, y, w, wc, hc, hd)
+    .Call(`_blindssd_bernmix_loglik_cpp`, t, y, w, wc, hc, hd)
 }
 
 expbern_loglik_cpp <- function(t, y, w, wp, lambda, r) {
-    .Call(`_bssd_expbern_loglik_cpp`, t, y, w, wp, lambda, r)
+    .Call(`_blindssd_expbern_loglik_cpp`, t, y, w, wp, lambda, r)
 }
 
 fast_exp_cpp <- function(x, m1) {
-    .Call(`_bssd_fast_exp_cpp`, x, m1)
+    .Call(`_blindssd_fast_exp_cpp`, x, m1)
 }
 
 llbern_loglik_cpp <- function(t, y, w, wp, mu_p, sigma_p, mu_d, sigma_d) {
-    .Call(`_bssd_llbern_loglik_cpp`, t, y, w, wp, mu_p, sigma_p, mu_d, sigma_d)
+    .Call(`_blindssd_llbern_loglik_cpp`, t, y, w, wp, mu_p, sigma_p, mu_d, sigma_d)
 }
 
 mixpois_loglik_cpp <- function(t, y, w, wc, lc, ld) {
-    .Call(`_bssd_mixpois_loglik_cpp`, t, y, w, wc, lc, ld)
+    .Call(`_blindssd_mixpois_loglik_cpp`, t, y, w, wc, lc, ld)
 }
 

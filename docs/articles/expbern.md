@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
@@ -21,13 +21,13 @@ of the study drug to placebo. The priors are \\\lambda_p \sim
 \mathrm{Gamma}(\lambda\_{HP} PT\_{HP} / DF, PT\_{HP} / DF), \quad r =
 \frac{p}{k (1 - p)}, \quad p \sim \mathrm{Beta}(a, b),\\ with the shape
 and rate parameterization of the Gamma distribution, as in BDRIBS
-([`vignette("bdribs1")`](https://gosukehommaex.github.io/bssd/articles/bdribs1.md)).
+([`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md)).
 Duncan (2026) uses the Beta(0.5, 0.5) prior for \\p\\. A signal is
 declared when \\P(r \> \theta_c \mid \mathrm{data}) \>
 P\_{\mathrm{cutoff}}\\.
 
 The arguments of
-[`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+[`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
 correspond to the symbols as follows.
 
 | Symbol | Argument | Description |
@@ -52,7 +52,7 @@ summary of \\r\\ to use.
 ## Example
 
 The following data are simulated with
-[`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md):
+[`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md):
 300 subjects randomized 1:1 with uniform entry over 26 weeks, 52 weeks
 of planned follow-up, and exponential times to the event with cumulative
 incidences of 10% on placebo and 20% on the study drug at week 52. At
@@ -127,7 +127,7 @@ vapply(c(1, 1.5, 2), function(q) {
 
 ## Numerical integration
 
-[`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+[`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
 integrates the two-dimensional posterior numerically. A coarse grid
 locates the region that holds almost all posterior mass, and
 Gauss-Legendre quadrature is used for \\\log \lambda_p\\ on that region.
@@ -136,7 +136,7 @@ holds almost all conditional posterior mass is located separately, and
 the row is interpolated at Chebyshev points in the prior distribution
 function of \\p\\ or in its normal quantile, whichever gives the faster
 decay of the Chebyshev coefficients of its density (see
-[`?expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)).
+[`?expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)).
 The intervals therefore follow the posterior also when the data conflict
 with an informative prior of \\p\\. With `control$check = TRUE`, the
 default, the computation is repeated on a finer grid, the finer result
@@ -147,7 +147,7 @@ The script `inst/validation/validate_convergence.R` compares the default
 grid with a much finer grid for the following data sets. The column
 Error estimate is the error estimate reported with the default grid.
 
-| Data | Comparison | Quantity | Reference | bssd | Difference | Error estimate |
+| Data | Comparison | Quantity | Reference | blindssd | Difference | Error estimate |
 |:---|:---|:---|---:|---:|---:|---:|
 | E1: n = 150, events = 15 | finer grid vs default | P(r \> 1) | 0.541399 | 0.541398 | 4.3e-09 | 2.2e-08 |
 | E1: n = 150, events = 15 | finer grid vs default | study drug incidence | 0.126419 | 0.126419 | 1.0e-09 |  |
@@ -163,10 +163,10 @@ The largest difference is 7.7e-09, and all 8 items are PASS.
 ## Comparison with MCMC
 
 The script `inst/validation/validate_jags.R` compares
-[`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+[`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
 with MCMC in JAGS for the simulated data sets below. The JAGS model is
 written directly from the model specification of Duncan (2026, Section
-3.3) and shares no code with bssd:
+3.3) and shares no code with blindssd:
 
     model {
       for (i in 1:N) {
@@ -190,7 +190,7 @@ package); JAGS is not run when this article is built.
 | E3 | 200 | 2 | 4 | 5% | 10% | 40 | 5% | Beta(1, 1) | 1.5 |
 
 Placebo and Study drug are the incidences used to simulate the data with
-[`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md),
+[`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md),
 and Prior incidence is the incidence from which `lambda_hp` is computed;
 the script gives the other settings. JAGS was run with 4 chains, 5,000
 burn-in iterations and 50,000 iterations per chain. The Monte Carlo
@@ -199,32 +199,32 @@ of the draws
 ([`coda::effectiveSize()`](https://rdrr.io/pkg/coda/man/effectiveSize.html));
 for the posterior probabilities, the effective sample sizes are between
 21,753 and 59,895. For the median, the table shows the MCMC proportion
-of draws below the posterior median computed by bssd, which should be
-0.5. The incidences are the posterior means of the cumulative incidences
-at week 52. The column Ratio is the absolute difference divided by the
-SE.
+of draws below the posterior median computed by blindssd, which should
+be 0.5. The incidences are the posterior means of the cumulative
+incidences at week 52. The column Ratio is the absolute difference
+divided by the SE.
 
-| Data | Quantity             |   bssd |   MCMC | Difference |      SE | Ratio |
-|:-----|:---------------------|-------:|-------:|-----------:|--------:|------:|
-| E1   | P(r \> 1)            | 0.5414 | 0.5363 |    5.1e-03 | 3.4e-03 |  1.50 |
-| E1   | P(r \<= bssd median) | 0.5000 | 0.5049 |   -4.9e-03 | 3.4e-03 |  1.45 |
-| E1   | placebo incidence    | 0.1174 | 0.1179 |   -4.8e-04 | 3.7e-04 |  1.28 |
-| E1   | study drug incidence | 0.1264 | 0.1257 |    6.8e-04 | 5.2e-04 |  1.32 |
-| E2   | P(r \> 1)            | 0.7143 | 0.7146 |   -3.2e-04 | 3.0e-03 |  0.11 |
-| E2   | P(r \<= bssd median) | 0.5000 | 0.4976 |    2.4e-03 | 3.4e-03 |  0.70 |
-| E2   | placebo incidence    | 0.3038 | 0.3037 |    1.4e-04 | 3.9e-04 |  0.36 |
-| E2   | study drug incidence | 0.3654 | 0.3656 |   -2.2e-04 | 5.1e-04 |  0.44 |
-| E3   | P(r \> 1.5)          | 0.1212 | 0.1205 |    6.7e-04 | 1.3e-03 |  0.51 |
-| E3   | P(r \<= bssd median) | 0.5000 | 0.5008 |   -8.2e-04 | 2.0e-03 |  0.41 |
-| E3   | placebo incidence    | 0.0533 | 0.0533 |   -5.4e-05 | 1.2e-04 |  0.46 |
-| E3   | study drug incidence | 0.0270 | 0.0269 |    2.2e-05 | 7.5e-05 |  0.30 |
+| Data | Quantity                 | blindssd |   MCMC | Difference |      SE | Ratio |
+|:-----|:-------------------------|---------:|-------:|-----------:|--------:|------:|
+| E1   | P(r \> 1)                |   0.5414 | 0.5363 |    5.1e-03 | 3.4e-03 |  1.50 |
+| E1   | P(r \<= blindssd median) |   0.5000 | 0.5049 |   -4.9e-03 | 3.4e-03 |  1.45 |
+| E1   | placebo incidence        |   0.1174 | 0.1179 |   -4.8e-04 | 3.7e-04 |  1.28 |
+| E1   | study drug incidence     |   0.1264 | 0.1257 |    6.8e-04 | 5.2e-04 |  1.32 |
+| E2   | P(r \> 1)                |   0.7143 | 0.7146 |   -3.2e-04 | 3.0e-03 |  0.11 |
+| E2   | P(r \<= blindssd median) |   0.5000 | 0.4976 |    2.4e-03 | 3.4e-03 |  0.70 |
+| E2   | placebo incidence        |   0.3038 | 0.3037 |    1.4e-04 | 3.9e-04 |  0.36 |
+| E2   | study drug incidence     |   0.3654 | 0.3656 |   -2.2e-04 | 5.1e-04 |  0.44 |
+| E3   | P(r \> 1.5)              |   0.1212 | 0.1205 |    6.7e-04 | 1.3e-03 |  0.51 |
+| E3   | P(r \<= blindssd median) |   0.5000 | 0.5008 |   -8.2e-04 | 2.0e-03 |  0.41 |
+| E3   | placebo incidence        |   0.0533 | 0.0533 |   -5.4e-05 | 1.2e-04 |  0.46 |
+| E3   | study drug incidence     |   0.0270 | 0.0269 |    2.2e-05 | 7.5e-05 |  0.30 |
 
-In all 12 items, the bssd value is within 1.5 standard errors of the
+In all 12 items, the blindssd value is within 1.5 standard errors of the
 MCMC value, and 12 items are within two standard errors. The largest
 absolute difference in a posterior probability is 0.0051, while the SEs
 of the MCMC probabilities are between 0.0013 and 0.0034. Differences of
 this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of bssd and MCMC is
+difference between the numerical integration of blindssd and MCMC is
 negligible in practice. The validation script judges an item PASS when
 the difference is at most four standard errors; 12 of the 12 items are
 PASS.

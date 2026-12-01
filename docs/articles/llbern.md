@@ -2,14 +2,14 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
 
 The log-logistic Bernoulli (LL_BERN) model of Duncan (2026, Section 3.4)
 replaces the exponential distribution of EXP_BERN
-([`vignette("expbern")`](https://gosukehommaex.github.io/bssd/articles/expbern.md))
+([`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md))
 by the log-logistic distribution, so that the hazard of the event can
 change over time. For subject \\i\\ with the follow-up time \\t_i\\, the
 event indicator \\Y_i\\ follows \\P(Y_i = 1) = w_p F(t_i; \mu_p,
@@ -30,13 +30,13 @@ placebo parameters have the means \\\mu\\ and \\\sigma\\, and \\PT\_{HP}
 are weakly informative.
 
 Duncan (2026) does not state which relative risk is used for the signal
-criterion of this model. bssd uses the ratio of the cumulative
+criterion of this model. blindssd uses the ratio of the cumulative
 incidences at a time \\t^\*\\, \\RR(t^\*) = F(t^\*; \mu_d, \sigma_d) /
 F(t^\*; \mu_p, \sigma_p),\\ and declares a signal when \\P\\RR(t^\*) \>
 \theta_c \mid \mathrm{data}\\ \> P\_{\mathrm{cutoff}}\\.
 
 The arguments of
-[`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 correspond to the symbols as follows.
 
 | Symbol | Argument | Description |
@@ -54,21 +54,21 @@ correspond to the symbols as follows.
 
 The parameters \\\mu\\ and \\\sigma\\ refer to the time unit of `t` and
 `t_star`.
-[`ll_cdf()`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)
+[`ll_cdf()`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md)
 computes \\F(t; \mu, \sigma)\\, and
-[`ll_mu()`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md)
+[`ll_mu()`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md)
 gives the location parameter for a cumulative incidence at a given time.
 
 ## Example
 
 The following data are simulated with
-[`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md):
+[`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md):
 150 subjects randomized 1:1 with uniform entry over 26 weeks, up to 104
 weeks of follow-up, and log-logistic times to the event with \\\sigma =
 0.8\\. The cumulative incidence at week 104 is 3.5% on placebo (\\\mu_p
 = 7.3\\) and 12% on the study drug, whose location parameter is obtained
 with
-[`ll_mu()`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md).
+[`ll_mu()`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md).
 The blinded analysis is at week 117.
 
 ``` r
@@ -149,7 +149,7 @@ upper limit of the interval are the summaries to use.
 
 ## Numerical integration
 
-[`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 integrates the four-dimensional posterior numerically on the coordinates
 \\\log \mu_p\\, \\\log \sigma_p\\, \\\log \mu_d\\ and the prior
 distribution function of \\\sigma_d\\. A coarse grid locates the region
@@ -159,12 +159,12 @@ because \\RR(t^\*) \> \theta_c\\ holds exactly when \\\mu_d\\ is below a
 value determined by the other three parameters, the posterior
 probability is obtained from the cumulative integral of the interpolant
 (see
-[`?llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)).
+[`?llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)).
 With `control$check = TRUE`, the default, the computation is repeated on
 a finer grid, the finer result is returned, and twice the absolute
 difference in `prob` is reported as the error estimate
 (`fit$integration$error`, here 1.0e-03). The factor two is explained in
-[`?llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md):
+[`?llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md):
 when there are few events, the error decreases slowly as the grid is
 refined. The error estimate can be reduced by increasing
 `control$n_inner`.
@@ -176,7 +176,7 @@ compared with an independent reference computed in Python
 (`inst/validation/python/ref_llbern_breakpoints.py`). The column Error
 estimate is the error estimate reported with the default grid.
 
-| Data | Comparison | Quantity | Reference | bssd | Difference | Error estimate |
+| Data | Comparison | Quantity | Reference | blindssd | Difference | Error estimate |
 |:---|:---|:---|---:|---:|---:|---:|
 | L1: n = 150, events = 9 | finer grid vs default | P(RR(t_star) \> 1) | 0.610905 | 0.610078 | 8.3e-04 | 1.1e-03 |
 | L1: n = 150, events = 9 | finer grid vs default | study drug incidence | 0.068460 | 0.068525 | 6.6e-05 |  |
@@ -196,10 +196,10 @@ estimate; all 11 items are PASS.
 ## Comparison with MCMC
 
 The script `inst/validation/validate_jags.R` compares
-[`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 with MCMC in JAGS for the simulated data sets below. The JAGS model is
 written directly from the model specification of Duncan (2026, Section
-3.4) and shares no code with bssd:
+3.4) and shares no code with blindssd:
 
     model {
       for (i in 1:N) {
@@ -224,7 +224,7 @@ package); JAGS is not run when this article is built.
 | L3 | 100 | 1 | 3 | (7.3, 0.8) | (7.3, 0.8) | 3.5% / 3.5% | 104 | 78.0 | (7.3, 0.8) | 1 |
 
 The data are simulated with
-[`sim_blinded()`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md)
+[`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md)
 with the placebo and study drug parameters, and the relative risk and
 the incidences are evaluated at the end of follow-up (\\t^\*\\); the
 script gives the other settings. JAGS was run with 4 chains, 5,000
@@ -234,36 +234,36 @@ of the draws
 ([`coda::effectiveSize()`](https://rdrr.io/pkg/coda/man/effectiveSize.html));
 for the posterior probabilities, the effective sample sizes are between
 38,816 and 75,628. For the median, the table shows the MCMC proportion
-of draws below the posterior median of \\RR(t^\*)\\ computed by bssd,
-which should be 0.5. The incidences are the posterior means of the
-cumulative incidences at \\t^\*\\. The column Ratio is the absolute
+of draws below the posterior median of \\RR(t^\*)\\ computed by
+blindssd, which should be 0.5. The incidences are the posterior means of
+the cumulative incidences at \\t^\*\\. The column Ratio is the absolute
 difference divided by the SE.
 
-| Data | Quantity              |   bssd |   MCMC | Difference |      SE | Ratio |
-|:-----|:----------------------|-------:|-------:|-----------:|--------:|------:|
-| L1   | P(RR(t_star) \> 1)    | 0.6101 | 0.6131 |   -3.0e-03 | 2.5e-03 |  1.20 |
-| L1   | P(RR \<= bssd median) | 0.5000 | 0.4975 |    2.5e-03 | 2.3e-03 |  1.10 |
-| L1   | placebo incidence     | 0.0482 | 0.0481 |    1.3e-04 | 1.2e-04 |  1.04 |
-| L1   | study drug incidence  | 0.0685 | 0.0685 |   -1.6e-05 | 2.7e-04 |  0.06 |
-| L2   | P(RR(t_star) \> 1)    | 0.7118 | 0.7112 |    6.4e-04 | 1.7e-03 |  0.37 |
-| L2   | P(RR \<= bssd median) | 0.5000 | 0.4998 |    2.5e-04 | 2.0e-03 |  0.13 |
-| L2   | placebo incidence     | 0.2049 | 0.2048 |    1.2e-04 | 1.6e-04 |  0.71 |
-| L2   | study drug incidence  | 0.2694 | 0.2693 |    1.3e-04 | 5.1e-04 |  0.25 |
-| L3   | P(RR(t_star) \> 1)    | 0.3492 | 0.3490 |    2.6e-04 | 1.7e-03 |  0.15 |
-| L3   | P(RR \<= bssd median) | 0.5000 | 0.4995 |    5.0e-04 | 1.9e-03 |  0.26 |
-| L3   | placebo incidence     | 0.0505 | 0.0505 |   -2.5e-05 | 8.6e-05 |  0.29 |
-| L3   | study drug incidence  | 0.0583 | 0.0583 |   -1.1e-05 | 5.1e-04 |  0.02 |
+| Data | Quantity                  | blindssd |   MCMC | Difference |      SE | Ratio |
+|:-----|:--------------------------|---------:|-------:|-----------:|--------:|------:|
+| L1   | P(RR(t_star) \> 1)        |   0.6101 | 0.6131 |   -3.0e-03 | 2.5e-03 |  1.20 |
+| L1   | P(RR \<= blindssd median) |   0.5000 | 0.4975 |    2.5e-03 | 2.3e-03 |  1.10 |
+| L1   | placebo incidence         |   0.0482 | 0.0481 |    1.3e-04 | 1.2e-04 |  1.04 |
+| L1   | study drug incidence      |   0.0685 | 0.0685 |   -1.6e-05 | 2.7e-04 |  0.06 |
+| L2   | P(RR(t_star) \> 1)        |   0.7118 | 0.7112 |    6.4e-04 | 1.7e-03 |  0.37 |
+| L2   | P(RR \<= blindssd median) |   0.5000 | 0.4998 |    2.5e-04 | 2.0e-03 |  0.13 |
+| L2   | placebo incidence         |   0.2049 | 0.2048 |    1.2e-04 | 1.6e-04 |  0.71 |
+| L2   | study drug incidence      |   0.2694 | 0.2693 |    1.3e-04 | 5.1e-04 |  0.25 |
+| L3   | P(RR(t_star) \> 1)        |   0.3492 | 0.3490 |    2.6e-04 | 1.7e-03 |  0.15 |
+| L3   | P(RR \<= blindssd median) |   0.5000 | 0.4995 |    5.0e-04 | 1.9e-03 |  0.26 |
+| L3   | placebo incidence         |   0.0505 | 0.0505 |   -2.5e-05 | 8.6e-05 |  0.29 |
+| L3   | study drug incidence      |   0.0583 | 0.0583 |   -1.1e-05 | 5.1e-04 |  0.02 |
 
-In all 12 items, the bssd value is within 1.2 standard errors of the
+In all 12 items, the blindssd value is within 1.2 standard errors of the
 MCMC value, and 12 items are within two standard errors. The largest
 absolute difference in a posterior probability is 0.0030, while the SEs
 of the MCMC probabilities are between 0.0017 and 0.0025. The integration
-error estimates of bssd for these data sets are between 2.5e-04 and
+error estimates of blindssd for these data sets are between 2.5e-04 and
 1.1e-03. Differences of this size are expected from the Monte Carlo
 error of MCMC alone, so the difference between the numerical integration
-of bssd and MCMC is negligible in practice. The validation script judges
-an item PASS when the difference is at most four standard errors; 12 of
-the 12 compared items are PASS.
+of blindssd and MCMC is negligible in practice. The validation script
+judges an item PASS when the difference is at most four standard errors;
+12 of the 12 compared items are PASS.
 
 ## References
 

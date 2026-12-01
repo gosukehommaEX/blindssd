@@ -41,7 +41,7 @@
 #'   at random if \code{NULL}.
 #' @param n_cores Number of parallel workers.
 #'
-#' @return An object of class \code{bssd_compare}: a list with elements
+#' @return An object of class \code{blindssd_compare}: a list with elements
 #' \describe{
 #'   \item{\code{summary}}{the summaries of \code{\link{sim_oc}} of all
 #'     scenarios, with the column \code{scenario} first (one row per
@@ -59,8 +59,8 @@
 #'     \code{rr0}, \code{cutoff}}{the settings.}
 #' }
 #'
-#' @seealso \code{\link{sim_oc}}, \code{\link{print.bssd_compare}},
-#'   \code{\link{plot.bssd_compare}}, and \code{\link{bppt_oc}} and
+#' @seealso \code{\link{sim_oc}}, \code{\link{print.blindssd_compare}},
+#'   \code{\link{plot.blindssd_compare}}, and \code{\link{bppt_oc}} and
 #'   \code{\link{count_oc}} for the exact operating characteristics of rules
 #'   on the pooled count.
 #'
@@ -155,6 +155,6 @@ compare_oc <- function(n_sim, design, scenarios,
   res <- list(summary = summ, first = first, any = any_signal, truth = truth,
               scenarios = nm, models = models, n_sim = n_sim, seed = seed,
               rr0 = rr0, cutoff = cutoff)
-  class(res) <- "bssd_compare"
+  class(res) <- "blindssd_compare"
   res
 }

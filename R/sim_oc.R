@@ -69,7 +69,7 @@
 #' @param keep Logical; if \code{TRUE}, the results of each simulated trial
 #'   are returned.
 #'
-#' @return An object of class \code{bssd_sim} (with \code{print} and
+#' @return An object of class \code{blindssd_sim} (with \code{print} and
 #'   \code{plot} methods), a list with elements
 #' \describe{
 #'   \item{\code{summary}}{Data frame with one row per analysis and model and
@@ -97,7 +97,7 @@
 #' Biopharmaceutical Statistics}, 36(2), 227--244.
 #' \doi{10.1080/10543406.2024.2395532}
 #'
-#' @seealso \code{\link{print.bssd_sim}}, \code{\link{plot.bssd_sim}},
+#' @seealso \code{\link{print.blindssd_sim}}, \code{\link{plot.blindssd_sim}},
 #'   \code{\link{sim_blinded}}, \code{\link{compare_oc}}, and
 #'   \code{\link{count_oc}} and \code{\link{bppt_oc}} for the exact operating
 #'   characteristics of rules on the pooled count
@@ -276,6 +276,6 @@ sim_oc <- function(n_sim, design,
   }
   out[c("models", "n_sim", "rr0", "cutoff", "t_star", "seed")] <-
     list(models, n_sim, rr0, cutoff, t_star, seed)
-  class(out) <- "bssd_sim"
+  class(out) <- "blindssd_sim"
   out
 }

@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/gosukehommaEX/bssd/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/gosukehommaEX/blindssd/blob/HEAD/DESCRIPTION)
 
-Homma G (2026). *bssd: Bayesian Safety Signal Detection for Blinded
+Homma G (2026). *blindssd: Bayesian Safety Signal Detection for Blinded
 Clinical Trial Data*. R package version 0.2.0,
-<https://github.com/gosukehommaEX/bssd>.
+<https://github.com/gosukehommaEX/blindssd>.
 
     @Manual{,
-      title = {bssd: Bayesian Safety Signal Detection for Blinded Clinical Trial Data},
+      title = {blindssd: Bayesian Safety Signal Detection for Blinded Clinical Trial Data},
       author = {Gosuke Homma},
       year = {2026},
       note = {R package version 0.2.0},
-      url = {https://github.com/gosukehommaEX/bssd},
+      url = {https://github.com/gosukehommaEX/blindssd},
     }

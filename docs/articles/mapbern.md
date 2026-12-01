@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
@@ -20,15 +20,15 @@ historical control arms, \\ \pi_j \mid a, b \sim \mathrm{Beta}(a b N,
 subjects, \\a\\ is the mean event probability and \\b\\ discounts the
 historical information. The prior of \\\pi_d\\ is Beta(1/3, 1/3).
 
-[`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md)
+[`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
 integrates the posterior of \\(a, b)\\ by quadrature, which gives the
 MAP prior as a mixture of Beta distributions, and
-[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 integrates the two-dimensional posterior of \\(\pi_c, \pi_d)\\. Brock et
 al. (2023) use Stan for both steps and fit a mixture to the MCMC draws
 of the MAP prior. The likelihood is that of the exponential Bernoulli
 mixture model
-([`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md))
+([`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md))
 with hazards \\-\log(1 - \pi)\\; only the priors differ.
 
 ## Example
@@ -93,30 +93,30 @@ prior_c <- data.frame(w = mix["w", ], shape1 = mix["a", ],
 A MAP prior from few historical events has components with a shape
 parameter far below 1, whose densities are nearly flat over a wide range
 of \\\mathrm{logit}(\pi_c)\\.
-[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 then integrates over the normal quantile of an envelope of the prior, a
 mixture of fewer Beta distributions whose tails are at least as heavy,
 so that the tails of the posterior on the integration scale are like
 those of the normal distribution
-([`?mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)).
+([`?mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)).
 
 Against independent Python computations (dense composite Gauss-Legendre
 rules split exactly at \\\pi_d = rr_0 \pi_c\\ for
-[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md),
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md),
 a dense grid over \\(a, b)\\ for
-[`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md),
+[`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md),
 and, for historical arms with few events, the MAP model integrated over
 \\(a, b, \pi_c, \pi_d)\\ without the mixture of
-[`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md)),
+[`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)),
 the largest absolute difference of the 78 compared quantities is
 1.2e-06. A JAGS model with the mixture prior and latent treatment
 assignments gives:
 
-| quantity                                        |   MCMC |   bssd | judgement |
-|:------------------------------------------------|-------:|-------:|:----------|
-| P(pi_d \> pi_c \| data)                         | 0.9574 | 0.9570 | PASS      |
-| posterior mean of pi_c                          | 0.1011 | 0.1014 | PASS      |
-| MCMC proportion below the bssd posterior median | 0.5000 | 0.4976 | PASS      |
+| quantity | MCMC | blindssd | judgement |
+|:---|---:|---:|:---|
+| P(pi_d \> pi_c \| data) | 0.9574 | 0.9570 | PASS |
+| posterior mean of pi_c | 0.1011 | 0.1014 | PASS |
+| MCMC proportion below the blindssd posterior median | 0.5000 | 0.4976 | PASS |
 
 ## Reproduction of Brock et al. (2023)
 
@@ -126,10 +126,10 @@ levels None and High (1000 trials per setting), and
 `inst/reproduce/reproduce_Brock2023.R` compares the mean of the
 posterior probability: 55 PASS, 0 EXPLAINED and 41 FAIL of 96 settings.
 
-In the FAIL settings, the mean of bssd minus the published mean is
+In the FAIL settings, the mean of blindssd minus the published mean is
 between -0.15 and 0.19. For single data sets, the posterior probability
 of
-[`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 agrees with the independent Python computation without the mixture
 approximation of the MAP prior and with JAGS (previous section), so the
 differences are not errors of the numerical integration. Their reason

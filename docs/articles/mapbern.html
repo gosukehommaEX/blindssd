@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>MAPBERN: meta-analytic predictive prior and mixture likelihood • bssd</title>
+<title>MAPBERN: meta-analytic predictive prior and mixture likelihood • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -29,7 +29,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">bssd</a>
+    <a class="navbar-brand me-2" href="../index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -40,7 +40,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -68,7 +68,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -84,14 +84,14 @@
       <img src="../logo.png" class="logo" alt=""><h1>MAPBERN: meta-analytic predictive prior and mixture likelihood</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/bssd/blob/HEAD/vignettes/mapbern.Rmd" class="external-link"><code>vignettes/mapbern.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/mapbern.Rmd" class="external-link"><code>vignettes/mapbern.Rmd</code></a></small>
       <div class="d-none name"><code>mapbern.Rmd</code></div>
     </div>
 
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="model">Model<a class="anchor" aria-label="anchor" href="#model"></a>
 </h2>
@@ -185,14 +185,14 @@ prior and latent treatment assignments gives:</p>
 <table class="table">
 <colgroup>
 <col width="66%">
-<col width="9%">
-<col width="9%">
-<col width="13%">
+<col width="8%">
+<col width="11%">
+<col width="12%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">quantity</th>
 <th align="right">MCMC</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="left">judgement</th>
 </tr></thead>
 <tbody>
@@ -209,7 +209,8 @@ prior and latent treatment assignments gives:</p>
 <td align="left">PASS</td>
 </tr>
 <tr class="odd">
-<td align="left">MCMC proportion below the bssd posterior median</td>
+<td align="left">MCMC proportion below the blindssd posterior
+median</td>
 <td align="right">0.5000</td>
 <td align="right">0.4976</td>
 <td align="left">PASS</td>
@@ -226,14 +227,14 @@ heterogeneity levels None and High (1000 trials per setting), and
 <code>inst/reproduce/reproduce_Brock2023.R</code> compares the mean of
 the posterior probability: 55 PASS, 0 EXPLAINED and 41 FAIL of 96
 settings.</p>
-<p>In the FAIL settings, the mean of bssd minus the published mean is
-between -0.15 and 0.19. For single data sets, the posterior probability
-of <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> agrees with the independent Python
-computation without the mixture approximation of the MAP prior and with
-JAGS (previous section), so the differences are not errors of the
-numerical integration. Their reason has not been identified, and they
-are kept as FAIL; the simulation code of the authors, which the article
-offers on request, was not obtained.</p>
+<p>In the FAIL settings, the mean of blindssd minus the published mean
+is between -0.15 and 0.19. For single data sets, the posterior
+probability of <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> agrees with the independent
+Python computation without the mixture approximation of the MAP prior
+and with JAGS (previous section), so the differences are not errors of
+the numerical integration. Their reason has not been identified, and
+they are kept as FAIL; the simulation code of the authors, which the
+article offers on request, was not obtained.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

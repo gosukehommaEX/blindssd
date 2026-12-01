@@ -2,12 +2,12 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Two methods for the pooled count
 
-The other models of bssd separate the two blinded arms through the
+The other models of blindssd separate the two blinded arms through the
 randomization ratio and an informative prior of the control parameter,
 and they test a ratio or a difference of the arms. The methods of this
 article use only the pooled data: they ask whether the pooled event
@@ -24,18 +24,18 @@ data (Ball, 2011; Gould, 2016).
   for a critical value \\\theta_c\\ from historical data. Ball (2011)
   applies the rule continuously, after every pair of subjects, from a
   minimum sample size \\m\\ on:
-  [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
-  [`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md)
+  [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
+  [`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md)
   and
-  [`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md).
+  [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md).
 - The control charts of Gould (2016) compare the total count with the
   quantiles of its prior predictive distribution, which follows from
   Beta (or Gamma) priors of the control and study drug parameters:
-  [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md),
+  [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md),
   with the priors from
-  [`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
+  [`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md)
   and
-  [`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md).
+  [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md).
 
 ## BPPT
 
@@ -114,7 +114,7 @@ signal](sequential_files/figure-html/boundary-plot-1.png)
 
 Ball (2011) estimated the probability of a signal and the quartiles of
 the sample size at the first signal from 10,000 simulated trials.
-[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 computes them exactly: the distribution of the count among the trials
 without a signal so far is carried from one analysis to the next by
 adding the binomial counts of the new subjects of each arm, and the part
@@ -147,10 +147,10 @@ far](sequential_files/figure-html/oc-plot-1.png)
 
 The element `by_look` gives the probability of the first signal at each
 analysis. The boundary can come from any rule on the pooled count: from
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 for the models of Ball and Schnell (2016) and Gould and Wang (2017), or
 from the sequential probability ratio test (SPRT), whose boundary is
-linear in \\n\\. bssd does not include the frequentist SPRT and the
+linear in \\n\\. blindssd does not include the frequentist SPRT and the
 maximized SPRT (MaxSPRT) that Ye et al. (2020) compare with BPPT; the
 critical values of MaxSPRT can be computed with the Sequential package
 (for example `Sequential::CV.Poisson()`).
@@ -158,11 +158,11 @@ critical values of MaxSPRT can be computed with the Sequential package
 ## Reproduction of Ball (2011) and Ye et al. (2020)
 
 `inst/reproduce/reproduce_Ball2011.R` compares the exact values of
-[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 with the 60 proportions with a signal and the 180 quartiles of the
 sample size at the first signal of Tables 1 to 5 (Table 5 is the
 modified SPRT, with its boundary passed to
-[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)),
+[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)),
 allowing for the Monte Carlo error of 10,000 simulated trials: 60 and
 180 PASS. The analyses are at \\n = m, m + 2, \ldots, 198\\, because the
 rule of the article applies for \\m \le n \< 200\\. For Table 1:
@@ -223,7 +223,7 @@ rr_cdf(c(1, 2, 4), p3$prior_d, pc)
 #> [1] 0.1893637 0.5000000 0.9000000
 ```
 
-[`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+[`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)
 gives the quantiles of the total count \\S\\, the sum of beta-binomial
 counts of the two arms (Gould, 2016, expression 1):
 
@@ -287,9 +287,9 @@ The solid lines are the medians and the dashed lines the 95% upper
 quantiles. A count above the upper quantile suggests more events than
 the priors anticipate. The chance of such a count under true event
 probabilities follows from
-[`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc()`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 with \\y\_\mathrm{crit} = q\_{0.95} + 1\\ for one analysis, and from
-[`bppt_oc()`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 for an analysis at each sample size of the chart:
 
 ``` r
@@ -329,16 +329,16 @@ the article agrees with doubling. The binomial prior
 
 ## Simulation with `sim_oc()` and `compare_oc()`
 
-[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
 and
-[`compare_oc()`](https://gosukehommaex.github.io/bssd/reference/compare_oc.md)
+[`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
 also apply the models of the pooled count to simulated trials:
 `"BINBETA"`
-([`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)),
+([`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)),
 `"CANARY"`
-([`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md))
+([`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md))
 and `"BPPT"`
-([`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md)),
+([`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md)),
 with the number of subjects with the event and the number of enrolled
 subjects at each analysis. They can then be compared with each other and
 with the models of subject-level data on the same trials. In the
@@ -391,11 +391,11 @@ The fit of these models depends only on the count and the number of
 subjects, so each count is fitted once in a simulation. When all
 subjects are followed up for the same time before a single analysis, as
 here, the count is the sum of two binomial counts, and
-[`count_oc()`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc()`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 gives the exact probability of a signal with the critical counts of
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 and
-[`bppt_boundary()`](https://gosukehommaex.github.io/bssd/reference/bppt_boundary.md).
+[`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md).
 `inst/validation/validate_sim_oc_exact.R` compares these probabilities
 with 4,000 simulated trials per scenario of this design:
 
@@ -424,7 +424,7 @@ the operating characteristics are obtained by simulation only.
 The posterior probabilities and boundaries of BPPT are closed forms, the
 operating characteristics and the control charts are exact finite sums,
 and
-[`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md)
+[`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md)
 integrates one dimension numerically. Against independent Python
 computations (`inst/validation/validate_sequential_python.R`), 751 of
 the 751 compared values are PASS, with tolerance 1e-10 for the

@@ -59,7 +59,7 @@
 #' @param control List of settings of the numerical integration, as in
 #'   \code{\link{exptime_post}}.
 #'
-#' @return An object of class \code{bssd_post} as described in
+#' @return An object of class \code{blindssd_post} as described in
 #'   \code{\link{exptime_post}}, with model \code{"BINBETA"}, the control and
 #'   study drug proportions \code{theta_c} and \code{theta_d}, and their ratio
 #'   \code{rr} in place of the rates and the rate ratio.

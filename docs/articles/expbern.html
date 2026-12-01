@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>EXP_BERN: exponential Bernoulli mixture model • bssd</title>
+<title>EXP_BERN: exponential Bernoulli mixture model • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -29,7 +29,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">bssd</a>
+    <a class="navbar-brand me-2" href="../index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -40,7 +40,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -68,7 +68,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -84,14 +84,14 @@
       <img src="../logo.png" class="logo" alt=""><h1>EXP_BERN: exponential Bernoulli mixture model</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/bssd/blob/HEAD/vignettes/expbern.Rmd" class="external-link"><code>vignettes/expbern.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/expbern.Rmd" class="external-link"><code>vignettes/expbern.Rmd</code></a></small>
       <div class="d-none name"><code>expbern.Rmd</code></div>
     </div>
 
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="model">Model<a class="anchor" aria-label="anchor" href="#model"></a>
 </h2>
@@ -279,7 +279,7 @@ default grid.</p>
 <th align="left">Comparison</th>
 <th align="left">Quantity</th>
 <th align="right">Reference</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="right">Difference</th>
 <th align="right">Error estimate</th>
 </tr></thead>
@@ -367,7 +367,7 @@ default grid.</p>
 <code><a href="../reference/expbern_post.html">expbern_post()</a></code> with MCMC in JAGS for the simulated data
 sets below. The JAGS model is written directly from the model
 specification of Duncan (2026, Section 3.3) and shares no code with
-bssd:</p>
+blindssd:</p>
 <pre><code>model {
   for (i in 1:N) {
     pp[i] &lt;- 1 - exp(-lambda * t[i])
@@ -455,23 +455,23 @@ MCMC estimate uses the effective sample size of the draws
 (<code><a href="https://rdrr.io/pkg/coda/man/effectiveSize.html" class="external-link">coda::effectiveSize()</a></code>); for the posterior probabilities,
 the effective sample sizes are between 21,753 and 59,895. For the
 median, the table shows the MCMC proportion of draws below the posterior
-median computed by bssd, which should be 0.5. The incidences are the
+median computed by blindssd, which should be 0.5. The incidences are the
 posterior means of the cumulative incidences at week 52. The column
 Ratio is the absolute difference divided by the SE.</p>
 <table class="table">
 <colgroup>
 <col width="7%">
-<col width="32%">
-<col width="10%">
-<col width="10%">
-<col width="16%">
+<col width="34%">
 <col width="12%">
-<col width="9%">
+<col width="10%">
+<col width="15%">
+<col width="11%">
+<col width="8%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Data</th>
 <th align="left">Quantity</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="right">MCMC</th>
 <th align="right">Difference</th>
 <th align="right">SE</th>
@@ -489,7 +489,7 @@ Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">E1</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5049</td>
 <td align="right">-4.9e-03</td>
@@ -525,7 +525,7 @@ Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">E2</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.4976</td>
 <td align="right">2.4e-03</td>
@@ -561,7 +561,7 @@ Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">E3</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5008</td>
 <td align="right">-8.2e-04</td>
@@ -588,12 +588,12 @@ Ratio is the absolute difference divided by the SE.</p>
 </tr>
 </tbody>
 </table>
-<p>In all 12 items, the bssd value is within 1.5 standard errors of the
-MCMC value, and 12 items are within two standard errors. The largest
+<p>In all 12 items, the blindssd value is within 1.5 standard errors of
+the MCMC value, and 12 items are within two standard errors. The largest
 absolute difference in a posterior probability is 0.0051, while the SEs
 of the MCMC probabilities are between 0.0013 and 0.0034. Differences of
 this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of bssd and MCMC is
+difference between the numerical integration of blindssd and MCMC is
 negligible in practice. The validation script judges an item PASS when
 the difference is at most four standard errors; 12 of the 12 items are
 PASS.</p>

@@ -1,8 +1,8 @@
 #' Plotmath expression of the tested quantity
 #'
-#' Converts the label \code{rr_label} of a result of class \code{bssd_post}
+#' Converts the label \code{rr_label} of a result of class \code{blindssd_post}
 #' into an expression for the axis and the legend of
-#' \code{\link{plot.bssd_post}}: a name with an underscore becomes a
+#' \code{\link{plot.blindssd_post}}: a name with an underscore becomes a
 #' subscript (\code{theta_d} is \code{theta[d]}, drawn as theta with the
 #' subscript d), the ratio \code{rr} of \code{\link{binbeta_post}} and
 #' \code{\link{mapbern_post}} the ratio of the study drug and control
@@ -10,7 +10,7 @@
 #' \code{RR(t_star)} of \code{\link{llbern_post}} \code{RR(t^"*")}. Greek
 #' names such as \code{delta} are drawn as Greek letters.
 #'
-#' @param x An object of class \code{bssd_post}.
+#' @param x An object of class \code{blindssd_post}.
 #'
 #' @return A name or a call.
 #' @keywords internal

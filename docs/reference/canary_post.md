@@ -81,18 +81,18 @@ canary_post(
 - control:
 
   List of settings of the numerical integration, as in
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)
   (`n_u` is not used for the Poisson likelihood).
 
 ## Value
 
-An object of class `bssd_post` with model `"CANARY"`, `prob` (posterior
-probability that the metric exceeds `crit`), `signal`, `rr` (posterior
-mean, median and credible interval of the metric), `estimates`
-(posterior means of the control and study drug probabilities or rates
-and of the metric), `post_cdf` (the posterior distribution function of
-the metric on a grid, used by
-[`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+An object of class `blindssd_post` with model `"CANARY"`, `prob`
+(posterior probability that the metric exceeds `crit`), `signal`, `rr`
+(posterior mean, median and credible interval of the metric),
+`estimates` (posterior means of the control and study drug probabilities
+or rates and of the metric), `post_cdf` (the posterior distribution
+function of the metric on a grid, used by
+[`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md);
 `NULL` with `details = FALSE`), labels and settings, `data`, `prior` and
 `integration`.
 
@@ -120,7 +120,7 @@ for the difference (Chebyshev interpolation). When a shape parameter of
 the prior of \\p_c\\ is below 1, the first coordinate is the normal
 quantile \\\Phi^{-1}(F(p_c))\\ of its prior distribution function
 instead, as in
-[`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md):
+[`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md):
 the prior density of the logit then decreases slowly in a tail, and with
 few events the posterior keeps that tail. The coordinate is shown in
 `integration$coordinate`. For each node of the first coordinate, the
@@ -140,7 +140,7 @@ of \\\log R\\ is integrated numerically. Gould and Wang (2017) write the
 model with the expected number of control events; their Gamma prior with
 rate \\b'\\ on that number corresponds to \\b = b' E / (k + 1)\\. The
 likelihood is that of the BDRIBS model
-([`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md));
+([`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md));
 only the prior of the rate ratio differs.
 
 The default `metric_prior` is the lognormal distribution with mean 1 and
@@ -158,9 +158,9 @@ mine. *Statistics in Medicine*, 36(1), 92–104.
 
 ## See also
 
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 and
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 for the critical event counts and their operating characteristics.
 
 ## Examples

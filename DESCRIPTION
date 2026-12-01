@@ -1,4 +1,4 @@
-Package: bssd
+Package: blindssd
 Type: Package
 Title: Bayesian Safety Signal Detection for Blinded Clinical Trial Data
 Version: 0.2.0
@@ -31,9 +31,9 @@ Description: Computes the posterior probability of a safety signal from
     counts and their exact operating characteristics, also for continuous
     monitoring, are included.
 License: GPL (>= 2)
-URL: https://github.com/gosukehommaEX/bssd,
-    https://gosukehommaex.github.io/bssd/
-BugReports: https://github.com/gosukehommaEX/bssd/issues
+URL: https://github.com/gosukehommaEX/blindssd,
+    https://gosukehommaex.github.io/blindssd/
+BugReports: https://github.com/gosukehommaEX/blindssd/issues
 Encoding: UTF-8
 Language: en-US
 Depends:

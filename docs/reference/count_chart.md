@@ -50,7 +50,7 @@ count_chart(
 
 ## Value
 
-A data frame of class `bssd_chart` (with `print` and `plot` methods)
+A data frame of class `blindssd_chart` (with `print` and `plot` methods)
 with one row for each element of `n` and the columns `n`, `mean` (the
 expected total count) and the quantiles (`q0.5` and `q0.95` for the
 default `probs`). Divided by `n`, they give the critical overall event
@@ -75,12 +75,12 @@ closest to \\q\\ instead.
 
 The study drug prior is the control prior by default (approach 1 of
 Gould, 2016);
-[`rr_prior`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md)
+[`rr_prior`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md)
 gives the priors of approaches 2 and 3. Counts above the upper quantile
 can be turned into a critical count `y_crit` (the quantile plus 1) for
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 and
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md).
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md).
 
 ## References
 
@@ -91,8 +91,8 @@ event count frequencies from single and multiple blinded trials.
 
 ## See also
 
-[`rr_prior`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md),
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`rr_prior`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md),
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 
 ## Examples
 

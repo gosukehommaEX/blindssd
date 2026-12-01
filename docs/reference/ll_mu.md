@@ -2,8 +2,8 @@
 
 Returns the location parameter \\\mu\\ for which the log-logistic
 cumulative incidence (see
-[`ll_cdf`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)) at
-time `t` equals `ip`: \$\$\mu = \log t - \sigma \log\[ip / (1 -
+[`ll_cdf`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md))
+at time `t` equals `ip`: \$\$\mu = \log t - \sigma \log\[ip / (1 -
 ip)\].\$\$
 
 ## Usage
@@ -33,7 +33,7 @@ common length.
 
 ## See also
 
-[`ll_cdf`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)
+[`ll_cdf`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md)
 
 ## Examples
 

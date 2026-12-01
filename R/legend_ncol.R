@@ -3,7 +3,7 @@
 #' A legend of series at the bottom or the top of a plot gets as many
 #' columns as fit in a line of about 80 characters, counting each entry as
 #' its label and 8 characters for the key and the space, so that long
-#' labels (such as the scenarios of \code{plot.bssd_oc()}) are not cut off
+#' labels (such as the scenarios of \code{plot.blindssd_oc()}) are not cut off
 #' at the usual width of a plot; the entries continue on the next rows.
 #'
 #' @param labels Labels of the legend.

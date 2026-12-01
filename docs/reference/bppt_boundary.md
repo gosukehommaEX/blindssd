@@ -2,7 +2,7 @@
 
 For each number of subjects (or total exposure), finds the smallest
 pooled event count for which the posterior probability of
-[`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md)
+[`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md)
 exceeds `cutoff`: the stopping boundaries for harm of Ball (2011) and
 the Bayesian safety boundary of Ye et al. (2020).
 
@@ -27,16 +27,16 @@ bppt_boundary(n = NULL, exposure = NULL, prior, crit, cutoff = 0.95)
 
   Prior parameters, critical value and posterior probability threshold,
   as in
-  [`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md).
+  [`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md).
 
 ## Value
 
-A data frame of class `bssd_boundary` (with `print` and `plot` methods)
-with columns `n` (or `exposure`), `y_crit` (the smallest count with a
-signal, `NA` if there is none), `prob` (the posterior probability at
-`y_crit`, or at `y = n` if `y_crit` is `NA`) and `prob_below` (at
+A data frame of class `blindssd_boundary` (with `print` and `plot`
+methods) with columns `n` (or `exposure`), `y_crit` (the smallest count
+with a signal, `NA` if there is none), `prob` (the posterior probability
+at `y_crit`, or at `y = n` if `y_crit` is `NA`) and `prob_below` (at
 `y_crit - 1`, `NA` if `y_crit` is 0 or `NA`), as
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md).
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md).
 
 ## Details
 
@@ -47,7 +47,7 @@ bisection. For the binomial likelihood, the counts 0 to `n` are
 searched, and `y_crit` is `NA` if even `n` subjects with the event give
 no signal; for the Poisson likelihood a signal is always reached. The
 boundary can be passed to
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md).
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md).
 
 ## References
 
@@ -64,8 +64,8 @@ statistical methodologies for infrequent events. *Therapeutic Innovation
 
 ## See also
 
-[`bppt_post`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md),
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 
 ## Examples
 

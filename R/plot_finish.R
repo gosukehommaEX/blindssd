@@ -2,7 +2,7 @@
 #'
 #' Adds the title, the axis labels and the theme to a plot: the black and
 #' white theme of ggplot2 with the given base font size and the legend at
-#' the given position. Several legends (as of \code{plot.bssd_post()}) are
+#' the given position. Several legends (as of \code{plot.blindssd_post()}) are
 #' stacked, so that a legend at the bottom or the top is not wider than the
 #' plot.
 #'

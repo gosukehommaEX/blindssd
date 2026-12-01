@@ -4,7 +4,7 @@ Derives the meta-analytic predictive (MAP) prior of the event
 probability per unit time in a new control arm from historical control
 arms with the hierarchical Beta model of Brock et al. (2023), and
 returns it as a mixture of Beta distributions for
-[`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md).
+[`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md).
 
 ## Usage
 
@@ -106,7 +106,7 @@ Statistics*, 22(2), 378–395.
 
 ## See also
 
-[`mapbern_post`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md)
+[`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 
 ## Examples
 

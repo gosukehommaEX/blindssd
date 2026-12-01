@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## One study: Ball and Schnell (2016)
@@ -14,7 +14,7 @@ with the event are \\Y_c \sim \mathrm{Binomial}(M_c, \theta_c)\\ and
 and the proportions have Beta priors. Summing over \\M_c\\ gives \\Z
 \sim \mathrm{Binomial}(N, (\theta_c + k \theta_d) / (k + 1))\\, so the
 posterior of \\(\theta_c, \theta_d)\\ is two-dimensional.
-[`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)
+[`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)
 integrates it numerically; Ball and Schnell (2016) raise a signal when
 the posterior probability that \\\theta_d\\ exceeds the maximum
 acceptable proportion is larger than a threshold.
@@ -48,7 +48,7 @@ proportion](binbeta_files/figure-html/binbeta-plot-1.png)
 Before the trial, the largest acceptable number of subjects with the
 event can be computed for each number of enrolled subjects (Figure 1 of
 Ball and Schnell, 2016);
-[`signal_count()`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 returns the smallest number with a signal, which is one more than the
 largest acceptable number.
 
@@ -94,7 +94,7 @@ b_s)\\, a common rate ratio with \\\log \delta \sim N(m, v^2)\\, and
 \\\theta_s \le 1 / \delta\\. Given \\\delta\\, each \\\theta_s\\ is
 integrated out separately, so the posterior of \\\delta\\ is
 one-dimensional and
-[`multibin_post()`](https://gosukehommaex.github.io/bssd/reference/multibin_post.md)
+[`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
 integrates it without MCMC.
 
 The real data of Goren et al. (2020, Table 3) are eight studies; the
@@ -128,7 +128,7 @@ probabilities of Table 4 (homogeneous and heterogeneous priors, all
 studies and without study 5), which the authors computed by Hamiltonian
 Monte Carlo:
 
-| quantity | published | bssd | tolerance | judgement |
+| quantity | published | blindssd | tolerance | judgement |
 |:---|---:|---:|---:|:---|
 | P(delta \> 1), full analysis, homogeneous priors | 1.000 | 1.000 | 0.0020 | PASS |
 | P(delta \> 2), full analysis, homogeneous priors | 0.984 | 0.983 | 0.0035 | PASS |
@@ -152,14 +152,14 @@ difference of the 20 compared quantities is 2.5e-07.
 
 ## Comparison with MCMC
 
-| model | quantity | MCMC | bssd | judgement |
+| model | quantity | MCMC | blindssd | judgement |
 |:---|:---|---:|---:|:---|
 | BINBETA | P(theta_d \> 0.15 \| data) | 0.6608 | 0.6615 | PASS |
 | BINBETA | P(rr \> 1 \| data) | 0.8965 | 0.8969 | PASS |
-| BINBETA | MCMC proportion below the bssd posterior median | 0.5000 | 0.5015 | PASS |
+| BINBETA | MCMC proportion below the blindssd posterior median | 0.5000 | 0.5015 | PASS |
 | MULTIBIN | P(delta \> 1 \| data) | 0.7656 | 0.7692 | PASS |
 | MULTIBIN | posterior mean of log(delta) | 0.3546 | 0.3694 | PASS |
-| MULTIBIN | MCMC proportion below the bssd posterior median | 0.5000 | 0.4994 | PASS |
+| MULTIBIN | MCMC proportion below the blindssd posterior median | 0.5000 | 0.4994 | PASS |
 
 The JAGS models are in `inst/validation/validate_jags_methods.R`; for
 BINBETA, the number on control and the numbers with the event in each

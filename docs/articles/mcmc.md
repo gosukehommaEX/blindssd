@@ -2,33 +2,33 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## The posteriors are low-dimensional
 
-Several of the methods implemented in bssd were published with Markov
-chain Monte Carlo (MCMC) sampling. MCMC is a general way to explore a
-posterior distribution with many parameters, but its results carry Monte
-Carlo error, depend on the seed, need convergence checks and, for
-simulation studies of the operating characteristics, take much time. In
-the models of blinded safety data, the posterior has few parameters once
-the treatment assignment of the subjects is summed out of the
-likelihood:
+Several of the methods implemented in blindssd were published with
+Markov chain Monte Carlo (MCMC) sampling. MCMC is a general way to
+explore a posterior distribution with many parameters, but its results
+carry Monte Carlo error, depend on the seed, need convergence checks
+and, for simulation studies of the operating characteristics, take much
+time. In the models of blinded safety data, the posterior has few
+parameters once the treatment assignment of the subjects is summed out
+of the likelihood:
 
 | Model | Function | Integration variables | Dimension |
 |----|----|----|----|
-| BDRIBS | [`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md) | probability \\p\\ that a subject with the event is on study drug | 1 |
-| BINBETA, EXPTIME, MAPBERN | [`binbeta_post()`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md), [`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md), [`mapbern_post()`](https://gosukehommaex.github.io/bssd/reference/mapbern_post.md) | control and study drug parameters | 2 |
-| MULTIBIN | [`multibin_post()`](https://gosukehommaex.github.io/bssd/reference/multibin_post.md) | common rate ratio (the control probability of each study is integrated separately inside) | 1 |
-| CANARY | [`canary_post()`](https://gosukehommaex.github.io/bssd/reference/canary_post.md) | control parameter and the metric (binomial), or the metric (Poisson) | 2 or 1 |
-| EXP_BERN | [`expbern_post()`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md) | placebo rate and \\p\\ | 2 |
-| LL_BERN | [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md) | two log-logistic parameters of each arm | 4 |
-| MAP prior | [`map_beta()`](https://gosukehommaex.github.io/bssd/reference/map_beta.md) | parameters of the Beta distribution of the historical control rates | 2 |
-| BPPT | [`bppt_post()`](https://gosukehommaex.github.io/bssd/reference/bppt_post.md) | none (conjugate prior) | 0 |
-| Control charts | [`count_chart()`](https://gosukehommaex.github.io/bssd/reference/count_chart.md), [`rr_cdf()`](https://gosukehommaex.github.io/bssd/reference/rr_cdf.md) | finite sums, or one dimension | 0 or 1 |
+| BDRIBS | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) | probability \\p\\ that a subject with the event is on study drug | 1 |
+| BINBETA, EXPTIME, MAPBERN | [`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md), [`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md), [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md) | control and study drug parameters | 2 |
+| MULTIBIN | [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md) | common rate ratio (the control probability of each study is integrated separately inside) | 1 |
+| CANARY | [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md) | control parameter and the metric (binomial), or the metric (Poisson) | 2 or 1 |
+| EXP_BERN | [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md) | placebo rate and \\p\\ | 2 |
+| LL_BERN | [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md) | two log-logistic parameters of each arm | 4 |
+| MAP prior | [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md) | parameters of the Beta distribution of the historical control rates | 2 |
+| BPPT | [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md) | none (conjugate prior) | 0 |
+| Control charts | [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md), [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md) | finite sums, or one dimension | 0 or 1 |
 
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 integrates with
 [`stats::integrate()`](https://rdrr.io/r/stats/integrate.html); the
 other functions use Gauss-Legendre and Chebyshev quadrature on a region
@@ -37,7 +37,7 @@ computation on a finer grid and report an estimate of the integration
 error. With one or two integration variables, such rules reach errors
 far below the Monte Carlo error of a practical MCMC run. With the four
 integration variables of LL_BERN, the default grid of
-[`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 is a compromise between accuracy and computing time, as the next section
 shows.
 
@@ -52,9 +52,9 @@ adaptive quadrature, by exact finite sums or in closed form
 (`validate_methods_python.R` and `validate_sequential_python.R`), or
 from the same function on a finer grid (`validate_convergence.R`). The
 priors are those of
-[`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
+[`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md)
 and
-[`rr_prior()`](https://gosukehommaex.github.io/bssd/reference/rr_prior.md).
+[`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md).
 
 | Model          | Compared with        | Values | Largest difference |
 |:---------------|:---------------------|-------:|-------------------:|
@@ -83,7 +83,7 @@ and
   differs by 8.3e-04 from the finer grid and by 8.8e-04 from the Python
   reference. Both differences are within the integration error estimate
   that
-  [`llbern_post()`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+  [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
   reports for these data (1.1e-03, element `integration$error`). For the
   other three data sets, the posterior probabilities differ from the
   finer grid by at most 2.0e-05. The finer grid,
@@ -143,13 +143,13 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.09 | 0.7909 |
+| BDRIBS1  |    0.06 | 0.7909 |
 | EXP_BERN |    0.25 | 0.8203 |
-| LL_BERN  |    7.03 | 0.9351 |
+| LL_BERN  |    6.02 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,
-[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
 calls the functions with `details = FALSE` and without the check, which
 is faster again. A simulation study with thousands of trials and several
 analyses per trial, as in
@@ -163,4 +163,4 @@ The approach relies on the small number of parameters. Models with many
 parameters, such as hierarchical models over several adverse events,
 study-specific random effects for many studies, or covariates, cannot be
 integrated on grids, and MCMC (or other approximations) is then the tool
-of choice. The models of bssd are not of this kind.
+of choice. The models of blindssd are not of this kind.

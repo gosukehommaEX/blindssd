@@ -45,7 +45,7 @@ mapbern_post(
   Prior of the control probability: `c(shape1, shape2)` of a Beta
   distribution, or a data frame with columns `w`, `shape1` and `shape2`
   of a mixture of Beta distributions, such as the result of
-  [`map_beta`](https://gosukehommaex.github.io/bssd/reference/map_beta.md).
+  [`map_beta`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md).
 
 - prior_d:
 
@@ -76,12 +76,12 @@ mapbern_post(
 - control:
 
   List of settings of the numerical integration, as in
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md).
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
 
 ## Value
 
-An object of class `bssd_post` as described in
-[`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
+An object of class `blindssd_post` as described in
+[`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
 with model `"MAPBERN"`, the probabilities `pi_c` and `pi_d`, and their
 ratio `rr`. `prob` is \\\gamma\\.
 
@@ -96,20 +96,20 @@ the mixture \$\$\prod_i \[p_B(y_i \mid 1 - (1 - \pi_c)^{t_i}) /
 \\p_B\\ is the Bernoulli probability. The prior of \\\pi_c\\ is a
 mixture of Beta distributions, typically the MAP prior from historical
 control data
-([`map_beta`](https://gosukehommaex.github.io/bssd/reference/map_beta.md));
+([`map_beta`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md));
 the prior of \\\pi_d\\ is a Beta distribution, by default the vague
 Beta(1/3, 1/3) used by Brock et al. (2023). The quantity of interest is
 \\\gamma = P(\pi_d \> rr_0 \pi_c \mid \mathrm{data})\\; Brock et al.
 (2023) use \\rr_0 = 1\\ and mention larger values.
 
 The likelihood is that of the exponential Bernoulli mixture model
-([`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md))
+([`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md))
 with hazards \\-\log(1 - \pi)\\; only the priors differ. The posterior
 is integrated numerically on the coordinates \\\mathrm{logit}(\pi_c)\\
 and the prior distribution function of \\\pi_d\\, as in
-[`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+[`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)
 and
-[`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md).
+[`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md).
 A MAP prior from few historical events has components with a shape
 parameter far below 1, whose densities of \\\mathrm{logit}(\pi_c)\\ are
 nearly flat over a wide range. When the total weight of the components
@@ -137,7 +137,7 @@ Statistics*, 22(2), 378–395.
 
 ## See also
 
-[`map_beta`](https://gosukehommaex.github.io/bssd/reference/map_beta.md)
+[`map_beta`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
 
 ## Examples
 

@@ -39,7 +39,7 @@ bdribs_grid(y, exposure, lambda_hp, k = 1, pt_hp = Inf, ...)
 - ...:
 
   Further arguments of
-  [`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)
+  [`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
   (`df`, `p_prior`, `rr0`, `cutoff`).
 
 ## Value
@@ -58,8 +58,8 @@ Statistics*, 21(2), 372–385.
 
 ## See also
 
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md),
-[`pooled_ratio`](https://gosukehommaex.github.io/bssd/reference/pooled_ratio.md)
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
+[`pooled_ratio`](https://gosukehommaex.github.io/blindssd/reference/pooled_ratio.md)
 
 ## Examples
 

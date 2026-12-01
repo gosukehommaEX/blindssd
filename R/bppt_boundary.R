@@ -21,7 +21,7 @@
 #' @param prior,crit,cutoff Prior parameters, critical value and posterior
 #'   probability threshold, as in \code{\link{bppt_post}}.
 #'
-#' @return A data frame of class \code{bssd_boundary} (with \code{print} and
+#' @return A data frame of class \code{blindssd_boundary} (with \code{print} and
 #'   \code{plot} methods) with columns \code{n} (or \code{exposure}),
 #'   \code{y_crit} (the smallest count with a signal, \code{NA} if there is
 #'   none), \code{prob} (the posterior probability at \code{y_crit}, or at
@@ -121,6 +121,6 @@ bppt_boundary <- function(n = NULL, exposure = NULL, prior, crit,
                     prob_below = prob_below)
   names(out)[1L] <- if (binomial) "n" else "exposure"
   attr(out, "method") <- "BPPT"
-  class(out) <- c("bssd_boundary", "data.frame")
+  class(out) <- c("blindssd_boundary", "data.frame")
   out
 }

@@ -92,7 +92,7 @@ llbern_post(
 
   Logical; if `FALSE`, the quantiles of \\RR(t^\*)\\ and the
   distribution function `post_cdf` are not computed (faster; used in
-  [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)).
+  [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)).
 
 - control:
 
@@ -104,8 +104,8 @@ llbern_post(
 
 ## Value
 
-An object of class `bssd_post`; see
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md).
+An object of class `blindssd_post`; see
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md).
 The element `model` is `"LL_BERN"`, `rr` summarizes \\RR(t^\*)\\,
 `estimates` contains the posterior means of \\\mu_p\\, \\\sigma_p\\,
 \\\mu_d\\ and \\\sigma_d\\, and `integration` contains the nodes used
@@ -116,7 +116,7 @@ and the error estimate.
 For subject \\i\\ with follow-up time \\t_i\\, the model is \$\$P(Y_i
 = 1) = w_p F(t_i; \mu_p, \sigma_p) + w_d F(t_i; \mu_d, \sigma_d),\$\$
 where \\F\\ is the log-logistic cumulative incidence
-([`ll_cdf`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md)),
+([`ll_cdf`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md)),
 \\w_p = 1 / (k + 1)\\ and \\w_d = k / (k + 1)\\. The priors are
 \$\$\mu_p \sim \mathrm{Gamma}(PT\_{HP} \mu / DF_p, PT\_{HP} / DF_p),
 \quad \sigma_p \sim \mathrm{Gamma}(PT\_{HP} \sigma / DF_p, PT\_{HP} /
@@ -178,9 +178,9 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`ll_cdf`](https://gosukehommaex.github.io/bssd/reference/ll_cdf.md),
-[`ll_mu`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md),
-[`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+[`ll_cdf`](https://gosukehommaex.github.io/blindssd/reference/ll_cdf.md),
+[`ll_mu`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md),
+[`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
 
 ## Examples
 

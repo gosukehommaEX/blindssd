@@ -42,7 +42,7 @@
 #' @param probs Probabilities of the quantiles.
 #' @param likelihood \code{"binomial"} or \code{"poisson"}.
 #'
-#' @return A data frame of class \code{bssd_chart} (with \code{print} and
+#' @return A data frame of class \code{blindssd_chart} (with \code{print} and
 #'   \code{plot} methods) with one row for each element of \code{n} and the
 #'   columns \code{n}, \code{mean} (the expected total count) and the
 #'   quantiles (\code{q0.5} and \code{q0.95} for the default \code{probs}).
@@ -120,6 +120,6 @@ count_chart <- function(n, k = 1, prior_c, prior_d = prior_c,
   out <- as.data.frame(do.call(rbind, rows))
   names(out) <- c("n", "mean", paste0("q", probs))
   attr(out, "likelihood") <- likelihood
-  class(out) <- c("bssd_chart", "data.frame")
+  class(out) <- c("blindssd_chart", "data.frame")
   out
 }

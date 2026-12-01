@@ -1,7 +1,11 @@
-# bssd 0.2.0
+# blindssd 0.2.0
 
+* The package was renamed from bssd to blindssd before its first release on
+  CRAN, at the request of CRAN, because another package with the old name
+  was under review. The classes (`blindssd_post` and the others) and the
+  overview vignette (`vignette("blindssd")`) were renamed with it.
 * New functions for other published methods for blinded safety data, all
-  computed by numerical integration and returning class `bssd_post`:
+  computed by numerical integration and returning class `blindssd_post`:
   * `exptime_post()`: the exposure-time Poisson model of Schnell and
     Ball (2016) with subject-level event counts and follow-up times.
   * `binbeta_post()`: the binomial model of Ball and Schnell (2016) with the
@@ -42,18 +46,18 @@
   analysis, and the analysis of the first signal, with `print()` and
   `plot()` methods.
 * `plot()` method for the results of the posterior functions (class
-  `bssd_post`): the posterior density or distribution function of the
+  `blindssd_post`): the posterior density or distribution function of the
   tested quantity, with the critical value, the posterior probability above
   it and the credible interval. With `details = TRUE`, the results contain
   this distribution function on a grid (element `post_cdf`). The vignettes
   show the results of the `print()` and `plot()` methods.
 * `bppt_boundary()` and `signal_count()` return objects of class
-  `bssd_boundary`, `bppt_oc()` of class `bssd_oc` and `count_chart()` of
-  class `bssd_chart`, with `print()` and `plot()` methods (the boundary, the
+  `blindssd_boundary`, `bppt_oc()` of class `blindssd_oc` and `count_chart()` of
+  class `blindssd_chart`, with `print()` and `plot()` methods (the boundary, the
   probability of a signal so far, and the control chart).
 * `sim_oc()` with `seed` restores the random number state of the caller when
   it returns, so that it does not change the random numbers of later code.
-* `sim_oc()` returns an object of class `bssd_sim`, which also contains the
+* `sim_oc()` returns an object of class `blindssd_sim`, which also contains the
   settings of the simulation, with `print()` and `plot()` methods (the
   proportion of trials with a signal at each analysis, with error bars of
   plus and minus 1.96 Monte Carlo standard errors).
@@ -135,12 +139,12 @@
   `exptime_post()`, `binbeta_post()` and `mapbern_post()`, the posterior of
   the study drug rate or proportion. Summaries that are not available, such
   as the posterior mean of `multibin_post()`, are not shown.
-* The README, `vignette("bssd")`, the reference index and the articles of
+* The README, `vignette("blindssd")`, the reference index and the articles of
   the website list all models together.
 * Vignettes `vignette("exptime")`, `vignette("binbeta")`,
   `vignette("canary")`, `vignette("mapbern")`,
   `vignette("bdribs-monitoring")`, `vignette("sequential")` and
-  `vignette("mcmc")` (why MCMC is not needed); `vignette("bssd")` lists the
+  `vignette("mcmc")` (why MCMC is not needed); `vignette("blindssd")` lists the
   methods, and
   `vignette("llbern")` explains that the lower limit of the credible
   interval of the relative risk can be unstable.
@@ -156,7 +160,7 @@
   Brock et al. (2023) that are not reproduced are described in
   `inst/reproduce/README.md`.
 
-# bssd 0.1.0
+# blindssd 0.1.0
 
 * First version.
 * `bdribs_post()` computes the posterior distribution of the rate ratio under
@@ -181,8 +185,8 @@
 * `sim_blinded()` simulates blinded trial data with exponential or
   log-logistic times to the event, and `sim_oc()` estimates the operating
   characteristics of the models by simulation.
-* `print()` and `summary()` methods for the results (class `bssd_post`).
-* Vignettes: an overview (`vignette("bssd")`) and one article for each model
+* `print()` and `summary()` methods for the results (class `blindssd_post`).
+* Vignettes: an overview (`vignette("blindssd")`) and one article for each model
   (`vignette("bdribs1")`, `vignette("bdribs2")`, `vignette("expbern")` and
   `vignette("llbern")`) with examples, the accuracy of the numerical
   integration and the comparison with MCMC.

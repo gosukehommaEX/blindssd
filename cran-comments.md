@@ -1,6 +1,11 @@
-## Submission
+## Resubmission
 
-This is the first submission of bssd to CRAN.
+This is a resubmission of the package submitted on 2026-11-30 as bssd 0.2.0.
+CRAN asked for a new name, because another package named bssd had been
+submitted on 2026-10-20. The package is now called blindssd (safety signal
+detection for blinded data). Apart from the name (the package name, the
+names of the S3 classes, of some files and of the overview vignette, and the
+URLs of the GitHub repository and of the website), nothing was changed.
 
 ## Test environments
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Why MCMC is not needed • bssd</title>
+<title>Why MCMC is not needed • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -29,7 +29,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">bssd</a>
+    <a class="navbar-brand me-2" href="../index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -40,7 +40,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -68,7 +68,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -84,25 +84,25 @@
       <img src="../logo.png" class="logo" alt=""><h1>Why MCMC is not needed</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/bssd/blob/HEAD/vignettes/mcmc.Rmd" class="external-link"><code>vignettes/mcmc.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/mcmc.Rmd" class="external-link"><code>vignettes/mcmc.Rmd</code></a></small>
       <div class="d-none name"><code>mcmc.Rmd</code></div>
     </div>
 
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="the-posteriors-are-low-dimensional">The posteriors are low-dimensional<a class="anchor" aria-label="anchor" href="#the-posteriors-are-low-dimensional"></a>
 </h2>
-<p>Several of the methods implemented in bssd were published with Markov
-chain Monte Carlo (MCMC) sampling. MCMC is a general way to explore a
-posterior distribution with many parameters, but its results carry Monte
-Carlo error, depend on the seed, need convergence checks and, for
-simulation studies of the operating characteristics, take much time. In
-the models of blinded safety data, the posterior has few parameters once
-the treatment assignment of the subjects is summed out of the
-likelihood:</p>
+<p>Several of the methods implemented in blindssd were published with
+Markov chain Monte Carlo (MCMC) sampling. MCMC is a general way to
+explore a posterior distribution with many parameters, but its results
+carry Monte Carlo error, depend on the seed, need convergence checks
+and, for simulation studies of the operating characteristics, take much
+time. In the models of blinded safety data, the posterior has few
+parameters once the treatment assignment of the subjects is summed out
+of the likelihood:</p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -369,7 +369,7 @@ computer that built this article.</p>
 <tbody>
 <tr class="odd">
 <td align="left">BDRIBS1</td>
-<td align="right">0.09</td>
+<td align="right">0.06</td>
 <td align="right">0.7909</td>
 </tr>
 <tr class="even">
@@ -379,7 +379,7 @@ computer that built this article.</p>
 </tr>
 <tr class="odd">
 <td align="left">LL_BERN</td>
-<td align="right">7.03</td>
+<td align="right">6.02</td>
 <td align="right">0.9351</td>
 </tr>
 </tbody>
@@ -400,7 +400,8 @@ same on every run with the same seed of the data.</p>
 many parameters, such as hierarchical models over several adverse
 events, study-specific random effects for many studies, or covariates,
 cannot be integrated on grids, and MCMC (or other approximations) is
-then the tool of choice. The models of bssd are not of this kind.</p>
+then the tool of choice. The models of blindssd are not of this
+kind.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

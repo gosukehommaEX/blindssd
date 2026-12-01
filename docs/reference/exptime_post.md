@@ -79,7 +79,7 @@ exptime_post(
 
 ## Value
 
-An object of class `bssd_post`, a list with elements
+An object of class `blindssd_post`, a list with elements
 
 - `model`:
 
@@ -117,7 +117,7 @@ An object of class `bssd_post`, a list with elements
 
   With `details = TRUE`, a data frame with the posterior distribution
   function `cdf` of the tested quantity at the points `x`, used by
-  [`plot.bssd_post`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_post.md);
+  [`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md);
   otherwise `NULL`.
 
 - `rr_label`, `rr0`, `rr_name`, `rate_name`, `description`, `cutoff`,
@@ -194,9 +194,9 @@ Innovation & Regulatory Science*, 50(6), 833–838.
 
 ## See also
 
-[`elicit_prior`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md)
+[`elicit_prior`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md)
 for priors from quantiles,
-[`expbern_post`](https://gosukehommaex.github.io/bssd/reference/expbern_post.md)
+[`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
 for the exponential Bernoulli mixture model.
 
 ## Examples

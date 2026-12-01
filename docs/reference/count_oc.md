@@ -3,7 +3,7 @@
 Computes the exact probability that the blinded total event count is at
 least `y_crit` under true event probabilities or rates of study drug and
 control: the operating characteristics of a rule based on
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 (Gould and Wang, 2017, Figure 3 and Table V).
 
 ## Usage
@@ -57,10 +57,10 @@ and `rate_d` are recycled to a common length.
 With `likelihood = "binomial"` and `allocation = "fixed"`, the count is
 the sum of \\\mathrm{Binomial}(N_d, p_d)\\ and \\\mathrm{Binomial}(N_c,
 p_c)\\ counts with \\N_d = \mathrm{round}(k N / (k + 1))\\ (the model of
-[`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md));
+[`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md));
 with `allocation = "random"`, it is \\\mathrm{Binomial}(N, (p_c + k p_d)
 / (k + 1))\\ (the model of
-[`binbeta_post`](https://gosukehommaex.github.io/bssd/reference/binbeta_post.md)).
+[`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)).
 With `likelihood = "poisson"`, `n` is the total exposure and the count
 is \\\mathrm{Poisson}(n (\lambda_c + k \lambda_d) / (k + 1))\\.
 
@@ -73,10 +73,10 @@ mine. *Statistics in Medicine*, 36(1), 92–104.
 
 ## See also
 
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md),
-[`count_chart`](https://gosukehommaex.github.io/bssd/reference/count_chart.md)
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md),
+[`count_chart`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)
 for the boundaries of control charts,
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 for several analyses.
 
 ## Examples

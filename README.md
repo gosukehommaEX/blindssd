@@ -1,25 +1,25 @@
 
 <!-- README.md is generated from README.Rmd. Please edit README.Rmd. -->
 
-# bssd <img src="man/figures/logo.png" align="right" height="139" alt="bssd hex sticker" />
+# blindssd <img src="man/figures/logo.png" align="right" height="139" alt="blindssd hex sticker" />
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml)
 [![License: GPL (\>=
 2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![pkgdown
-site](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://gosukehommaex.github.io/bssd/)
+site](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://gosukehommaex.github.io/blindssd/)
 [![Codecov test
-coverage](https://codecov.io/gh/gosukehommaEX/bssd/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/bssd)
+coverage](https://codecov.io/gh/gosukehommaEX/blindssd/graph/badge.svg)](https://app.codecov.io/gh/gosukehommaEX/blindssd)
 <!-- badges: end -->
 
-bssd computes the posterior probability of a safety signal from blinded
-clinical trial data, in which the treatment groups of the subjects with
-an adverse event are unknown, with published Bayesian methods. The
-posterior quantities are obtained by numerical integration instead of
-Markov chain Monte Carlo (MCMC) sampling, so the results do not depend
-on a random seed and are fast enough for simulation studies.
+blindssd computes the posterior probability of a safety signal from
+blinded clinical trial data, in which the treatment groups of the
+subjects with an adverse event are unknown, with published Bayesian
+methods. The posterior quantities are obtained by numerical integration
+instead of Markov chain Monte Carlo (MCMC) sampling, so the results do
+not depend on a random seed and are fast enough for simulation studies.
 
 ## Models and functions
 
@@ -72,7 +72,7 @@ methods. The `plot()` methods use ggplot2 and return ggplot objects.
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("gosukehommaEX/bssd")
+remotes::install_github("gosukehommaEX/blindssd")
 ```
 
 ## Examples
@@ -83,7 +83,7 @@ randomization, and a known background rate of 0.011 per patient-year on
 placebo.
 
 ``` r
-library(bssd)
+library(blindssd)
 fit <- bdribs_post(y = 9, exposure = 540, k = 2, lambda_hp = 0.011,
                    pt_hp = Inf, p_prior = c(1, 1))
 fit
@@ -132,8 +132,8 @@ res[, c("model", "prob", "signal", "rr_median", "error")]
 #> LL_BERN   LL_BERN 0.9351465  FALSE  4.217216 3.733315e-04
 ```
 
-`vignette("bssd")` gives an overview of the models, the priors of this
-example and the simulation of the operating characteristics. The
+`vignette("blindssd")` gives an overview of the models, the priors of
+this example and the simulation of the operating characteristics. The
 articles `vignette("bdribs1")`, `vignette("bdribs2")`,
 `vignette("bdribs-monitoring")`, `vignette("binbeta")`,
 `vignette("canary")`, `vignette("expbern")`, `vignette("llbern")`,
@@ -141,20 +141,20 @@ articles `vignette("bdribs1")`, `vignette("bdribs2")`,
 `vignette("sequential")` describe each model, with examples, the
 accuracy of the numerical integration, the comparison with MCMC and the
 reproduction of the published results. The documentation is also
-available at <https://gosukehommaex.github.io/bssd/>.
+available at <https://gosukehommaex.github.io/blindssd/>.
 
 ## Validation
 
 - `tests/testthat` has 76 test files with 206 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
-- [`inst/reproduce`](https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce)
+- [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan
   (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al.
   (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye
   et al. (2020) and Gould (2016): tables, worked examples and
   simulations.
-- [`inst/validation`](https://github.com/gosukehommaEX/bssd/tree/main/inst/validation)
+- [`inst/validation`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation)
   compares `bdribs_post()` with the bdribs package; `expbern_post()`,
   `llbern_post()`, `exptime_post()`, `binbeta_post()`, `canary_post()`,
   `mapbern_post()` and `multibin_post()` with MCMC in JAGS (for
@@ -196,11 +196,11 @@ registered reason) or INFO (no value to compare with):
 | validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
-[`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md).
+[`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md).
 The 41 FAIL items are means of the posterior probability over the
 simulated trials of Brock et al. (2023). Their reason has not been
 identified;
-[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md)
+[`inst/reproduce/README.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/README.md)
 describes the checks of `mapbern_post()` that rule out errors of its
 numerical integration.
 

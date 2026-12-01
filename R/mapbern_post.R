@@ -68,7 +68,7 @@
 #' @param control List of settings of the numerical integration, as in
 #'   \code{\link{exptime_post}}.
 #'
-#' @return An object of class \code{bssd_post} as described in
+#' @return An object of class \code{blindssd_post} as described in
 #'   \code{\link{exptime_post}}, with model \code{"MAPBERN"}, the
 #'   probabilities \code{pi_c} and \code{pi_d}, and their ratio \code{rr}.
 #'   \code{prob} is \eqn{\gamma}{gamma}.

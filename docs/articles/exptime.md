@@ -2,7 +2,7 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 ## Model
@@ -26,11 +26,11 @@ Summing over the assignment of each subject gives the likelihood \\
 \frac{k}{k + 1} \lambda_d^{y_i} e^{-\lambda_d t_i} \right\], \\ so the
 posterior is two-dimensional. Schnell and Ball (2016) sample it by Gibbs
 sampling;
-[`exptime_post()`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md)
+[`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)
 integrates it numerically. With event indicators as `y` and the times at
 risk (up to the first event) as `t`, the model is the exponential model
 for the time to the first event, which is how
-[`sim_oc()`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
 uses it (model `"EXPTIME"`).
 
 ## Example
@@ -90,7 +90,7 @@ fit$probs
 ```
 
 Priors can be elicited from two quantiles with
-[`elicit_prior()`](https://gosukehommaex.github.io/bssd/reference/elicit_prior.md);
+[`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md);
 for example, 50% sure that a rate is below 0.5 and 75% sure that it is
 below 2:
 
@@ -133,12 +133,12 @@ A JAGS model with the latent treatment assignments
 (`inst/validation/validate_jags_methods.R`, 4 chains of 50,000 draws)
 gives the following results for a data set of 60 subjects.
 
-| quantity                                        |   MCMC |   bssd | judgement |
-|:------------------------------------------------|-------:|-------:|:----------|
-| P(lambda_d \> 0.03 \| data)                     | 0.3926 | 0.3912 | PASS      |
-| P(r \> 1.2 \| data)                             | 0.6383 | 0.6385 | PASS      |
-| posterior mean of lambda_c                      | 0.0204 | 0.0204 | PASS      |
-| MCMC proportion below the bssd posterior median | 0.5000 | 0.5001 | PASS      |
+| quantity | MCMC | blindssd | judgement |
+|:---|---:|---:|:---|
+| P(lambda_d \> 0.03 \| data) | 0.3926 | 0.3912 | PASS |
+| P(r \> 1.2 \| data) | 0.6383 | 0.6385 | PASS |
+| posterior mean of lambda_c | 0.0204 | 0.0204 | PASS |
+| MCMC proportion below the blindssd posterior median | 0.5000 | 0.5001 | PASS |
 
 ## Reproduction of Schnell and Ball (2016)
 
@@ -147,7 +147,7 @@ study with the data generation of the authors’ code and seed 1, and
 compares Table 2 and the prior elicitation example: 27 PASS, 4
 EXPLAINED, 0 FAIL and 18 INFO. The posterior summaries in Table 2 are
 Monte Carlo estimates of the authors’ Gibbs sampler, whose Metropolis
-step uses Poisson probabilities of the arm totals; bssd computes the
+step uses Poisson probabilities of the arm totals; blindssd computes the
 posterior of the subject-level model above. The reasons for the items
 that are not PASS are in `inst/reproduce/results/SUMMARY.md`.
 
@@ -157,12 +157,12 @@ with 200,000 draws its sampler and a sampler with the subject-level
 likelihood give the following probabilities that the study drug rate
 exceeds 0.0156.
 
-| month | published | authors_code | authors_sampler | subject_level_sampler |  bssd |
-|------:|----------:|-------------:|----------------:|----------------------:|------:|
-|     4 |     0.710 |        0.710 |           0.679 |                 0.720 | 0.721 |
-|     8 |     0.518 |        0.518 |           0.498 |                 0.601 | 0.603 |
-|    12 |     0.872 |        0.872 |           0.839 |                 0.931 | 0.932 |
-|    16 |     0.968 |        0.968 |           0.973 |                 0.996 | 0.996 |
+| month | published | authors_code | authors_sampler | subject_level_sampler | blindssd |
+|------:|----------:|-------------:|----------------:|----------------------:|---------:|
+|     4 |     0.710 |        0.710 |           0.679 |                 0.720 |    0.721 |
+|     8 |     0.518 |        0.518 |           0.498 |                 0.601 |    0.603 |
+|    12 |     0.872 |        0.872 |           0.839 |                 0.931 |    0.932 |
+|    16 |     0.968 |        0.968 |           0.973 |                 0.996 |    0.996 |
 
 The simulation of Table 1 (control rate 0.0130, 1000 trials per setting
 with the authors’ seeds;

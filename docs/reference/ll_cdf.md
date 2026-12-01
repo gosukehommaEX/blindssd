@@ -41,7 +41,7 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`ll_mu`](https://gosukehommaex.github.io/bssd/reference/ll_mu.md)
+[`ll_mu`](https://gosukehommaex.github.io/blindssd/reference/ll_mu.md)
 
 ## Examples
 

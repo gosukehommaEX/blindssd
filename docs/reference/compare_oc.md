@@ -3,7 +3,7 @@
 Simulates blinded trials of one design under several scenarios of the
 true event distributions and applies several models to the same
 simulated trials
-([`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)),
+([`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)),
 to compare, when a trial is planned, how often each model declares a
 signal: the false positive rate under a scenario without an effect and
 the power under scenarios with an increased risk, at each analysis and
@@ -36,20 +36,20 @@ compare_oc(
 - design:
 
   List of arguments of
-  [`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md)
+  [`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md)
   shared by the scenarios.
 
 - scenarios:
 
   Named list of scenarios, each a list of arguments of
-  [`sim_blinded`](https://gosukehommaex.github.io/bssd/reference/sim_blinded.md)
+  [`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md)
   that replace those of `design`. Unnamed scenarios are called
   `scenario1`, `scenario2`, ...
 
 - models, priors, rr0, cutoff, t_star, control:
 
   Arguments of
-  [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md).
+  [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md).
 
 - seed:
 
@@ -62,12 +62,12 @@ compare_oc(
 
 ## Value
 
-An object of class `bssd_compare`: a list with elements
+An object of class `blindssd_compare`: a list with elements
 
 - `summary`:
 
   the summaries of
-  [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)
+  [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
   of all scenarios, with the column `scenario` first (one row per
   scenario, analysis and model);
 
@@ -97,21 +97,21 @@ An object of class `bssd_compare`: a list with elements
 For each scenario, the elements of `design` named in the scenario are
 replaced (for example `par_d`, or `par_p` for a misspecified placebo
 rate), and
-[`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md) is
-called with `keep = TRUE` and the same `seed`. All models are therefore
-applied to the same simulated trials, and the scenarios use the same
-random numbers, which makes the differences between models and between
-scenarios more precise than with independent simulations. The analysis
-of the first signal of a trial is the first analysis at which its
-posterior probability exceeds `cutoff`; a failed fit counts as no
+[`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
+is called with `keep = TRUE` and the same `seed`. All models are
+therefore applied to the same simulated trials, and the scenarios use
+the same random numbers, which makes the differences between models and
+between scenarios more precise than with independent simulations. The
+analysis of the first signal of a trial is the first analysis at which
+its posterior probability exceeds `cutoff`; a failed fit counts as no
 signal. The models of the pooled count (`"BINBETA"`, `"CANARY"` and
 `"BPPT"`) are compared with the models of subject-level data in the same
 way; for a design with one analysis at which all subjects have been
 followed up for the same time, their exact probabilities of a signal are
 given by
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 and
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md).
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md).
 
 With `n_cores > 1`, the scenarios are simulated in parallel with
 [`parLapply`](https://rdrr.io/r/parallel/clusterApply.html); the workers
@@ -122,13 +122,13 @@ first when working with the source). The results do not depend on
 
 ## See also
 
-[`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md),
-[`print.bssd_compare`](https://gosukehommaex.github.io/bssd/reference/print.bssd_compare.md),
-[`plot.bssd_compare`](https://gosukehommaex.github.io/bssd/reference/plot.bssd_compare.md),
+[`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md),
+[`print.blindssd_compare`](https://gosukehommaex.github.io/blindssd/reference/print.blindssd_compare.md),
+[`plot.blindssd_compare`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_compare.md),
 and
-[`bppt_oc`](https://gosukehommaex.github.io/bssd/reference/bppt_oc.md)
+[`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 and
-[`count_oc`](https://gosukehommaex.github.io/bssd/reference/count_oc.md)
+[`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 for the exact operating characteristics of rules on the pooled count.
 
 ## Examples

@@ -60,13 +60,13 @@
 #'   control probability, default 12), \code{check} (default \code{TRUE}),
 #'   \code{eps} (default 1e-8) and \code{max_iter} (default 12).
 #'
-#' @return An object of class \code{bssd_post} with model
+#' @return An object of class \code{blindssd_post} with model
 #'   \code{"MULTIBIN"}, \code{prob}, \code{signal}, \code{rr} (posterior
 #'   median and credible interval of \eqn{\delta}{delta}; the mean is
 #'   \code{NA}), \code{estimates} (posterior mean of
 #'   \eqn{\log \delta}{log(delta)}), \code{post_cdf} (the posterior
 #'   distribution function of \eqn{\delta}{delta} on a grid, used by
-#'   \code{\link{plot.bssd_post}}; \code{NULL} with \code{details = FALSE}),
+#'   \code{\link{plot.blindssd_post}}; \code{NULL} with \code{details = FALSE}),
 #'   labels and settings, \code{data}, \code{prior} and \code{integration}.
 #'
 #' @references
@@ -224,6 +224,6 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
                        nodes = c(v = n_v, theta = ctrl$n_theta),
                        box = c(lower = box$lo, upper = box$hi), error = err)
   )
-  class(out) <- "bssd_post"
+  class(out) <- "blindssd_post"
   out
 }

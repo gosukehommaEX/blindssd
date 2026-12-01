@@ -81,7 +81,7 @@ expbern_post(
 
   Logical; if `FALSE`, the quantiles of \\r\\ and the distribution
   function `post_cdf` are not computed (faster; used in
-  [`sim_oc`](https://gosukehommaex.github.io/bssd/reference/sim_oc.md)).
+  [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)).
 
 - control:
 
@@ -93,8 +93,8 @@ expbern_post(
 
 ## Value
 
-An object of class `bssd_post`; see
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md).
+An object of class `blindssd_post`; see
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md).
 The element `model` is `"EXP_BERN"`, `estimates` contains the posterior
 means of \\p\\, \\r\\, \\\lambda_p\\ and \\r \lambda_p\\ (`lambda_d`),
 and `integration` contains the nodes used, the region of \\(\log
@@ -154,8 +154,8 @@ Biopharmaceutical Statistics*, 36(2), 227–244.
 
 ## See also
 
-[`bdribs_post`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md),
-[`llbern_post`](https://gosukehommaex.github.io/bssd/reference/llbern_post.md)
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
+[`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
 
 ## Examples
 

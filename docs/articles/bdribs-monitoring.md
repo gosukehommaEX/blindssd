@@ -2,12 +2,12 @@
 
 ``` r
 
-library(bssd)
+library(blindssd)
 ```
 
 Waterhouse et al. (2022) describe how a safety management team uses
 BDRIBS
-([`vignette("bdribs1")`](https://gosukehommaex.github.io/bssd/articles/bdribs1.md))
+([`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md))
 in ongoing blinded trials: a contour plot of the posterior probability
 \\P(RR \> 1)\\ over the numbers of events and the patient-years of
 exposure prepared before the first patient enters the trial, a
@@ -63,7 +63,7 @@ bdribs_grid(y = 10, exposure = 200, lambda_hp = bg, p_prior = c(0.5, 0.5))
 
 The background rate can also be given a Gamma prior instead of a fixed
 value (`pt_hp` in
-[`bdribs_post()`](https://gosukehommaex.github.io/bssd/reference/bdribs_post.md)).
+[`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)).
 
 ## Pooled trials
 
@@ -98,7 +98,7 @@ Shiny application that samples by MCMC; the tolerance is 0.01 for
 probabilities given in percent and 0.02 for those given as “about” (the
 other tolerances are in the table).
 
-| quantity | published | bssd | tolerance | judgement |
+| quantity | published | blindssd | tolerance | judgement |
 |:---|---:|---:|---:|:---|
 | P(RR \> 1), 6 events, 80 patient-years | 0.900000 | 0.904 | 0.020 | PASS |
 | patient-years at which P(RR \> 1) falls to 0.80 with 6 events | 100.000000 | 101.390 | 5.000 | PASS |

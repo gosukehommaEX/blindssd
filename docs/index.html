@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Bayesian Safety Signal Detection for Blinded Clinical Trial Data • bssd</title>
+<title>Bayesian Safety Signal Detection for Blinded Clinical Trial Data • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -24,7 +24,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Bayesian Safety Signal Detection for Blinded Clinical Trial Data">
 <meta name="description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
 <meta property="og:description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
-<meta property="og:image" content="https://gosukehommaex.github.io/bssd/logo.png">
+<meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,7 +32,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">bssd</a>
+    <a class="navbar-brand me-2" href="index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -43,7 +43,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -71,7 +71,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -81,12 +81,12 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="bssd-">bssd <a class="anchor" aria-label="anchor" href="#bssd-"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="blindssd-">blindssd <a class="anchor" aria-label="anchor" href="#blindssd-"></a>
 </h1>
 </div>
 <!-- badges: start -->
 
-<p>bssd computes the posterior probability of a safety signal from blinded clinical trial data, in which the treatment groups of the subjects with an adverse event are unknown, with published Bayesian methods. The posterior quantities are obtained by numerical integration instead of Markov chain Monte Carlo (MCMC) sampling, so the results do not depend on a random seed and are fast enough for simulation studies.</p>
+<p>blindssd computes the posterior probability of a safety signal from blinded clinical trial data, in which the treatment groups of the subjects with an adverse event are unknown, with published Bayesian methods. The posterior quantities are obtained by numerical integration instead of Markov chain Monte Carlo (MCMC) sampling, so the results do not depend on a random seed and are fast enough for simulation studies.</p>
 <div class="section level2">
 <h2 id="models-and-functions">Models and functions<a class="anchor" aria-label="anchor" href="#models-and-functions"></a>
 </h2>
@@ -214,14 +214,14 @@
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"gosukehommaEX/bssd"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"gosukehommaEX/blindssd"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
 <p>Hypothetical example 2 of Mukhopadhyay et al. (2018, Section 4.4) has 9 subjects with the event in 540 patient-years of blinded exposure, a 2:1 randomization, and a known background rate of 0.011 per patient-year on placebo.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bdribs_post.html">bdribs_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">9</span>, exposure <span class="op">=</span> <span class="fl">540</span>, k <span class="op">=</span> <span class="fl">2</span>, lambda_hp <span class="op">=</span> <span class="fl">0.011</span>,</span>
 <span>                   pt_hp <span class="op">=</span> <span class="cn">Inf</span>, p_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit</span></span>
@@ -261,7 +261,7 @@
 <span><span class="co">#&gt; BDRIBS2   BDRIBS2 0.8049487  FALSE  3.030938           NA</span></span>
 <span><span class="co">#&gt; EXP_BERN EXP_BERN 0.8202782  FALSE  3.242507 1.180896e-07</span></span>
 <span><span class="co">#&gt; LL_BERN   LL_BERN 0.9351465  FALSE  4.217216 3.733315e-04</span></span></code></pre></div>
-<p><code><a href="articles/bssd.html">vignette("bssd")</a></code> gives an overview of the models, the priors of this example and the simulation of the operating characteristics. The articles <code><a href="articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="articles/bdribs2.html">vignette("bdribs2")</a></code>, <code><a href="articles/bdribs-monitoring.html">vignette("bdribs-monitoring")</a></code>, <code><a href="articles/binbeta.html">vignette("binbeta")</a></code>, <code><a href="articles/canary.html">vignette("canary")</a></code>, <code><a href="articles/expbern.html">vignette("expbern")</a></code>, <code><a href="articles/llbern.html">vignette("llbern")</a></code>, <code><a href="articles/exptime.html">vignette("exptime")</a></code>, <code><a href="articles/mapbern.html">vignette("mapbern")</a></code> and <code><a href="articles/sequential.html">vignette("sequential")</a></code> describe each model, with examples, the accuracy of the numerical integration, the comparison with MCMC and the reproduction of the published results. The documentation is also available at <a href="https://gosukehommaex.github.io/bssd/" class="uri">https://gosukehommaex.github.io/bssd/</a>.</p>
+<p><code><a href="articles/blindssd.html">vignette("blindssd")</a></code> gives an overview of the models, the priors of this example and the simulation of the operating characteristics. The articles <code><a href="articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="articles/bdribs2.html">vignette("bdribs2")</a></code>, <code><a href="articles/bdribs-monitoring.html">vignette("bdribs-monitoring")</a></code>, <code><a href="articles/binbeta.html">vignette("binbeta")</a></code>, <code><a href="articles/canary.html">vignette("canary")</a></code>, <code><a href="articles/expbern.html">vignette("expbern")</a></code>, <code><a href="articles/llbern.html">vignette("llbern")</a></code>, <code><a href="articles/exptime.html">vignette("exptime")</a></code>, <code><a href="articles/mapbern.html">vignette("mapbern")</a></code> and <code><a href="articles/sequential.html">vignette("sequential")</a></code> describe each model, with examples, the accuracy of the numerical integration, the comparison with MCMC and the reproduction of the published results. The documentation is also available at <a href="https://gosukehommaex.github.io/blindssd/" class="uri">https://gosukehommaex.github.io/blindssd/</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="validation">Validation<a class="anchor" aria-label="anchor" href="#validation"></a>
@@ -270,9 +270,9 @@
 <li>
 <code>tests/testthat</code> has 76 test files with 206 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
 <li>
-<a href="https://github.com/gosukehommaEX/bssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
+<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
 <li>
-<a href="https://github.com/gosukehommaEX/bssd/tree/main/inst/validation" class="external-link"><code>inst/validation</code></a> compares <code><a href="reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; <code><a href="reference/expbern_post.html">expbern_post()</a></code>, <code><a href="reference/llbern_post.html">llbern_post()</a></code>, <code><a href="reference/exptime_post.html">exptime_post()</a></code>, <code><a href="reference/binbeta_post.html">binbeta_post()</a></code>, <code><a href="reference/canary_post.html">canary_post()</a></code>, <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> and <code><a href="reference/multibin_post.html">multibin_post()</a></code> with MCMC in JAGS (for <code><a href="reference/canary_post.html">canary_post()</a></code>, with the Poisson likelihood) and with independent Python computations; the default integration grids with finer grids; <code><a href="reference/sim_oc.html">sim_oc()</a></code> with an independent Python simulation and, for the models of the pooled count, with exact probabilities; and <code><a href="reference/bppt_post.html">bppt_post()</a></code>, <code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/rr_prior.html">rr_prior()</a></code> and <code><a href="reference/rr_cdf.html">rr_cdf()</a></code> with independent Python computations.</li>
+<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation" class="external-link"><code>inst/validation</code></a> compares <code><a href="reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; <code><a href="reference/expbern_post.html">expbern_post()</a></code>, <code><a href="reference/llbern_post.html">llbern_post()</a></code>, <code><a href="reference/exptime_post.html">exptime_post()</a></code>, <code><a href="reference/binbeta_post.html">binbeta_post()</a></code>, <code><a href="reference/canary_post.html">canary_post()</a></code>, <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> and <code><a href="reference/multibin_post.html">multibin_post()</a></code> with MCMC in JAGS (for <code><a href="reference/canary_post.html">canary_post()</a></code>, with the Poisson likelihood) and with independent Python computations; the default integration grids with finer grids; <code><a href="reference/sim_oc.html">sim_oc()</a></code> with an independent Python simulation and, for the models of the pooled count, with exact probabilities; and <code><a href="reference/bppt_post.html">bppt_post()</a></code>, <code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/rr_prior.html">rr_prior()</a></code> and <code><a href="reference/rr_cdf.html">rr_cdf()</a></code> with independent Python computations.</li>
 </ul>
 <p>Each item is judged as PASS (agreement within the tolerance), EXPLAINED (a difference whose reason is registered), FAIL (a difference without a registered reason) or INFO (no value to compare with):</p>
 <table class="table">
@@ -447,7 +447,7 @@
 </tr>
 </tbody>
 </table>
-<p>The reasons for the EXPLAINED items are listed in <a href="https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a>. The 41 FAIL items are means of the posterior probability over the simulated trials of Brock et al. (2023). Their reason has not been identified; <a href="https://github.com/gosukehommaEX/bssd/blob/main/inst/reproduce/README.md" class="external-link"><code>inst/reproduce/README.md</code></a> describes the checks of <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> that rule out errors of its numerical integration.</p>
+<p>The reasons for the EXPLAINED items are listed in <a href="https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a>. The 41 FAIL items are means of the posterior probability over the simulated trials of Brock et al. (2023). Their reason has not been identified; <a href="https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/README.md" class="external-link"><code>inst/reproduce/README.md</code></a> describes the checks of <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> that rule out errors of its numerical integration.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
@@ -468,8 +468,8 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/gosukehommaEX/bssd/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/gosukehommaEX/bssd/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/gosukehommaEX/blindssd/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/gosukehommaEX/blindssd/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -484,7 +484,7 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing bssd</a></li>
+<li><a href="authors.html#citation">Citing blindssd</a></li>
 </ul>
 </div>
 
@@ -498,10 +498,10 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/gosukehommaEX/bssd/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg" alt="License: GPL (&gt;= 2)"></a></li>
-<li><a href="https://gosukehommaex.github.io/bssd/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="pkgdown site"></a></li>
-<li><a href="https://app.codecov.io/gh/gosukehommaEX/bssd" class="external-link"><img src="https://codecov.io/gh/gosukehommaEX/bssd/graph/badge.svg" alt="Codecov test coverage"></a></li>
+<li><a href="https://gosukehommaex.github.io/blindssd/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="pkgdown site"></a></li>
+<li><a href="https://app.codecov.io/gh/gosukehommaEX/blindssd" class="external-link"><img src="https://codecov.io/gh/gosukehommaEX/blindssd/graph/badge.svg" alt="Codecov test coverage"></a></li>
 </ul>
 </div>
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>BDRIBS(1): Poisson model with the total exposure time • bssd</title>
+<title>BDRIBS(1): Poisson model with the total exposure time • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -29,7 +29,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">bssd</a>
+    <a class="navbar-brand me-2" href="../index.html">blindssd</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -40,7 +40,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="../articles/bssd.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/blindssd.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -68,7 +68,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/bssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/gosukehommaEX/blindssd/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -84,14 +84,14 @@
       <img src="../logo.png" class="logo" alt=""><h1>BDRIBS(1): Poisson model with the total exposure time</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/bssd/blob/HEAD/vignettes/bdribs1.Rmd" class="external-link"><code>vignettes/bdribs1.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/bdribs1.Rmd" class="external-link"><code>vignettes/bdribs1.Rmd</code></a></small>
       <div class="d-none name"><code>bdribs1.Rmd</code></div>
     </div>
 
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/bssd" class="external-link">bssd</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gosukehommaEX/blindssd" class="external-link">blindssd</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="model">Model<a class="anchor" aria-label="anchor" href="#model"></a>
 </h2>
@@ -212,7 +212,7 @@ as <code>cutoff</code>.</p>
 <th align="right">Events</th>
 <th align="right">rr0</th>
 <th align="right">Boundary</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="left">Signal</th>
 <th align="right">Mukhopadhyay et al.</th>
 </tr></thead>
@@ -252,8 +252,8 @@ as <code>cutoff</code>.</p>
 </tbody>
 </table>
 <p>The published values were computed by MCMC with the bdribs package,
-and they differ from the values of bssd by at most 0.004. With 9 events,
-the posterior is</p>
+and they differ from the values of blindssd by at most 0.004. With 9
+events, the posterior is</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit9</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bdribs_post.html">bdribs_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">9</span>, exposure <span class="op">=</span> <span class="fl">540</span>, k <span class="op">=</span> <span class="fl">2</span>, lambda_hp <span class="op">=</span> <span class="fl">0.011</span>,</span>
 <span>                    pt_hp <span class="op">=</span> <span class="cn">Inf</span>, p_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -294,7 +294,7 @@ as the rate.</p>
 <thead><tr class="header">
 <th align="right">Background rate</th>
 <th align="right">rr0</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="right">Mukhopadhyay et al.</th>
 </tr></thead>
 <tbody>
@@ -491,13 +491,22 @@ Monte Carlo standard error (SE) of each MCMC estimate uses the effective
 sample size of the draws (<code><a href="https://rdrr.io/pkg/coda/man/effectiveSize.html" class="external-link">coda::effectiveSize()</a></code>); for the
 posterior probabilities, the effective sample sizes are between 46,649
 and 115,901. For the median, the table shows the MCMC proportion of
-draws below the posterior median computed by bssd, which should be 0.5.
-The column Ratio is the absolute difference divided by the SE.</p>
+draws below the posterior median computed by blindssd, which should be
+0.5. The column Ratio is the absolute difference divided by the SE.</p>
 <table class="table">
+<colgroup>
+<col width="7%">
+<col width="34%">
+<col width="12%">
+<col width="10%">
+<col width="15%">
+<col width="11%">
+<col width="8%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Data</th>
 <th align="left">Quantity</th>
-<th align="right">bssd</th>
+<th align="right">blindssd</th>
 <th align="right">MCMC</th>
 <th align="right">Difference</th>
 <th align="right">SE</th>
@@ -533,7 +542,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">B1</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5006</td>
 <td align="right">-5.5e-04</td>
@@ -578,7 +587,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="odd">
 <td align="left">B2</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.4985</td>
 <td align="right">1.5e-03</td>
@@ -623,7 +632,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">B3</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5005</td>
 <td align="right">-5.4e-04</td>
@@ -668,7 +677,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="odd">
 <td align="left">B4</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.4975</td>
 <td align="right">2.5e-03</td>
@@ -713,7 +722,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">B5</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5015</td>
 <td align="right">-1.5e-03</td>
@@ -758,7 +767,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="odd">
 <td align="left">B6</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5028</td>
 <td align="right">-2.8e-03</td>
@@ -803,7 +812,7 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 <tr class="even">
 <td align="left">B7</td>
-<td align="left">P(r &lt;= bssd median)</td>
+<td align="left">P(r &lt;= blindssd median)</td>
 <td align="right">0.5000</td>
 <td align="right">0.5017</td>
 <td align="right">-1.7e-03</td>
@@ -821,12 +830,12 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 </tbody>
 </table>
-<p>In all 35 items, the bssd value is within 2.6 standard errors of the
-MCMC value, and 33 items are within two standard errors. The largest
+<p>In all 35 items, the blindssd value is within 2.6 standard errors of
+the MCMC value, and 33 items are within two standard errors. The largest
 absolute difference in a posterior probability is 0.0036, while the SEs
 of the MCMC probabilities are between 0.0015 and 0.0023. Differences of
 this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of bssd and MCMC is
+difference between the numerical integration of blindssd and MCMC is
 negligible in practice. The validation script judges an item PASS when
 the difference is at most four standard errors; 35 of the 35 items are
 PASS.</p>

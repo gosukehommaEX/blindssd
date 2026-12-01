@@ -73,12 +73,12 @@ binbeta_post(
 - control:
 
   List of settings of the numerical integration, as in
-  [`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md).
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
 
 ## Value
 
-An object of class `bssd_post` as described in
-[`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md),
+An object of class `blindssd_post` as described in
+[`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
 with model `"BINBETA"`, the control and study drug proportions `theta_c`
 and `theta_d`, and their ratio `rr` in place of the rates and the rate
 ratio.
@@ -96,7 +96,7 @@ with \\\pi = (\theta_c + k \theta_d) / (k + 1)\\, and the posterior is
 two-dimensional. It is integrated numerically on the coordinates
 \\\mathrm{logit}(\theta_c)\\ and the prior distribution function of
 \\\theta_d\\ as in
-[`exptime_post`](https://gosukehommaex.github.io/bssd/reference/exptime_post.md).
+[`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
 When \\a \< 1\\ or \\b \< 1\\, the prior density of
 \\\mathrm{logit}(\theta_c)\\ decreases slowly in a tail, which the
 blinded data do not bound, and \\z_c = \Phi^{-1}(F_c(\theta_c))\\, where
@@ -112,7 +112,7 @@ When `p0` is given, a signal is declared when \\P(\theta_d \> p_0 \mid
 Z) \> \\ `cutoff` (the rule of Ball and Schnell, 2016); otherwise the
 ratio \\\theta_d / \theta_c\\ is tested against `rr0`. With a single
 study, the likelihood is that of the model of Goren et al. (2020), see
-[`multibin_post`](https://gosukehommaex.github.io/bssd/reference/multibin_post.md).
+[`multibin_post`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md).
 
 ## References
 
@@ -125,9 +125,9 @@ Springer, Cham.
 
 ## See also
 
-[`signal_count`](https://gosukehommaex.github.io/bssd/reference/signal_count.md)
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 for the largest acceptable number of subjects with the event,
-[`canary_post`](https://gosukehommaex.github.io/bssd/reference/canary_post.md)
+[`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md)
 for the model with fixed arm sizes of Gould and Wang (2017).
 
 ## Examples

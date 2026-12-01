@@ -13,7 +13,7 @@
 #'   (\code{drug_text}, \code{ratio_text}).
 #' @param data,prior Lists with the data summary and the prior parameters.
 #'
-#' @return An object of class \code{bssd_post}.
+#' @return An object of class \code{blindssd_post}.
 #' @keywords internal
 #' @noRd
 mix2_output <- function(res, model, rate0, rr0, cutoff, level, labels, data,
@@ -52,6 +52,6 @@ mix2_output <- function(res, model, rate0, rr0, cutoff, level, labels, data,
                        box = rbind(lower = res$box$lo, upper = res$box$hi),
                        error = res$error)
   )
-  class(out) <- "bssd_post"
+  class(out) <- "blindssd_post"
   out
 }
