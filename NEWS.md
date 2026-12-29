@@ -1,3 +1,8 @@
+# blindssd 0.2.0.9000
+
+* The README gives the installation from CRAN and shows badges with the
+  version on CRAN and the numbers of downloads.
+
 # blindssd 0.2.0
 
 * The package was renamed from bssd to blindssd before its first release on

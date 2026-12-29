@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/gosukehommaEX/blindssd/blob/HEAD/DESCRIPTION)
 
 Homma G (2026). *blindssd: Bayesian Safety Signal Detection for Blinded
-Clinical Trial Data*. R package version 0.2.0,
+Clinical Trial Data*. R package version 0.2.0.9000,
 <https://github.com/gosukehommaEX/blindssd>.
 
     @Manual{,
       title = {blindssd: Bayesian Safety Signal Detection for Blinded Clinical Trial Data},
       author = {Gosuke Homma},
       year = {2026},
-      note = {R package version 0.2.0},
+      note = {R package version 0.2.0.9000},
       url = {https://github.com/gosukehommaEX/blindssd},
     }

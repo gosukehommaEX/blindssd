@@ -78,6 +78,10 @@ explains why MCMC is not needed for these models.
 
 ``` r
 
+# Release version from CRAN
+install.packages("blindssd")
+
+# Development version from GitHub
 # install.packages("remotes")
 remotes::install_github("gosukehommaEX/blindssd")
 ```

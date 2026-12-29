@@ -5,6 +5,12 @@
 
 <!-- badges: start -->
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/blindssd)](https://CRAN.R-project.org/package=blindssd)
+[![CRAN downloads per
+month](https://cranlogs.r-pkg.org/badges/blindssd)](https://CRAN.R-project.org/package=blindssd)
+[![CRAN downloads in
+total](https://cranlogs.r-pkg.org/badges/grand-total/blindssd)](https://CRAN.R-project.org/package=blindssd)
 [![R-CMD-check](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml)
 [![License: GPL (\>=
 2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
@@ -71,6 +77,10 @@ methods. The `plot()` methods use ggplot2 and return ggplot objects.
 ## Installation
 
 ``` r
+# Release version from CRAN
+install.packages("blindssd")
+
+# Development version from GitHub
 # install.packages("remotes")
 remotes::install_github("gosukehommaEX/blindssd")
 ```

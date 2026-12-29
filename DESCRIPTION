@@ -1,7 +1,7 @@
 Package: blindssd
 Type: Package
 Title: Bayesian Safety Signal Detection for Blinded Clinical Trial Data
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R:
     person("Gosuke", "Homma", email = "my.name.is.gosuke@gmail.com",
            role = c("aut", "cre"),
