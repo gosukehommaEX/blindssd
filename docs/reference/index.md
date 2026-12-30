@@ -35,8 +35,9 @@ for their results.
 ## Monitoring the pooled count
 
 The BPPT method with its boundaries and the exact operating
-characteristics of continuous monitoring, and the control charts of the
-total event count with the priors of the study drug parameter.
+characteristics of continuous monitoring, the frequentist rules SPRT and
+MaxSPRT for comparison, and the control charts of the total event count
+with the priors of the study drug parameter.
 
 - [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md)
   : Posterior of the pooled event proportion or rate (BPPT)
@@ -45,6 +46,12 @@ total event count with the priors of the study drug parameter.
 - [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
   : Exact operating characteristics of continuous monitoring of a pooled
   count
+- [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md)
+  : Smallest pooled count with a signal of the sequential probability
+  ratio test
+- [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
+  : Smallest pooled count with a signal of the maximized sequential
+  probability ratio test
 - [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)
   : Control chart of the blinded total event count
 - [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md)

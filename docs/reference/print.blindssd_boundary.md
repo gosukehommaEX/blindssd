@@ -2,9 +2,12 @@
 
 Prints the smallest event count with a signal for each number of
 subjects (or exposure), as returned by
-[`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md)
+[`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md),
+[`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md)
 and
-[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md).
+[`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
+for the last two with the critical value of the log likelihood ratio.
 
 ## Usage
 

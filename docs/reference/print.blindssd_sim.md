@@ -3,7 +3,8 @@
 Prints, for each analysis and model of
 [`sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md),
 the proportion of simulated trials with a signal and its Monte Carlo
-standard error, the mean posterior probability, the mean posterior mean
+standard error, the mean posterior probability (not shown if all models
+are `"SPRT"` or `"MAXSPRT"`, which have none), the mean posterior mean
 of the difference in cumulative incidence (when it is available), the
 mean numbers of subjects and events, the number of failed fits (when a
 fit failed), and the true cumulative incidences at `t_star`.

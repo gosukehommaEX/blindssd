@@ -53,3 +53,45 @@ test_that("fit_oc_model fits the models of the pooled count", {
   f6 <- fit_oc_model("CANARY", d, 2, pd, 1.2, 0.9, NULL, list())
   expect_identical(f6$rr0, 0)
 })
+
+test_that("fit_oc_model applies the rules on the pooled count", {
+  set.seed(6)
+  d <- sim_blinded(n = 80, k = 2, accrual = 0, follow_up = 52,
+                   par_p = 0.002, par_d = 0.004)
+  y <- sum(d$event)
+  e <- sum(d$time_at_risk)
+  rule <- function(model, p) {
+    pr <- list(p)
+    names(pr) <- tolower(model)
+    fit_oc_model(model, d, 2, pr, 1.2, 0.9, NULL, list())
+  }
+  # critical values just below and just above the log likelihood ratio of
+  # the count
+  l1 <- dbinom(y, 80, 0.10, log = TRUE) - dbinom(y, 80, 0.05, log = TRUE)
+  l2 <- dbinom(y, 80, y / 80, log = TRUE) - dbinom(y, 80, 0.05, log = TRUE)
+  l3 <- dpois(y, 0.002 * e, log = TRUE) - dpois(y, 0.001 * e, log = TRUE)
+  l4 <- dpois(y, y, log = TRUE) - dpois(y, 0.001 * e, log = TRUE)
+  expect_true(min(l1, l2, l3, l4) > 0.1)
+  for (delta in c(-0.01, 0.01)) {
+    signal <- delta < 0
+    f <- rule("SPRT", list(rate0 = 0.05, rate1 = 0.10,
+                           llr_crit = l1 + delta))
+    expect_identical(f$signal, signal)
+    expect_true(is.na(f$prob))
+    f <- rule("MAXSPRT", list(rate0 = 0.05, llr_crit = l2 + delta))
+    expect_identical(f$signal, signal)
+    # the Poisson likelihoods use the total time at risk
+    f <- rule("SPRT", list(rate0 = 0.001, rate1 = 0.002,
+                           llr_crit = l3 + delta, likelihood = "poisson"))
+    expect_identical(f$signal, signal)
+    f <- rule("MAXSPRT", list(rate0 = 0.001, llr_crit = l4 + delta,
+                              likelihood = "poisson"))
+    expect_identical(f$signal, signal)
+  }
+  # a count below min_events, and no count that gives a signal
+  f <- rule("MAXSPRT", list(rate0 = 0.05, llr_crit = 0.1,
+                            min_events = y + 1))
+  expect_identical(f$signal, FALSE)
+  f <- rule("SPRT", list(rate0 = 0.05, rate1 = 0.10, llr_crit = 1000))
+  expect_identical(f$signal, FALSE)
+})

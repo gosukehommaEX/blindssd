@@ -22,6 +22,8 @@
   likelihood](https://gosukehommaex.github.io/blindssd/articles/mapbern.md):
 - [BPPT and control charts: monitoring the pooled
   count](https://gosukehommaex.github.io/blindssd/articles/sequential.md):
+- [SPRT and MaxSPRT: frequentist rules for the pooled
+  count](https://gosukehommaex.github.io/blindssd/articles/sprt.md):
 
 ### Background
 

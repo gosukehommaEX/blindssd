@@ -103,9 +103,11 @@ therefore applied to the same simulated trials, and the scenarios use
 the same random numbers, which makes the differences between models and
 between scenarios more precise than with independent simulations. The
 analysis of the first signal of a trial is the first analysis at which
-its posterior probability exceeds `cutoff`; a failed fit counts as no
-signal. The models of the pooled count (`"BINBETA"`, `"CANARY"` and
-`"BPPT"`) are compared with the models of subject-level data in the same
+its posterior probability exceeds `cutoff`, or at which the log
+likelihood ratio reaches its critical value for the frequentist rules
+`"SPRT"` and `"MAXSPRT"`; a failed fit counts as no signal. The models
+of the pooled count (`"BINBETA"`, `"CANARY"` and `"BPPT"`) and these two
+rules are compared with the models of subject-level data in the same
 way; for a design with one analysis at which all subjects have been
 followed up for the same time, their exact probabilities of a signal are
 given by

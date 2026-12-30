@@ -1,17 +1,21 @@
 # Validation of the functions for the sequential monitoring of pooled counts
 # and for control charts (bppt_post(), bppt_boundary(), bppt_oc(),
-# count_chart(), rr_cdf(), rr_prior()) and of elicit_prior() with a given
-# mean, against independent Python computations
-# (inst/validation/python/ref_sequential.py): the Beta and Gamma
+# sprt_boundary(), maxsprt_boundary(), count_chart(), rr_cdf(),
+# rr_prior()) and of elicit_prior() with a given mean, against independent
+# Python computations (inst/validation/python/ref_sequential.py and
+# ref_sprt.py): the Beta and Gamma
 # distributions of scipy.stats, every count evaluated from 0 upwards for the
 # boundaries, the distribution of the pooled count carried over the analyses
-# with numpy.convolve for the operating characteristics, beta-binomial and
+# with numpy.convolve for the operating characteristics, differences of the
+# log probabilities of scipy.stats for the log likelihood ratios, the
+# distribution of the largest log likelihood ratio of a trial for the
+# critical value of the MaxSPRT, beta-binomial and
 # negative binomial probabilities on the full support for the control
 # charts, scipy.integrate.quad for the distribution function of the ratio
 # and scipy.optimize for the priors. The cases include the four designs and
 # the sequential probability ratio test of Ball (2011, Tables 1 to 5), the
 # examples of Ye et al. (2020) and the priors of Gould (2016). The
-# reference values are in python/ref_sequential.csv.
+# reference values are in python/ref_sequential.csv and python/ref_sprt.csv.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_sequential_python.R")
@@ -20,15 +24,18 @@
 #
 # Tolerances: 1e-10 for probabilities and 1e-10 relative for posterior
 # summaries, means and expected sample sizes (closed forms and exact sums);
-# 1e-8 for the distribution function of the ratio (numerical integration);
+# 1e-8 for the distribution function of the ratio (numerical integration)
+# and for the log likelihood ratios;
 # 1e-6 relative for the parameters of rr_prior() and elicit_prior() (root
 # finding); 0.5 for counts and sample sizes (equal values). A boundary
 # count NA is compared as -1.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained("inst/validation/explained.csv")
-ref <- utils::read.csv("inst/validation/python/ref_sequential.csv",
-                       stringsAsFactors = FALSE)
+ref <- do.call(rbind, lapply(
+  c("inst/validation/python/ref_sequential.csv",
+    "inst/validation/python/ref_sprt.csv"),
+  utils::read.csv, stringsAsFactors = FALSE))
 
 rows <- list()
 add <- function(id, value, type) {
@@ -40,6 +47,7 @@ add <- function(id, value, type) {
                 prob = 1e-10,
                 rel = 1e-10 * max(1, abs(r$reference)),
                 cdf = 1e-8,
+                llr = 1e-8,
                 par = 1e-6 * abs(r$reference),
                 count = 0.5)
   rows[[length(rows) + 1L]] <<- data.frame(
@@ -108,11 +116,9 @@ for (t in seq_len(nrow(ball))) {
 }
 # Table 5 of Ball (2011): signal if the log likelihood ratio of theta = 0.14
 # against 0.10 is at least log(2.7)
-n5 <- seq(20, 198, by = 2)
-y5 <- ceiling((log(2.7) + n5 * log((1 - 0.10) / (1 - 0.14))) /
-                log(0.14 * (1 - 0.10) / (0.10 * (1 - 0.14))) - 1e-9)
-add_oc("PY_BPPT_T5", bppt_oc(data.frame(n = n5, y_crit = y5), scen$rate_c,
-                             scen$rate_d, n_max = 200))
+b <- sprt_boundary(n = seq(20, 198, by = 2), rate0 = 0.10, rate1 = 0.14,
+                   llr_crit = log(2.7))
+add_oc("PY_BPPT_T5", bppt_oc(b, scen$rate_c, scen$rate_d, n_max = 200))
 b <- bppt_boundary(n = seq(30, 300, by = 30), prior = c(1, 9), crit = 0.10,
                    cutoff = 0.90)
 add_oc("PY_BPPT_OR", bppt_oc(b, 0.10, c(0.10, 0.20), k = 2,
@@ -121,6 +127,55 @@ add_oc("PY_BPPT_OF", bppt_oc(b, 0.10, c(0.10, 0.20), k = 2))
 b <- bppt_boundary(exposure = seq(50, 500, by = 50), prior = c(0.5, 50),
                    crit = 0.01, cutoff = 0.90)
 add_oc("PY_BPPT_OP", bppt_oc(b, 0.01, c(0.01, 0.03)))
+
+# sprt_boundary() -----------------------------------------------------------
+add_boundary <- function(prefix, b) {
+  for (i in seq_len(nrow(b))) {
+    add(sprintf("%s_y%g", prefix, b[[1L]][i]),
+        if (is.na(b$y_crit[i])) -1 else b$y_crit[i], "count")
+    add(sprintf("%s_llr%g", prefix, b[[1L]][i]), b$llr[i], "llr")
+  }
+}
+sprt_cases <- list(
+  S1 = list(n = c(256, 426, 837, 1435, 1464), rate0 = 0.0022,
+            rate1 = 0.0044),
+  S2 = list(n = 1:80, rate0 = 0.05, rate1 = 0.21, beta = 0.2),
+  S3 = list(exposure = seq(10, 300, by = 10), rate0 = 0.0045,
+            rate1 = 0.009),
+  S4 = list(n = seq(20, 198, by = 2), rate0 = 0.10, rate1 = 0.14,
+            llr_crit = log(2.7)),
+  S5 = list(n = seq(40, 400, by = 40), rate0 = 0.05, rate1 = 0.075))
+for (id in names(sprt_cases)) {
+  add_boundary(paste0("PY_SPRT_", id),
+               do.call(sprt_boundary, sprt_cases[[id]]))
+}
+
+# maxsprt_boundary() ----------------------------------------------------------
+max_cases <- list(
+  M1 = list(n = seq(5, 25, by = 5), rate0 = 1 / 4.5),
+  M2 = list(n = c(10, 20, 35, 50), rate0 = 1 / 4.5),
+  M3 = list(n = seq(40, 400, by = 40), rate0 = 0.05),
+  M4 = list(n = seq(10, 100, by = 10), rate0 = 0.02, min_events = 3),
+  M5 = list(n = c(2, 4, 40, 80), rate0 = 0.10, alpha = 0.025,
+            min_events = 5),
+  M6 = list(exposure = c(12.59, 27.58, 79.68, 213.5, 266.6),
+            rate0 = 0.0045),
+  M7 = list(exposure = seq(50, 500, by = 50), rate0 = 0.01, min_events = 4),
+  M8 = list(exposure = seq(50, 500, by = 50), rate0 = 0.01, alpha = 0.025))
+for (id in names(max_cases)) {
+  cs <- max_cases[[id]]
+  b <- do.call(maxsprt_boundary, cs)
+  pre <- paste0("PY_MAXSPRT_", id)
+  add(paste0(pre, "_crit"), attr(b, "llr_crit"), "llr")
+  add(paste0(pre, "_prob"), attr(b, "prob_null"), "prob")
+  # the next smaller value that a count of at least min_events can attain
+  m <- if (is.null(cs$min_events)) 1 else cs$min_events
+  below <- max(b$llr_below[!is.na(b$y_crit) & b$y_crit > m])
+  add(paste0(pre, "_below"),
+      attr(do.call(maxsprt_boundary, c(cs, list(llr_crit = below))),
+           "prob_null"), "prob")
+  add_boundary(pre, b)
+}
 
 # count_chart() -------------------------------------------------------------
 chart_cases <- list(

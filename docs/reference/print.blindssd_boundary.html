@@ -6,10 +6,14 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Print a boundary of event counts — print.blindssd_boundary"><meta name="description" content="Prints the smallest event count with a signal for each number of subjects
-(or exposure), as returned by bppt_boundary and
-signal_count."><meta property="og:description" content="Prints the smallest event count with a signal for each number of subjects
-(or exposure), as returned by bppt_boundary and
-signal_count."><meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png"></head><body>
+(or exposure), as returned by bppt_boundary,
+signal_count, sprt_boundary and
+maxsprt_boundary, for the last two with the critical value of
+the log likelihood ratio."><meta property="og:description" content="Prints the smallest event count with a signal for each number of subjects
+(or exposure), as returned by bppt_boundary,
+signal_count, sprt_boundary and
+maxsprt_boundary, for the last two with the critical value of
+the log likelihood ratio."><meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -41,6 +45,7 @@ signal_count."><meta property="og:image" content="https://gosukehommaex.github.i
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -63,8 +68,10 @@ signal_count."><meta property="og:image" content="https://gosukehommaex.github.i
 
     <div class="ref-description section level2">
     <p>Prints the smallest event count with a signal for each number of subjects
-(or exposure), as returned by <code><a href="bppt_boundary.html">bppt_boundary</a></code> and
-<code><a href="signal_count.html">signal_count</a></code>.</p>
+(or exposure), as returned by <code><a href="bppt_boundary.html">bppt_boundary</a></code>,
+<code><a href="signal_count.html">signal_count</a></code>, <code><a href="sprt_boundary.html">sprt_boundary</a></code> and
+<code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>, for the last two with the critical value of
+the log likelihood ratio.</p>
     </div>
 
     <div class="section level2">

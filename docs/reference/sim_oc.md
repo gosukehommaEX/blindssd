@@ -60,19 +60,28 @@ sim_oc(
   `canary` (arguments `prior_c` and optionally `metric`, `metric_prior`,
   `likelihood` and `crit` of
   [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md);
-  `crit` is `rr0` by default, and 0 for the difference) and `bppt`
+  `crit` is `rr0` by default, and 0 for the difference), `bppt`
   (arguments `prior` and `crit` of
   [`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
-  and optionally `likelihood`, `"binomial"` or `"poisson"`).
+  and optionally `likelihood`, `"binomial"` or `"poisson"`), `sprt`
+  (arguments `rate0`, `rate1` and optionally `alpha`, `beta` or
+  `llr_crit` of
+  [`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md),
+  and `likelihood`) and `maxsprt` (arguments `rate0`, `llr_crit` and
+  optionally `min_events` of
+  [`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
+  and `likelihood`).
 
 - rr0:
 
   Critical value of the relative risk (not used by `"BPPT"`, whose
-  critical value is `priors$bppt$crit`).
+  critical value is `priors$bppt$crit`, and by `"SPRT"` and
+  `"MAXSPRT"`).
 
 - cutoff:
 
-  Posterior probability threshold for a signal.
+  Posterior probability threshold for a signal (not used by `"SPRT"` and
+  `"MAXSPRT"`).
 
 - t_star:
 
@@ -112,12 +121,13 @@ list with elements
   Data frame with one row per analysis and model and the columns `look`,
   `analysis_time`, `model`, `n_ok` (successful fits), `n_failed`,
   `prob_signal` (proportion of trials with a signal), `se` (its Monte
-  Carlo standard error), `mean_prob` (mean posterior probability),
-  `mean_ip_difference` (mean of the posterior means of the difference in
-  cumulative incidence at `t_star`), `mean_observed_difference` (mean of
-  the difference between the proportions of subjects with the event in
-  the study drug and placebo groups at the analysis, computed from the
-  true group assignment), `mean_n` and `mean_events`.
+  Carlo standard error), `mean_prob` (mean posterior probability, `NA`
+  for `"SPRT"` and `"MAXSPRT"`), `mean_ip_difference` (mean of the
+  posterior means of the difference in cumulative incidence at
+  `t_star`), `mean_observed_difference` (mean of the difference between
+  the proportions of subjects with the event in the study drug and
+  placebo groups at the analysis, computed from the true group
+  assignment), `mean_n` and `mean_events`.
 
 - `truth`:
 
@@ -165,6 +175,22 @@ simulation (not for the Poisson likelihood). The posterior functions are
 called with `details = FALSE`. A fit that fails is recorded as `NA` and
 counted in `n_failed`, and a warning with the first error message is
 given.
+
+Two frequentist rules for the same pooled count are available for
+comparison: `"SPRT"`
+([`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md))
+and `"MAXSPRT"`
+([`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)),
+also with `likelihood = "poisson"`. They give a signal if the log
+likelihood ratio of the count is at least its critical value; `cutoff`
+and `rr0` are not used, and there is no posterior probability
+(`mean_prob` is `NA`). The rule is applied to the number of subjects (or
+the total time at risk) of each simulated trial at the analysis, which
+varies between trials with staggered entry. The critical value of the
+MaxSPRT depends on all planned analyses, so it has to be given: compute
+it with
+[`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
+for the planned numbers of subjects and pass its attribute `llr_crit`.
 
 ## References
 

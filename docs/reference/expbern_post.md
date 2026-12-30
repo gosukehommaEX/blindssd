@@ -145,6 +145,23 @@ not negligible, and the posterior median is again the summary to use.
 A signal is declared when \\P(r \> rr_0 \mid \mathrm{data}) \> \\
 `cutoff`.
 
+`lambda_hp` and `pt_hp` follow from the usual summaries of historical
+placebo data, in the time unit of the blinded data:
+
+- a proportion \\q\\ of \\n\\ subjects with the event, all followed up
+  for the time \\h\\: `lambda_hp = -log(1 - q) / h` (constant hazard)
+  and `pt_hp = n * h`;
+
+- an event rate and the total patient time: these two values;
+
+- a number of events and the total patient time: `lambda_hp` is the
+  number of events divided by the total patient time, and `pt_hp` is the
+  total patient time.
+
+For example, 1% of 500 subjects with the event within 12 weeks
+correspond to about 4.37 events per 100 patient-years in about 115
+patient-years.
+
 ## References
 
 Duncan, B. (2026). Robust safety monitoring and signal detection using

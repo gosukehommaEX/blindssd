@@ -85,9 +85,9 @@ divided between the arms in the ratio \eqn{k:1}{k:1}, and the new count is
 Poisson with mean the new exposure times the pooled rate
 \eqn{(\lambda_c + k \lambda_d) / (k + 1)}{(lambda_c + k * lambda_d) / (k + 1)}.
 
-The boundary can come from \code{\link{bppt_boundary}}, from
-\code{\link{signal_count}} or from any other rule on the pooled count,
-such as the boundary of a sequential probability ratio test.
+The boundary can come from \code{\link{bppt_boundary}},
+\code{\link{signal_count}}, \code{\link{sprt_boundary}},
+\code{\link{maxsprt_boundary}} or any other rule on the pooled count.
 }
 \examples{
 # Ball (2011), Table 1: true SAE rate 0.10 on standard therapy and 0.06
@@ -106,6 +106,7 @@ clinical trials with blinded treatment information. Part 4: One method.
 \doi{10.1016/j.cct.2011.05.008}
 }
 \seealso{
-\code{\link{bppt_boundary}}, \code{\link{count_oc}} for one
+\code{\link{bppt_boundary}}, \code{\link{sprt_boundary}},
+  \code{\link{maxsprt_boundary}}, \code{\link{count_oc}} for one
   analysis.
 }

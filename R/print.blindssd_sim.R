@@ -2,9 +2,10 @@
 #'
 #' Prints, for each analysis and model of \code{\link{sim_oc}}, the
 #' proportion of simulated trials with a signal and its Monte Carlo standard
-#' error, the mean posterior probability, the mean posterior mean of the
-#' difference in cumulative incidence (when it is available), the mean
-#' numbers of subjects and events, the number of failed fits (when a fit
+#' error, the mean posterior probability (not shown if all models are
+#' \code{"SPRT"} or \code{"MAXSPRT"}, which have none), the mean posterior
+#' mean of the difference in cumulative incidence (when it is available), the
+#' mean numbers of subjects and events, the number of failed fits (when a fit
 #' failed), and the true cumulative incidences at \code{t_star}.
 #'
 #' @param x An object of class \code{blindssd_sim}.
@@ -28,13 +29,27 @@
 #' @export
 print.blindssd_sim <- function(x, digits = 3, ...) {
   f <- function(v) format(signif(v, digits))
-  cat("Operating characteristics from ", x$n_sim, " simulated trials ",
-      "(signal: posterior probability > ", format(x$cutoff), "; rr0 = ",
-      format(x$rr0), " for the models with a relative risk",
-      if (!is.null(x$seed)) paste0("; seed ", x$seed), ")\n", sep = "")
   s <- x$summary
+  # SPRT and MAXSPRT have no posterior probability
+  is_rule <- s$model %in% c("SPRT", "MAXSPRT")
+  seed <- if (!is.null(x$seed)) paste0("; seed ", x$seed)
+  if (all(is_rule)) {
+    cat("Operating characteristics from ", x$n_sim, " simulated trials ",
+        "(signal: log likelihood ratio at least its critical value", seed,
+        ")\n", sep = "")
+  } else {
+    cat("Operating characteristics from ", x$n_sim, " simulated trials ",
+        "(signal: posterior probability > ", format(x$cutoff), "; rr0 = ",
+        format(x$rr0), " for the models with a relative risk", seed, ")\n",
+        sep = "")
+    if (any(is_rule)) {
+      cat(paste(unique(s$model[is_rule]), collapse = " and "),
+          ": signal if the log likelihood ratio is at least its critical ",
+          "value\n", sep = "")
+    }
+  }
   cols <- c("look", "analysis_time", "model", "prob_signal", "se",
-            "mean_prob")
+            if (!all(is_rule)) "mean_prob")
   if (!all(is.na(s$mean_ip_difference))) {
     cols <- c(cols, "mean_ip_difference")
   }

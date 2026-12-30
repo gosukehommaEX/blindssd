@@ -61,6 +61,8 @@ accuracy and computing time, as the next section shows.
 conv <- read_results("validate_convergence.csv")
 py <- rbind(read_results("validate_methods_python.csv"),
             read_results("validate_sequential_python.csv"))
+# the frequentist rules SPRT and MaxSPRT have no posterior distribution
+py <- py[!grepl("^PY_(MAX)?SPRT_", py$id), ]
 # the model of a Python comparison is in its identifier, PY_<MODEL>_...
 py_group <- c(EXPTIME = "EXPTIME", BINBETA = "BINBETA", CANARY = "CANARY",
               MAPBERN = "MAPBERN", MAP = "MAP prior", MULTIBIN = "MULTIBIN",

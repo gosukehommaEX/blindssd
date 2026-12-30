@@ -45,6 +45,7 @@ Tables 1 to 5) estimated by simulation."><meta property="og:image" content="http
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -168,9 +169,9 @@ likelihood (a boundary with the column <code>exposure</code>), the exposure is
 divided between the arms in the ratio \(k:1\), and the new count is
 Poisson with mean the new exposure times the pooled rate
 \((\lambda_c + k \lambda_d) / (k + 1)\).</p>
-<p>The boundary can come from <code><a href="bppt_boundary.html">bppt_boundary</a></code>, from
-<code><a href="signal_count.html">signal_count</a></code> or from any other rule on the pooled count,
-such as the boundary of a sequential probability ratio test.</p>
+<p>The boundary can come from <code><a href="bppt_boundary.html">bppt_boundary</a></code>,
+<code><a href="signal_count.html">signal_count</a></code>, <code><a href="sprt_boundary.html">sprt_boundary</a></code>,
+<code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code> or any other rule on the pooled count.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -181,7 +182,8 @@ clinical trials with blinded treatment information. Part 4: One method.
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="bppt_boundary.html">bppt_boundary</a></code>, <code><a href="count_oc.html">count_oc</a></code> for one
+    <div class="dont-index"><p><code><a href="bppt_boundary.html">bppt_boundary</a></code>, <code><a href="sprt_boundary.html">sprt_boundary</a></code>,
+  <code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>, <code><a href="count_oc.html">count_oc</a></code> for one
   analysis.</p></div>
     </div>
 

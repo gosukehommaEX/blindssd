@@ -101,10 +101,10 @@ the pooled rate \\(\lambda_c + k \lambda_d) / (k + 1)\\.
 
 The boundary can come from
 [`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
-from
-[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
-or from any other rule on the pooled count, such as the boundary of a
-sequential probability ratio test.
+[`signal_count`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md),
+[`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md),
+[`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
+or any other rule on the pooled count.
 
 ## References
 
@@ -116,6 +116,8 @@ clinical trials with blinded treatment information. Part 4: One method.
 ## See also
 
 [`bppt_boundary`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md),
+[`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md),
+[`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
 [`count_oc`](https://gosukehommaex.github.io/blindssd/reference/count_oc.md)
 for one analysis.
 

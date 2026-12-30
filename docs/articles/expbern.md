@@ -49,6 +49,35 @@ likelihood stays positive as \\r \to \infty\\, the posterior mean of
 or less, as for the default prior; the posterior median is then the
 summary of \\r\\ to use.
 
+### Prior from historical data
+
+`lambda_hp` and `pt_hp` follow from the usual summaries of historical
+placebo data:
+
+| Historical data | `lambda_hp` | `pt_hp` |
+|----|----|----|
+| proportion \\q\\ of \\n\\ subjects with the event, all followed up for the time \\h\\ | `-log(1 - q) / h` | `n * h` |
+| event rate and total patient time | event rate | total patient time |
+| number of events and total patient time | number of events / total patient time | total patient time |
+
+The first row assumes a constant hazard. The product \\n h\\ also counts
+the time after the event, which matters little when \\q\\ is small. All
+times must be in the unit of the blinded data. For example, 1% of 500
+subjects with the event within 12 weeks correspond, in patient-years, to
+
+``` r
+
+years <- 12 * 7 / 365.25
+lambda_hp_12 <- -log(1 - 0.01) / years
+pt_hp_12 <- 500 * years
+c(lambda_hp = lambda_hp_12, pt_hp = pt_hp_12)
+#>    lambda_hp        pt_hp 
+#>   0.04370101 114.98973306
+```
+
+that is, about 4.37 events per 100 patient-years in about 115
+patient-years. `df` discounts this information.
+
 ## Example
 
 The following data are simulated with

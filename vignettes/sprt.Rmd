@@ -1,0 +1,385 @@
+---
+title: "SPRT and MaxSPRT: frequentist rules for the pooled count"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{SPRT and MaxSPRT: frequentist rules for the pooled count}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
+```
+
+```{r setup}
+library(blindssd)
+```
+
+```{r helpers, include = FALSE}
+read_results <- function(folder, name) {
+  read.csv(system.file(folder, "results", name, package = "blindssd",
+                       mustWork = TRUE), stringsAsFactors = FALSE)
+}
+fmt <- function(x, digits = 3) formatC(x, format = "f", digits = digits)
+count_of <- function(tab, j) sum(tab$judgement == j)
+```
+
+## Two rules without a prior
+
+blindssd is a package of Bayesian methods. This article describes the two
+frequentist rules that it contains for comparison: the sequential
+probability ratio test (SPRT) of Wald (1945), which Yao et al. (2013) and Ye
+et al. (2020) apply to blinded safety data, and the maximized SPRT (MaxSPRT)
+of Kulldorff et al. (2011), which Ye et al. (2020) also apply. Like the
+Bayesian posterior probability threshold (BPPT) method
+(`vignette("sequential")`), both rules use only the pooled data: the number
+of subjects with the event among all subjects, or the number of events in the
+total exposure. They compare the pooled proportion or rate with a background
+value \(p_0\) that is taken as known, and give a signal when the log
+likelihood ratio (LLR) reaches a critical value. They do not estimate the risk
+in each arm, and a signal does not tell whether the study drug causes the
+excess.
+
+* `sprt_boundary()` tests \(p_0\) against one larger value \(p_1\), which has
+  to be chosen.
+* `maxsprt_boundary()` tests \(p_0\) against all larger values. Its critical
+  value depends on the planned analyses.
+
+Both functions return the smallest pooled count that gives a signal at each
+analysis, in the same form as `bppt_boundary()`, so that `bppt_oc()` computes
+their exact operating characteristics, and `print()` and `plot()` show them.
+
+## SPRT
+
+With \(y\) of \(n\) subjects with the event, the LLR is
+\[
+\mathrm{LLR} = y \log\frac{p_1 (1 - p_0)}{p_0 (1 - p_1)} -
+n \log\frac{1 - p_0}{1 - p_1},
+\]
+and with \(y\) events in the exposure \(E\), it is
+\(y \log(\lambda_1 / \lambda_0) - E (\lambda_1 - \lambda_0)\) for the
+background rate \(\lambda_0\) and the rate \(\lambda_1\) of the alternative
+hypothesis. A signal is given when
+\(\mathrm{LLR} \ge \log\{(1 - \beta) / \alpha\}\). Only this upper boundary of
+Wald is used: the lower boundary would declare the trial safe and stop the
+monitoring. The probability of a signal under \(p_0\) is then at most
+\(\alpha / (1 - \beta)\), for any number of analyses at any times.
+
+The value \(p_1\) is a *pooled* proportion. When the study drug and the
+control are randomized in the ratio \(k:1\), the event probability of the
+control is \(p_c\), and the relative risk is \(R\), the pooled proportion is
+\[
+p_1 = p_c \frac{1 + k R}{1 + k}.
+\]
+With 1:1 randomization, a doubled risk on the study drug raises the pooled
+proportion by a factor of 1.5 only. In the following example, up to 400
+subjects are randomized 1:1, the background proportion is 0.05, and the data
+are analyzed after every 40 subjects:
+
+```{r sprt}
+looks <- seq(40, 400, by = 40)
+p0 <- 0.05
+sprt <- sprt_boundary(n = looks, rate0 = p0, rate1 = p0 * (1 + 2) / 2,
+                      alpha = 0.05, beta = 0.1)
+sprt
+```
+
+The columns `llr` and `llr_below` are the log likelihood ratios of the
+critical count and of one event less. The critical count is a linear
+function of the number of subjects, rounded up.
+
+## MaxSPRT
+
+The MaxSPRT replaces \(p_1\) by the maximum likelihood estimate, so no
+alternative has to be chosen. For \(y > n p_0\),
+\[
+\mathrm{LLR} = y \log\frac{y}{n p_0} +
+(n - y) \log\frac{n - y}{n (1 - p_0)},
+\]
+and for \(y\) events with the expected number \(\mu = E \lambda_0 < y\),
+\(\mathrm{LLR} = \mu - y + y \log(y / \mu)\); otherwise the LLR is 0. The
+bound \(\alpha / (1 - \beta)\) of the SPRT does not hold for it, and the
+critical value has to be computed for the planned analyses.
+`maxsprt_boundary()` finds the smallest attainable value of the LLR for which
+the probability of a signal at any of the analyses under \(p_0\) is at most
+\(\alpha\), with the exact computation of `bppt_oc()`:
+
+```{r maxsprt}
+maxsprt <- maxsprt_boundary(n = looks, rate0 = p0, alpha = 0.05)
+maxsprt
+```
+
+The probability is less than \(\alpha\), because the counts are discrete. The
+argument `n` must contain all planned analyses, because the critical count at
+an analysis depends on the others. With 400 subjects, a single analysis gives
+a signal with fewer events than the last of the ten analyses:
+
+```{r maxsprt-single}
+single <- maxsprt_boundary(n = 400, rate0 = p0, alpha = 0.05)
+c(one = single$y_crit, ten = maxsprt$y_crit[maxsprt$n == 400])
+```
+
+If the analyses actually take place at other times than planned, `llr_crit`
+gives the boundary at the actual numbers of subjects for the critical value
+of the plan:
+
+```{r maxsprt-actual}
+maxsprt_boundary(n = c(38, 85, 121), rate0 = p0,
+                 llr_crit = attr(maxsprt, "llr_crit"))
+```
+
+For the total exposure, the arguments are `exposure` and a rate per unit of
+exposure. Early in a trial, very few events can give a signal. The argument
+`min_events` sets the smallest number of events with a signal; Kulldorff and
+Silva (2017) recommend 3 to 6 events. For a background rate of 1 per 100
+patient-years:
+
+```{r maxsprt-poisson}
+maxsprt_boundary(exposure = seq(50, 500, by = 50), rate0 = 0.01,
+                 min_events = 3)
+```
+
+## Comparison with BPPT {#comparison}
+
+The following table compares the rules with BPPT for the same trial. The
+prior of the pooled proportion is \(\mathrm{Beta}(1, 19)\), whose mean is
+\(p_0\), and the thresholds of the posterior probability that the pooled
+proportion exceeds \(p_0\) are 0.95 and 0.98. The values are the exact
+probabilities of a signal at any analysis:
+
+```{r comparison}
+rules <- list(sprt, maxsprt)
+rules[3:4] <- lapply(c(0.95, 0.98), function(cutoff) {
+  bppt_boundary(n = looks, prior = c(1, 19), crit = p0, cutoff = cutoff)
+})
+names(rules) <- c("SPRT", "MaxSPRT", "BPPT, 0.95", "BPPT, 0.98")
+rate_c <- c(0.05, 0.05, 0.05, 0.07)
+rate_d <- c(0.05, 0.10, 0.15, 0.07)
+prob <- t(vapply(rules, function(b) {
+  mapply(function(pc, pd) bppt_oc(b, rate_c = pc, rate_d = pd)$summary$prob,
+         rate_c, rate_d)
+}, numeric(4)))
+colnames(prob) <- c("both 0.05", "drug 0.10", "drug 0.15", "both 0.07")
+round(prob, 3)
+```
+
+```{r comparison-values, include = FALSE}
+y_crit <- vapply(rules, function(b) b$y_crit, numeric(length(looks)))
+n_diff <- sum(y_crit[, "MaxSPRT"] != y_crit[, "BPPT, 0.98"])
+largest <- max(abs(prob["MaxSPRT", ] - prob["BPPT, 0.98", ]))
+```
+
+* In the first column, the event is as frequent as expected in both arms, and
+  the values are probabilities of a false signal. The SPRT stays far below
+  its bound \(\alpha / (1 - \beta) =\) `r fmt(0.05 / 0.9)` in this trial. For
+  BPPT, the threshold of the posterior probability does not limit the
+  probability of a false signal, which is `r fmt(prob["BPPT, 0.95", 1])` with
+  the threshold 0.95.
+* With the threshold 0.98, the probabilities of a false signal of BPPT and of
+  the MaxSPRT are similar. The two boundaries then differ at
+  `r n_diff` of the `r length(looks)` analyses, and the probabilities of a
+  signal differ by at most `r fmt(largest)`. When their probabilities of a
+  false signal are made equal, a rule with a known background and one with a
+  posterior probability of the pooled proportion can thus behave almost
+  alike.
+* In the last column, the study drug has no effect, but the event is more
+  frequent than expected in both arms (0.07 instead of 0.05). All rules give a
+  signal in `r round(100 * min(prob[, 4]))`% to
+  `r round(100 * max(prob[, 4]))`% of the trials. A rule that takes the
+  background as known cannot tell a wrong background from an effect of the
+  study drug. The models that describe the uncertainty of the background by a
+  prior distribution, such as `bdribs_post()` or `canary_post()`, do not
+  remove this problem, but their results take the uncertainty into account.
+
+The critical counts of the four rules:
+
+```{r boundaries, fig.alt = "Smallest count with a signal of the four rules"}
+d <- data.frame(n = rep(looks, times = length(rules)), y = c(y_crit),
+                rule = factor(rep(names(rules), each = length(looks)),
+                              levels = names(rules)))
+ggplot2::ggplot(d, ggplot2::aes(n, y, colour = rule, linetype = rule,
+                                shape = rule)) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_shape_manual(values = c(16, 0, 17, 4)) +
+  ggplot2::scale_colour_manual(values = c("#000000", "#E69F00", "#56B4E9",
+                                          "#009E73")) +
+  ggplot2::labs(x = "Number of subjects", y = "Smallest count with a signal",
+                colour = NULL, linetype = NULL, shape = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+`plot()` of the result of `bppt_oc()` draws the probability of a signal so far
+for one rule:
+
+```{r oc-plot, fig.alt = "Probability of a signal of the MaxSPRT so far"}
+plot(bppt_oc(maxsprt, rate_c = 0.05, rate_d = c(0.05, 0.10, 0.15)))
+```
+
+## Simulation with staggered entry
+
+`bppt_oc()` assumes the same event probability for all subjects of an arm.
+With staggered entry, the subjects have different follow-up times at an
+analysis, and `sim_oc()` and `compare_oc()` apply the rules to simulated
+trials as the models `"SPRT"` and `"MAXSPRT"`. The settings are given in the
+argument `priors`, although they are not priors. In the following design, 400
+subjects enter uniformly over 52 weeks and are followed up for 26 weeks, and
+the analyses are at weeks 26, 52 and 78. The Poisson likelihood with the total
+time at risk takes the different follow-up times into account. The critical
+value of the MaxSPRT is computed for the exposure that is expected at the
+three analyses under the background rate, which corresponds to an incidence
+of 5% in 26 weeks:
+
+```{r sim-design}
+rate_of <- function(p) -log(1 - p) / 26
+design <- list(n = 400, k = 1, accrual = 52, follow_up = 26,
+               analysis_time = c(26, 52, 78), dist = "exponential",
+               par_p = rate_of(0.05), par_d = rate_of(0.05))
+entry <- (seq_len(400) - 0.5) / 400 * 52
+planned <- vapply(design$analysis_time, function(s) {
+  follow_up <- pmin(pmax(s - entry, 0), 26)
+  sum((1 - exp(-rate_of(0.05) * follow_up)) / rate_of(0.05))
+}, numeric(1))
+plan <- maxsprt_boundary(exposure = planned, rate0 = rate_of(0.05))
+plan
+```
+
+```{r sim}
+scenarios <- list(null = list(par_d = rate_of(0.05)),
+                  doubled = list(par_d = rate_of(0.10)),
+                  tripled = list(par_d = rate_of(0.15)))
+settings <- list(
+  bppt = list(prior = c(1, 1 / rate_of(0.05)), crit = rate_of(0.05),
+              likelihood = "poisson"),
+  sprt = list(rate0 = rate_of(0.05),
+              rate1 = (rate_of(0.05) + rate_of(0.10)) / 2,
+              likelihood = "poisson"),
+  maxsprt = list(rate0 = rate_of(0.05), llr_crit = attr(plan, "llr_crit"),
+                 likelihood = "poisson"))
+cmp <- compare_oc(400, design, scenarios,
+                  models = c("BPPT", "SPRT", "MAXSPRT"), priors = settings,
+                  cutoff = 0.95, seed = 1)
+cmp
+```
+
+```{r sim-plot, fig.alt = "Proportion of trials with a signal in each scenario"}
+plot(cmp)
+```
+
+The Bayesian models of blindssd can be added to `models`, so that they are
+compared with the two rules on the same simulated trials. `cutoff` applies to
+the Bayesian models only. The rules have no posterior probability, so
+`mean_prob` is `NA` in the results of `sim_oc()`.
+
+```{r sim-exact, include = FALSE}
+sx <- read_results("validation", "validate_sim_oc_exact.csv")
+sx <- sx[sx$source %in% c("SPRT", "MAXSPRT"), ]
+```
+
+For a single analysis with the same follow-up of all subjects,
+`inst/validation/validate_sim_oc_exact.R` compares the simulated proportions of
+trials with a signal with exact probabilities: `r count_of(sx, "PASS")` of
+the `r nrow(sx)` items for the two rules are PASS.
+
+## Reproduction of published results
+
+```{r repro, include = FALSE}
+yao <- read_results("reproduce", "reproduce_Yao2013.csv")
+ye <- read_results("reproduce", "reproduce_Ye2020.csv")
+ye_sprt <- ye[grepl("_SPRT[0-9]", ye$id), ]
+ye_sprt_b <- ye[grepl("_SPRTB[0-9]", ye$id), ]
+ye_llr <- ye[grepl("_LLR[0-9]", ye$id) & ye$judgement != "INFO", ]
+ye_crit <- ye[grepl("_MAXCRIT[0-9]", ye$id), ]
+ks <- read_results("reproduce", "reproduce_Kulldorff2017.csv")
+ks_of <- function(table) ks[ks$source == table, ]
+largest_of <- function(tab) {
+  format(signif(max(abs(tab$published - tab$reproduced)), 1),
+         scientific = TRUE)
+}
+```
+
+* Yao et al. (2013, Table 1) give the boundary of the SPRT for blinded data
+  with the pooled proportions 0.05 and 0.21, a type I error of 0.05 and a
+  power of 80%. `inst/reproduce/reproduce_Yao2013.R` reproduces all values
+  (`r count_of(yao, "PASS")` of `r nrow(yao)` PASS).
+* Ye et al. (2020, Tables 2, 3 and 6) give critical numbers of events of the
+  SPRT and log likelihood ratios of the MaxSPRT
+  (`inst/reproduce/reproduce_Ye2020.R`). The log likelihood ratios that are
+  published as numbers are reproduced (`r count_of(ye_llr, "PASS")` of
+  `r nrow(ye_llr)` PASS). With
+  \(\beta = 0.1\) as stated in the article, `r count_of(ye_sprt, "PASS")` of
+  the `r nrow(ye_sprt)` critical numbers of the SPRT are reproduced, and with
+  \(\beta = 0.2\), `r count_of(ye_sprt_b, "PASS")` of `r nrow(ye_sprt_b)`. The
+  article does not give the settings of the
+  critical values of the MaxSPRT, so these `r nrow(ye_crit)` values are not
+  judged (INFO).
+* Kulldorff and Silva (2017) give exact critical values of the MaxSPRT for
+  Poisson data that are monitored continuously, up to an upper limit of the
+  expected number of events. As a signal can occur only at the time of an
+  event, `maxsprt_boundary()` and `bppt_oc()` compute the same quantities
+  from the exposures at which each count reaches the boundary.
+  `inst/reproduce/reproduce_Kulldorff2017.R` compares critical values
+  (Table 1, `r nrow(ks_of("Table 1"))` values, largest difference
+  `r largest_of(ks_of("Table 1"))`), powers (Table 2,
+  `r nrow(ks_of("Table 2"))` values, `r largest_of(ks_of("Table 2"))`) and
+  type I errors (Table 4, `r nrow(ks_of("Table 4"))` values,
+  `r largest_of(ks_of("Table 4"))`): `r count_of(ks, "PASS")` of
+  `r nrow(ks)` PASS.
+* The modified SPRT of Ball (2011, Table 5) is `sprt_boundary()` with
+  `llr_crit = log(2.7)`; see `vignette("sequential")`.
+
+## Accuracy
+
+```{r check, include = FALSE}
+v <- read_results("validation", "validate_sequential_python.csv")
+v <- v[grepl("^PY_(MAX)?SPRT_", v$id), ]
+sq <- read_results("validation", "validate_maxsprt_package.csv")
+n_schedules <- sum(grepl("_CV$", sq$id))
+```
+
+The boundaries and their operating characteristics are computed without
+random numbers. `inst/validation/validate_sequential_python.R` compares
+the counts, the log likelihood ratios, the critical values and the
+probabilities with independent Python computations:
+`r count_of(v, "PASS")` of the `r nrow(v)` items for the two rules are PASS.
+
+The R package Sequential (Silva and Kulldorff) computes critical values of
+the MaxSPRT for post-market surveillance, with the functions
+`Sequential::CV.Binomial()` and `Sequential::CV.Poisson()`.
+`inst/validation/validate_maxsprt_package.R` compares them with
+`maxsprt_boundary()` for `r n_schedules` schedules of analyses:
+`r count_of(sq, "PASS")` of `r nrow(sq)` items are PASS. All values between
+two neighboring attainable LLRs give the same boundary. Sequential returns
+the lower end of this interval (rounded up) and blindssd the upper end, so the
+critical values differ, but the critical counts and the type I errors agree.
+
+## References
+
+Ball, G. (2011). Continuous safety monitoring for randomized controlled
+clinical trials with blinded treatment information. Part 4: One method.
+*Contemporary Clinical Trials*, 32(Suppl. 1), S11--S17.
+<https://doi.org/10.1016/j.cct.2011.05.008>
+
+Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt, R.
+(2011). A maximized sequential probability ratio test for drug and vaccine
+safety surveillance. *Sequential Analysis*, 30(1), 58--78.
+<https://doi.org/10.1080/07474946.2011.539924>
+
+Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
+safety surveillance with minimum events to signal. *REVSTAT Statistical
+Journal*, 15(3), 373--394.
+
+Wald, A. (1945). Sequential tests of statistical hypotheses. *The Annals of
+Mathematical Statistics*, 16(2), 117--186.
+<https://doi.org/10.1214/aoms/1177731118>
+
+Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in
+clinical trials. *Pharmaceutics*, 5(1), 94--106.
+<https://doi.org/10.3390/pharmaceutics5010094>
+
+Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative safety
+monitoring in clinical trials: application of multiple statistical
+methodologies for infrequent events. *Therapeutic Innovation & Regulatory
+Science*, 54, 1175--1184. <https://doi.org/10.1007/s43441-020-00142-2>

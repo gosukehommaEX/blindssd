@@ -1,12 +1,14 @@
 # Validation of the simulations of sim_oc() for the models of the pooled
-# count (BINBETA, CANARY and BPPT) against exact probabilities. In a design
+# count (BINBETA, CANARY and BPPT) and for the rules of the SPRT and the
+# MaxSPRT (MAXSPRT) against exact probabilities. In a design
 # with one analysis, all subjects entering at time 0 and followed up to the
 # analysis, the number of subjects with the event is the sum of two binomial
 # counts with the arm sizes of sim_blinded() (round(n * k / (k + 1)) on study
-# drug). The posterior probability of each model increases with the count
-# over the range of the simulated counts, so a trial has a signal exactly
-# when its count is at least the critical count of signal_count() or
-# bppt_boundary(), and count_oc() gives the probability of a signal.
+# drug). The posterior probability of each model (or the log likelihood
+# ratio) increases with the count over the range of the simulated counts, so
+# a trial has a signal exactly when its count is at least the critical count
+# of signal_count(), bppt_boundary(), sprt_boundary() or maxsprt_boundary(),
+# and count_oc() gives the probability of a signal.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_sim_oc_exact.R")
@@ -21,9 +23,10 @@
 #   probability;
 # and, for each scenario, the mean count of the simulated trials against its
 # expectation, within four standard errors. The critical counts (15 for
-# BPPT, 17 for BINBETA and 23 for CANARY) and the exact probabilities were
-# computed before in Python with the methods of python/ref_binbeta.py and
-# python/ref_canary.py.
+# BPPT, 17 for BINBETA, 23 for CANARY, 19 for the SPRT and 16 for the
+# MaxSPRT) and the exact probabilities were computed before in Python with
+# the methods of python/ref_binbeta.py, python/ref_canary.py and
+# python/ref_sprt.py.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained("inst/validation/explained.csv")
@@ -42,7 +45,11 @@ design <- list(n = n, k = k, accrual = 0, follow_up = 52,
                par_p = rate_of(p_c), par_d = rate_of(p_c))
 priors <- list(binbeta = list(prior_c = c(5, 95), prior_d = c(1, 1)),
                canary = list(prior_c = c(5, 95)),
-               bppt = list(prior = c(1, 19), crit = 0.05))
+               bppt = list(prior = c(1, 19), crit = 0.05),
+               # pooled probability with a doubled risk on study drug
+               sprt = list(rate0 = p_c, rate1 = p_c * (1 + 2 * k) / (1 + k)))
+b_max <- maxsprt_boundary(n = n, rate0 = p_c)
+priors$maxsprt <- list(rate0 = p_c, llr_crit = attr(b_max, "llr_crit"))
 # critical counts with the settings of sim_oc() (no convergence check)
 no_check <- list(check = FALSE)
 y_crit <- c(
@@ -53,7 +60,10 @@ y_crit <- c(
                         crit = rr0, cutoff = cutoff,
                         control = no_check)$y_crit,
   BPPT = bppt_boundary(n = n, prior = c(1, 19), crit = 0.05,
-                       cutoff = cutoff)$y_crit)
+                       cutoff = cutoff)$y_crit,
+  SPRT = sprt_boundary(n = n, rate0 = priors$sprt$rate0,
+                       rate1 = priors$sprt$rate1)$y_crit,
+  MAXSPRT = b_max$y_crit)
 n_d <- round(n * k / (k + 1))
 n_c <- n - n_d
 

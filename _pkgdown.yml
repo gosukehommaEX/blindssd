@@ -25,12 +25,15 @@ reference:
 - title: Monitoring the pooled count
   desc: >
     The BPPT method with its boundaries and the exact operating
-    characteristics of continuous monitoring, and the control charts of the
-    total event count with the priors of the study drug parameter.
+    characteristics of continuous monitoring, the frequentist rules SPRT and
+    MaxSPRT for comparison, and the control charts of the total event count
+    with the priors of the study drug parameter.
   contents:
   - bppt_post
   - bppt_boundary
   - bppt_oc
+  - sprt_boundary
+  - maxsprt_boundary
   - count_chart
   - rr_prior
   - rr_cdf
@@ -80,6 +83,7 @@ articles:
   - exptime
   - mapbern
   - sequential
+  - sprt
 - title: Background
   navbar: Background
   contents:

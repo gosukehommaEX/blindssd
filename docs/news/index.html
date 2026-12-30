@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -58,7 +59,22 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0.9000" id="blindssd-0209000">blindssd 0.2.0.9000<a class="anchor" aria-label="anchor" href="#blindssd-0209000"></a></h2>
-<ul><li>The README gives the installation from CRAN and shows badges with the version on CRAN and the numbers of downloads.</li>
+<ul><li>Two frequentist rules for the pooled event count are included for comparison with the Bayesian methods. Both functions return class <code>blindssd_boundary</code>, so that <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> gives the exact operating characteristics:
+<ul><li>
+<code><a href="../reference/sprt_boundary.html">sprt_boundary()</a></code>: the smallest count with a signal of the sequential probability ratio test (SPRT), as Yao et al. (2013) and Ye et al. (2020) apply it to blinded data, for the binomial or the Poisson likelihood.</li>
+<li>
+<code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>: the same for the maximized SPRT (MaxSPRT) of Kulldorff et al. (2011), with a critical value for which the probability of a signal at any of the planned analyses is at most <code>alpha</code> under the background rate, and with an optional smallest number of events.</li>
+</ul></li>
+<li>
+<code><a href="../reference/sim_oc.html">sim_oc()</a></code> and <code><a href="../reference/compare_oc.html">compare_oc()</a></code> also run these rules, as the models <code>"SPRT"</code> and <code>"MAXSPRT"</code> with the settings in <code>priors$sprt</code> and <code>priors$maxsprt</code>. The results of the other models are unchanged.</li>
+<li>
+<code><a href="../articles/sprt.html">vignette("sprt")</a></code> describes the two rules and compares them with the Bayesian posterior probability threshold (BPPT) method.</li>
+<li>
+<code><a href="../articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="../articles/expbern.html">vignette("expbern")</a></code> and the help pages of <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> and <code><a href="../reference/expbern_post.html">expbern_post()</a></code> show how <code>lambda_hp</code> and <code>pt_hp</code> follow from a proportion, a rate or a number of events in historical data.</li>
+<li>
+<code>inst/reproduce</code> also reproduces the SPRT boundary of Yao et al. (2013) and the exact critical values, powers and type I errors of the MaxSPRT of Kulldorff and Silva (2017), and judges the critical numbers of the SPRT of Ye et al. (2020), which were shown for information only before. <code>inst/validation</code> compares the new functions with independent Python computations and with the R package Sequential.</li>
+<li>The title of the package is now “Safety Signal Detection for Blinded Clinical Trial Data”. Md Nazir Uddin is added as a contributor.</li>
+<li>The README gives the installation from CRAN and shows badges with the version on CRAN and the numbers of downloads.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="blindssd-020">blindssd 0.2.0<a class="anchor" aria-label="anchor" href="#blindssd-020"></a></h2><p class="text-muted">CRAN release: 2026-12-29</p>

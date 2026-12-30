@@ -47,6 +47,7 @@ subject-level data with time_at_risk."><meta property="og:image" content="https:
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -237,6 +238,16 @@ posterior density of \(p\) is then proportional to
 $$p^{a - 1} (1 - p)^{b - Y - 1} \exp[-E \lambda_{HP} / ((k + 1) (1 - p))].$$</p>
 <p>The time unit of <code>exposure</code>, <code>lambda_hp</code>, <code>pt_hp</code> and
 <code>t_star</code> must be the same.</p>
+<p><code>lambda_hp</code> and <code>pt_hp</code> follow from the usual summaries of
+historical placebo data, in the time unit of the blinded data:</p><ul><li><p>a proportion \(q\) of \(n\) subjects with the event, all
+    followed up for the time \(h\): <code>lambda_hp = -log(1 - q) / h</code>
+    (constant hazard) and <code>pt_hp = n * h</code>;</p></li>
+<li><p>an event rate and the total patient time: these two values;</p></li>
+<li><p>a number of events and the total patient time: <code>lambda_hp</code> is
+    the number of events divided by the total patient time, and
+    <code>pt_hp</code> is the total patient time.</p></li>
+</ul><p>For example, 1% of 500 subjects with the event within 12 weeks correspond
+to about 4.37 events per 100 patient-years in about 115 patient-years.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

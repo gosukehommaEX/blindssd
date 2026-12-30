@@ -14,11 +14,13 @@ this folder.
 | reproduce_Goren2020_table2.csv | 120 | 0 | 0 | 0 |
 | reproduce_Gould2016.csv | 20 | 4 | 0 | 14 |
 | reproduce_Gould2017.csv | 71 | 17 | 0 | 0 |
+| reproduce_Kulldorff2017.csv | 256 | 0 | 0 | 0 |
 | reproduce_Mukhopadhyay2018.csv | 82 | 4 | 0 | 1 |
 | reproduce_Schnell2016.csv | 27 | 4 | 0 | 18 |
 | reproduce_Schnell2016_table1.csv | 2 | 4 | 0 | 0 |
 | reproduce_Waterhouse2022.csv | 13 | 0 | 0 | 3 |
-| reproduce_Ye2020.csv | 18 | 9 | 0 | 19 |
+| reproduce_Yao2013.csv | 10 | 0 | 0 | 0 |
+| reproduce_Ye2020.csv | 42 | 11 | 0 | 11 |
 
 ## Items that are not PASS or INFO
 
@@ -120,4 +122,6 @@ this folder.
 - Y_T6_1 (reproduce_Ye2020.csv, EXPLAINED): published 0.13, reproduced 0.04606. The footnote of the table gives the prior Beta(0.1, 0.1). The uniform prior Beta(1, 1) reproduces all nine binomial values of Tables 2 and 6 within 0.01 (items Y_T2_U1 to Y_T2_U5 and Y_T6_U1 to Y_T6_U4), so the published values were probably computed with Beta(1, 1).
 - Y_T6_2 (reproduce_Ye2020.csv, EXPLAINED): published 0.11, reproduced 0.0478. The footnote of the table gives the prior Beta(0.1, 0.1). The uniform prior Beta(1, 1) reproduces all nine binomial values of Tables 2 and 6 within 0.01 (items Y_T2_U1 to Y_T2_U5 and Y_T6_U1 to Y_T6_U4), so the published values were probably computed with Beta(1, 1).
 - Y_T6_3 (reproduce_Ye2020.csv, EXPLAINED): published 0.7, reproduced 0.6006. The footnote of the table gives the prior Beta(0.1, 0.1). The uniform prior Beta(1, 1) reproduces all nine binomial values of Tables 2 and 6 within 0.01 (items Y_T2_U1 to Y_T2_U5 and Y_T6_U1 to Y_T6_U4), so the published values were probably computed with Beta(1, 1).
+- Y_T6_SPRT3 (reproduce_Ye2020.csv, EXPLAINED): published 16, reproduced 17. The published number agrees with beta = 0.2 and not with the beta = 0.1 stated in the article: with beta = 0.1 the SPRT needs one event more (items Y_T6_SPRT3 and Y_T6_SPRT4), and with beta = 0.2 all nine published numbers of Tables 2 and 6 are reproduced (items Y_T2_SPRTB1 to Y_T2_SPRTB5 and Y_T6_SPRTB1 to Y_T6_SPRTB4). The table was probably computed with beta = 0.2; the article does not say so.
 - Y_T6_4 (reproduce_Ye2020.csv, EXPLAINED): published 0.97, reproduced 0.9476. The footnote of the table gives the prior Beta(0.1, 0.1). The uniform prior Beta(1, 1) reproduces all nine binomial values of Tables 2 and 6 within 0.01 (items Y_T2_U1 to Y_T2_U5 and Y_T6_U1 to Y_T6_U4), so the published values were probably computed with Beta(1, 1).
+- Y_T6_SPRT4 (reproduce_Ye2020.csv, EXPLAINED): published 19, reproduced 20. The published number agrees with beta = 0.2 and not with the beta = 0.1 stated in the article: with beta = 0.1 the SPRT needs one event more (items Y_T6_SPRT3 and Y_T6_SPRT4), and with beta = 0.2 all nine published numbers of Tables 2 and 6 are reproduced (items Y_T2_SPRTB1 to Y_T2_SPRTB5 and Y_T6_SPRTB1 to Y_T6_SPRTB4). The table was probably computed with beta = 0.2; the article does not say so.

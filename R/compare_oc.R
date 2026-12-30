@@ -17,11 +17,13 @@
 #' makes the differences between models and between scenarios more precise
 #' than with independent simulations. The analysis of the first signal of a
 #' trial is the first analysis at which its posterior probability exceeds
-#' \code{cutoff}; a failed fit counts as no signal. The models of the pooled
-#' count (\code{"BINBETA"}, \code{"CANARY"} and \code{"BPPT"}) are
-#' compared with the models of subject-level data in the same way; for a
-#' design with one analysis at which all subjects have been followed up for
-#' the same time, their exact probabilities of a signal are given by
+#' \code{cutoff}, or at which the log likelihood ratio reaches its critical
+#' value for the frequentist rules \code{"SPRT"} and \code{"MAXSPRT"}; a
+#' failed fit counts as no signal. The models of the pooled count
+#' (\code{"BINBETA"}, \code{"CANARY"} and \code{"BPPT"}) and these two
+#' rules are compared with the models of subject-level data in the same way;
+#' for a design with one analysis at which all subjects have been followed up
+#' for the same time, their exact probabilities of a signal are given by
 #' \code{\link{count_oc}} and \code{\link{bppt_oc}}.
 #'
 #' With \code{n_cores > 1}, the scenarios are simulated in parallel with

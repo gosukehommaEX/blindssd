@@ -30,6 +30,19 @@
 #' \code{NA} and counted in \code{n_failed}, and a warning with the first
 #' error message is given.
 #'
+#' Two frequentist rules for the same pooled count are available for
+#' comparison: \code{"SPRT"} (\code{\link{sprt_boundary}}) and
+#' \code{"MAXSPRT"} (\code{\link{maxsprt_boundary}}), also with
+#' \code{likelihood = "poisson"}. They give a signal if the log likelihood
+#' ratio of the count is at least its critical value; \code{cutoff} and
+#' \code{rr0} are not used, and there is no posterior probability
+#' (\code{mean_prob} is \code{NA}). The rule is applied to the number of
+#' subjects (or the total time at risk) of each simulated trial at the
+#' analysis, which varies between trials with staggered entry. The critical
+#' value of the MaxSPRT depends on all planned analyses, so it has to be
+#' given: compute it with \code{\link{maxsprt_boundary}} for the planned
+#' numbers of subjects and pass its attribute \code{llr_crit}.
+#'
 #' @param n_sim Number of simulated trials.
 #' @param design List of arguments of \code{\link{sim_blinded}}.
 #' @param models Character vector of models to apply.
@@ -49,12 +62,20 @@
 #'   \code{canary} (arguments \code{prior_c} and optionally \code{metric},
 #'   \code{metric_prior}, \code{likelihood} and \code{crit} of
 #'   \code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
-#'   for the difference) and \code{bppt} (arguments \code{prior} and
+#'   for the difference), \code{bppt} (arguments \code{prior} and
 #'   \code{crit} of \code{\link{bppt_post}}, and optionally
-#'   \code{likelihood}, \code{"binomial"} or \code{"poisson"}).
+#'   \code{likelihood}, \code{"binomial"} or \code{"poisson"}),
+#'   \code{sprt} (arguments \code{rate0}, \code{rate1} and optionally
+#'   \code{alpha}, \code{beta} or \code{llr_crit} of
+#'   \code{\link{sprt_boundary}}, and \code{likelihood}) and \code{maxsprt}
+#'   (arguments \code{rate0}, \code{llr_crit} and optionally
+#'   \code{min_events} of \code{\link{maxsprt_boundary}}, and
+#'   \code{likelihood}).
 #' @param rr0 Critical value of the relative risk (not used by
-#'   \code{"BPPT"}, whose critical value is \code{priors$bppt$crit}).
-#' @param cutoff Posterior probability threshold for a signal.
+#'   \code{"BPPT"}, whose critical value is \code{priors$bppt$crit}, and by
+#'   \code{"SPRT"} and \code{"MAXSPRT"}).
+#' @param cutoff Posterior probability threshold for a signal (not used by
+#'   \code{"SPRT"} and \code{"MAXSPRT"}).
 #' @param t_star Time at which the relative risk of \code{"LL_BERN"} and the
 #'   cumulative incidences are evaluated. Required for \code{"LL_BERN"}.
 #' @param control List with elements \code{EXP_BERN}, \code{LL_BERN},
@@ -76,7 +97,8 @@
 #'     the columns \code{look}, \code{analysis_time}, \code{model},
 #'     \code{n_ok} (successful fits), \code{n_failed}, \code{prob_signal}
 #'     (proportion of trials with a signal), \code{se} (its Monte Carlo
-#'     standard error), \code{mean_prob} (mean posterior probability),
+#'     standard error), \code{mean_prob} (mean posterior probability,
+#'     \code{NA} for \code{"SPRT"} and \code{"MAXSPRT"}),
 #'     \code{mean_ip_difference} (mean of the posterior means of the
 #'     difference in cumulative incidence at \code{t_star}),
 #'     \code{mean_observed_difference} (mean of the difference between the
@@ -124,7 +146,9 @@ sim_oc <- function(n_sim, design,
          call. = FALSE)
   }
   all_models <- c("BDRIBS1", "BDRIBS2", "EXP_BERN", "LL_BERN", "EXPTIME",
-                  "MAPBERN", "BINBETA", "CANARY", "BPPT")
+                  "MAPBERN", "BINBETA", "CANARY", "BPPT", "SPRT", "MAXSPRT")
+  # rules without a posterior probability: the fit holds the signal
+  rule_models <- c("SPRT", "MAXSPRT")
   if (!is.character(models) || length(models) == 0L ||
       any(!models %in% all_models)) {
     stop("'models' must be a subset of ",
@@ -138,7 +162,8 @@ sim_oc <- function(n_sim, design,
   }
   need <- c(BDRIBS1 = "bdribs", BDRIBS2 = "bdribs", EXP_BERN = "expbern",
             LL_BERN = "llbern", EXPTIME = "exptime", MAPBERN = "mapbern",
-            BINBETA = "binbeta", CANARY = "canary", BPPT = "bppt")[models]
+            BINBETA = "binbeta", CANARY = "canary", BPPT = "bppt",
+            SPRT = "sprt", MAXSPRT = "maxsprt")[models]
   missing_prior <- unique(need[vapply(need, function(p) is.null(priors[[p]]),
                                       logical(1))])
   if (length(missing_prior) > 0L) {
@@ -150,6 +175,15 @@ sim_oc <- function(n_sim, design,
   }
   if ("BPPT" %in% models && is.null(priors$bppt$crit)) {
     stop("'priors$bppt' must contain 'crit'.", call. = FALSE)
+  }
+  if ("SPRT" %in% models &&
+        !all(c("rate0", "rate1") %in% names(priors$sprt))) {
+    stop("'priors$sprt' must contain 'rate0' and 'rate1'.", call. = FALSE)
+  }
+  if ("MAXSPRT" %in% models &&
+        !all(c("rate0", "llr_crit") %in% names(priors$maxsprt))) {
+    stop("'priors$maxsprt' must contain 'rate0' and 'llr_crit' (computed ",
+         "with maxsprt_boundary() for the planned analyses).", call. = FALSE)
   }
   ctrl <- list(EXP_BERN = list(check = FALSE), LL_BERN = list(check = FALSE),
                EXPTIME = list(check = FALSE), MAPBERN = list(check = FALSE),
@@ -178,13 +212,14 @@ sim_oc <- function(n_sim, design,
                     ip_difference = numeric(n_row),
                     observed_difference = numeric(n_row),
                     stringsAsFactors = FALSE)
+  rule_signal <- rep(NA, n_row)
   i <- 0L
   first_error <- NULL
   # the fits of the models of the pooled count depend only on the count and
   # the number of subjects (binomial likelihood); each pair is fitted once
   memo <- new.env(hash = TRUE, parent = emptyenv())
   count_key <- function(m, d) {
-    pooled <- m %in% c("BINBETA", "CANARY", "BPPT")
+    pooled <- m %in% c("BINBETA", "CANARY", "BPPT", rule_models)
     if (!pooled || identical(priors[[tolower(m)]]$likelihood, "poisson")) {
       return(NULL)
     }
@@ -222,6 +257,9 @@ sim_oc <- function(n_sim, design,
         res$n_event[i] <- sum(d$event)
         res$observed_difference[i] <- obs_diff
         res$prob[i] <- if (is.null(fit)) NA_real_ else fit$prob
+        if (m %in% rule_models && !is.null(fit)) {
+          rule_signal[i] <- fit$signal
+        }
         res$ip_difference[i] <- if (is.null(fit) || is.null(fit$incidence)) {
           NA_real_
         } else {
@@ -231,8 +269,10 @@ sim_oc <- function(n_sim, design,
     }
   }
   res$signal <- res$prob > cutoff
+  is_rule <- res$model %in% rule_models
+  res$signal[is_rule] <- rule_signal[is_rule]
   if (!is.null(first_error)) {
-    warning(sum(is.na(res$prob)), " of ", n_row, " fits failed; the first ",
+    warning(sum(is.na(res$signal)), " of ", n_row, " fits failed; the first ",
             "error was: ", first_error, call. = FALSE)
   }
 
@@ -240,7 +280,7 @@ sim_oc <- function(n_sim, design,
   keys <- keys[order(keys$look, match(keys$model, all_models)), ]
   summ <- lapply(seq_len(nrow(keys)), function(r) {
     x <- res[res$look == keys$look[r] & res$model == keys$model[r], ]
-    ok <- !is.na(x$prob)
+    ok <- !is.na(x$signal)
     p <- mean(x$signal[ok])
     data.frame(look = keys$look[r],
                analysis_time = mean(x$analysis_time, na.rm = TRUE),

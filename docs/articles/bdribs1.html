@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -182,6 +183,58 @@ fixes <span class="math inline">\(\delta\)</span> at
 <p>The exposure, <code>lambda_hp</code>, <code>pt_hp</code> and the
 optional time <code>t_star</code> for the cumulative incidences must be
 in the same time unit.</p>
+<div class="section level3">
+<h3 id="prior-from-historical-data">Prior from historical data<a class="anchor" aria-label="anchor" href="#prior-from-historical-data"></a>
+</h3>
+<p><code>lambda_hp</code> and <code>pt_hp</code> follow from the usual
+summaries of historical placebo data:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Historical data</th>
+<th><code>lambda_hp</code></th>
+<th><code>pt_hp</code></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>proportion <span class="math inline">\(q\)</span> of <span class="math inline">\(n\)</span> subjects with the event, all followed
+up for the time <span class="math inline">\(h\)</span>
+</td>
+<td><code>-log(1 - q) / h</code></td>
+<td><code>n * h</code></td>
+</tr>
+<tr class="even">
+<td>event rate and total patient time</td>
+<td>event rate</td>
+<td>total patient time</td>
+</tr>
+<tr class="odd">
+<td>number of events and total patient time</td>
+<td>number of events / total patient time</td>
+<td>total patient time</td>
+</tr>
+</tbody>
+</table>
+<p>The first row assumes a constant hazard. The product <span class="math inline">\(n h\)</span> also counts the time after the event,
+which matters little when <span class="math inline">\(q\)</span> is
+small. All times must be in the unit of the blinded data. For example,
+1% of 500 subjects with the event within 12 weeks correspond, in
+patient-years, to</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fl">12</span> <span class="op">*</span> <span class="fl">7</span> <span class="op">/</span> <span class="fl">365.25</span></span>
+<span><span class="va">lambda_hp_12</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">/</span> <span class="va">years</span></span>
+<span><span class="va">pt_hp_12</span> <span class="op">&lt;-</span> <span class="fl">500</span> <span class="op">*</span> <span class="va">years</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>lambda_hp <span class="op">=</span> <span class="va">lambda_hp_12</span>, pt_hp <span class="op">=</span> <span class="va">pt_hp_12</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    lambda_hp        pt_hp </span></span>
+<span><span class="co">#&gt;   0.04370101 114.98973306</span></span></code></pre></div>
+<p>that is, about 4.37 events per 100 patient-years in about 115
+patient-years. <code>df</code> discounts this information, and
+<code>pt_hp = Inf</code> treats <code>lambda_hp</code> as known.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="example-hypothetical-example-2-of-mukhopadhyay-et-al--2018">Example: hypothetical example 2 of Mukhopadhyay et al. (2018)<a class="anchor" aria-label="anchor" href="#example-hypothetical-example-2-of-mukhopadhyay-et-al--2018"></a>
@@ -198,7 +251,7 @@ historical data.</p>
 (<code>pt_hp = Inf</code>) and uses the uniform prior for <span class="math inline">\(p\)</span>. Mukhopadhyay et al. (2018, Sections
 3.4 and 4.4) compare the posterior probability with the boundary <span class="math inline">\(3 / (3 + k \theta_c)\)</span>, which is used here
 as <code>cutoff</code>.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">screen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>rr0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.3</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">screen</span><span class="op">$</span><span class="va">cutoff</span> <span class="op">&lt;-</span> <span class="fl">3</span> <span class="op">/</span> <span class="op">(</span><span class="fl">3</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">screen</span><span class="op">$</span><span class="va">rr0</span><span class="op">)</span></span>
 <span><span class="va">screen</span><span class="op">$</span><span class="va">prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">rr0</span>, <span class="va">cutoff</span><span class="op">)</span> <span class="op">{</span></span>
@@ -254,7 +307,7 @@ as <code>cutoff</code>.</p>
 <p>The published values were computed by MCMC with the bdribs package,
 and they differ from the values of blindssd by at most 0.004. With 9
 events, the posterior is</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit9</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bdribs_post.html">bdribs_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">9</span>, exposure <span class="op">=</span> <span class="fl">540</span>, k <span class="op">=</span> <span class="fl">2</span>, lambda_hp <span class="op">=</span> <span class="fl">0.011</span>,</span>
 <span>                    pt_hp <span class="op">=</span> <span class="cn">Inf</span>, p_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit9</span></span>
@@ -267,7 +320,7 @@ events, the posterior is</p>
 the posterior probability above it (shaded) and the 95% credible
 interval (dashed lines); <code>type = "cdf"</code> draws the
 distribution function:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit9</span><span class="op">)</span></span></code></pre></div>
 <p><img src="bdribs1_files/figure-html/screening-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio r" width="576"></p>
 </div>
@@ -280,7 +333,7 @@ background rate. As in Section 4.3 of the article, the interval is
 computed from the Gamma distribution with the number of historical
 events plus 0.5 as the shape and the historical patient-years plus 0.5
 as the rate.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/GammaDist.html" class="external-link">qgamma</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.95</span><span class="op">)</span>, shape <span class="op">=</span> <span class="fl">33</span> <span class="op">+</span> <span class="fl">0.5</span>, rate <span class="op">=</span> <span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="va">rate_ci</span></span>
 <span><span class="co">#&gt; [1] 0.008192346 0.014515593</span></span>
@@ -332,7 +385,7 @@ by at most 0.003.</p>
 used as the Gamma prior of <span class="math inline">\(\delta\)</span>,
 which gives the posterior probability unconditional on the background
 rate (Mukhopadhyay et al., 2018, Section 4.3):</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_gamma</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bdribs_post.html">bdribs_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">9</span>, exposure <span class="op">=</span> <span class="fl">540</span>, k <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>                         lambda_hp <span class="op">=</span> <span class="op">(</span><span class="fl">33</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span>,</span>
 <span>                         pt_hp <span class="op">=</span> <span class="fl">3000</span> <span class="op">+</span> <span class="fl">0.5</span>, df <span class="op">=</span> <span class="fl">1</span>, p_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -350,7 +403,7 @@ rate (Mukhopadhyay et al., 2018, Section 4.3):</p>
 exposure time (<code>exposure</code>), which BDRIBS(1) uses, and the
 total time at risk, which BDRIBS(2) uses
 (<code><a href="../articles/bdribs2.html">vignette("bdribs2")</a></code>).</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/time_at_risk.html">time_at_risk</a></span><span class="op">(</span>follow_up <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">52</span>, <span class="fl">52</span>, <span class="fl">30</span>, <span class="fl">12</span><span class="op">)</span>, event <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
 <span>             event_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="cn">NA</span>, <span class="fl">25</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     exposure time_at_risk      n_event </span></span>

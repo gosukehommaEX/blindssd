@@ -2,7 +2,7 @@
 #'
 #' @param model One of \code{"BDRIBS1"}, \code{"BDRIBS2"}, \code{"EXP_BERN"},
 #'   \code{"LL_BERN"}, \code{"EXPTIME"}, \code{"MAPBERN"}, \code{"BINBETA"},
-#'   \code{"CANARY"} and \code{"BPPT"}.
+#'   \code{"CANARY"}, \code{"BPPT"}, \code{"SPRT"} and \code{"MAXSPRT"}.
 #' @param d Data frame of one analysis from \code{sim_blinded}.
 #' @param k Randomization ratio.
 #' @param priors List of prior settings (see \code{sim_oc}).
@@ -11,7 +11,8 @@
 #'   \code{"LL_BERN"}, \code{"EXPTIME"}, \code{"MAPBERN"}, \code{"BINBETA"}
 #'   and \code{"CANARY"}.
 #'
-#' @return An object of class \code{blindssd_post}.
+#' @return An object of class \code{blindssd_post}; for \code{"SPRT"} and
+#'   \code{"MAXSPRT"} a list of \code{prob} (\code{NA}) and \code{signal}.
 #' @keywords internal
 #' @noRd
 fit_oc_model <- function(model, d, k, priors, rr0, cutoff, t_star, control) {
@@ -20,6 +21,21 @@ fit_oc_model <- function(model, d, k, priors, rr0, cutoff, t_star, control) {
   ctrl_of <- function(m) if (is.null(control[[m]])) list() else control[[m]]
   # exptime_post() and mapbern_post() have no t_star
   common2 <- common[names(common) != "t_star"]
+  # the number of subjects, or the total time at risk for a Poisson likelihood
+  size_of <- function(p) {
+    if (identical(p$likelihood, "poisson")) {
+      list(exposure = sum(d$time_at_risk))
+    } else {
+      list(n = nrow(d))
+    }
+  }
+  # signal of a rule on the pooled count for this number of subjects
+  rule_fit <- function(boundary, p) {
+    size <- size_of(p)
+    p$likelihood <- NULL
+    y_crit <- do.call(boundary, c(size, p))$y_crit
+    list(prob = NA_real_, signal = !is.na(y_crit) && sum(d$event) >= y_crit)
+  }
   switch(model,
          BDRIBS1 = do.call(bdribs_post,
                            c(list(y = sum(d$event),
@@ -68,14 +84,11 @@ fit_oc_model <- function(model, d, k, priors, rr0, cutoff, t_star, control) {
          },
          BPPT = {
            pb <- priors$bppt
-           pois <- identical(pb$likelihood, "poisson")
+           size <- size_of(pb)
            pb$likelihood <- NULL
-           size <- if (pois) {
-             list(exposure = sum(d$time_at_risk))
-           } else {
-             list(n = nrow(d))
-           }
            do.call(bppt_post, c(list(y = sum(d$event)), size,
                                 list(cutoff = cutoff), pb))
-         })
+         },
+         SPRT = rule_fit(sprt_boundary, priors$sprt),
+         MAXSPRT = rule_fit(maxsprt_boundary, priors$maxsprt))
 }

@@ -5,17 +5,19 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Print the operating characteristics of the models by simulation — print.blindssd_sim"><meta name="description" content="Prints, for each analysis and model of sim_oc, the
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Print the operating characteristics of the models by simulation — print.blindssd_sim"><meta name="description" content='Prints, for each analysis and model of sim_oc, the
 proportion of simulated trials with a signal and its Monte Carlo standard
-error, the mean posterior probability, the mean posterior mean of the
-difference in cumulative incidence (when it is available), the mean
-numbers of subjects and events, the number of failed fits (when a fit
-failed), and the true cumulative incidences at t_star."><meta property="og:description" content="Prints, for each analysis and model of sim_oc, the
+error, the mean posterior probability (not shown if all models are
+"SPRT" or "MAXSPRT", which have none), the mean posterior
+mean of the difference in cumulative incidence (when it is available), the
+mean numbers of subjects and events, the number of failed fits (when a fit
+failed), and the true cumulative incidences at t_star.'><meta property="og:description" content='Prints, for each analysis and model of sim_oc, the
 proportion of simulated trials with a signal and its Monte Carlo standard
-error, the mean posterior probability, the mean posterior mean of the
-difference in cumulative incidence (when it is available), the mean
-numbers of subjects and events, the number of failed fits (when a fit
-failed), and the true cumulative incidences at t_star."><meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png"></head><body>
+error, the mean posterior probability (not shown if all models are
+"SPRT" or "MAXSPRT", which have none), the mean posterior
+mean of the difference in cumulative incidence (when it is available), the
+mean numbers of subjects and events, the number of failed fits (when a fit
+failed), and the true cumulative incidences at t_star.'><meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -47,6 +49,7 @@ failed), and the true cumulative incidences at t_star."><meta property="og:image
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -70,9 +73,10 @@ failed), and the true cumulative incidences at t_star."><meta property="og:image
     <div class="ref-description section level2">
     <p>Prints, for each analysis and model of <code><a href="sim_oc.html">sim_oc</a></code>, the
 proportion of simulated trials with a signal and its Monte Carlo standard
-error, the mean posterior probability, the mean posterior mean of the
-difference in cumulative incidence (when it is available), the mean
-numbers of subjects and events, the number of failed fits (when a fit
+error, the mean posterior probability (not shown if all models are
+<code>"SPRT"</code> or <code>"MAXSPRT"</code>, which have none), the mean posterior
+mean of the difference in cumulative incidence (when it is available), the
+mean numbers of subjects and events, the number of failed fits (when a fit
 failed), and the true cumulative incidences at <code>t_star</code>.</p>
     </div>
 

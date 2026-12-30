@@ -45,6 +45,7 @@ difference in cumulative incidence."><meta property="og:image" content="https://
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -122,18 +123,26 @@ and optionally <code>df_p</code>, <code>mu_d_prior</code> and <code>sigma_d_prio
 <code>canary</code> (arguments <code>prior_c</code> and optionally <code>metric</code>,
 <code>metric_prior</code>, <code>likelihood</code> and <code>crit</code> of
 <code><a href="canary_post.html">canary_post</a></code>; <code>crit</code> is <code>rr0</code> by default, and 0
-for the difference) and <code>bppt</code> (arguments <code>prior</code> and
+for the difference), <code>bppt</code> (arguments <code>prior</code> and
 <code>crit</code> of <code><a href="bppt_post.html">bppt_post</a></code>, and optionally
-<code>likelihood</code>, <code>"binomial"</code> or <code>"poisson"</code>).</p></dd>
+<code>likelihood</code>, <code>"binomial"</code> or <code>"poisson"</code>),
+<code>sprt</code> (arguments <code>rate0</code>, <code>rate1</code> and optionally
+<code>alpha</code>, <code>beta</code> or <code>llr_crit</code> of
+<code><a href="sprt_boundary.html">sprt_boundary</a></code>, and <code>likelihood</code>) and <code>maxsprt</code>
+(arguments <code>rate0</code>, <code>llr_crit</code> and optionally
+<code>min_events</code> of <code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>, and
+<code>likelihood</code>).</p></dd>
 
 
 <dt id="arg-rr-">rr0<a class="anchor" aria-label="anchor" href="#arg-rr-"></a></dt>
 <dd><p>Critical value of the relative risk (not used by
-<code>"BPPT"</code>, whose critical value is <code>priors$bppt$crit</code>).</p></dd>
+<code>"BPPT"</code>, whose critical value is <code>priors$bppt$crit</code>, and by
+<code>"SPRT"</code> and <code>"MAXSPRT"</code>).</p></dd>
 
 
 <dt id="arg-cutoff">cutoff<a class="anchor" aria-label="anchor" href="#arg-cutoff"></a></dt>
-<dd><p>Posterior probability threshold for a signal.</p></dd>
+<dd><p>Posterior probability threshold for a signal (not used by
+<code>"SPRT"</code> and <code>"MAXSPRT"</code>).</p></dd>
 
 
 <dt id="arg-t-star">t_star<a class="anchor" aria-label="anchor" href="#arg-t-star"></a></dt>
@@ -169,7 +178,8 @@ are returned.</p></dd>
     the columns <code>look</code>, <code>analysis_time</code>, <code>model</code>,
     <code>n_ok</code> (successful fits), <code>n_failed</code>, <code>prob_signal</code>
     (proportion of trials with a signal), <code>se</code> (its Monte Carlo
-    standard error), <code>mean_prob</code> (mean posterior probability),
+    standard error), <code>mean_prob</code> (mean posterior probability,
+    <code>NA</code> for <code>"SPRT"</code> and <code>"MAXSPRT"</code>),
     <code>mean_ip_difference</code> (mean of the posterior means of the
     difference in cumulative incidence at <code>t_star</code>),
     <code>mean_observed_difference</code> (mean of the difference between the
@@ -215,6 +225,18 @@ simulation (not for the Poisson likelihood). The posterior functions are
 called with <code>details = FALSE</code>. A fit that fails is recorded as
 <code>NA</code> and counted in <code>n_failed</code>, and a warning with the first
 error message is given.</p>
+<p>Two frequentist rules for the same pooled count are available for
+comparison: <code>"SPRT"</code> (<code><a href="sprt_boundary.html">sprt_boundary</a></code>) and
+<code>"MAXSPRT"</code> (<code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>), also with
+<code>likelihood = "poisson"</code>. They give a signal if the log likelihood
+ratio of the count is at least its critical value; <code>cutoff</code> and
+<code>rr0</code> are not used, and there is no posterior probability
+(<code>mean_prob</code> is <code>NA</code>). The rule is applied to the number of
+subjects (or the total time at risk) of each simulated trial at the
+analysis, which varies between trials with staggered entry. The critical
+value of the MaxSPRT depends on all planned analyses, so it has to be
+given: compute it with <code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code> for the planned
+numbers of subjects and pass its attribute <code>llr_crit</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

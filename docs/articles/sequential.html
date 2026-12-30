@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -205,12 +206,12 @@ analysis:</p>
 <p>The element <code>by_look</code> gives the probability of the first
 signal at each analysis. The boundary can come from any rule on the
 pooled count: from <code><a href="../reference/signal_count.html">signal_count()</a></code> for the models of Ball
-and Schnell (2016) and Gould and Wang (2017), or from the sequential
-probability ratio test (SPRT), whose boundary is linear in <span class="math inline">\(n\)</span>. blindssd does not include the
-frequentist SPRT and the maximized SPRT (MaxSPRT) that Ye et al. (2020)
-compare with BPPT; the critical values of MaxSPRT can be computed with
-the Sequential package (for example
-<code>Sequential::CV.Poisson()</code>).</p>
+and Schnell (2016) and Gould and Wang (2017), or from the frequentist
+rules that Ye et al. (2020) compare with BPPT: the sequential
+probability ratio test (SPRT, <code><a href="../reference/sprt_boundary.html">sprt_boundary()</a></code>) and the
+maximized SPRT (MaxSPRT, <code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>).
+<code><a href="../articles/sprt.html">vignette("sprt")</a></code> describes these rules and compares them
+with BPPT.</p>
 </div>
 <div class="section level2">
 <h2 id="reproduction-of-ball-2011-and-ye-et-al--2020">Reproduction of Ball (2011) and Ye et al. (2020)<a class="anchor" aria-label="anchor" href="#reproduction-of-ball-2011-and-ye-et-al--2020"></a>
@@ -218,9 +219,9 @@ the Sequential package (for example
 <p><code>inst/reproduce/reproduce_Ball2011.R</code> compares the exact
 values of <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> with the 60 proportions with a signal
 and the 180 quartiles of the sample size at the first signal of Tables 1
-to 5 (Table 5 is the modified SPRT, with its boundary passed to
-<code><a href="../reference/bppt_oc.html">bppt_oc()</a></code>), allowing for the Monte Carlo error of 10,000
-simulated trials: 60 and 180 PASS. The analyses are at <span class="math inline">\(n = m, m + 2, \ldots, 198\)</span>, because the
+to 5 (Table 5 is the modified SPRT, with the boundary of
+<code><a href="../reference/sprt_boundary.html">sprt_boundary()</a></code>), allowing for the Monte Carlo error of
+10,000 simulated trials: 60 and 180 PASS. The analyses are at <span class="math inline">\(n = m, m + 2, \ldots, 198\)</span>, because the
 rule of the article applies for <span class="math inline">\(m \le n &lt;
 200\)</span>. For Table 1:</p>
 <table class="table">
@@ -313,7 +314,8 @@ reproduced within 0.01 by the uniform prior <span class="math inline">\(\mathrm{
 not by the prior <span class="math inline">\(\mathrm{Beta}(0.1,
 0.1)\)</span> of the footnotes (9 EXPLAINED). Over a grid of Beta
 priors, the smallest largest difference from the nine published values
-is 0.008.</p>
+is 0.008. The values of the SPRT and the MaxSPRT in these tables are
+described in <code><a href="../articles/sprt.html">vignette("sprt")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="control-charts">Control charts<a class="anchor" aria-label="anchor" href="#control-charts"></a>
@@ -547,7 +549,10 @@ critical count (0 differences), and 9 of the 9 proportions agree with
 the exact probabilities within four Monte Carlo standard errors. With
 staggered entry or several analyses, the proportion of subjects with the
 event depends on the follow-up times, which these models do not use, and
-the operating characteristics are obtained by simulation only.</p>
+the operating characteristics are obtained by simulation only. The SPRT
+and the MaxSPRT can be added to such a comparison as the models
+<code>"SPRT"</code> and <code>"MAXSPRT"</code>
+(<code><a href="../articles/sprt.html">vignette("sprt")</a></code>).</p>
 </div>
 <div class="section level2">
 <h2 id="accuracy">Accuracy<a class="anchor" aria-label="anchor" href="#accuracy"></a>

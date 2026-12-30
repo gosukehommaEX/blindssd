@@ -4,7 +4,7 @@
 \name{blindssd-package}
 \alias{blindssd}
 \alias{blindssd-package}
-\title{blindssd: Bayesian Safety Signal Detection for Blinded Clinical Trial Data}
+\title{blindssd: Safety Signal Detection for Blinded Clinical Trial Data}
 \description{
 The package computes the posterior probability of a safety signal from
 blinded clinical trial data with published Bayesian methods:
@@ -36,6 +36,12 @@ blinded clinical trial data with published Bayesian methods:
 }
 All posterior quantities are obtained by numerical integration or in
 closed form, so no Markov chain Monte Carlo sampling is needed.
+
+For comparison, two frequentist rules for the pooled event count are
+included: the sequential probability ratio test (SPRT), applied to blinded
+data by Yao et al. (2013) and Ye et al. (2020)
+(\code{\link{sprt_boundary}}), and the maximized SPRT of Kulldorff et al.
+(2011) (\code{\link{maxsprt_boundary}}).
 }
 \references{
 Duncan, B. (2026). Robust safety monitoring and signal detection using
@@ -43,9 +49,18 @@ alternatives to the standard Poisson distribution. \emph{Journal of
 Biopharmaceutical Statistics}, 36(2), 227--244.
 \doi{10.1080/10543406.2024.2395532}
 
+Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt,
+R. (2011). A maximized sequential probability ratio test for drug and
+vaccine safety surveillance. \emph{Sequential Analysis}, 30(1), 58--78.
+\doi{10.1080/07474946.2011.539924}
+
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.
 \emph{Pharmaceutical Statistics}, 17(6), 823--834. \doi{10.1002/pst.1898}
+
+Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in
+clinical trials. \emph{Pharmaceutics}, 5(1), 94--106.
+\doi{10.3390/pharmaceutics5010094}
 }
 \seealso{
 Useful links:
@@ -62,6 +77,11 @@ Useful links:
 Authors:
 \itemize{
   \item Gosuke Homma \email{my.name.is.gosuke@gmail.com} (\href{https://orcid.org/0000-0002-6854-5627}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item Md Nazir Uddin [contributor]
 }
 
 }

@@ -1,8 +1,8 @@
 ---
-title: "Bayesian safety signal detection with blindssd"
+title: "Safety signal detection for blinded data with blindssd"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Bayesian safety signal detection with blindssd}
+  %\VignetteIndexEntry{Safety signal detection for blinded data with blindssd}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -28,7 +28,9 @@ chain Monte Carlo (MCMC) sampling. blindssd computes all posterior distributions
 by numerical integration, so the results do not depend on a random seed, and
 they are fast enough for simulation studies of the operating characteristics
 (`sim_oc()`). `vignette("mcmc")` explains why MCMC is not needed for these
-models.
+models. For comparison, blindssd also contains two frequentist rules for the
+pooled event count, the sequential probability ratio test (SPRT) and the
+maximized SPRT (MaxSPRT).
 
 ## Models and functions
 
@@ -45,6 +47,7 @@ models.
 | MAPBERN (Brock et al., 2023) | `mapbern_post()`, `map_beta()` | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | `vignette("mapbern")` |
 | BDRIBS monitoring (Waterhouse et al., 2022) | `bdribs_grid()`, `pooled_ratio()` | as BDRIBS, for grids of data and pooled trials | rate ratio | `vignette("bdribs-monitoring")` |
 | BPPT (Ball, 2011; Ye et al., 2020) | `bppt_post()`, `bppt_boundary()`, `bppt_oc()` | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | `vignette("sequential")` |
+| SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020) | `sprt_boundary()`, `maxsprt_boundary()` | as BPPT; frequentist rules for comparison | pooled proportion or rate | `vignette("sprt")` |
 | Control charts (Gould, 2016) | `count_chart()`, `rr_prior()`, `rr_cdf()` | total event count | total event count | `vignette("sequential")` |
 
 Each article describes the model and its numerical integration, with
@@ -77,7 +80,11 @@ pooled proportion or rate, or the total event count, with what historical
 control data lead one to expect (`vignette("sequential")`). `bppt_oc()`
 gives the exact operating characteristics when the pooled count is
 monitored continuously with a boundary, from `bppt_boundary()`,
-`signal_count()` or `count_chart()`.
+`signal_count()` or `count_chart()`. The SPRT and the MaxSPRT are frequentist
+rules for the same pooled count. They compare it with a background value
+that is taken as known, without a prior, and they are included for comparison
+with the Bayesian methods: `vignette("sprt")` compares their boundaries and
+operating characteristics with those of BPPT.
 
 ## Example with aggregate data
 
@@ -314,7 +321,8 @@ plot(cmp)
 
 The models of the pooled count (BINBETA, CANARY and BPPT) can be included
 in `sim_oc()` and `compare_oc()` as well; `vignette("sequential")` compares
-them with their exact operating characteristics.
+them with their exact operating characteristics. The SPRT and the MaxSPRT are
+also available, as shown in `vignette("sprt")`.
 
 ## Reproduction and validation
 
@@ -347,8 +355,9 @@ The reproduction covers Table 1, the hypothetical examples and the operating
 characteristics of Mukhopadhyay et al. (2018), Table 1, Figure 1 and the
 simulations of Figures 2 to 10 of Duncan (2026), and the published results
 of Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren
-et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and
-Gould (2016). Many simulation results are
+et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020),
+Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017). Many
+simulation results are
 INFO, because the articles do not report all settings of the simulations
 and some published values are read from the figures. The validation
 compares `bdribs_post()` with the bdribs package; the other posterior
@@ -356,9 +365,9 @@ functions with MCMC in JAGS (for `canary_post()`, with the Poisson
 likelihood) and with independent Python computations (an exact finite
 mixture for `binbeta_post()`); the default integration grids
 with finer grids; `sim_oc()` with an independent Python simulation and, for
-the models of the pooled count, with exact probabilities; and the
-functions for the pooled count and the control charts with independent
-Python computations. The
+the models of the pooled count, with exact probabilities; the functions for
+the pooled count and the control charts with independent Python
+computations; and `maxsprt_boundary()` with the R package Sequential. The
 number of FAIL items is
 `r sum(judgements$FAIL)`. The files
 `README.md` and `results/SUMMARY.md` in each folder describe the scripts,
@@ -401,6 +410,15 @@ Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event rate
 differences using data from blinded trials: the canary in the coal mine.
 *Statistics in Medicine*, 36(1), 92-104. <https://doi.org/10.1002/sim.7129>
 
+Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt, R.
+(2011). A maximized sequential probability ratio test for drug and vaccine
+safety surveillance. *Sequential Analysis*, 30(1), 58-78.
+<https://doi.org/10.1080/07474946.2011.539924>
+
+Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
+safety surveillance with minimum events to signal. *REVSTAT Statistical
+Journal*, 15(3), 373-394.
+
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.
 *Pharmaceutical Statistics*, 17(6), 823-834.
@@ -416,6 +434,10 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential risk
 using inference on blinded safety data (BDRIBS) method to support the
 decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in
+clinical trials. *Pharmaceutics*, 5(1), 94-106.
+<https://doi.org/10.3390/pharmaceutics5010094>
 
 Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative safety
 monitoring in clinical trials: application of multiple statistical

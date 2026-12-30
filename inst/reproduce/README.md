@@ -22,7 +22,9 @@ methods are implemented in blindssd, with the functions of the package.
 | `reproduce_Goren2020_table2.R` | Goren et al. (2020): judgements from the results of `reproduce_Goren2020_simulation.R` | seconds |
 | `reproduce_Waterhouse2022.R` | Waterhouse et al. (2022), Pharmaceutical Statistics 21(2):372-385: the probabilities, exposures and the pooled randomization ratio of Examples 1 to 3 | seconds |
 | `reproduce_Ball2011.R` | Ball (2011), Contemporary Clinical Trials 32(Suppl. 1):S11-S17: the operating characteristics of continuous monitoring in Tables 1 to 5 (exact values from `bppt_oc()` against the published simulation results) | seconds |
-| `reproduce_Ye2020.R` | Ye et al. (2020), Therapeutic Innovation & Regulatory Science 54:1175-1184: the BPPT posterior probabilities of Tables 2, 3 and 6 | seconds |
+| `reproduce_Ye2020.R` | Ye et al. (2020), Therapeutic Innovation & Regulatory Science 54:1175-1184: the BPPT posterior probabilities, the SPRT critical numbers of events and the MaxSPRT log likelihood ratios of Tables 2, 3 and 6 | seconds |
+| `reproduce_Yao2013.R` | Yao et al. (2013), Pharmaceutics 5(1):94-106: the SPRT boundary for blinded data of Table 1 | seconds |
+| `reproduce_Kulldorff2017.R` | Kulldorff and Silva (2017), REVSTAT Statistical Journal 15(3):373-394: the critical values of the MaxSPRT for Poisson data in Table 1, the power in Table 2 and the type I errors in Table 4 (upper limits up to 100) | less than a minute |
 | `reproduce_Gould2016.R` | Gould (2016), Statistics in Medicine 35(30):5561-5578: the prior parameters of Section 4 (control priors and the study drug priors of approaches 2 and 3) | about ten seconds |
 | `summarize.R` | collects the judgements into `results/SUMMARY.md` | seconds |
 
@@ -56,8 +58,8 @@ the judgement:
   only (the simulation results of Duncan, 2026, whose settings are not fully
   reported; the published values are read from the figures in
   `Duncan2026_digitized.csv`), or an item whose published value is too
-  imprecise, or whose data are not fully given, to be judged (the reason is
-  in the column `note`).
+  imprecise, or whose data or settings are not fully given, to be judged
+  (the reason is in the column `note`).
 
 Each script ends with a self-check that shifts the published values of the
 PASS items by five times their tolerance and stops unless all of them become

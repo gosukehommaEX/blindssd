@@ -16,8 +16,10 @@
 }
 \description{
 Prints the smallest event count with a signal for each number of subjects
-(or exposure), as returned by \code{\link{bppt_boundary}} and
-\code{\link{signal_count}}.
+(or exposure), as returned by \code{\link{bppt_boundary}},
+\code{\link{signal_count}}, \code{\link{sprt_boundary}} and
+\code{\link{maxsprt_boundary}}, for the last two with the critical value of
+the log likelihood ratio.
 }
 \examples{
 b <- bppt_boundary(n = seq(20, 100, by = 20), prior = c(2, 18),

@@ -40,14 +40,22 @@ and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
 \code{canary} (arguments \code{prior_c} and optionally \code{metric},
 \code{metric_prior}, \code{likelihood} and \code{crit} of
 \code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
-for the difference) and \code{bppt} (arguments \code{prior} and
+for the difference), \code{bppt} (arguments \code{prior} and
 \code{crit} of \code{\link{bppt_post}}, and optionally
-\code{likelihood}, \code{"binomial"} or \code{"poisson"}).}
+\code{likelihood}, \code{"binomial"} or \code{"poisson"}),
+\code{sprt} (arguments \code{rate0}, \code{rate1} and optionally
+\code{alpha}, \code{beta} or \code{llr_crit} of
+\code{\link{sprt_boundary}}, and \code{likelihood}) and \code{maxsprt}
+(arguments \code{rate0}, \code{llr_crit} and optionally
+\code{min_events} of \code{\link{maxsprt_boundary}}, and
+\code{likelihood}).}
 
 \item{rr0}{Critical value of the relative risk (not used by
-\code{"BPPT"}, whose critical value is \code{priors$bppt$crit}).}
+\code{"BPPT"}, whose critical value is \code{priors$bppt$crit}, and by
+\code{"SPRT"} and \code{"MAXSPRT"}).}
 
-\item{cutoff}{Posterior probability threshold for a signal.}
+\item{cutoff}{Posterior probability threshold for a signal (not used by
+\code{"SPRT"} and \code{"MAXSPRT"}).}
 
 \item{t_star}{Time at which the relative risk of \code{"LL_BERN"} and the
 cumulative incidences are evaluated. Required for \code{"LL_BERN"}.}
@@ -74,7 +82,8 @@ An object of class \code{blindssd_sim} (with \code{print} and
     the columns \code{look}, \code{analysis_time}, \code{model},
     \code{n_ok} (successful fits), \code{n_failed}, \code{prob_signal}
     (proportion of trials with a signal), \code{se} (its Monte Carlo
-    standard error), \code{mean_prob} (mean posterior probability),
+    standard error), \code{mean_prob} (mean posterior probability,
+    \code{NA} for \code{"SPRT"} and \code{"MAXSPRT"}),
     \code{mean_ip_difference} (mean of the posterior means of the
     difference in cumulative incidence at \code{t_star}),
     \code{mean_observed_difference} (mean of the difference between the
@@ -119,6 +128,19 @@ simulation (not for the Poisson likelihood). The posterior functions are
 called with \code{details = FALSE}. A fit that fails is recorded as
 \code{NA} and counted in \code{n_failed}, and a warning with the first
 error message is given.
+
+Two frequentist rules for the same pooled count are available for
+comparison: \code{"SPRT"} (\code{\link{sprt_boundary}}) and
+\code{"MAXSPRT"} (\code{\link{maxsprt_boundary}}), also with
+\code{likelihood = "poisson"}. They give a signal if the log likelihood
+ratio of the count is at least its critical value; \code{cutoff} and
+\code{rr0} are not used, and there is no posterior probability
+(\code{mean_prob} is \code{NA}). The rule is applied to the number of
+subjects (or the total time at risk) of each simulated trial at the
+analysis, which varies between trials with staggered entry. The critical
+value of the MaxSPRT depends on all planned analyses, so it has to be
+given: compute it with \code{\link{maxsprt_boundary}} for the planned
+numbers of subjects and pass its attribute \code{llr_crit}.
 }
 \examples{
 design <- list(n = 100, k = 1, accrual = 0, follow_up = 52,

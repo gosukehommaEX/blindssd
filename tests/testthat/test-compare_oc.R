@@ -28,6 +28,29 @@ test_that("compare_oc() applies sim_oc() to each scenario with the same seed", {
   expect_equal(a$se, sqrt(a$prob_any * (1 - a$prob_any) / 20))
 })
 
+test_that("compare_oc() compares the rules without a posterior probability", {
+  design <- list(n = 100, k = 1, accrual = 0, follow_up = 52,
+                 analysis_time = c(26, 52), par_p = -log(0.9) / 52,
+                 par_d = -log(0.9) / 52)
+  pr <- list(bppt = list(prior = c(1, 9), crit = 0.1),
+             sprt = list(rate0 = 0.1, rate1 = 0.2),
+             maxsprt = list(rate0 = 0.1, llr_crit = 2.2))
+  cmp <- compare_oc(40, design, list(null = list(),
+                                     harm = list(par_d = -log(0.7) / 52)),
+                    models = c("BPPT", "SPRT", "MAXSPRT"), priors = pr,
+                    seed = 5)
+  one <- sim_oc(40, utils::modifyList(design, list(par_d = -log(0.7) / 52)),
+                models = c("SPRT", "MAXSPRT"), priors = pr, seed = 5,
+                keep = TRUE)$results
+  for (m in c("SPRT", "MAXSPRT")) {
+    r <- one[one$model == m, ]
+    p <- mean(tapply(r$signal, r$sim, any))
+    expect_true(p > 0 && p < 1)
+    expect_equal(cmp$any$prob_any[cmp$any$scenario == "harm" &
+                                    cmp$any$model == m], p)
+  }
+})
+
 test_that("compare_oc() names unnamed scenarios and gives the truth", {
   design <- list(n = 40, k = 1, accrual = 0, follow_up = 52,
                  dist = "exponential", par_p = -log(0.9) / 52,

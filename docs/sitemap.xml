@@ -13,6 +13,7 @@
 <url><loc>https://gosukehommaex.github.io/blindssd/articles/mapbern.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/articles/mcmc.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/articles/sequential.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/blindssd/articles/sprt.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/authors.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/index.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/news/index.html</loc></url>
@@ -36,6 +37,7 @@
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/ll_mu.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/mapbern_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/map_beta.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/multibin_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_chart.html</loc></url>
@@ -55,6 +57,7 @@
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/signal_count.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/sim_blinded.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/sim_oc.html</loc></url>
+<url><loc>https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/summary.blindssd_post.html</loc></url>
 <url><loc>https://gosukehommaex.github.io/blindssd/reference/time_at_risk.html</loc></url>
 </urlset>

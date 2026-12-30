@@ -25,10 +25,23 @@
 #'
 #' @export
 print.blindssd_compare <- function(x, digits = 3, ...) {
-  cat("Proportion of ", x$n_sim, " simulated trials per scenario with a ",
-      "signal (posterior probability > ", format(x$cutoff), "; rr0 = ",
-      format(x$rr0), " for the models with a relative risk; seed ", x$seed,
-      ")\n", sep = "")
+  # SPRT and MAXSPRT have no posterior probability
+  is_rule <- x$models %in% c("SPRT", "MAXSPRT")
+  if (all(is_rule)) {
+    cat("Proportion of ", x$n_sim, " simulated trials per scenario with a ",
+        "signal (log likelihood ratio at least its critical value; seed ",
+        x$seed, ")\n", sep = "")
+  } else {
+    cat("Proportion of ", x$n_sim, " simulated trials per scenario with a ",
+        "signal (posterior probability > ", format(x$cutoff), "; rr0 = ",
+        format(x$rr0), " for the models with a relative risk; seed ", x$seed,
+        ")\n", sep = "")
+    if (any(is_rule)) {
+      cat(paste(x$models[is_rule], collapse = " and "),
+          ": signal if the log likelihood ratio is at least its critical ",
+          "value\n", sep = "")
+    }
+  }
   tab <- x$any[, c("scenario", "model")]
   key <- paste(tab$scenario, tab$model, sep = "\t")
   for (l in sort(unique(x$summary$look))) {

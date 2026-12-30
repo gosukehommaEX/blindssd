@@ -47,6 +47,20 @@
 #' The time unit of \code{exposure}, \code{lambda_hp}, \code{pt_hp} and
 #' \code{t_star} must be the same.
 #'
+#' \code{lambda_hp} and \code{pt_hp} follow from the usual summaries of
+#' historical placebo data, in the time unit of the blinded data:
+#' \itemize{
+#'   \item a proportion \eqn{q}{q} of \eqn{n}{n} subjects with the event, all
+#'     followed up for the time \eqn{h}{h}: \code{lambda_hp = -log(1 - q) / h}
+#'     (constant hazard) and \code{pt_hp = n * h};
+#'   \item an event rate and the total patient time: these two values;
+#'   \item a number of events and the total patient time: \code{lambda_hp} is
+#'     the number of events divided by the total patient time, and
+#'     \code{pt_hp} is the total patient time.
+#' }
+#' For example, 1\% of 500 subjects with the event within 12 weeks correspond
+#' to about 4.37 events per 100 patient-years in about 115 patient-years.
+#'
 #' @param y Number of subjects with the event in the blinded data
 #'   (non-negative integer).
 #' @param exposure Total exposure time (BDRIBS(1)) or total time at risk

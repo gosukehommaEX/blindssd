@@ -3,7 +3,8 @@
 #   clinical trials with blinded treatment information. Part 4: One method.
 #   Contemporary Clinical Trials 32(Suppl. 1):S11-S17.
 #   doi:10.1016/j.cct.2011.05.008
-# with bppt_boundary() and bppt_oc() of the blindssd package.
+# with bppt_boundary(), sprt_boundary() and bppt_oc() of the blindssd
+# package.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Ball2011.R")
@@ -92,12 +93,8 @@ q_names <- c("first quartile", "median", "third quartile")
 for (tb in tables) {
   n_look <- seq(tb$m, 198, by = 2)
   if (tb$table == 5) {
-    th0 <- 0.10
-    th1 <- 0.14
-    # smallest count with C_n >= log(2.7)
-    y_crit <- ceiling((log(2.7) + n_look * log((1 - th0) / (1 - th1))) /
-                        log(th1 * (1 - th0) / (th0 * (1 - th1))) - 1e-9)
-    bound <- data.frame(n = n_look, y_crit = y_crit)
+    bound <- sprt_boundary(n = n_look, rate0 = 0.10, rate1 = 0.14,
+                           llr_crit = log(2.7))
   } else {
     bound <- bppt_boundary(n = n_look, prior = c(0.1, 0.9) * tb$m,
                            crit = 0.10, cutoff = tb$cutoff)

@@ -2,6 +2,46 @@
 
 ## blindssd 0.2.0.9000
 
+- Two frequentist rules for the pooled event count are included for
+  comparison with the Bayesian methods. Both functions return class
+  `blindssd_boundary`, so that
+  [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
+  gives the exact operating characteristics:
+  - [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md):
+    the smallest count with a signal of the sequential probability ratio
+    test (SPRT), as Yao et al. (2013) and Ye et al. (2020) apply it to
+    blinded data, for the binomial or the Poisson likelihood.
+  - [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md):
+    the same for the maximized SPRT (MaxSPRT) of Kulldorff et
+    al. (2011), with a critical value for which the probability of a
+    signal at any of the planned analyses is at most `alpha` under the
+    background rate, and with an optional smallest number of events.
+- [`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
+  and
+  [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
+  also run these rules, as the models `"SPRT"` and `"MAXSPRT"` with the
+  settings in `priors$sprt` and `priors$maxsprt`. The results of the
+  other models are unchanged.
+- [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
+  describes the two rules and compares them with the Bayesian posterior
+  probability threshold (BPPT) method.
+- [`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md),
+  [`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md)
+  and the help pages of
+  [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
+  and
+  [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md)
+  show how `lambda_hp` and `pt_hp` follow from a proportion, a rate or a
+  number of events in historical data.
+- `inst/reproduce` also reproduces the SPRT boundary of Yao et
+  al. (2013) and the exact critical values, powers and type I errors of
+  the MaxSPRT of Kulldorff and Silva (2017), and judges the critical
+  numbers of the SPRT of Ye et al. (2020), which were shown for
+  information only before. `inst/validation` compares the new functions
+  with independent Python computations and with the R package
+  Sequential.
+- The title of the package is now “Safety Signal Detection for Blinded
+  Clinical Trial Data”. Md Nazir Uddin is added as a contributor.
 - The README gives the installation from CRAN and shows badges with the
   version on CRAN and the numbers of downloads.
 

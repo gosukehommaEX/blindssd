@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -181,6 +182,57 @@ optional time <code>t_star</code> for the cumulative incidences must be
 in the same time unit. Because the likelihood stays positive as <span class="math inline">\(r \to \infty\)</span>, the posterior mean of <span class="math inline">\(r\)</span> is infinite when the second shape
 parameter of the Beta prior is 1 or less, as for the default prior; the
 posterior median is then the summary of <span class="math inline">\(r\)</span> to use.</p>
+<div class="section level3">
+<h3 id="prior-from-historical-data">Prior from historical data<a class="anchor" aria-label="anchor" href="#prior-from-historical-data"></a>
+</h3>
+<p><code>lambda_hp</code> and <code>pt_hp</code> follow from the usual
+summaries of historical placebo data:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Historical data</th>
+<th><code>lambda_hp</code></th>
+<th><code>pt_hp</code></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>proportion <span class="math inline">\(q\)</span> of <span class="math inline">\(n\)</span> subjects with the event, all followed
+up for the time <span class="math inline">\(h\)</span>
+</td>
+<td><code>-log(1 - q) / h</code></td>
+<td><code>n * h</code></td>
+</tr>
+<tr class="even">
+<td>event rate and total patient time</td>
+<td>event rate</td>
+<td>total patient time</td>
+</tr>
+<tr class="odd">
+<td>number of events and total patient time</td>
+<td>number of events / total patient time</td>
+<td>total patient time</td>
+</tr>
+</tbody>
+</table>
+<p>The first row assumes a constant hazard. The product <span class="math inline">\(n h\)</span> also counts the time after the event,
+which matters little when <span class="math inline">\(q\)</span> is
+small. All times must be in the unit of the blinded data. For example,
+1% of 500 subjects with the event within 12 weeks correspond, in
+patient-years, to</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fl">12</span> <span class="op">*</span> <span class="fl">7</span> <span class="op">/</span> <span class="fl">365.25</span></span>
+<span><span class="va">lambda_hp_12</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">/</span> <span class="va">years</span></span>
+<span><span class="va">pt_hp_12</span> <span class="op">&lt;-</span> <span class="fl">500</span> <span class="op">*</span> <span class="va">years</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>lambda_hp <span class="op">=</span> <span class="va">lambda_hp_12</span>, pt_hp <span class="op">=</span> <span class="va">pt_hp_12</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    lambda_hp        pt_hp </span></span>
+<span><span class="co">#&gt;   0.04370101 114.98973306</span></span></code></pre></div>
+<p>that is, about 4.37 events per 100 patient-years in about 115
+patient-years. <code>df</code> discounts this information.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
@@ -191,7 +243,7 @@ planned follow-up, and exponential times to the event with cumulative
 incidences of 10% on placebo and 20% on the study drug at week 52. At
 the blinded analysis at week 52, the follow-up times are between 26 and
 52 weeks.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">ip</span>, <span class="va">t</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ip</span><span class="op">)</span> <span class="op">/</span> <span class="va">t</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sim_blinded.html">sim_blinded</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">300</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">52</span>,</span>
@@ -209,7 +261,7 @@ the blinded analysis at week 52, the follow-up times are between 26 and
 on a historical placebo group of 150 subjects followed for 52 weeks with
 the incidence of 10%, discounted by <span class="math inline">\(DF =
 2\)</span>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/expbern_post.html">expbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span>, k <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>                    lambda_hp <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span>, pt_hp <span class="op">=</span> <span class="fl">150</span> <span class="op">*</span> <span class="fl">52</span>,</span>
 <span>                    df <span class="op">=</span> <span class="fl">2</span>, t_star <span class="op">=</span> <span class="fl">52</span><span class="op">)</span></span>
@@ -229,12 +281,12 @@ the incidence of 10%, discounted by <span class="math inline">\(DF =
 the posterior probability above it (shaded) and the 95% credible
 interval (dashed lines); <code>type = "cdf"</code> draws the
 distribution function:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <p><img src="expbern_files/figure-html/fit-plot-1.png" class="r-plt" alt="Posterior density of the rate ratio r" width="576"></p>
 <p>The posterior probabilities for other critical values of <span class="math inline">\(r\)</span> are obtained with <code>rr0</code>;
 <code>details = FALSE</code> skips the quantiles of <span class="math inline">\(r\)</span>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">2</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">q</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/expbern_post.html">expbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span>, k <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>               lambda_hp <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span>, pt_hp <span class="op">=</span> <span class="fl">150</span> <span class="op">*</span> <span class="fl">52</span>, df <span class="op">=</span> <span class="fl">2</span>,</span>

@@ -149,11 +149,13 @@ The element `by_look` gives the probability of the first signal at each
 analysis. The boundary can come from any rule on the pooled count: from
 [`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 for the models of Ball and Schnell (2016) and Gould and Wang (2017), or
-from the sequential probability ratio test (SPRT), whose boundary is
-linear in \\n\\. blindssd does not include the frequentist SPRT and the
-maximized SPRT (MaxSPRT) that Ye et al. (2020) compare with BPPT; the
-critical values of MaxSPRT can be computed with the Sequential package
-(for example `Sequential::CV.Poisson()`).
+from the frequentist rules that Ye et al. (2020) compare with BPPT: the
+sequential probability ratio test (SPRT,
+[`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md))
+and the maximized SPRT (MaxSPRT,
+[`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)).
+[`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
+describes these rules and compares them with BPPT.
 
 ## Reproduction of Ball (2011) and Ye et al. (2020)
 
@@ -161,8 +163,8 @@ critical values of MaxSPRT can be computed with the Sequential package
 [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
 with the 60 proportions with a signal and the 180 quartiles of the
 sample size at the first signal of Tables 1 to 5 (Table 5 is the
-modified SPRT, with its boundary passed to
-[`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)),
+modified SPRT, with the boundary of
+[`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md)),
 allowing for the Monte Carlo error of 10,000 simulated trials: 60 and
 180 PASS. The analyses are at \\n = m, m + 2, \ldots, 198\\, because the
 rule of the article applies for \\m \le n \< 200\\. For Table 1:
@@ -189,7 +191,9 @@ binomial values are reproduced within 0.01 by the uniform prior
 \\\mathrm{Beta}(1, 1)\\ (9 of 9 PASS), but not by the prior
 \\\mathrm{Beta}(0.1, 0.1)\\ of the footnotes (9 EXPLAINED). Over a grid
 of Beta priors, the smallest largest difference from the nine published
-values is 0.008.
+values is 0.008. The values of the SPRT and the MaxSPRT in these tables
+are described in
+[`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md).
 
 ## Control charts
 
@@ -417,7 +421,10 @@ critical count (0 differences), and 9 of the 9 proportions agree with
 the exact probabilities within four Monte Carlo standard errors. With
 staggered entry or several analyses, the proportion of subjects with the
 event depends on the follow-up times, which these models do not use, and
-the operating characteristics are obtained by simulation only.
+the operating characteristics are obtained by simulation only. The SPRT
+and the MaxSPRT can be added to such a comparison as the models `"SPRT"`
+and `"MAXSPRT"`
+([`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)).
 
 ## Accuracy
 

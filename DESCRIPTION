@@ -1,11 +1,12 @@
 Package: blindssd
 Type: Package
-Title: Bayesian Safety Signal Detection for Blinded Clinical Trial Data
+Title: Safety Signal Detection for Blinded Clinical Trial Data
 Version: 0.2.0.9000
 Authors@R:
-    person("Gosuke", "Homma", email = "my.name.is.gosuke@gmail.com",
-           role = c("aut", "cre"),
-           comment = c(ORCID = "0000-0002-6854-5627"))
+    c(person("Gosuke", "Homma", email = "my.name.is.gosuke@gmail.com",
+             role = c("aut", "cre"),
+             comment = c(ORCID = "0000-0002-6854-5627")),
+      person("Md", "Nazir Uddin", role = "ctb"))
 Description: Computes the posterior probability of a safety signal from
     blinded clinical trial data with published Bayesian methods: the
     Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018)
@@ -25,7 +26,12 @@ Description: Computes the posterior probability of a safety signal from
     <doi:10.1007/s43441-020-00142-2>; and the control charts of the total
     event count of Gould (2016) <doi:10.1002/sim.7073>. All posterior
     quantities are obtained by numerical integration or in closed form
-    instead of Markov chain Monte Carlo sampling. Functions to simulate
+    instead of Markov chain Monte Carlo sampling. Two frequentist rules for
+    the pooled event count are included for comparison: the sequential
+    probability ratio test (SPRT), as applied to blinded data by Yao et al.
+    (2013) <doi:10.3390/pharmaceutics5010094>, and the maximized SPRT of
+    Kulldorff et al. (2011) <doi:10.1080/07474946.2011.539924>, with a
+    critical value for the planned analyses. Functions to simulate
     blinded trial data, to estimate the operating characteristics of the
     models by simulation, and to compute decision boundaries for event
     counts and their exact operating characteristics, also for continuous

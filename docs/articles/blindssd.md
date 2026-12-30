@@ -1,4 +1,4 @@
-# Bayesian safety signal detection with blindssd
+# Safety signal detection for blinded data with blindssd
 
 ``` r
 
@@ -19,7 +19,10 @@ results do not depend on a random seed, and they are fast enough for
 simulation studies of the operating characteristics
 ([`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)).
 [`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
-explains why MCMC is not needed for these models.
+explains why MCMC is not needed for these models. For comparison,
+blindssd also contains two frequentist rules for the pooled event count,
+the sequential probability ratio test (SPRT) and the maximized SPRT
+(MaxSPRT).
 
 ## Models and functions
 
@@ -36,6 +39,7 @@ explains why MCMC is not needed for these models.
 | MAPBERN (Brock et al., 2023) | [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md) | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | [`vignette("mapbern")`](https://gosukehommaex.github.io/blindssd/articles/mapbern.md) |
 | BDRIBS monitoring (Waterhouse et al., 2022) | [`bdribs_grid()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_grid.md), [`pooled_ratio()`](https://gosukehommaex.github.io/blindssd/reference/pooled_ratio.md) | as BDRIBS, for grids of data and pooled trials | rate ratio | [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/blindssd/articles/bdribs-monitoring.md) |
 | BPPT (Ball, 2011; Ye et al., 2020) | [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md), [`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md), [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md) | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | [`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md) |
+| SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020) | [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md), [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md) | as BPPT; frequentist rules for comparison | pooled proportion or rate | [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md) |
 | Control charts (Gould, 2016) | [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md), [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md), [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md) | total event count | total event count | [`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md) |
 
 Each article describes the model and its numerical integration, with
@@ -79,6 +83,13 @@ monitored continuously with a boundary, from
 [`signal_count()`](https://gosukehommaex.github.io/blindssd/reference/signal_count.md)
 or
 [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md).
+The SPRT and the MaxSPRT are frequentist rules for the same pooled
+count. They compare it with a background value that is taken as known,
+without a prior, and they are included for comparison with the Bayesian
+methods:
+[`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
+compares their boundaries and operating characteristics with those of
+BPPT.
 
 ## Example with aggregate data
 
@@ -421,7 +432,9 @@ and
 [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
 as well;
 [`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md)
-compares them with their exact operating characteristics.
+compares them with their exact operating characteristics. The SPRT and
+the MaxSPRT are also available, as shown in
+[`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md).
 
 ## Reproduction and validation
 
@@ -444,30 +457,33 @@ items are
 | reproduce_Goren2020_table2.csv      |  120 |         0 |    0 |    0 |
 | reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
+| reproduce_Kulldorff2017.csv         |  256 |         0 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
 | reproduce_Schnell2016.csv           |   27 |         4 |    0 |   18 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
 | reproduce_Waterhouse2022.csv        |   13 |         0 |    0 |    3 |
-| reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
+| reproduce_Yao2013.csv               |   10 |         0 |    0 |    0 |
+| reproduce_Ye2020.csv                |   42 |        11 |    0 |   11 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
 | validate_gould2017_author_grid.csv  |   28 |         0 |    0 |    0 |
 | validate_jags.csv                   |   24 |         0 |    0 |    3 |
 | validate_jags_methods.csv           |   16 |         0 |    0 |    1 |
+| validate_maxsprt_package.csv        |   26 |         0 |    0 |    0 |
 | validate_methods_python.csv         |  253 |         0 |    0 |    0 |
-| validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
+| validate_sequential_python.csv      | 1321 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
-| validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
+| validate_sim_oc_exact.csv           |   33 |         0 |    0 |    0 |
 
 The reproduction covers Table 1, the hypothetical examples and the
 operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 1 and the simulations of Figures 2 to 10 of Duncan (2026), and the
 published results of Schnell and Ball (2016), Gould and Wang (2017),
 Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
-(2011), Ye et al. (2020) and Gould (2016). Many simulation results are
-INFO, because the articles do not report all settings of the simulations
-and some published values are read from the figures. The validation
-compares
+(2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff
+and Silva (2017). Many simulation results are INFO, because the articles
+do not report all settings of the simulations and some published values
+are read from the figures. The validation compares
 [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with the bdribs package; the other posterior functions with MCMC in JAGS
 (for
@@ -478,11 +494,12 @@ with the Poisson likelihood) and with independent Python computations
 the default integration grids with finer grids;
 [`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
 with an independent Python simulation and, for the models of the pooled
-count, with exact probabilities; and the functions for the pooled count
-and the control charts with independent Python computations. The number
-of FAIL items is 41. The files `README.md` and `results/SUMMARY.md` in
-each folder describe the scripts, the tolerances and the reasons for the
-EXPLAINED items.
+count, with exact probabilities; the functions for the pooled count and
+the control charts with independent Python computations; and
+[`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
+with the R package Sequential. The number of FAIL items is 41. The files
+`README.md` and `results/SUMMARY.md` in each folder describe the
+scripts, the tolerances and the reasons for the EXPLAINED items.
 
 ## References
 
@@ -522,6 +539,15 @@ rate differences using data from blinded trials: the canary in the coal
 mine. *Statistics in Medicine*, 36(1), 92-104.
 <https://doi.org/10.1002/sim.7129>
 
+Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt,
+R. (2011). A maximized sequential probability ratio test for drug and
+vaccine safety surveillance. *Sequential Analysis*, 30(1), 58-78.
+<https://doi.org/10.1080/07474946.2011.539924>
+
+Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
+safety surveillance with minimum events to signal. *REVSTAT Statistical
+Journal*, 15(3), 373-394.
+
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.
 *Pharmaceutical Statistics*, 17(6), 823-834.
@@ -537,6 +563,10 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential
 risk using inference on blinded safety data (BDRIBS) method to support
 the decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in
+clinical trials. *Pharmaceutics*, 5(1), 94-106.
+<https://doi.org/10.3390/pharmaceutics5010094>
 
 Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative
 safety monitoring in clinical trials: application of multiple

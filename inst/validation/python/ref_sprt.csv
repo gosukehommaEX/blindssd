@@ -1,0 +1,571 @@
+id,quantity,reference
+PY_SPRT_S1_y256,sprt_boundary count,5.0
+PY_SPRT_S1_llr256,sprt_boundary log likelihood ratio,2.9117073844912147
+PY_SPRT_S1_y426,sprt_boundary count,6.0
+PY_SPRT_S1_llr426,sprt_boundary log likelihood ratio,3.2318234112896462
+PY_SPRT_S1_y837,sprt_boundary count,7.0
+PY_SPRT_S1_llr837,sprt_boundary log likelihood ratio,3.0199837691145714
+PY_SPRT_S1_y1435,sprt_boundary count,9.0
+PY_SPRT_S1_llr1435,sprt_boundary log likelihood ratio,3.090736309868433
+PY_SPRT_S1_y1464,sprt_boundary count,9.0
+PY_SPRT_S1_llr1464,sprt_boundary log likelihood ratio,3.0267250467969324
+PY_SPRT_S2_y1,sprt_boundary count,-1.0
+PY_SPRT_S2_llr1,sprt_boundary log likelihood ratio,1.4350845252893225
+PY_SPRT_S2_y2,sprt_boundary count,2.0
+PY_SPRT_S2_llr2,sprt_boundary log likelihood ratio,2.870169050578645
+PY_SPRT_S2_y3,sprt_boundary count,3.0
+PY_SPRT_S2_llr3,sprt_boundary log likelihood ratio,4.305253575867968
+PY_SPRT_S2_y4,sprt_boundary count,3.0
+PY_SPRT_S2_llr4,sprt_boundary log likelihood ratio,4.120824536734448
+PY_SPRT_S2_y5,sprt_boundary count,3.0
+PY_SPRT_S2_llr5,sprt_boundary log likelihood ratio,3.93639549760093
+PY_SPRT_S2_y6,sprt_boundary count,3.0
+PY_SPRT_S2_llr6,sprt_boundary log likelihood ratio,3.7519664584674097
+PY_SPRT_S2_y7,sprt_boundary count,3.0
+PY_SPRT_S2_llr7,sprt_boundary log likelihood ratio,3.567537419333891
+PY_SPRT_S2_y8,sprt_boundary count,3.0
+PY_SPRT_S2_llr8,sprt_boundary log likelihood ratio,3.383108380200371
+PY_SPRT_S2_y9,sprt_boundary count,3.0
+PY_SPRT_S2_llr9,sprt_boundary log likelihood ratio,3.1986793410668524
+PY_SPRT_S2_y10,sprt_boundary count,3.0
+PY_SPRT_S2_llr10,sprt_boundary log likelihood ratio,3.0142503019333327
+PY_SPRT_S2_y11,sprt_boundary count,3.0
+PY_SPRT_S2_llr11,sprt_boundary log likelihood ratio,2.829821262799814
+PY_SPRT_S2_y12,sprt_boundary count,4.0
+PY_SPRT_S2_llr12,sprt_boundary log likelihood ratio,4.264905788089136
+PY_SPRT_S2_y13,sprt_boundary count,4.0
+PY_SPRT_S2_llr13,sprt_boundary log likelihood ratio,4.080476748955617
+PY_SPRT_S2_y14,sprt_boundary count,4.0
+PY_SPRT_S2_llr14,sprt_boundary log likelihood ratio,3.8960477098220965
+PY_SPRT_S2_y15,sprt_boundary count,4.0
+PY_SPRT_S2_llr15,sprt_boundary log likelihood ratio,3.7116186706885776
+PY_SPRT_S2_y16,sprt_boundary count,4.0
+PY_SPRT_S2_llr16,sprt_boundary log likelihood ratio,3.527189631555058
+PY_SPRT_S2_y17,sprt_boundary count,4.0
+PY_SPRT_S2_llr17,sprt_boundary log likelihood ratio,3.342760592421539
+PY_SPRT_S2_y18,sprt_boundary count,4.0
+PY_SPRT_S2_llr18,sprt_boundary log likelihood ratio,3.1583315532880194
+PY_SPRT_S2_y19,sprt_boundary count,4.0
+PY_SPRT_S2_llr19,sprt_boundary log likelihood ratio,2.9739025141544997
+PY_SPRT_S2_y20,sprt_boundary count,4.0
+PY_SPRT_S2_llr20,sprt_boundary log likelihood ratio,2.789473475020981
+PY_SPRT_S2_y21,sprt_boundary count,5.0
+PY_SPRT_S2_llr21,sprt_boundary log likelihood ratio,4.224558000310303
+PY_SPRT_S2_y22,sprt_boundary count,5.0
+PY_SPRT_S2_llr22,sprt_boundary log likelihood ratio,4.0401289611767845
+PY_SPRT_S2_y23,sprt_boundary count,5.0
+PY_SPRT_S2_llr23,sprt_boundary log likelihood ratio,3.8556999220432644
+PY_SPRT_S2_y24,sprt_boundary count,5.0
+PY_SPRT_S2_llr24,sprt_boundary log likelihood ratio,3.6712708829097442
+PY_SPRT_S2_y25,sprt_boundary count,5.0
+PY_SPRT_S2_llr25,sprt_boundary log likelihood ratio,3.486841843776226
+PY_SPRT_S2_y26,sprt_boundary count,5.0
+PY_SPRT_S2_llr26,sprt_boundary log likelihood ratio,3.3024128046427066
+PY_SPRT_S2_y27,sprt_boundary count,5.0
+PY_SPRT_S2_llr27,sprt_boundary log likelihood ratio,3.1179837655091873
+PY_SPRT_S2_y28,sprt_boundary count,5.0
+PY_SPRT_S2_llr28,sprt_boundary log likelihood ratio,2.933554726375667
+PY_SPRT_S2_y29,sprt_boundary count,6.0
+PY_SPRT_S2_llr29,sprt_boundary log likelihood ratio,4.368639251664991
+PY_SPRT_S2_y30,sprt_boundary count,6.0
+PY_SPRT_S2_llr30,sprt_boundary log likelihood ratio,4.184210212531472
+PY_SPRT_S2_y31,sprt_boundary count,6.0
+PY_SPRT_S2_llr31,sprt_boundary log likelihood ratio,3.9997811733979534
+PY_SPRT_S2_y32,sprt_boundary count,6.0
+PY_SPRT_S2_llr32,sprt_boundary log likelihood ratio,3.815352134264434
+PY_SPRT_S2_y33,sprt_boundary count,6.0
+PY_SPRT_S2_llr33,sprt_boundary log likelihood ratio,3.630923095130914
+PY_SPRT_S2_y34,sprt_boundary count,6.0
+PY_SPRT_S2_llr34,sprt_boundary log likelihood ratio,3.4464940559973947
+PY_SPRT_S2_y35,sprt_boundary count,6.0
+PY_SPRT_S2_llr35,sprt_boundary log likelihood ratio,3.2620650168638763
+PY_SPRT_S2_y36,sprt_boundary count,6.0
+PY_SPRT_S2_llr36,sprt_boundary log likelihood ratio,3.077635977730356
+PY_SPRT_S2_y37,sprt_boundary count,6.0
+PY_SPRT_S2_llr37,sprt_boundary log likelihood ratio,2.893206938596837
+PY_SPRT_S2_y38,sprt_boundary count,7.0
+PY_SPRT_S2_llr38,sprt_boundary log likelihood ratio,4.328291463886158
+PY_SPRT_S2_y39,sprt_boundary count,7.0
+PY_SPRT_S2_llr39,sprt_boundary log likelihood ratio,4.143862424752639
+PY_SPRT_S2_y40,sprt_boundary count,7.0
+PY_SPRT_S2_llr40,sprt_boundary log likelihood ratio,3.9594333856191195
+PY_SPRT_S2_y41,sprt_boundary count,7.0
+PY_SPRT_S2_llr41,sprt_boundary log likelihood ratio,3.775004346485601
+PY_SPRT_S2_y42,sprt_boundary count,7.0
+PY_SPRT_S2_llr42,sprt_boundary log likelihood ratio,3.59057530735208
+PY_SPRT_S2_y43,sprt_boundary count,7.0
+PY_SPRT_S2_llr43,sprt_boundary log likelihood ratio,3.4061462682185617
+PY_SPRT_S2_y44,sprt_boundary count,7.0
+PY_SPRT_S2_llr44,sprt_boundary log likelihood ratio,3.2217172290850424
+PY_SPRT_S2_y45,sprt_boundary count,7.0
+PY_SPRT_S2_llr45,sprt_boundary log likelihood ratio,3.0372881899515214
+PY_SPRT_S2_y46,sprt_boundary count,7.0
+PY_SPRT_S2_llr46,sprt_boundary log likelihood ratio,2.852859150818003
+PY_SPRT_S2_y47,sprt_boundary count,8.0
+PY_SPRT_S2_llr47,sprt_boundary log likelihood ratio,4.287943676107326
+PY_SPRT_S2_y48,sprt_boundary count,8.0
+PY_SPRT_S2_llr48,sprt_boundary log likelihood ratio,4.103514636973808
+PY_SPRT_S2_y49,sprt_boundary count,8.0
+PY_SPRT_S2_llr49,sprt_boundary log likelihood ratio,3.9190855978402883
+PY_SPRT_S2_y50,sprt_boundary count,8.0
+PY_SPRT_S2_llr50,sprt_boundary log likelihood ratio,3.734656558706769
+PY_SPRT_S2_y51,sprt_boundary count,8.0
+PY_SPRT_S2_llr51,sprt_boundary log likelihood ratio,3.550227519573249
+PY_SPRT_S2_y52,sprt_boundary count,8.0
+PY_SPRT_S2_llr52,sprt_boundary log likelihood ratio,3.3657984804397296
+PY_SPRT_S2_y53,sprt_boundary count,8.0
+PY_SPRT_S2_llr53,sprt_boundary log likelihood ratio,3.1813694413062112
+PY_SPRT_S2_y54,sprt_boundary count,8.0
+PY_SPRT_S2_llr54,sprt_boundary log likelihood ratio,2.99694040217269
+PY_SPRT_S2_y55,sprt_boundary count,8.0
+PY_SPRT_S2_llr55,sprt_boundary log likelihood ratio,2.812511363039171
+PY_SPRT_S2_y56,sprt_boundary count,9.0
+PY_SPRT_S2_llr56,sprt_boundary log likelihood ratio,4.247595888328494
+PY_SPRT_S2_y57,sprt_boundary count,9.0
+PY_SPRT_S2_llr57,sprt_boundary log likelihood ratio,4.0631668491949755
+PY_SPRT_S2_y58,sprt_boundary count,9.0
+PY_SPRT_S2_llr58,sprt_boundary log likelihood ratio,3.878737810061457
+PY_SPRT_S2_y59,sprt_boundary count,9.0
+PY_SPRT_S2_llr59,sprt_boundary log likelihood ratio,3.694308770927938
+PY_SPRT_S2_y60,sprt_boundary count,9.0
+PY_SPRT_S2_llr60,sprt_boundary log likelihood ratio,3.509879731794417
+PY_SPRT_S2_y61,sprt_boundary count,9.0
+PY_SPRT_S2_llr61,sprt_boundary log likelihood ratio,3.3254506926608984
+PY_SPRT_S2_y62,sprt_boundary count,9.0
+PY_SPRT_S2_llr62,sprt_boundary log likelihood ratio,3.141021653527379
+PY_SPRT_S2_y63,sprt_boundary count,9.0
+PY_SPRT_S2_llr63,sprt_boundary log likelihood ratio,2.956592614393859
+PY_SPRT_S2_y64,sprt_boundary count,10.0
+PY_SPRT_S2_llr64,sprt_boundary log likelihood ratio,4.39167713968318
+PY_SPRT_S2_y65,sprt_boundary count,10.0
+PY_SPRT_S2_llr65,sprt_boundary log likelihood ratio,4.207248100549661
+PY_SPRT_S2_y66,sprt_boundary count,10.0
+PY_SPRT_S2_llr66,sprt_boundary log likelihood ratio,4.022819061416142
+PY_SPRT_S2_y67,sprt_boundary count,10.0
+PY_SPRT_S2_llr67,sprt_boundary log likelihood ratio,3.8383900222826233
+PY_SPRT_S2_y68,sprt_boundary count,10.0
+PY_SPRT_S2_llr68,sprt_boundary log likelihood ratio,3.653960983149105
+PY_SPRT_S2_y69,sprt_boundary count,10.0
+PY_SPRT_S2_llr69,sprt_boundary log likelihood ratio,3.469531944015584
+PY_SPRT_S2_y70,sprt_boundary count,10.0
+PY_SPRT_S2_llr70,sprt_boundary log likelihood ratio,3.2851029048820646
+PY_SPRT_S2_y71,sprt_boundary count,10.0
+PY_SPRT_S2_llr71,sprt_boundary log likelihood ratio,3.1006738657485453
+PY_SPRT_S2_y72,sprt_boundary count,10.0
+PY_SPRT_S2_llr72,sprt_boundary log likelihood ratio,2.916244826615025
+PY_SPRT_S2_y73,sprt_boundary count,11.0
+PY_SPRT_S2_llr73,sprt_boundary log likelihood ratio,4.35132935190435
+PY_SPRT_S2_y74,sprt_boundary count,11.0
+PY_SPRT_S2_llr74,sprt_boundary log likelihood ratio,4.1669003127708315
+PY_SPRT_S2_y75,sprt_boundary count,11.0
+PY_SPRT_S2_llr75,sprt_boundary log likelihood ratio,3.9824712736373122
+PY_SPRT_S2_y76,sprt_boundary count,11.0
+PY_SPRT_S2_llr76,sprt_boundary log likelihood ratio,3.798042234503793
+PY_SPRT_S2_y77,sprt_boundary count,11.0
+PY_SPRT_S2_llr77,sprt_boundary log likelihood ratio,3.6136131953702746
+PY_SPRT_S2_y78,sprt_boundary count,11.0
+PY_SPRT_S2_llr78,sprt_boundary log likelihood ratio,3.4291841562367544
+PY_SPRT_S2_y79,sprt_boundary count,11.0
+PY_SPRT_S2_llr79,sprt_boundary log likelihood ratio,3.244755117103237
+PY_SPRT_S2_y80,sprt_boundary count,11.0
+PY_SPRT_S2_llr80,sprt_boundary log likelihood ratio,3.060326077969716
+PY_SPRT_S3_y10,sprt_boundary count,5.0
+PY_SPRT_S3_llr10,sprt_boundary log likelihood ratio,3.420735902799727
+PY_SPRT_S3_y20,sprt_boundary count,5.0
+PY_SPRT_S3_llr20,sprt_boundary log likelihood ratio,3.375735902799729
+PY_SPRT_S3_y30,sprt_boundary count,5.0
+PY_SPRT_S3_llr30,sprt_boundary log likelihood ratio,3.330735902799727
+PY_SPRT_S3_y40,sprt_boundary count,5.0
+PY_SPRT_S3_llr40,sprt_boundary log likelihood ratio,3.2857359027997255
+PY_SPRT_S3_y50,sprt_boundary count,5.0
+PY_SPRT_S3_llr50,sprt_boundary log likelihood ratio,3.2407359027997273
+PY_SPRT_S3_y60,sprt_boundary count,5.0
+PY_SPRT_S3_llr60,sprt_boundary log likelihood ratio,3.1957359027997274
+PY_SPRT_S3_y70,sprt_boundary count,5.0
+PY_SPRT_S3_llr70,sprt_boundary log likelihood ratio,3.1507359027997257
+PY_SPRT_S3_y80,sprt_boundary count,5.0
+PY_SPRT_S3_llr80,sprt_boundary log likelihood ratio,3.1057359027997267
+PY_SPRT_S3_y90,sprt_boundary count,5.0
+PY_SPRT_S3_llr90,sprt_boundary log likelihood ratio,3.060735902799725
+PY_SPRT_S3_y100,sprt_boundary count,5.0
+PY_SPRT_S3_llr100,sprt_boundary log likelihood ratio,3.015735902799726
+PY_SPRT_S3_y110,sprt_boundary count,5.0
+PY_SPRT_S3_llr110,sprt_boundary log likelihood ratio,2.970735902799727
+PY_SPRT_S3_y120,sprt_boundary count,5.0
+PY_SPRT_S3_llr120,sprt_boundary log likelihood ratio,2.925735902799725
+PY_SPRT_S3_y130,sprt_boundary count,6.0
+PY_SPRT_S3_llr130,sprt_boundary log likelihood ratio,3.5738830833596724
+PY_SPRT_S3_y140,sprt_boundary count,6.0
+PY_SPRT_S3_llr140,sprt_boundary log likelihood ratio,3.5288830833596725
+PY_SPRT_S3_y150,sprt_boundary count,6.0
+PY_SPRT_S3_llr150,sprt_boundary log likelihood ratio,3.4838830833596726
+PY_SPRT_S3_y160,sprt_boundary count,6.0
+PY_SPRT_S3_llr160,sprt_boundary log likelihood ratio,3.4388830833596735
+PY_SPRT_S3_y170,sprt_boundary count,6.0
+PY_SPRT_S3_llr170,sprt_boundary log likelihood ratio,3.3938830833596736
+PY_SPRT_S3_y180,sprt_boundary count,6.0
+PY_SPRT_S3_llr180,sprt_boundary log likelihood ratio,3.348883083359672
+PY_SPRT_S3_y190,sprt_boundary count,6.0
+PY_SPRT_S3_llr190,sprt_boundary log likelihood ratio,3.303883083359673
+PY_SPRT_S3_y200,sprt_boundary count,6.0
+PY_SPRT_S3_llr200,sprt_boundary log likelihood ratio,3.258883083359673
+PY_SPRT_S3_y210,sprt_boundary count,6.0
+PY_SPRT_S3_llr210,sprt_boundary log likelihood ratio,3.213883083359672
+PY_SPRT_S3_y220,sprt_boundary count,6.0
+PY_SPRT_S3_llr220,sprt_boundary log likelihood ratio,3.168883083359672
+PY_SPRT_S3_y230,sprt_boundary count,6.0
+PY_SPRT_S3_llr230,sprt_boundary log likelihood ratio,3.1238830833596714
+PY_SPRT_S3_y240,sprt_boundary count,6.0
+PY_SPRT_S3_llr240,sprt_boundary log likelihood ratio,3.0788830833596723
+PY_SPRT_S3_y250,sprt_boundary count,6.0
+PY_SPRT_S3_llr250,sprt_boundary log likelihood ratio,3.0338830833596715
+PY_SPRT_S3_y260,sprt_boundary count,6.0
+PY_SPRT_S3_llr260,sprt_boundary log likelihood ratio,2.9888830833596725
+PY_SPRT_S3_y270,sprt_boundary count,6.0
+PY_SPRT_S3_llr270,sprt_boundary log likelihood ratio,2.9438830833596725
+PY_SPRT_S3_y280,sprt_boundary count,6.0
+PY_SPRT_S3_llr280,sprt_boundary log likelihood ratio,2.8988830833596713
+PY_SPRT_S3_y290,sprt_boundary count,7.0
+PY_SPRT_S3_llr290,sprt_boundary log likelihood ratio,3.547030263919618
+PY_SPRT_S3_y300,sprt_boundary count,7.0
+PY_SPRT_S3_llr300,sprt_boundary log likelihood ratio,3.502030263919618
+PY_SPRT_S4_y20,sprt_boundary count,5.0
+PY_SPRT_S4_llr20,sprt_boundary log likelihood ratio,1.0004255719547035
+PY_SPRT_S4_y22,sprt_boundary count,6.0
+PY_SPRT_S4_llr22,sprt_boundary log likelihood ratio,1.2914354344991605
+PY_SPRT_S4_y24,sprt_boundary count,6.0
+PY_SPRT_S4_llr24,sprt_boundary log likelihood ratio,1.2005106863456456
+PY_SPRT_S4_y26,sprt_boundary count,6.0
+PY_SPRT_S4_llr26,sprt_boundary log likelihood ratio,1.1095859381921307
+PY_SPRT_S4_y28,sprt_boundary count,6.0
+PY_SPRT_S4_llr28,sprt_boundary log likelihood ratio,1.0186611900386162
+PY_SPRT_S4_y30,sprt_boundary count,7.0
+PY_SPRT_S4_llr30,sprt_boundary log likelihood ratio,1.3096710525830693
+PY_SPRT_S4_y32,sprt_boundary count,7.0
+PY_SPRT_S4_llr32,sprt_boundary log likelihood ratio,1.218746304429554
+PY_SPRT_S4_y34,sprt_boundary count,7.0
+PY_SPRT_S4_llr34,sprt_boundary log likelihood ratio,1.127821556276039
+PY_SPRT_S4_y36,sprt_boundary count,7.0
+PY_SPRT_S4_llr36,sprt_boundary log likelihood ratio,1.0368968081225245
+PY_SPRT_S4_y38,sprt_boundary count,8.0
+PY_SPRT_S4_llr38,sprt_boundary log likelihood ratio,1.327906670666981
+PY_SPRT_S4_y40,sprt_boundary count,8.0
+PY_SPRT_S4_llr40,sprt_boundary log likelihood ratio,1.2369819225134666
+PY_SPRT_S4_y42,sprt_boundary count,8.0
+PY_SPRT_S4_llr42,sprt_boundary log likelihood ratio,1.1460571743599521
+PY_SPRT_S4_y44,sprt_boundary count,8.0
+PY_SPRT_S4_llr44,sprt_boundary log likelihood ratio,1.0551324262064377
+PY_SPRT_S4_y46,sprt_boundary count,9.0
+PY_SPRT_S4_llr46,sprt_boundary log likelihood ratio,1.3461422887508943
+PY_SPRT_S4_y48,sprt_boundary count,9.0
+PY_SPRT_S4_llr48,sprt_boundary log likelihood ratio,1.2552175405973784
+PY_SPRT_S4_y50,sprt_boundary count,9.0
+PY_SPRT_S4_llr50,sprt_boundary log likelihood ratio,1.164292792443864
+PY_SPRT_S4_y52,sprt_boundary count,9.0
+PY_SPRT_S4_llr52,sprt_boundary log likelihood ratio,1.0733680442903495
+PY_SPRT_S4_y54,sprt_boundary count,10.0
+PY_SPRT_S4_llr54,sprt_boundary log likelihood ratio,1.3643779068348048
+PY_SPRT_S4_y56,sprt_boundary count,10.0
+PY_SPRT_S4_llr56,sprt_boundary log likelihood ratio,1.2734531586812903
+PY_SPRT_S4_y58,sprt_boundary count,10.0
+PY_SPRT_S4_llr58,sprt_boundary log likelihood ratio,1.182528410527775
+PY_SPRT_S4_y60,sprt_boundary count,10.0
+PY_SPRT_S4_llr60,sprt_boundary log likelihood ratio,1.0916036623742595
+PY_SPRT_S4_y62,sprt_boundary count,10.0
+PY_SPRT_S4_llr62,sprt_boundary log likelihood ratio,1.000678914220745
+PY_SPRT_S4_y64,sprt_boundary count,11.0
+PY_SPRT_S4_llr64,sprt_boundary log likelihood ratio,1.2916887767652003
+PY_SPRT_S4_y66,sprt_boundary count,11.0
+PY_SPRT_S4_llr66,sprt_boundary log likelihood ratio,1.2007640286116859
+PY_SPRT_S4_y68,sprt_boundary count,11.0
+PY_SPRT_S4_llr68,sprt_boundary log likelihood ratio,1.1098392804581714
+PY_SPRT_S4_y70,sprt_boundary count,11.0
+PY_SPRT_S4_llr70,sprt_boundary log likelihood ratio,1.018914532304657
+PY_SPRT_S4_y72,sprt_boundary count,12.0
+PY_SPRT_S4_llr72,sprt_boundary log likelihood ratio,1.309924394849114
+PY_SPRT_S4_y74,sprt_boundary count,12.0
+PY_SPRT_S4_llr74,sprt_boundary log likelihood ratio,1.2189996466955995
+PY_SPRT_S4_y76,sprt_boundary count,12.0
+PY_SPRT_S4_llr76,sprt_boundary log likelihood ratio,1.128074898542085
+PY_SPRT_S4_y78,sprt_boundary count,12.0
+PY_SPRT_S4_llr78,sprt_boundary log likelihood ratio,1.0371501503885705
+PY_SPRT_S4_y80,sprt_boundary count,13.0
+PY_SPRT_S4_llr80,sprt_boundary log likelihood ratio,1.3281600129330204
+PY_SPRT_S4_y82,sprt_boundary count,13.0
+PY_SPRT_S4_llr82,sprt_boundary log likelihood ratio,1.237235264779506
+PY_SPRT_S4_y84,sprt_boundary count,13.0
+PY_SPRT_S4_llr84,sprt_boundary log likelihood ratio,1.1463105166259915
+PY_SPRT_S4_y86,sprt_boundary count,13.0
+PY_SPRT_S4_llr86,sprt_boundary log likelihood ratio,1.055385768472477
+PY_SPRT_S4_y88,sprt_boundary count,14.0
+PY_SPRT_S4_llr88,sprt_boundary log likelihood ratio,1.3463956310169332
+PY_SPRT_S4_y90,sprt_boundary count,14.0
+PY_SPRT_S4_llr90,sprt_boundary log likelihood ratio,1.255470882863417
+PY_SPRT_S4_y92,sprt_boundary count,14.0
+PY_SPRT_S4_llr92,sprt_boundary log likelihood ratio,1.1645461347099015
+PY_SPRT_S4_y94,sprt_boundary count,14.0
+PY_SPRT_S4_llr94,sprt_boundary log likelihood ratio,1.073621386556388
+PY_SPRT_S4_y96,sprt_boundary count,15.0
+PY_SPRT_S4_llr96,sprt_boundary log likelihood ratio,1.3646312491008459
+PY_SPRT_S4_y98,sprt_boundary count,15.0
+PY_SPRT_S4_llr98,sprt_boundary log likelihood ratio,1.2737065009473323
+PY_SPRT_S4_y100,sprt_boundary count,15.0
+PY_SPRT_S4_llr100,sprt_boundary log likelihood ratio,1.182781752793817
+PY_SPRT_S4_y102,sprt_boundary count,15.0
+PY_SPRT_S4_llr102,sprt_boundary log likelihood ratio,1.0918570046403016
+PY_SPRT_S4_y104,sprt_boundary count,15.0
+PY_SPRT_S4_llr104,sprt_boundary log likelihood ratio,1.0009322564867862
+PY_SPRT_S4_y106,sprt_boundary count,16.0
+PY_SPRT_S4_llr106,sprt_boundary log likelihood ratio,1.2919421190312423
+PY_SPRT_S4_y108,sprt_boundary count,16.0
+PY_SPRT_S4_llr108,sprt_boundary log likelihood ratio,1.2010173708777288
+PY_SPRT_S4_y110,sprt_boundary count,16.0
+PY_SPRT_S4_llr110,sprt_boundary log likelihood ratio,1.1100926227242134
+PY_SPRT_S4_y112,sprt_boundary count,16.0
+PY_SPRT_S4_llr112,sprt_boundary log likelihood ratio,1.019167874570698
+PY_SPRT_S4_y114,sprt_boundary count,17.0
+PY_SPRT_S4_llr114,sprt_boundary log likelihood ratio,1.3101777371151488
+PY_SPRT_S4_y116,sprt_boundary count,17.0
+PY_SPRT_S4_llr116,sprt_boundary log likelihood ratio,1.2192529889616353
+PY_SPRT_S4_y118,sprt_boundary count,17.0
+PY_SPRT_S4_llr118,sprt_boundary log likelihood ratio,1.1283282408081199
+PY_SPRT_S4_y120,sprt_boundary count,17.0
+PY_SPRT_S4_llr120,sprt_boundary log likelihood ratio,1.0374034926546063
+PY_SPRT_S4_y122,sprt_boundary count,18.0
+PY_SPRT_S4_llr122,sprt_boundary log likelihood ratio,1.328413355199066
+PY_SPRT_S4_y124,sprt_boundary count,18.0
+PY_SPRT_S4_llr124,sprt_boundary log likelihood ratio,1.2374886070455524
+PY_SPRT_S4_y126,sprt_boundary count,18.0
+PY_SPRT_S4_llr126,sprt_boundary log likelihood ratio,1.1465638588920353
+PY_SPRT_S4_y128,sprt_boundary count,18.0
+PY_SPRT_S4_llr128,sprt_boundary log likelihood ratio,1.0556391107385235
+PY_SPRT_S4_y130,sprt_boundary count,19.0
+PY_SPRT_S4_llr130,sprt_boundary log likelihood ratio,1.3466489732829778
+PY_SPRT_S4_y132,sprt_boundary count,19.0
+PY_SPRT_S4_llr132,sprt_boundary log likelihood ratio,1.2557242251294642
+PY_SPRT_S4_y134,sprt_boundary count,19.0
+PY_SPRT_S4_llr134,sprt_boundary log likelihood ratio,1.164799476975947
+PY_SPRT_S4_y136,sprt_boundary count,19.0
+PY_SPRT_S4_llr136,sprt_boundary log likelihood ratio,1.0738747288224353
+PY_SPRT_S4_y138,sprt_boundary count,20.0
+PY_SPRT_S4_llr138,sprt_boundary log likelihood ratio,1.3648845913668897
+PY_SPRT_S4_y140,sprt_boundary count,20.0
+PY_SPRT_S4_llr140,sprt_boundary log likelihood ratio,1.2739598432133725
+PY_SPRT_S4_y142,sprt_boundary count,20.0
+PY_SPRT_S4_llr142,sprt_boundary log likelihood ratio,1.1830350950598607
+PY_SPRT_S4_y144,sprt_boundary count,20.0
+PY_SPRT_S4_llr144,sprt_boundary log likelihood ratio,1.0921103469063436
+PY_SPRT_S4_y146,sprt_boundary count,20.0
+PY_SPRT_S4_llr146,sprt_boundary log likelihood ratio,1.0011855987528318
+PY_SPRT_S4_y148,sprt_boundary count,21.0
+PY_SPRT_S4_llr148,sprt_boundary log likelihood ratio,1.2921954612972844
+PY_SPRT_S4_y150,sprt_boundary count,21.0
+PY_SPRT_S4_llr150,sprt_boundary log likelihood ratio,1.201270713143769
+PY_SPRT_S4_y152,sprt_boundary count,21.0
+PY_SPRT_S4_llr152,sprt_boundary log likelihood ratio,1.1103459649902554
+PY_SPRT_S4_y154,sprt_boundary count,21.0
+PY_SPRT_S4_llr154,sprt_boundary log likelihood ratio,1.01942121683674
+PY_SPRT_S4_y156,sprt_boundary count,22.0
+PY_SPRT_S4_llr156,sprt_boundary log likelihood ratio,1.3104310793811926
+PY_SPRT_S4_y158,sprt_boundary count,22.0
+PY_SPRT_S4_llr158,sprt_boundary log likelihood ratio,1.2195063312276808
+PY_SPRT_S4_y160,sprt_boundary count,22.0
+PY_SPRT_S4_llr160,sprt_boundary log likelihood ratio,1.1285815830741637
+PY_SPRT_S4_y162,sprt_boundary count,22.0
+PY_SPRT_S4_llr162,sprt_boundary log likelihood ratio,1.0376568349206519
+PY_SPRT_S4_y164,sprt_boundary count,23.0
+PY_SPRT_S4_llr164,sprt_boundary log likelihood ratio,1.3286666974651062
+PY_SPRT_S4_y166,sprt_boundary count,23.0
+PY_SPRT_S4_llr166,sprt_boundary log likelihood ratio,1.237741949311589
+PY_SPRT_S4_y168,sprt_boundary count,23.0
+PY_SPRT_S4_llr168,sprt_boundary log likelihood ratio,1.1468172011580755
+PY_SPRT_S4_y170,sprt_boundary count,23.0
+PY_SPRT_S4_llr170,sprt_boundary log likelihood ratio,1.0558924530045601
+PY_SPRT_S4_y172,sprt_boundary count,24.0
+PY_SPRT_S4_llr172,sprt_boundary log likelihood ratio,1.3469023155490252
+PY_SPRT_S4_y174,sprt_boundary count,24.0
+PY_SPRT_S4_llr174,sprt_boundary log likelihood ratio,1.255977567395508
+PY_SPRT_S4_y176,sprt_boundary count,24.0
+PY_SPRT_S4_llr176,sprt_boundary log likelihood ratio,1.1650528192419927
+PY_SPRT_S4_y178,sprt_boundary count,24.0
+PY_SPRT_S4_llr178,sprt_boundary log likelihood ratio,1.0741280710884809
+PY_SPRT_S4_y180,sprt_boundary count,25.0
+PY_SPRT_S4_llr180,sprt_boundary log likelihood ratio,1.3651379336329335
+PY_SPRT_S4_y182,sprt_boundary count,25.0
+PY_SPRT_S4_llr182,sprt_boundary log likelihood ratio,1.2742131854794216
+PY_SPRT_S4_y184,sprt_boundary count,25.0
+PY_SPRT_S4_llr184,sprt_boundary log likelihood ratio,1.1832884373259027
+PY_SPRT_S4_y186,sprt_boundary count,25.0
+PY_SPRT_S4_llr186,sprt_boundary log likelihood ratio,1.0923636891723874
+PY_SPRT_S4_y188,sprt_boundary count,25.0
+PY_SPRT_S4_llr188,sprt_boundary log likelihood ratio,1.0014389410188755
+PY_SPRT_S4_y190,sprt_boundary count,26.0
+PY_SPRT_S4_llr190,sprt_boundary log likelihood ratio,1.292448803563321
+PY_SPRT_S4_y192,sprt_boundary count,26.0
+PY_SPRT_S4_llr192,sprt_boundary log likelihood ratio,1.2015240554098092
+PY_SPRT_S4_y194,sprt_boundary count,26.0
+PY_SPRT_S4_llr194,sprt_boundary log likelihood ratio,1.1105993072562939
+PY_SPRT_S4_y196,sprt_boundary count,26.0
+PY_SPRT_S4_llr196,sprt_boundary log likelihood ratio,1.0196745591027785
+PY_SPRT_S4_y198,sprt_boundary count,27.0
+PY_SPRT_S4_llr198,sprt_boundary log likelihood ratio,1.3106844216472346
+PY_SPRT_S5_y40,sprt_boundary count,10.0
+PY_SPRT_S5_llr40,sprt_boundary log likelihood ratio,3.2546036686168005
+PY_SPRT_S5_y80,sprt_boundary count,12.0
+PY_SPRT_S5_llr80,sprt_boundary log likelihood ratio,3.0521404957110017
+PY_SPRT_S5_y120,sprt_boundary count,15.0
+PY_SPRT_S5_llr120,sprt_boundary log likelihood ratio,3.2818106779955194
+PY_SPRT_S5_y160,sprt_boundary count,17.0
+PY_SPRT_S5_llr160,sprt_boundary log likelihood ratio,3.079347505089724
+PY_SPRT_S5_y200,sprt_boundary count,20.0
+PY_SPRT_S5_llr200,sprt_boundary log likelihood ratio,3.309017687374242
+PY_SPRT_S5_y240,sprt_boundary count,22.0
+PY_SPRT_S5_llr240,sprt_boundary log likelihood ratio,3.106554514468449
+PY_SPRT_S5_y280,sprt_boundary count,24.0
+PY_SPRT_S5_llr280,sprt_boundary log likelihood ratio,2.904091341562644
+PY_SPRT_S5_y320,sprt_boundary count,27.0
+PY_SPRT_S5_llr320,sprt_boundary log likelihood ratio,3.133761523847154
+PY_SPRT_S5_y360,sprt_boundary count,29.0
+PY_SPRT_S5_llr360,sprt_boundary log likelihood ratio,2.9312983509413613
+PY_SPRT_S5_y400,sprt_boundary count,32.0
+PY_SPRT_S5_llr400,sprt_boundary log likelihood ratio,3.1609685332258834
+PY_MAXSPRT_M1_crit,maxsprt_boundary critical value,2.175207563973897
+PY_MAXSPRT_M1_prob,probability of a signal under rate0,0.047759952820151934
+PY_MAXSPRT_M1_below,probability of a signal under rate0 at the next smaller value,0.05941264720208931
+PY_MAXSPRT_M1_y5,maxsprt_boundary count,4.0
+PY_MAXSPRT_M1_llr5,maxsprt_boundary log likelihood ratio,3.7656118976950634
+PY_MAXSPRT_M1_y10,maxsprt_boundary count,6.0
+PY_MAXSPRT_M1_llr10,maxsprt_boundary log likelihood ratio,3.2996054236887042
+PY_MAXSPRT_M1_y15,maxsprt_boundary count,7.0
+PY_MAXSPRT_M1_llr15,maxsprt_boundary log likelihood ratio,2.175207563973897
+PY_MAXSPRT_M1_y20,maxsprt_boundary count,9.0
+PY_MAXSPRT_M1_llr20,maxsprt_boundary log likelihood ratio,2.538379007804666
+PY_MAXSPRT_M1_y25,maxsprt_boundary count,11.0
+PY_MAXSPRT_M1_llr25,maxsprt_boundary log likelihood ratio,2.9150083541623815
+PY_MAXSPRT_M2_crit,maxsprt_boundary critical value,2.4445451072768414
+PY_MAXSPRT_M2_prob,probability of a signal under rate0,0.0422826215836544
+PY_MAXSPRT_M2_below,probability of a signal under rate0 at the next smaller value,0.05316478566014353
+PY_MAXSPRT_M2_y10,maxsprt_boundary count,6.0
+PY_MAXSPRT_M2_llr10,maxsprt_boundary log likelihood ratio,3.2996054236887042
+PY_MAXSPRT_M2_y20,maxsprt_boundary count,9.0
+PY_MAXSPRT_M2_llr20,maxsprt_boundary log likelihood ratio,2.538379007804666
+PY_MAXSPRT_M2_y35,maxsprt_boundary count,14.0
+PY_MAXSPRT_M2_llr35,maxsprt_boundary log likelihood ratio,2.779278203442889
+PY_MAXSPRT_M2_y50,maxsprt_boundary count,18.0
+PY_MAXSPRT_M2_llr50,maxsprt_boundary log likelihood ratio,2.4445451072768414
+PY_MAXSPRT_M3_crit,maxsprt_boundary critical value,2.51896203930238
+PY_MAXSPRT_M3_prob,probability of a signal under rate0,0.047977047453255726
+PY_MAXSPRT_M3_below,probability of a signal under rate0 at the next smaller value,0.0520181156342314
+PY_MAXSPRT_M3_y40,maxsprt_boundary count,6.0
+PY_MAXSPRT_M3_llr40,maxsprt_boundary log likelihood ratio,2.810002138261029
+PY_MAXSPRT_M3_y80,maxsprt_boundary count,10.0
+PY_MAXSPRT_M3_llr80,maxsprt_boundary log likelihood ratio,3.4062404421535017
+PY_MAXSPRT_M3_y120,maxsprt_boundary count,13.0
+PY_MAXSPRT_M3_llr120,maxsprt_boundary log likelihood ratio,3.2709198562482102
+PY_MAXSPRT_M3_y160,maxsprt_boundary count,15.0
+PY_MAXSPRT_M3_llr160,maxsprt_boundary log likelihood ratio,2.5928470196088176
+PY_MAXSPRT_M3_y200,maxsprt_boundary count,18.0
+PY_MAXSPRT_M3_llr200,maxsprt_boundary log likelihood ratio,2.7509958830064143
+PY_MAXSPRT_M3_y240,maxsprt_boundary count,21.0
+PY_MAXSPRT_M3_llr240,maxsprt_boundary log likelihood ratio,2.9319476354350282
+PY_MAXSPRT_M3_y280,maxsprt_boundary count,23.0
+PY_MAXSPRT_M3_llr280,maxsprt_boundary log likelihood ratio,2.57205084639431
+PY_MAXSPRT_M3_y320,maxsprt_boundary count,26.0
+PY_MAXSPRT_M3_llr320,maxsprt_boundary log likelihood ratio,2.789510594467437
+PY_MAXSPRT_M3_y360,maxsprt_boundary count,28.0
+PY_MAXSPRT_M3_llr360,maxsprt_boundary log likelihood ratio,2.51896203930238
+PY_MAXSPRT_M3_y400,maxsprt_boundary count,31.0
+PY_MAXSPRT_M3_llr400,maxsprt_boundary log likelihood ratio,2.7466722559811174
+PY_MAXSPRT_M4_crit,maxsprt_boundary critical value,2.371985379437943
+PY_MAXSPRT_M4_prob,probability of a signal under rate0,0.04498324432768255
+PY_MAXSPRT_M4_below,probability of a signal under rate0 at the next smaller value,0.052004346774193175
+PY_MAXSPRT_M4_y10,maxsprt_boundary count,3.0
+PY_MAXSPRT_M4_llr10,maxsprt_boundary log likelihood ratio,5.768844946958138
+PY_MAXSPRT_M4_y20,maxsprt_boundary count,3.0
+PY_MAXSPRT_M4_llr20,maxsprt_boundary log likelihood ratio,3.6253332845624504
+PY_MAXSPRT_M4_y30,maxsprt_boundary count,3.0
+PY_MAXSPRT_M4_llr30,maxsprt_boundary log likelihood ratio,2.5290529121140155
+PY_MAXSPRT_M4_y40,maxsprt_boundary count,4.0
+PY_MAXSPRT_M4_llr40,maxsprt_boundary log likelihood ratio,3.372070549485355
+PY_MAXSPRT_M4_y50,maxsprt_boundary count,4.0
+PY_MAXSPRT_M4_llr50,maxsprt_boundary log likelihood ratio,2.638947969889108
+PY_MAXSPRT_M4_y60,maxsprt_boundary count,5.0
+PY_MAXSPRT_M4_llr60,maxsprt_boundary log likelihood ratio,3.4611049462346593
+PY_MAXSPRT_M4_y70,maxsprt_boundary count,5.0
+PY_MAXSPRT_M4_llr70,maxsprt_boundary log likelihood ratio,2.860986164711276
+PY_MAXSPRT_M4_y80,maxsprt_boundary count,5.0
+PY_MAXSPRT_M4_llr80,maxsprt_boundary log likelihood ratio,2.371985379437943
+PY_MAXSPRT_M4_y90,maxsprt_boundary count,6.0
+PY_MAXSPRT_M4_llr90,maxsprt_boundary log likelihood ratio,3.125463035723328
+PY_MAXSPRT_M4_y100,maxsprt_boundary count,6.0
+PY_MAXSPRT_M4_llr100,maxsprt_boundary log likelihood ratio,2.6744402703552614
+PY_MAXSPRT_M5_crit,maxsprt_boundary critical value,2.662888192847081
+PY_MAXSPRT_M5_prob,probability of a signal under rate0,0.023418253298046143
+PY_MAXSPRT_M5_below,probability of a signal under rate0 at the next smaller value,0.03509850519166707
+PY_MAXSPRT_M5_y2,maxsprt_boundary count,-1.0
+PY_MAXSPRT_M5_llr2,maxsprt_boundary log likelihood ratio,4.605170185988091
+PY_MAXSPRT_M5_y4,maxsprt_boundary count,-1.0
+PY_MAXSPRT_M5_llr4,maxsprt_boundary log likelihood ratio,9.210340371976182
+PY_MAXSPRT_M5_y40,maxsprt_boundary count,9.0
+PY_MAXSPRT_M5_llr40,maxsprt_boundary log likelihood ratio,2.662888192847081
+PY_MAXSPRT_M5_y80,maxsprt_boundary count,15.0
+PY_MAXSPRT_M5_llr80,maxsprt_boundary log likelihood ratio,2.7810046985084247
+PY_MAXSPRT_M6_crit,maxsprt_boundary critical value,2.016591342324581
+PY_MAXSPRT_M6_prob,probability of a signal under rate0,0.04032989635483522
+PY_MAXSPRT_M6_below,probability of a signal under rate0 at the next smaller value,0.08516326885711982
+PY_MAXSPRT_M6_y12.59,maxsprt_boundary count,2.0
+PY_MAXSPRT_M6_llr12.59,maxsprt_boundary log likelihood ratio,5.184499429419105
+PY_MAXSPRT_M6_y27.58,maxsprt_boundary count,2.0
+PY_MAXSPRT_M6_llr27.58,maxsprt_boundary log likelihood ratio,3.683578380801306
+PY_MAXSPRT_M6_y79.68,maxsprt_boundary count,3.0
+PY_MAXSPRT_M6_llr79.68,maxsprt_boundary log likelihood ratio,3.731374672792889
+PY_MAXSPRT_M6_y213.5,maxsprt_boundary count,4.0
+PY_MAXSPRT_M6_llr213.5,maxsprt_boundary log likelihood ratio,2.6660916426282975
+PY_MAXSPRT_M6_y266.6,maxsprt_boundary count,4.0
+PY_MAXSPRT_M6_llr266.6,maxsprt_boundary log likelihood ratio,2.016591342324581
+PY_MAXSPRT_M7_crit,maxsprt_boundary critical value,2.5198640216296795
+PY_MAXSPRT_M7_prob,probability of a signal under rate0,0.04775124613511672
+PY_MAXSPRT_M7_below,probability of a signal under rate0 at the next smaller value,0.05027062481199076
+PY_MAXSPRT_M7_y50,maxsprt_boundary count,4.0
+PY_MAXSPRT_M7_llr50,maxsprt_boundary log likelihood ratio,4.817766166719343
+PY_MAXSPRT_M7_y100,maxsprt_boundary count,4.0
+PY_MAXSPRT_M7_llr100,maxsprt_boundary log likelihood ratio,2.545177444479562
+PY_MAXSPRT_M7_y150,maxsprt_boundary count,5.0
+PY_MAXSPRT_M7_llr150,maxsprt_boundary log likelihood ratio,2.5198640216296795
+PY_MAXSPRT_M7_y200,maxsprt_boundary count,6.0
+PY_MAXSPRT_M7_llr200,maxsprt_boundary log likelihood ratio,2.591673732008659
+PY_MAXSPRT_M7_y250,maxsprt_boundary count,7.0
+PY_MAXSPRT_M7_llr250,maxsprt_boundary log likelihood ratio,2.7073359202681067
+PY_MAXSPRT_M7_y300,maxsprt_boundary count,8.0
+PY_MAXSPRT_M7_llr300,maxsprt_boundary log likelihood ratio,2.8466340240938077
+PY_MAXSPRT_M7_y350,maxsprt_boundary count,9.0
+PY_MAXSPRT_M7_llr350,maxsprt_boundary log likelihood ratio,3.0001544795676622
+PY_MAXSPRT_M7_y400,maxsprt_boundary count,10.0
+PY_MAXSPRT_M7_llr400,maxsprt_boundary log likelihood ratio,3.1629073187415546
+PY_MAXSPRT_M7_y450,maxsprt_boundary count,11.0
+PY_MAXSPRT_M7_llr450,maxsprt_boundary log likelihood ratio,3.3319966362430584
+PY_MAXSPRT_M7_y500,maxsprt_boundary count,11.0
+PY_MAXSPRT_M7_llr500,maxsprt_boundary log likelihood ratio,2.6730309640069727
+PY_MAXSPRT_M8_crit,maxsprt_boundary critical value,3.0001544795676622
+PY_MAXSPRT_M8_prob,probability of a signal under rate0,0.02057013891689303
+PY_MAXSPRT_M8_below,probability of a signal under rate0 at the next smaller value,0.03068527045449941
+PY_MAXSPRT_M8_y50,maxsprt_boundary count,4.0
+PY_MAXSPRT_M8_llr50,maxsprt_boundary log likelihood ratio,4.817766166719343
+PY_MAXSPRT_M8_y100,maxsprt_boundary count,5.0
+PY_MAXSPRT_M8_llr100,maxsprt_boundary log likelihood ratio,4.047189562170502
+PY_MAXSPRT_M8_y150,maxsprt_boundary count,6.0
+PY_MAXSPRT_M8_llr150,maxsprt_boundary log likelihood ratio,3.8177661667193448
+PY_MAXSPRT_M8_y200,maxsprt_boundary count,7.0
+PY_MAXSPRT_M8_llr200,maxsprt_boundary log likelihood ratio,3.7693407794675764
+PY_MAXSPRT_M8_y250,maxsprt_boundary count,8.0
+PY_MAXSPRT_M8_llr250,maxsprt_boundary log likelihood ratio,3.805206478445445
+PY_MAXSPRT_M8_y300,maxsprt_boundary count,9.0
+PY_MAXSPRT_M8_llr300,maxsprt_boundary log likelihood ratio,3.8875105980129874
+PY_MAXSPRT_M8_y350,maxsprt_boundary count,9.0
+PY_MAXSPRT_M8_llr350,maxsprt_boundary log likelihood ratio,3.0001544795676622
+PY_MAXSPRT_M8_y400,maxsprt_boundary count,10.0
+PY_MAXSPRT_M8_llr400,maxsprt_boundary log likelihood ratio,3.1629073187415546
+PY_MAXSPRT_M8_y450,maxsprt_boundary count,11.0
+PY_MAXSPRT_M8_llr450,maxsprt_boundary log likelihood ratio,3.3319966362430584
+PY_MAXSPRT_M8_y500,maxsprt_boundary count,12.0
+PY_MAXSPRT_M8_llr500,maxsprt_boundary log likelihood ratio,3.5056248482468035

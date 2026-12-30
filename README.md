@@ -5,15 +5,15 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml)
+[![License: GPL (\>=
+2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/blindssd)](https://CRAN.R-project.org/package=blindssd)
 [![CRAN downloads per
 month](https://cranlogs.r-pkg.org/badges/blindssd)](https://CRAN.R-project.org/package=blindssd)
 [![CRAN downloads in
 total](https://cranlogs.r-pkg.org/badges/grand-total/blindssd)](https://CRAN.R-project.org/package=blindssd)
-[![R-CMD-check](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml)
-[![License: GPL (\>=
-2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![pkgdown
 site](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://gosukehommaex.github.io/blindssd/)
 [![Codecov test
@@ -26,6 +26,9 @@ subjects with an adverse event are unknown, with published Bayesian
 methods. The posterior quantities are obtained by numerical integration
 instead of Markov chain Monte Carlo (MCMC) sampling, so the results do
 not depend on a random seed and are fast enough for simulation studies.
+Two frequentist rules for the pooled event count, the sequential
+probability ratio test (SPRT) and the maximized SPRT (MaxSPRT), are
+included for comparison.
 
 ## Models and functions
 
@@ -42,6 +45,7 @@ not depend on a random seed and are fast enough for simulation studies.
 | MAPBERN (Brock et al., 2023) | event indicator and time at risk of each subject, historical control arms | `mapbern_post()`, `map_beta()` | ratio of the event probabilities |
 | BDRIBS monitoring (Waterhouse et al., 2022) | as BDRIBS, on grids of data and for pooled trials | `bdribs_grid()`, `pooled_ratio()` | rate ratio |
 | BPPT (Ball, 2011; Ye et al., 2020) | pooled number of subjects with the event, or of events and exposure | `bppt_post()`, `bppt_boundary()`, `bppt_oc()` | pooled proportion or rate |
+| SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020) | as BPPT; frequentist rules for comparison | `sprt_boundary()`, `maxsprt_boundary()` | pooled proportion or rate |
 | Control charts (Gould, 2016) | total event count | `count_chart()`, `rr_prior()`, `rr_cdf()` | total event count |
 
 BDRIBS is the Poisson-based model of Mukhopadhyay et al. (2018), with
@@ -65,14 +69,18 @@ Other functions:
   of the log-logistic distribution.
 - `sim_blinded()`: simulation of blinded trial data.
 - `sim_oc()`: operating characteristics of the models by simulation,
-  including the models of the pooled count (BINBETA, CANARY and BPPT).
+  including the models of the pooled count (BINBETA, CANARY and BPPT)
+  and the SPRT and the MaxSPRT.
 - `compare_oc()`: comparison of the operating characteristics of several
   models under several scenarios, with the same simulated trials.
 
-`bppt_boundary()`, `signal_count()`, `bppt_oc()`, `count_chart()`,
-`sim_oc()` and `compare_oc()` return objects with `print()` and `plot()`
-methods. The `plot()` methods use ggplot2 and return ggplot objects.
-`vignette("mcmc")` explains why MCMC is not needed for these models.
+`bppt_boundary()`, `sprt_boundary()`, `maxsprt_boundary()`,
+`signal_count()`, `bppt_oc()`, `count_chart()`, `sim_oc()` and
+`compare_oc()` return objects with `print()` and `plot()` methods.
+`bppt_oc()` gives the exact operating characteristics for the boundary
+of any of these rules. The `plot()` methods use ggplot2 and return
+ggplot objects. `vignette("mcmc")` explains why MCMC is not needed for
+these models.
 
 ## Installation
 
@@ -147,23 +155,23 @@ this example and the simulation of the operating characteristics. The
 articles `vignette("bdribs1")`, `vignette("bdribs2")`,
 `vignette("bdribs-monitoring")`, `vignette("binbeta")`,
 `vignette("canary")`, `vignette("expbern")`, `vignette("llbern")`,
-`vignette("exptime")`, `vignette("mapbern")` and
-`vignette("sequential")` describe each model, with examples, the
-accuracy of the numerical integration, the comparison with MCMC and the
+`vignette("exptime")`, `vignette("mapbern")`, `vignette("sequential")`
+and `vignette("sprt")` describe each model, with examples, the accuracy
+of the numerical integration, the comparison with MCMC and the
 reproduction of the published results. The documentation is also
 available at <https://gosukehommaex.github.io/blindssd/>.
 
 ## Validation
 
-- `tests/testthat` has 76 test files with 206 `testthat::test_that()`
+- `tests/testthat` has 80 test files with 229 `testthat::test_that()`
   blocks. Their expected values were computed beforehand by independent
   Python implementations (`inst/validation/python`).
 - [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan
   (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al.
   (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye
-  et al. (2020) and Gould (2016): tables, worked examples and
-  simulations.
+  et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff and Silva
+  (2017): tables, worked examples and simulations.
 - [`inst/validation`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation)
   compares `bdribs_post()` with the bdribs package; `expbern_post()`,
   `llbern_post()`, `exptime_post()`, `binbeta_post()`, `canary_post()`,
@@ -171,9 +179,11 @@ available at <https://gosukehommaex.github.io/blindssd/>.
   `canary_post()`, with the Poisson likelihood) and with independent
   Python computations; the default integration grids with finer grids;
   `sim_oc()` with an independent Python simulation and, for the models
-  of the pooled count, with exact probabilities; and `bppt_post()`,
-  `bppt_boundary()`, `bppt_oc()`, `count_chart()`, `rr_prior()` and
-  `rr_cdf()` with independent Python computations.
+  of the pooled count, with exact probabilities; `bppt_post()`,
+  `bppt_boundary()`, `bppt_oc()`, `sprt_boundary()`,
+  `maxsprt_boundary()`, `count_chart()`, `rr_prior()` and `rr_cdf()`
+  with independent Python computations; and `maxsprt_boundary()` with
+  the R package Sequential.
 
 Each item is judged as PASS (agreement within the tolerance), EXPLAINED
 (a difference whose reason is registered), FAIL (a difference without a
@@ -190,20 +200,23 @@ registered reason) or INFO (no value to compare with):
 | reproduce_Goren2020_table2.csv      |  120 |         0 |    0 |    0 |
 | reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
 | reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
+| reproduce_Kulldorff2017.csv         |  256 |         0 |    0 |    0 |
 | reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
 | reproduce_Schnell2016.csv           |   27 |         4 |    0 |   18 |
 | reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
 | reproduce_Waterhouse2022.csv        |   13 |         0 |    0 |    3 |
-| reproduce_Ye2020.csv                |   18 |         9 |    0 |   19 |
+| reproduce_Yao2013.csv               |   10 |         0 |    0 |    0 |
+| reproduce_Ye2020.csv                |   42 |        11 |    0 |   11 |
 | validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
 | validate_convergence.csv            |   19 |         0 |    0 |    0 |
 | validate_gould2017_author_grid.csv  |   28 |         0 |    0 |    0 |
 | validate_jags.csv                   |   24 |         0 |    0 |    3 |
 | validate_jags_methods.csv           |   16 |         0 |    0 |    1 |
+| validate_maxsprt_package.csv        |   26 |         0 |    0 |    0 |
 | validate_methods_python.csv         |  253 |         0 |    0 |    0 |
-| validate_sequential_python.csv      |  751 |         0 |    0 |    0 |
+| validate_sequential_python.csv      | 1321 |         0 |    0 |    0 |
 | validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
-| validate_sim_oc_exact.csv           |   21 |         0 |    0 |    0 |
+| validate_sim_oc_exact.csv           |   33 |         0 |    0 |    0 |
 
 The reasons for the EXPLAINED items are listed in
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md).
@@ -252,6 +265,15 @@ rate differences using data from blinded trials: the canary in the coal
 mine. *Statistics in Medicine*, 36(1), 92-104.
 <https://doi.org/10.1002/sim.7129>
 
+Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt,
+R. (2011). A maximized sequential probability ratio test for drug and
+vaccine safety surveillance. *Sequential Analysis*, 30(1), 58-78.
+<https://doi.org/10.1080/07474946.2011.539924>
+
+Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
+safety surveillance with minimum events to signal. *REVSTAT Statistical
+Journal*, 15(3), 373-394.
+
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.
 *Pharmaceutical Statistics*, 17(6), 823-834.
@@ -267,6 +289,10 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential
 risk using inference on blinded safety data (BDRIBS) method to support
 the decision to refer an event for unblinded evaluation. *Pharmaceutical
 Statistics*, 21(2), 372-385. <https://doi.org/10.1002/pst.2175>
+
+Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in
+clinical trials. *Pharmaceutics*, 5(1), 94-106.
+<https://doi.org/10.3390/pharmaceutics5010094>
 
 Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative
 safety monitoring in clinical trials: application of multiple

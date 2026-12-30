@@ -113,6 +113,61 @@ test_that("sim_oc runs the models of the pooled count", {
                "canary")
 })
 
+test_that("sim_oc applies the SPRT and the MaxSPRT to the pooled count", {
+  design <- list(n = 100, k = 2, accrual = 26, follow_up = 52,
+                 analysis_time = c(20, 78), par_p = -log(0.9) / 52,
+                 par_d = -log(0.7) / 52)
+  pr <- list(bppt = list(prior = c(1, 9), crit = 0.1),
+             sprt = list(rate0 = 0.1, rate1 = 0.2, beta = 0.2),
+             maxsprt = list(rate0 = 0.1, llr_crit = 2.2, min_events = 3))
+  oc <- sim_oc(30, design, models = c("BPPT", "SPRT", "MAXSPRT"),
+               priors = pr, seed = 7, keep = TRUE)
+  s <- oc$summary
+  expect_identical(s$model, rep(c("BPPT", "SPRT", "MAXSPRT"), 2))
+  expect_true(all(s$n_ok == 30L & s$n_failed == 0L))
+  rule <- s$model != "BPPT"
+  expect_identical(is.na(s$mean_prob), rule)
+  r <- oc$results
+  expect_false(anyNA(r$signal))
+  expect_true(all(is.na(r$prob[r$model != "BPPT"])))
+  # the numbers of subjects differ between the trials at the first analysis
+  x <- r[r$model == "SPRT", ]
+  expect_true(length(unique(x$n[x$look == 1])) > 3L)
+  llr <- dbinom(x$n_event, x$n, 0.2, log = TRUE) -
+    dbinom(x$n_event, x$n, 0.1, log = TRUE)
+  expect_identical(x$signal, llr >= log(0.8 / 0.05))
+  expect_true(any(x$signal) && !all(x$signal))
+  x <- r[r$model == "MAXSPRT", ]
+  llr <- dbinom(x$n_event, x$n, x$n_event / x$n, log = TRUE) -
+    dbinom(x$n_event, x$n, 0.1, log = TRUE)
+  expect_identical(x$signal, x$n_event > 0.1 * x$n & x$n_event >= 3 &
+                     llr >= 2.2)
+  expect_true(any(x$signal) && !all(x$signal))
+  # the results of the other models do not change
+  b <- sim_oc(30, design, models = "BPPT", priors = pr, seed = 7,
+              keep = TRUE)
+  expect_equal(oc$results[r$model == "BPPT", ], b$results,
+               ignore_attr = TRUE)
+  expect_equal(s[!rule, ], b$summary, ignore_attr = TRUE)
+})
+
+test_that("sim_oc checks the settings of the SPRT and the MaxSPRT", {
+  design <- list(n = 40, k = 1, accrual = 0, follow_up = 52,
+                 par_p = 0.002, par_d = 0.004)
+  expect_error(sim_oc(2, design, models = "SPRT", priors = list()), "sprt")
+  expect_error(sim_oc(2, design, models = "SPRT",
+                      priors = list(sprt = list(rate0 = 0.1))), "rate1")
+  expect_error(sim_oc(2, design, models = "MAXSPRT",
+                      priors = list(maxsprt = list(rate0 = 0.1))),
+               "llr_crit")
+  # a rule that cannot be applied is a failed fit, not a missing signal
+  bad <- list(sprt = list(rate0 = 0.2, rate1 = 0.1))
+  expect_warning(oc <- sim_oc(2, design, models = "SPRT", priors = bad,
+                              seed = 1, keep = TRUE), "2 of 2 fits failed")
+  expect_identical(oc$summary$n_failed, 2L)
+  expect_true(all(is.na(oc$results$signal)))
+})
+
 test_that("sim_oc returns an object of class blindssd_sim with its settings", {
   oc <- small_sim(keep = TRUE)
   expect_s3_class(oc, "blindssd_sim")

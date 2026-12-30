@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Bayesian Safety Signal Detection for Blinded Clinical Trial Data • blindssd</title>
+<title>Safety Signal Detection for Blinded Clinical Trial Data • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -21,9 +21,9 @@
 <link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Bayesian Safety Signal Detection for Blinded Clinical Trial Data">
-<meta name="description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
-<meta property="og:description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Safety Signal Detection for Blinded Clinical Trial Data">
+<meta name="description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Two frequentist rules for the pooled event count are included for comparison: the sequential probability ratio test (SPRT), as applied to blinded data by Yao et al. (2013) &lt;doi:10.3390/pharmaceutics5010094&gt;, and the maximized SPRT of Kulldorff et al. (2011) &lt;doi:10.1080/07474946.2011.539924&gt;, with a critical value for the planned analyses. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
+<meta property="og:description" content="Computes the posterior probability of a safety signal from blinded clinical trial data with published Bayesian methods: the Poisson-based model of Mukhopadhyay, Waterhouse and Hartford (2018) &lt;doi:10.1002/pst.1898&gt; with the total exposure time or the total time at risk, with the monitoring tools of Waterhouse et al. (2022) &lt;doi:10.1002/pst.2175&gt;; the binomial model of Ball and Schnell (2016) &lt;doi:10.1007/978-3-319-42568-9_17&gt;; the meta-analysis of several blinded studies of Goren et al. (2020) &lt;doi:10.1007/s43441-020-00183-7&gt;; the method of Gould and Wang (2017) &lt;doi:10.1002/sim.7129&gt;; the exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan (2026) &lt;doi:10.1080/10543406.2024.2395532&gt;; the exposure-time Poisson model of Schnell and Ball (2016) &lt;doi:10.1177/2168479016656702&gt;; the meta-analytic predictive prior and mixture likelihood of Brock et al. (2023) &lt;doi:10.1002/pst.2278&gt;; the Bayesian posterior probability threshold method for the pooled event proportion or rate of Ball (2011) &lt;doi:10.1016/j.cct.2011.05.008&gt; and Ye et al. (2020) &lt;doi:10.1007/s43441-020-00142-2&gt;; and the control charts of the total event count of Gould (2016) &lt;doi:10.1002/sim.7073&gt;. All posterior quantities are obtained by numerical integration or in closed form instead of Markov chain Monte Carlo sampling. Two frequentist rules for the pooled event count are included for comparison: the sequential probability ratio test (SPRT), as applied to blinded data by Yao et al. (2013) &lt;doi:10.3390/pharmaceutics5010094&gt;, and the maximized SPRT of Kulldorff et al. (2011) &lt;doi:10.1080/07474946.2011.539924&gt;, with a critical value for the planned analyses. Functions to simulate blinded trial data, to estimate the operating characteristics of the models by simulation, and to compute decision boundaries for event counts and their exact operating characteristics, also for continuous monitoring, are included.">
 <meta property="og:image" content="https://gosukehommaex.github.io/blindssd/logo.png">
 </head>
 <body>
@@ -60,6 +60,7 @@
     <li><a class="dropdown-item" href="articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -86,7 +87,7 @@
 </div>
 <!-- badges: start -->
 
-<p>blindssd computes the posterior probability of a safety signal from blinded clinical trial data, in which the treatment groups of the subjects with an adverse event are unknown, with published Bayesian methods. The posterior quantities are obtained by numerical integration instead of Markov chain Monte Carlo (MCMC) sampling, so the results do not depend on a random seed and are fast enough for simulation studies.</p>
+<p>blindssd computes the posterior probability of a safety signal from blinded clinical trial data, in which the treatment groups of the subjects with an adverse event are unknown, with published Bayesian methods. The posterior quantities are obtained by numerical integration instead of Markov chain Monte Carlo (MCMC) sampling, so the results do not depend on a random seed and are fast enough for simulation studies. Two frequentist rules for the pooled event count, the sequential probability ratio test (SPRT) and the maximized SPRT (MaxSPRT), are included for comparison.</p>
 <div class="section level2">
 <h2 id="models-and-functions">Models and functions<a class="anchor" aria-label="anchor" href="#models-and-functions"></a>
 </h2>
@@ -178,6 +179,14 @@
 <td>pooled proportion or rate</td>
 </tr>
 <tr>
+<td>SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020)</td>
+<td>as BPPT; frequentist rules for comparison</td>
+<td>
+<code><a href="reference/sprt_boundary.html">sprt_boundary()</a></code>, <code><a href="reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>
+</td>
+<td>pooled proportion or rate</td>
+</tr>
+<tr>
 <td>Control charts (Gould, 2016)</td>
 <td>total event count</td>
 <td>
@@ -203,11 +212,11 @@
 <li>
 <code><a href="reference/sim_blinded.html">sim_blinded()</a></code>: simulation of blinded trial data.</li>
 <li>
-<code><a href="reference/sim_oc.html">sim_oc()</a></code>: operating characteristics of the models by simulation, including the models of the pooled count (BINBETA, CANARY and BPPT).</li>
+<code><a href="reference/sim_oc.html">sim_oc()</a></code>: operating characteristics of the models by simulation, including the models of the pooled count (BINBETA, CANARY and BPPT) and the SPRT and the MaxSPRT.</li>
 <li>
 <code><a href="reference/compare_oc.html">compare_oc()</a></code>: comparison of the operating characteristics of several models under several scenarios, with the same simulated trials.</li>
 </ul>
-<p><code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/signal_count.html">signal_count()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/sim_oc.html">sim_oc()</a></code> and <code><a href="reference/compare_oc.html">compare_oc()</a></code> return objects with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods. The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods use ggplot2 and return ggplot objects. <code><a href="articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these models.</p>
+<p><code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/sprt_boundary.html">sprt_boundary()</a></code>, <code><a href="reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>, <code><a href="reference/signal_count.html">signal_count()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/sim_oc.html">sim_oc()</a></code> and <code><a href="reference/compare_oc.html">compare_oc()</a></code> return objects with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods. <code><a href="reference/bppt_oc.html">bppt_oc()</a></code> gives the exact operating characteristics for the boundary of any of these rules. The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods use ggplot2 and return ggplot objects. <code><a href="articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC is not needed for these models.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -265,18 +274,18 @@
 <span><span class="co">#&gt; BDRIBS2   BDRIBS2 0.8049487  FALSE  3.030938           NA</span></span>
 <span><span class="co">#&gt; EXP_BERN EXP_BERN 0.8202782  FALSE  3.242507 1.180896e-07</span></span>
 <span><span class="co">#&gt; LL_BERN   LL_BERN 0.9351465  FALSE  4.217216 3.733315e-04</span></span></code></pre></div>
-<p><code><a href="articles/blindssd.html">vignette("blindssd")</a></code> gives an overview of the models, the priors of this example and the simulation of the operating characteristics. The articles <code><a href="articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="articles/bdribs2.html">vignette("bdribs2")</a></code>, <code><a href="articles/bdribs-monitoring.html">vignette("bdribs-monitoring")</a></code>, <code><a href="articles/binbeta.html">vignette("binbeta")</a></code>, <code><a href="articles/canary.html">vignette("canary")</a></code>, <code><a href="articles/expbern.html">vignette("expbern")</a></code>, <code><a href="articles/llbern.html">vignette("llbern")</a></code>, <code><a href="articles/exptime.html">vignette("exptime")</a></code>, <code><a href="articles/mapbern.html">vignette("mapbern")</a></code> and <code><a href="articles/sequential.html">vignette("sequential")</a></code> describe each model, with examples, the accuracy of the numerical integration, the comparison with MCMC and the reproduction of the published results. The documentation is also available at <a href="https://gosukehommaex.github.io/blindssd/" class="uri">https://gosukehommaex.github.io/blindssd/</a>.</p>
+<p><code><a href="articles/blindssd.html">vignette("blindssd")</a></code> gives an overview of the models, the priors of this example and the simulation of the operating characteristics. The articles <code><a href="articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="articles/bdribs2.html">vignette("bdribs2")</a></code>, <code><a href="articles/bdribs-monitoring.html">vignette("bdribs-monitoring")</a></code>, <code><a href="articles/binbeta.html">vignette("binbeta")</a></code>, <code><a href="articles/canary.html">vignette("canary")</a></code>, <code><a href="articles/expbern.html">vignette("expbern")</a></code>, <code><a href="articles/llbern.html">vignette("llbern")</a></code>, <code><a href="articles/exptime.html">vignette("exptime")</a></code>, <code><a href="articles/mapbern.html">vignette("mapbern")</a></code>, <code><a href="articles/sequential.html">vignette("sequential")</a></code> and <code><a href="articles/sprt.html">vignette("sprt")</a></code> describe each model, with examples, the accuracy of the numerical integration, the comparison with MCMC and the reproduction of the published results. The documentation is also available at <a href="https://gosukehommaex.github.io/blindssd/" class="uri">https://gosukehommaex.github.io/blindssd/</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="validation">Validation<a class="anchor" aria-label="anchor" href="#validation"></a>
 </h2>
 <ul>
 <li>
-<code>tests/testthat</code> has 76 test files with 206 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
+<code>tests/testthat</code> has 80 test files with 229 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand by independent Python implementations (<code>inst/validation/python</code>).</li>
 <li>
-<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020) and Gould (2016): tables, worked examples and simulations.</li>
+<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> reproduces the numerical results of Mukhopadhyay et al. (2018), Duncan (2026), Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017): tables, worked examples and simulations.</li>
 <li>
-<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation" class="external-link"><code>inst/validation</code></a> compares <code><a href="reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; <code><a href="reference/expbern_post.html">expbern_post()</a></code>, <code><a href="reference/llbern_post.html">llbern_post()</a></code>, <code><a href="reference/exptime_post.html">exptime_post()</a></code>, <code><a href="reference/binbeta_post.html">binbeta_post()</a></code>, <code><a href="reference/canary_post.html">canary_post()</a></code>, <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> and <code><a href="reference/multibin_post.html">multibin_post()</a></code> with MCMC in JAGS (for <code><a href="reference/canary_post.html">canary_post()</a></code>, with the Poisson likelihood) and with independent Python computations; the default integration grids with finer grids; <code><a href="reference/sim_oc.html">sim_oc()</a></code> with an independent Python simulation and, for the models of the pooled count, with exact probabilities; and <code><a href="reference/bppt_post.html">bppt_post()</a></code>, <code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/rr_prior.html">rr_prior()</a></code> and <code><a href="reference/rr_cdf.html">rr_cdf()</a></code> with independent Python computations.</li>
+<a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/validation" class="external-link"><code>inst/validation</code></a> compares <code><a href="reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; <code><a href="reference/expbern_post.html">expbern_post()</a></code>, <code><a href="reference/llbern_post.html">llbern_post()</a></code>, <code><a href="reference/exptime_post.html">exptime_post()</a></code>, <code><a href="reference/binbeta_post.html">binbeta_post()</a></code>, <code><a href="reference/canary_post.html">canary_post()</a></code>, <code><a href="reference/mapbern_post.html">mapbern_post()</a></code> and <code><a href="reference/multibin_post.html">multibin_post()</a></code> with MCMC in JAGS (for <code><a href="reference/canary_post.html">canary_post()</a></code>, with the Poisson likelihood) and with independent Python computations; the default integration grids with finer grids; <code><a href="reference/sim_oc.html">sim_oc()</a></code> with an independent Python simulation and, for the models of the pooled count, with exact probabilities; <code><a href="reference/bppt_post.html">bppt_post()</a></code>, <code><a href="reference/bppt_boundary.html">bppt_boundary()</a></code>, <code><a href="reference/bppt_oc.html">bppt_oc()</a></code>, <code><a href="reference/sprt_boundary.html">sprt_boundary()</a></code>, <code><a href="reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>, <code><a href="reference/count_chart.html">count_chart()</a></code>, <code><a href="reference/rr_prior.html">rr_prior()</a></code> and <code><a href="reference/rr_cdf.html">rr_cdf()</a></code> with independent Python computations; and <code><a href="reference/maxsprt_boundary.html">maxsprt_boundary()</a></code> with the R package Sequential.</li>
 </ul>
 <p>Each item is judged as PASS (agreement within the tolerance), EXPLAINED (a difference whose reason is registered), FAIL (a difference without a registered reason) or INFO (no value to compare with):</p>
 <table class="table">
@@ -352,6 +361,13 @@
 <td align="right">0</td>
 </tr>
 <tr>
+<td align="left">reproduce_Kulldorff2017.csv</td>
+<td align="right">256</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
 <td align="left">reproduce_Mukhopadhyay2018.csv</td>
 <td align="right">82</td>
 <td align="right">4</td>
@@ -380,11 +396,18 @@
 <td align="right">3</td>
 </tr>
 <tr>
-<td align="left">reproduce_Ye2020.csv</td>
-<td align="right">18</td>
-<td align="right">9</td>
+<td align="left">reproduce_Yao2013.csv</td>
+<td align="right">10</td>
 <td align="right">0</td>
-<td align="right">19</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="left">reproduce_Ye2020.csv</td>
+<td align="right">42</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">11</td>
 </tr>
 <tr>
 <td align="left">validate_bdribs_package.csv</td>
@@ -422,6 +445,13 @@
 <td align="right">1</td>
 </tr>
 <tr>
+<td align="left">validate_maxsprt_package.csv</td>
+<td align="right">26</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
 <td align="left">validate_methods_python.csv</td>
 <td align="right">253</td>
 <td align="right">0</td>
@@ -430,7 +460,7 @@
 </tr>
 <tr>
 <td align="left">validate_sequential_python.csv</td>
-<td align="right">751</td>
+<td align="right">1321</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -444,7 +474,7 @@
 </tr>
 <tr>
 <td align="left">validate_sim_oc_exact.csv</td>
-<td align="right">21</td>
+<td align="right">33</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -463,9 +493,12 @@
 <p>Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian meta-analysis of safety outcomes using blinded clinical trial data. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 54, 1557-1565. <a href="https://doi.org/10.1007/s43441-020-00183-7" class="external-link uri">https://doi.org/10.1007/s43441-020-00183-7</a></p>
 <p>Gould, A. L. (2016). Control charts for monitoring accumulating adverse event count frequencies from single and multiple blinded trials. <em>Statistics in Medicine</em>, 35(30), 5561-5578. <a href="https://doi.org/10.1002/sim.7073" class="external-link uri">https://doi.org/10.1002/sim.7073</a></p>
 <p>Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse event rate differences using data from blinded trials: the canary in the coal mine. <em>Statistics in Medicine</em>, 36(1), 92-104. <a href="https://doi.org/10.1002/sim.7129" class="external-link uri">https://doi.org/10.1002/sim.7129</a></p>
+<p>Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and Platt, R. (2011). A maximized sequential probability ratio test for drug and vaccine safety surveillance. <em>Sequential Analysis</em>, 30(1), 58-78. <a href="https://doi.org/10.1080/07474946.2011.539924" class="external-link uri">https://doi.org/10.1080/07474946.2011.539924</a></p>
+<p>Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential safety surveillance with minimum events to signal. <em>REVSTAT Statistical Journal</em>, 15(3), 373-394.</p>
 <p>Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian detection of potential risk using inference on blinded safety data. <em>Pharmaceutical Statistics</em>, 17(6), 823-834. <a href="https://doi.org/10.1002/pst.1898" class="external-link uri">https://doi.org/10.1002/pst.1898</a></p>
 <p>Schnell, P. M. and Ball, G. (2016). A Bayesian exposure-time method for clinical trial safety monitoring with blinded data. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 50(6), 833-838. <a href="https://doi.org/10.1177/2168479016656702" class="external-link uri">https://doi.org/10.1177/2168479016656702</a></p>
 <p>Waterhouse, B., Hartford, A., Mukhopadhyay, S., Ferguson, R. and Hendrickson, B. A. (2022). Using the Bayesian detection of potential risk using inference on blinded safety data (BDRIBS) method to support the decision to refer an event for unblinded evaluation. <em>Pharmaceutical Statistics</em>, 21(2), 372-385. <a href="https://doi.org/10.1002/pst.2175" class="external-link uri">https://doi.org/10.1002/pst.2175</a></p>
+<p>Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring in clinical trials. <em>Pharmaceutics</em>, 5(1), 94-106. <a href="https://doi.org/10.3390/pharmaceutics5010094" class="external-link uri">https://doi.org/10.3390/pharmaceutics5010094</a></p>
 <p>Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative safety monitoring in clinical trials: application of multiple statistical methodologies for infrequent events. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 54, 1175-1184. <a href="https://doi.org/10.1007/s43441-020-00142-2" class="external-link uri">https://doi.org/10.1007/s43441-020-00142-2</a></p>
 </div>
 </div>
@@ -497,17 +530,18 @@
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
 <li>Gosuke Homma <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-6854-5627" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
 
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg" alt="License: GPL (&gt;= 2)"></a></li>
 <li><a href="https://CRAN.R-project.org/package=blindssd" class="external-link"><img src="https://www.r-pkg.org/badges/version/blindssd" alt="CRAN status"></a></li>
 <li><a href="https://CRAN.R-project.org/package=blindssd" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/blindssd" alt="CRAN downloads per month"></a></li>
 <li><a href="https://CRAN.R-project.org/package=blindssd" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/blindssd" alt="CRAN downloads in total"></a></li>
-<li><a href="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/gosukehommaEX/blindssd/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg" alt="License: GPL (&gt;= 2)"></a></li>
 <li><a href="https://gosukehommaex.github.io/blindssd/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="pkgdown site"></a></li>
 <li><a href="https://app.codecov.io/gh/gosukehommaEX/blindssd" class="external-link"><img src="https://codecov.io/gh/gosukehommaEX/blindssd/graph/badge.svg" alt="Codecov test coverage"></a></li>
 </ul>

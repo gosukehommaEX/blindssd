@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -151,7 +152,7 @@
       </dl></div><div class="section level2">
       <h2 id="monitoring-the-pooled-count">Monitoring the pooled count<a class="anchor" aria-label="anchor" href="#monitoring-the-pooled-count"></a></h2>
 
-      <div class="section-desc"><p>The BPPT method with its boundaries and the exact operating characteristics of continuous monitoring, and the control charts of the total event count with the priors of the study drug parameter.</p></div>
+      <div class="section-desc"><p>The BPPT method with its boundaries and the exact operating characteristics of continuous monitoring, the frequentist rules SPRT and MaxSPRT for comparison, and the control charts of the total event count with the priors of the study drug parameter.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -178,6 +179,20 @@
 
         </dt>
         <dd>Exact operating characteristics of continuous monitoring of a pooled count</dd>
+
+        <dt>
+
+          <code><a href="sprt_boundary.html">sprt_boundary()</a></code>
+
+        </dt>
+        <dd>Smallest pooled count with a signal of the sequential probability ratio test</dd>
+
+        <dt>
+
+          <code><a href="maxsprt_boundary.html">maxsprt_boundary()</a></code>
+
+        </dt>
+        <dd>Smallest pooled count with a signal of the maximized sequential probability ratio test</dd>
 
         <dt>
 

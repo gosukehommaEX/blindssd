@@ -1,10 +1,12 @@
 # Reproduction of the results of the Bayesian posterior probability
-# threshold (BPPT) method in
+# threshold (BPPT) method, of the sequential probability ratio test (SPRT)
+# and of the log likelihood ratios of the maximized SPRT (MaxSPRT) in
 #   Ye J, Wen S, Schoenfelder J, Islam S (2020). Quantitative safety
 #   monitoring in clinical trials: application of multiple statistical
 #   methodologies for infrequent events. Therapeutic Innovation & Regulatory
 #   Science 54:1175-1184. doi:10.1007/s43441-020-00142-2
-# with bppt_post() of the blindssd package.
+# with bppt_post(), sprt_boundary() and maxsprt_boundary() of the blindssd
+# package.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/reproduce/reproduce_Ye2020.R")
@@ -26,12 +28,21 @@
 # incidence rate exceeds the background rate (0.0045 and 0.0065 per
 # patient-year) with the prior Gamma(0.001, 0.001) of the footnotes;
 # tolerance 0.005 (two decimals).
-# INFO items: the SPRT critical numbers of events of Tables 2 and 6
-# (Appendix 2 with alpha = 0.05, beta = 0.1 and the alternative twice the
-# background proportion, rounded down) and the MaxSPRT log likelihood
-# ratios of Tables 3 and 6 (Methods). They are computed with the formulas of
-# the article in this script, because blindssd does not include these
-# frequentist methods.
+# SPRT critical numbers of events of Tables 2 and 6 (Appendix 2 with
+# alpha = 0.05, beta = 0.1 and the alternative twice the background
+# proportion): a signal needs more events than the published number, which is
+# therefore y_crit - 1 of sprt_boundary() (tolerance 0.5). Items
+# Y_T6_SPRT3 and Y_T6_SPRT4 differ by one event and are registered in
+# explained.csv; with beta = 0.2 (items *_SPRTB*) all nine numbers agree.
+# Log likelihood ratios of the MaxSPRT of Tables 3 and 6 (Methods):
+# the column llr of maxsprt_boundary() with min_events equal to the observed
+# count and a critical value near 0, so that y_crit is the observed count
+# (tolerance 0.005, two decimals).
+# INFO items: the critical values of the MaxSPRT of Tables 3 and 6. The
+# article does not give the settings of the calculation (the planned
+# analyses, the largest expected number of events and the smallest number of
+# events), so the critical value for analyses at the exposures of the table
+# is shown for comparison only.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()
@@ -51,20 +62,16 @@ t2 <- data.frame(n = c(256, 426, 837, 1435, 1464), y = 1:5,
                  bppt = c(0.89, 0.93, 0.88, 0.78, 0.89),
                  sprt = c(4, 5, 6, 8, 8),
                  bppt_rate = c(0.95, 0.99, 0.99, 0.98, 0.99),
-                 llr = c(1.93, 3.68, 3.73, 2.67, 3.34))
+                 llr = c(1.93, 3.68, 3.73, 2.67, 3.34),
+                 llr_crit = c(1.41, 1.17, 1.39, 1.35, 1.36))
 # Table 5 and Table 6: serious infections, two trials combined
 t6 <- data.frame(n = c(1000, 1300, 1800, 2200), y = c(2, 3, 10, 17),
                  py = c(255, 460, 960, 1660),
                  bppt = c(0.13, 0.11, 0.70, 0.97),
                  sprt = c(11, 13, 16, 19),
                  bppt_rate = c(0.51, 0.43, 0.90, 0.95),
-                 llr = c(0.03, NA, 0.96, 1.52))
-sprt_bound <- function(n, t0, alpha = 0.05, beta = 0.1) {
-  t1 <- 2 * t0
-  (log((1 - beta) / alpha) + n * log((1 - t0) / (1 - t1))) /
-    log(t1 * (1 - t0) / (t0 * (1 - t1)))
-}
-max_llr <- function(y, mu) mu - y + ifelse(y > 0, y * log(y / mu), 0)
+                 llr = c(0.03, NA, 0.96, 1.52),
+                 llr_crit = c(1.38, 1.37, 1.33, 1.33))
 
 tabs <- list(list(name = "T2", d = t2, p0 = 0.0022, r0 = 0.0045,
                   label = "Table 2", label_rate = "Table 3"),
@@ -72,6 +79,11 @@ tabs <- list(list(name = "T2", d = t2, p0 = 0.0022, r0 = 0.0045,
                   label = "Table 6", label_rate = "Table 6"))
 for (tb in tabs) {
   d <- tb$d
+  sprt <- sprt_boundary(n = d$n, rate0 = tb$p0, rate1 = 2 * tb$p0)
+  sprt_b <- sprt_boundary(n = d$n, rate0 = tb$p0, rate1 = 2 * tb$p0,
+                          beta = 0.2)
+  max_crit <- attr(maxsprt_boundary(exposure = d$py, rate0 = tb$r0),
+                   "llr_crit")
   for (i in seq_len(nrow(d))) {
     lab <- sprintf("%d events among %d subjects", d$y[i], d$n[i])
     f01 <- bppt_post(d$y[i], n = d$n[i], prior = c(0.1, 0.1), crit = tb$p0,
@@ -91,16 +103,23 @@ for (tb in tabs) {
                 tb$r0, d$y[i], d$py[i]),
         d$bppt_rate[i], fr$prob, 0.005)
     add(sprintf("Y_%s_SPRT%d", tb$name, i), tb$label,
-        sprintf("SPRT critical number of events, %s", lab), d$sprt[i],
-        floor(sprt_bound(d$n[i], tb$p0)), NA,
-        sprintf("boundary %.3f (formula of Appendix 2, not in blindssd)",
-                sprt_bound(d$n[i], tb$p0)))
+        sprintf("SPRT critical number of events, beta = 0.1, %s", lab),
+        d$sprt[i], sprt$y_crit[i] - 1, 0.5)
+    add(sprintf("Y_%s_SPRTB%d", tb$name, i), tb$label,
+        sprintf("SPRT critical number of events, beta = 0.2, %s", lab),
+        d$sprt[i], sprt_b$y_crit[i] - 1, 0.5)
+    observed <- maxsprt_boundary(exposure = d$py[i], rate0 = tb$r0,
+                                 min_events = d$y[i], llr_crit = 1e-6)
+    stopifnot(observed$y_crit == d$y[i])
     add(sprintf("Y_%s_LLR%d", tb$name, i), tb$label_rate,
         sprintf("MaxSPRT log likelihood ratio, %d events in %g PY", d$y[i],
                 d$py[i]),
-        d$llr[i], max_llr(d$y[i], tb$r0 * d$py[i]), NA,
-        paste0(if (is.na(d$llr[i])) "published as < 0.01; " else "",
-               "formula of the Methods, not in blindssd"))
+        d$llr[i], observed$llr, 0.005,
+        if (is.na(d$llr[i])) "published as < 0.01" else "")
+    add(sprintf("Y_%s_MAXCRIT%d", tb$name, i), tb$label_rate,
+        sprintf("MaxSPRT critical value, %g PY", d$py[i]),
+        d$llr_crit[i], max_crit, NA,
+        "settings not given in the article; analyses at the exposures of the table")
   }
 }
 

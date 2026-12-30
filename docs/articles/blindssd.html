@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Bayesian safety signal detection with blindssd • blindssd</title>
+<title>Safety signal detection for blinded data with blindssd • blindssd</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Bayesian safety signal detection with blindssd">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Safety signal detection for blinded data with blindssd">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -57,6 +57,7 @@
     <li><a class="dropdown-item" href="../articles/exptime.html">EXPTIME: exposure-time Poisson model</a></li>
     <li><a class="dropdown-item" href="../articles/mapbern.html">MAPBERN: meta-analytic predictive prior and mixture likelihood</a></li>
     <li><a class="dropdown-item" href="../articles/sequential.html">BPPT and control charts: monitoring the pooled count</a></li>
+    <li><a class="dropdown-item" href="../articles/sprt.html">SPRT and MaxSPRT: frequentist rules for the pooled count</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/mcmc.html">Why MCMC is not needed</a></li>
@@ -81,7 +82,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Bayesian safety signal detection with blindssd</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Safety signal detection for blinded data with blindssd</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/gosukehommaEX/blindssd/blob/HEAD/vignettes/blindssd.Rmd" class="external-link"><code>vignettes/blindssd.Rmd</code></a></small>
@@ -106,7 +107,9 @@ computes all posterior distributions by numerical integration, so the
 results do not depend on a random seed, and they are fast enough for
 simulation studies of the operating characteristics
 (<code><a href="../reference/sim_oc.html">sim_oc()</a></code>). <code><a href="../articles/mcmc.html">vignette("mcmc")</a></code> explains why MCMC
-is not needed for these models.</p>
+is not needed for these models. For comparison, blindssd also contains
+two frequentist rules for the pooled event count, the sequential
+probability ratio test (SPRT) and the maximized SPRT (MaxSPRT).</p>
 </div>
 <div class="section level2">
 <h2 id="models-and-functions">Models and functions<a class="anchor" aria-label="anchor" href="#models-and-functions"></a>
@@ -215,6 +218,16 @@ exposure</td>
 <td><code><a href="../articles/sequential.html">vignette("sequential")</a></code></td>
 </tr>
 <tr class="even">
+<td>SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et
+al., 2020)</td>
+<td>
+<code><a href="../reference/sprt_boundary.html">sprt_boundary()</a></code>, <code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code>
+</td>
+<td>as BPPT; frequentist rules for comparison</td>
+<td>pooled proportion or rate</td>
+<td><code><a href="../articles/sprt.html">vignette("sprt")</a></code></td>
+</tr>
+<tr class="odd">
 <td>Control charts (Gould, 2016)</td>
 <td>
 <code><a href="../reference/count_chart.html">count_chart()</a></code>, <code><a href="../reference/rr_prior.html">rr_prior()</a></code>,
@@ -256,7 +269,12 @@ historical control data lead one to expect
 (<code><a href="../articles/sequential.html">vignette("sequential")</a></code>). <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> gives the
 exact operating characteristics when the pooled count is monitored
 continuously with a boundary, from <code><a href="../reference/bppt_boundary.html">bppt_boundary()</a></code>,
-<code><a href="../reference/signal_count.html">signal_count()</a></code> or <code><a href="../reference/count_chart.html">count_chart()</a></code>.</p>
+<code><a href="../reference/signal_count.html">signal_count()</a></code> or <code><a href="../reference/count_chart.html">count_chart()</a></code>. The SPRT and
+the MaxSPRT are frequentist rules for the same pooled count. They
+compare it with a background value that is taken as known, without a
+prior, and they are included for comparison with the Bayesian methods:
+<code><a href="../articles/sprt.html">vignette("sprt")</a></code> compares their boundaries and operating
+characteristics with those of BPPT.</p>
 </div>
 <div class="section level2">
 <h2 id="example-with-aggregate-data">Example with aggregate data<a class="anchor" aria-label="anchor" href="#example-with-aggregate-data"></a>
@@ -672,7 +690,8 @@ scenario:</p>
 <p>The models of the pooled count (BINBETA, CANARY and BPPT) can be
 included in <code><a href="../reference/sim_oc.html">sim_oc()</a></code> and <code><a href="../reference/compare_oc.html">compare_oc()</a></code> as well;
 <code><a href="../articles/sequential.html">vignette("sequential")</a></code> compares them with their exact
-operating characteristics.</p>
+operating characteristics. The SPRT and the MaxSPRT are also available,
+as shown in <code><a href="../articles/sprt.html">vignette("sprt")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="reproduction-and-validation">Reproduction and validation<a class="anchor" aria-label="anchor" href="#reproduction-and-validation"></a>
@@ -757,39 +776,53 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 </tr>
 <tr class="even">
+<td align="left">reproduce_Kulldorff2017.csv</td>
+<td align="right">256</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
 <td align="left">reproduce_Mukhopadhyay2018.csv</td>
 <td align="right">82</td>
 <td align="right">4</td>
 <td align="right">0</td>
 <td align="right">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Schnell2016.csv</td>
 <td align="right">27</td>
 <td align="right">4</td>
 <td align="right">0</td>
 <td align="right">18</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Schnell2016_table1.csv</td>
 <td align="right">2</td>
 <td align="right">4</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Waterhouse2022.csv</td>
 <td align="right">13</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">3</td>
 </tr>
+<tr class="odd">
+<td align="left">reproduce_Yao2013.csv</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
 <tr class="even">
 <td align="left">reproduce_Ye2020.csv</td>
-<td align="right">18</td>
-<td align="right">9</td>
+<td align="right">42</td>
+<td align="right">11</td>
 <td align="right">0</td>
-<td align="right">19</td>
+<td align="right">11</td>
 </tr>
 <tr class="odd">
 <td align="left">validate_bdribs_package.csv</td>
@@ -827,29 +860,36 @@ compare with). The numbers of items are</p>
 <td align="right">1</td>
 </tr>
 <tr class="even">
+<td align="left">validate_maxsprt_package.csv</td>
+<td align="right">26</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
 <td align="left">validate_methods_python.csv</td>
 <td align="right">253</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">validate_sequential_python.csv</td>
-<td align="right">751</td>
+<td align="right">1321</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">validate_sim_oc.csv</td>
 <td align="right">29</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">validate_sim_oc_exact.csv</td>
-<td align="right">21</td>
+<td align="right">33</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -861,18 +901,20 @@ operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 1 and the simulations of Figures 2 to 10 of Duncan (2026), and the
 published results of Schnell and Ball (2016), Gould and Wang (2017),
 Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
-(2011), Ye et al. (2020) and Gould (2016). Many simulation results are
-INFO, because the articles do not report all settings of the simulations
-and some published values are read from the figures. The validation
-compares <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; the other
-posterior functions with MCMC in JAGS (for <code><a href="../reference/canary_post.html">canary_post()</a></code>,
-with the Poisson likelihood) and with independent Python computations
-(an exact finite mixture for <code><a href="../reference/binbeta_post.html">binbeta_post()</a></code>); the default
-integration grids with finer grids; <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with an
-independent Python simulation and, for the models of the pooled count,
-with exact probabilities; and the functions for the pooled count and the
-control charts with independent Python computations. The number of FAIL
-items is 41. The files <code>README.md</code> and
+(2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff
+and Silva (2017). Many simulation results are INFO, because the articles
+do not report all settings of the simulations and some published values
+are read from the figures. The validation compares
+<code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; the other posterior
+functions with MCMC in JAGS (for <code><a href="../reference/canary_post.html">canary_post()</a></code>, with the
+Poisson likelihood) and with independent Python computations (an exact
+finite mixture for <code><a href="../reference/binbeta_post.html">binbeta_post()</a></code>); the default integration
+grids with finer grids; <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with an independent Python
+simulation and, for the models of the pooled count, with exact
+probabilities; the functions for the pooled count and the control charts
+with independent Python computations; and
+<code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code> with the R package Sequential. The
+number of FAIL items is 41. The files <code>README.md</code> and
 <code>results/SUMMARY.md</code> in each folder describe the scripts, the
 tolerances and the reasons for the EXPLAINED items.</p>
 </div>
@@ -905,6 +947,13 @@ adverse event count frequencies from single and multiple blinded trials.
 <p>Gould, A. L. and Wang, W. B. (2017). Monitoring potential adverse
 event rate differences using data from blinded trials: the canary in the
 coal mine. <em>Statistics in Medicine</em>, 36(1), 92-104. <a href="https://doi.org/10.1002/sim.7129" class="external-link uri">https://doi.org/10.1002/sim.7129</a></p>
+<p>Kulldorff, M., Davis, R. L., Kolczak, M., Lewis, E., Lieu, T. and
+Platt, R. (2011). A maximized sequential probability ratio test for drug
+and vaccine safety surveillance. <em>Sequential Analysis</em>, 30(1),
+58-78. <a href="https://doi.org/10.1080/07474946.2011.539924" class="external-link uri">https://doi.org/10.1080/07474946.2011.539924</a></p>
+<p>Kulldorff, M. and Silva, I. R. (2017). Continuous post-market
+sequential safety surveillance with minimum events to signal.
+<em>REVSTAT Statistical Journal</em>, 15(3), 373-394.</p>
 <p>Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.
 <em>Pharmaceutical Statistics</em>, 17(6), 823-834. <a href="https://doi.org/10.1002/pst.1898" class="external-link uri">https://doi.org/10.1002/pst.1898</a></p>
@@ -916,6 +965,8 @@ Hendrickson, B. A. (2022). Using the Bayesian detection of potential
 risk using inference on blinded safety data (BDRIBS) method to support
 the decision to refer an event for unblinded evaluation.
 <em>Pharmaceutical Statistics</em>, 21(2), 372-385. <a href="https://doi.org/10.1002/pst.2175" class="external-link uri">https://doi.org/10.1002/pst.2175</a></p>
+<p>Yao, B., Zhu, L., Jiang, Q. and Xia, H. A. (2013). Safety monitoring
+in clinical trials. <em>Pharmaceutics</em>, 5(1), 94-106. <a href="https://doi.org/10.3390/pharmaceutics5010094" class="external-link uri">https://doi.org/10.3390/pharmaceutics5010094</a></p>
 <p>Ye, J., Wen, S., Schoenfelder, J. and Islam, S. (2020). Quantitative
 safety monitoring in clinical trials: application of multiple
 statistical methodologies for infrequent events. <em>Therapeutic

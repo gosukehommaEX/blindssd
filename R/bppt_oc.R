@@ -32,9 +32,9 @@
 #' Poisson with mean the new exposure times the pooled rate
 #' \eqn{(\lambda_c + k \lambda_d) / (k + 1)}{(lambda_c + k * lambda_d) / (k + 1)}.
 #'
-#' The boundary can come from \code{\link{bppt_boundary}}, from
-#' \code{\link{signal_count}} or from any other rule on the pooled count,
-#' such as the boundary of a sequential probability ratio test.
+#' The boundary can come from \code{\link{bppt_boundary}},
+#' \code{\link{signal_count}}, \code{\link{sprt_boundary}},
+#' \code{\link{maxsprt_boundary}} or any other rule on the pooled count.
 #'
 #' @param boundary A data frame with increasing numbers of subjects
 #'   \code{n} (binomial likelihood) or exposures \code{exposure} (Poisson
@@ -73,7 +73,8 @@
 #' \emph{Contemporary Clinical Trials}, 32(Suppl. 1), S11--S17.
 #' \doi{10.1016/j.cct.2011.05.008}
 #'
-#' @seealso \code{\link{bppt_boundary}}, \code{\link{count_oc}} for one
+#' @seealso \code{\link{bppt_boundary}}, \code{\link{sprt_boundary}},
+#'   \code{\link{maxsprt_boundary}}, \code{\link{count_oc}} for one
 #'   analysis.
 #'
 #' @examples
