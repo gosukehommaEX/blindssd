@@ -95,3 +95,27 @@ test_that("fit_oc_model applies the rules on the pooled count", {
   f <- rule("SPRT", list(rate0 = 0.05, rate1 = 0.10, llr_crit = 1000))
   expect_identical(f$signal, FALSE)
 })
+
+test_that("fit_oc_model gives MAPBERN and LL_BERN the follow-up time", {
+  set.seed(8)
+  d <- sim_blinded(n = 60, accrual = 0, follow_up = 1, par_p = 0.2,
+                   par_d = 0.6)
+  # the subjects with the event have a shorter time at risk
+  expect_true(sum(d$time_at_risk) < sum(d$follow_up) - 1)
+  pr <- list(mapbern = list(prior_c = c(15, 85)),
+             llbern = list(mu_hp = 1.2, sigma_hp = 0.8, pt_hp = 100))
+  f1 <- fit_oc_model("MAPBERN", d, 1, pr, 1, 0.95, 1, list())
+  p1 <- function(t) mapbern_post(d$event, t, prior_c = c(15, 85))$prob
+  expect_equal(f1$prob, p1(d$follow_up))
+  expect_gt(abs(p1(d$time_at_risk) - f1$prob), 1e-3)
+  # one coarse grid is enough here
+  ctrl <- list(LL_BERN = list(check = FALSE))
+  f2 <- fit_oc_model("LL_BERN", d, 1, pr, 2, 0.95, 1, ctrl)
+  p2 <- function(t) {
+    llbern_post(d$event, t, mu_hp = 1.2, sigma_hp = 0.8, pt_hp = 100,
+                rr0 = 2, t_star = 1, details = FALSE,
+                control = list(check = FALSE))$prob
+  }
+  expect_equal(f2$prob, p2(d$follow_up), tolerance = 1e-8)
+  expect_gt(abs(p2(d$time_at_risk) - f2$prob), 1e-2)
+})

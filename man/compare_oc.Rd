@@ -83,9 +83,11 @@ for the same time, their exact probabilities of a signal are given by
 \code{\link{count_oc}} and \code{\link{bppt_oc}}.
 
 With \code{n_cores > 1}, the scenarios are simulated in parallel with
-\code{\link[parallel]{parLapply}}; the workers load the installed package
-(run \code{devtools::install()} first when working with the source).
-The results do not depend on \code{n_cores}.
+\code{\link[parallel]{parLapply}}. The workers load the installed package
+from the library paths of the session, and the function stops if they do
+not find the version that is running in the session (when working with
+the source, run \code{devtools::install()} first). The results do not
+depend on \code{n_cores}.
 }
 \examples{
 design <- list(n = 100, k = 1, accrual = 0, follow_up = 52,

@@ -67,3 +67,25 @@ test_that("count_chart() checks its arguments", {
   expect_error(count_chart(10, prior_c = c(1, 9), probs = 1), "'probs'")
   expect_error(count_chart(10, prior_c = c(1, 9), prior_d = 1), "'prior_d'")
 })
+
+test_that("count_chart() uses the exposure of each arm (Poisson, k = 3)", {
+  # expected values: inst/validation/python/ref_unequal_settings.py
+  ch <- count_chart(c(100, 500), k = 3, prior_c = c(59.2, 455.4),
+                    prior_d = c(3.03, 10.5), likelihood = "poisson")
+  expect_equal(ch$mean, c(24.892747349269086, 124.46373674634543),
+               tolerance = 1e-12)
+  expect_equal(ch[["q0.5"]], c(22, 113))
+  expect_equal(ch[["q0.95"]], c(50, 245))
+})
+
+test_that("count_chart() finds a quantile where the probability is reached", {
+  # one subject on the control, uniform prior: P(y = 0) = 0.5 exactly
+  ch <- count_chart(1, prior_c = c(1, 1), probs = c(0.5, 0.75))
+  expect_identical(c(ch[["q0.5"]], ch[["q0.75"]]), c(0, 1))
+  # uniform priors on both arms with 9 subjects each: P(y <= s) for
+  # s = 0, ..., 9 is (s + 1) (s + 2) / 200, so that the probability is
+  # exactly 0.1, 0.28 and 0.55 at s = 3, 6 and 9
+  ch <- count_chart(18, prior_c = c(1, 1), prior_d = c(1, 1),
+                    probs = c(0.1, 0.28, 0.55))
+  expect_equal(unname(unlist(ch[1L, 3:5])), c(3, 6, 9))
+})

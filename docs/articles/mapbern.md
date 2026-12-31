@@ -9,16 +9,17 @@ library(blindssd)
 
 Brock et al. (2023) estimate the posterior probability that the event
 probability per unit time on study drug, \\\pi_d\\, exceeds that on
-control, \\\pi_c\\, in an ongoing blinded study. Each subject with time
-at risk \\t_i\\ has the event with probability \\1 - (1 - \pi)^{t_i}\\
-on the arm received, and the likelihood of the blinded data is the
-mixture over the two arms weighted by the randomization probabilities.
-The prior of \\\pi_c\\ is the meta-analytic predictive (MAP) prior from
-historical control arms, \\ \pi_j \mid a, b \sim \mathrm{Beta}(a b N,
-(1 - a) b N), \quad a \sim \mathrm{Beta}(1/3, 1/3), \quad b \sim
-\mathrm{Beta}(5, 5), \\ where \\N\\ is the total number of historical
-subjects, \\a\\ is the mean event probability and \\b\\ discounts the
-historical information. The prior of \\\pi_d\\ is Beta(1/3, 1/3).
+control, \\\pi_c\\, in an ongoing blinded study. Each subject with
+follow-up time \\t_i\\ (not the time to the event) has the event with
+probability \\1 - (1 - \pi)^{t_i}\\ on the arm received, and the
+likelihood of the blinded data is the mixture over the two arms weighted
+by the randomization probabilities. The prior of \\\pi_c\\ is the
+meta-analytic predictive (MAP) prior from historical control arms, \\
+\pi_j \mid a, b \sim \mathrm{Beta}(a b N, (1 - a) b N), \quad a \sim
+\mathrm{Beta}(1/3, 1/3), \quad b \sim \mathrm{Beta}(5, 5), \\ where
+\\N\\ is the total number of historical subjects, \\a\\ is the mean
+event probability and \\b\\ discounts the historical information. The
+prior of \\\pi_d\\ is Beta(1/3, 1/3).
 
 [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
 integrates the posterior of \\(a, b)\\ by quadrature, which gives the
@@ -60,6 +61,7 @@ fit
 #> Tested quantity: ratio rr = pi_d / pi_c
 #> P(rr > 1 | data) = 0.8602
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 1.1e-05
 #> Posterior of rr: mean Inf, median 1.627, 95% interval (0.6569, 4.263)
 #> Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)
 ```
@@ -118,23 +120,100 @@ assignments gives:
 | posterior mean of pi_c | 0.1011 | 0.1014 | PASS |
 | MCMC proportion below the blindssd posterior median | 0.5000 | 0.4976 | PASS |
 
+## Comparison with the bssd package
+
+The authors of Brock et al. (2023) provide the R package bssd
+(<https://CRAN.R-project.org/package=bssd>), which samples the same
+model with Stan. `inst/validation/validate_bssd_package.R` compares both
+steps, the MAP prior and the posterior with the same mixture prior, for
+4 data sets with version 0.5.2: 20 of 20 values agree within four Monte
+Carlo standard errors. The mean of the posterior probability over
+simulated trials of two settings of the article (20 and 10 trials) is
+0.45 and 0.46 with bssd and 0.47 and 0.46 with blindssd.
+
+| quantity | bssd | blindssd | judgement |
+|:---|---:|---:|:---|
+| mean of the MAP prior, historical events 9/11/10 of 100/100/100, 30 events of 200, k = 3 | 0.1030 | 0.1033 | PASS |
+| P(pi_c \<= 0.1033) under the MAP prior, historical events 9/11/10 of 100/100/100, 30 events of 200, k = 3 | 0.5353 | 0.5339 | PASS |
+| P(pi_d \> pi_c \| data), historical events 9/11/10 of 100/100/100, 30 events of 200, k = 3 | 0.8692 | 0.8635 | PASS |
+| posterior mean of pi_c, historical events 9/11/10 of 100/100/100, 30 events of 200, k = 3 | 0.1041 | 0.1044 | PASS |
+| posterior mean of pi_d, historical events 9/11/10 of 100/100/100, 30 events of 200, k = 3 | 0.1673 | 0.1661 | PASS |
+| mean of the MAP prior, historical events 1/0/1 of 40/40/40, 5 events of 200, k = 3 | 0.0255 | 0.0254 | PASS |
+| P(pi_c \<= 0.0254) under the MAP prior, historical events 1/0/1 of 40/40/40, 5 events of 200, k = 3 | 0.6208 | 0.6267 | PASS |
+| P(pi_d \> pi_c \| data), historical events 1/0/1 of 40/40/40, 5 events of 200, k = 3 | 0.4774 | 0.4816 | PASS |
+| posterior mean of pi_c, historical events 1/0/1 of 40/40/40, 5 events of 200, k = 3 | 0.0324 | 0.0324 | PASS |
+| posterior mean of pi_d, historical events 1/0/1 of 40/40/40, 5 events of 200, k = 3 | 0.0230 | 0.0231 | PASS |
+| mean of the MAP prior, historical events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1 | 0.0984 | 0.0989 | PASS |
+| P(pi_c \<= 0.0989) under the MAP prior, historical events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1 | 0.5353 | 0.5284 | PASS |
+| P(pi_d \> pi_c \| data), historical events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1 | 0.3387 | 0.3341 | PASS |
+| posterior mean of pi_c, historical events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1 | 0.1054 | 0.1052 | PASS |
+| posterior mean of pi_d, historical events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1 | 0.0739 | 0.0736 | PASS |
+| mean of the MAP prior, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.0562 | 0.0560 | PASS |
+| P(pi_c \<= 0.0560) under the MAP prior, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.5591 | 0.5640 | PASS |
+| P(pi_d \> pi_c \| data), historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.7234 | 0.7188 | PASS |
+| posterior mean of pi_c, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.0613 | 0.0619 | PASS |
+| posterior mean of pi_d, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.0914 | 0.0914 | PASS |
+
 ## Reproduction of Brock et al. (2023)
 
 `inst/reproduce/reproduce_Brock2023_simulation.R` repeats the simulation
 of Tables 1 (common events) and 3 (rare events) for the heterogeneity
-levels None and High (1000 trials per setting), and
+levels None and High with 1000 trials per setting, and
 `inst/reproduce/reproduce_Brock2023.R` compares the mean of the
-posterior probability: 55 PASS, 0 EXPLAINED and 41 FAIL of 96 settings.
+posterior probability \\\gamma = P(\pi_d \> \pi_c \mid \mathrm{data})\\
+over the trials.
 
-In the FAIL settings, the mean of blindssd minus the published mean is
-between -0.15 and 0.19. For single data sets, the posterior probability
-of
+The article does not give the follow-up times of the historical
+subjects. The test data sets of the package bssd of the authors
+(<https://github.com/openpharma/bssd>) contain historical arms with 0.5,
+1 and 1.5 years of follow-up, in the order of the multipliers of the
+hazard (0.5, 1 and 1.5 with high heterogeneity), and the simulation uses
+these times. The arms with a high hazard then also have a long follow-up
+and more information. The published mean is reproduced in 80 of the 96
+settings.
+
+In the other 16 settings, all with rare events and \\N = 120\\
+historical subjects, the mean of blindssd is lower by 0.05 to 0.17.
+These differences come from the approximation of the MAP prior in the
+article, which fits a mixture of Beta densities to MCMC draws with the R
+package RBesT. Since version 1.6-0, RBesT constrains the shape
+parameters of the fitted densities to be greater than 1 by default; the
+article cites version 1.6-1. The 120 subjects have two to three events
+on average. With zero to two events, a large part of the MAP prior comes
+from Beta densities with a first shape parameter below 1, and the
+constrained mixture is much closer to zero than the MAP prior, so that
+\\\gamma\\ is too large. `inst/reproduce/reproduce_Brock2023_mixture.R`
+repeats the trials with this mixture, which reproduces the published
+mean in 16 of the 16 settings:
+
+| Heterogeneity | n | Hazard ratio | Published | Constrained mixture | Unconstrained mixture | MAP prior (blindssd) |
+|:---|---:|---:|---:|---:|---:|---:|
+| None | 50 | 1 | 0.55 | 0.54 | 0.47 | 0.47 |
+| None | 50 | 2 | 0.65 | 0.66 | 0.58 | 0.58 |
+| None | 100 | 1 | 0.56 | 0.58 | 0.46 | 0.46 |
+| None | 100 | 2 | 0.69 | 0.69 | 0.58 | 0.58 |
+| None | 200 | 1 | 0.57 | 0.59 | 0.44 | 0.44 |
+| None | 200 | 2 | 0.70 | 0.71 | 0.59 | 0.59 |
+| None | 1000 | 1 | 0.59 | 0.63 | 0.44 | 0.43 |
+| None | 1000 | 2 | 0.73 | 0.74 | 0.61 | 0.61 |
+| High | 50 | 1 | 0.51 | 0.54 | 0.46 | 0.46 |
+| High | 50 | 2 | 0.62 | 0.62 | 0.54 | 0.54 |
+| High | 100 | 1 | 0.52 | 0.52 | 0.42 | 0.42 |
+| High | 100 | 2 | 0.66 | 0.66 | 0.55 | 0.55 |
+| High | 200 | 1 | 0.53 | 0.54 | 0.41 | 0.41 |
+| High | 200 | 2 | 0.67 | 0.69 | 0.57 | 0.57 |
+| High | 1000 | 1 | 0.55 | 0.55 | 0.38 | 0.38 |
+| High | 1000 | 2 | 0.70 | 0.71 | 0.58 | 0.58 |
+
+The article does not report whether this default was used, so the
+explanation is inferred from the agreement of the results.
 [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
-agrees with the independent Python computation without the mixture
-approximation of the MAP prior and with JAGS (previous section), so the
-differences are not errors of the numerical integration. Their reason
-has not been identified, and they are kept as FAIL; the simulation code
-of the authors, which the article offers on request, was not obtained.
+uses the MAP prior of
+[`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
+without such an approximation. When a mixture fitted with RBesT is given
+as `prior_c` and there are few historical events, it should be fitted
+with `constrain_gt1 = FALSE`, which is also the default of
+[`bssd::fit_mixture()`](https://openpharma.github.io/bssd/reference/fit_mixture.html).
 
 ## References
 

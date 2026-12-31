@@ -9,3 +9,8 @@ test_that("time_at_risk checks its input", {
   expect_error(time_at_risk(c(10, 20), c(1, 0), c(NA, NA)), "positive")
   expect_error(time_at_risk(c(10, 20), c(1, 0), 5), "same length")
 })
+
+test_that("time_at_risk allows an event at the end of the follow-up", {
+  out <- time_at_risk(c(10, 20), c(1, 0), c(10, NA))
+  expect_equal(out, c(exposure = 30, time_at_risk = 30, n_event = 1))
+})

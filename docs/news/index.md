@@ -36,10 +36,82 @@
 - `inst/reproduce` also reproduces the SPRT boundary of Yao et
   al. (2013) and the exact critical values, powers and type I errors of
   the MaxSPRT of Kulldorff and Silva (2017), and judges the critical
-  numbers of the SPRT of Ye et al. (2020), which were shown for
-  information only before. `inst/validation` compares the new functions
-  with independent Python computations and with the R package
-  Sequential.
+  numbers of the SPRT of Ye et al. (2020), which were not judged before.
+  `inst/validation` compares the new functions with independent Python
+  computations and with the R package Sequential.
+- Changes of the interface:
+  - [`bdribs_grid()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_grid.md)
+    has the order of arguments of
+    [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
+    (`k` before `lambda_hp`). Calls that give `lambda_hp` or `k` by
+    position have to be changed; calls with names are not affected.
+  - [`summary()`](https://rdrr.io/r/base/summary.html) of a
+    `blindssd_post` object has the new columns `quantity`, `crit` and
+    `cutoff`, which show the tested quantity and the rule.
+  - [`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
+    and
+    [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
+    stop when `design`, `priors` or an element of `priors` contains a
+    name that is not used, instead of ignoring it, and when a model is
+    given twice.
+    [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
+    checks all scenarios before the first simulation.
+  - The functions name the missing argument and its meaning when a
+    required prior is not given, and check the values of `control`.
+    [`sim_blinded()`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md)
+    needs increasing values of `analysis_time` and stops when all
+    subjects would be in one group. A mixture prior whose weights do not
+    sum to 1 gives a warning.
+- [`print()`](https://rdrr.io/r/base/print.html) of a `blindssd_post`
+  object shows the estimate of the integration error, with a note when
+  the posterior probability is so close to the threshold that the error
+  could change the signal.
+- [`count_chart()`](https://gosukehommaex.github.io/blindssd/reference/count_chart.md)
+  returned a quantile that was too large by one when the distribution
+  function equals the probability exactly (for example the median for
+  one subject); the quantiles of the sample size in
+  [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md)
+  have the same correction. No other computed value has changed.
+- [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
+  with `n_cores > 1` works when blindssd is installed in a library that
+  is not in the default library paths.
+- The help page of
+  [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
+  and
+  [`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md)
+  state that `pt_hp` is in patient-years and show how other units change
+  the result.
+- The help page of
+  [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
+  and
+  [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
+  explain that a critical value that is used at other analyses than
+  planned does not keep the type I error, and how to check it.
+- The README and
+  [`vignette("blindssd")`](https://gosukehommaex.github.io/blindssd/articles/blindssd.md)
+  define the exposure time, the time at risk and the follow-up time,
+  state what blinded data cannot show, and give guidance on the choice
+  of the model.
+- The results of `inst/reproduce` and `inst/validation` have the new
+  categories NOT JUDGED (a published value that cannot be judged,
+  because the article does not report the settings) and NO REFERENCE (no
+  published value) instead of INFO. The README lists the published
+  values that are not reproduced.
+- `inst/reproduce` reproduces the simulation of Brock et al. (2023): the
+  historical subjects now have the follow-up times of the test data of
+  the authors’ package bssd (0.5, 1 and 1.5 years) instead of one year,
+  and the remaining differences for few historical events are explained
+  by the default constraint of the mixture approximation with RBesT. The
+  functions
+  [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
+  and
+  [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
+  are unchanged.
+- `inst/validation/validate_bssd_package.R` compares
+  [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
+  and
+  [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
+  with the package bssd of the authors of Brock et al. (2023).
 - The title of the package is now “Safety Signal Detection for Blinded
   Clinical Trial Data”. Md Nazir Uddin is added as a contributor.
 - The README gives the installation from CRAN and shows badges with the

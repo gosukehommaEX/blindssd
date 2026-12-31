@@ -110,7 +110,9 @@ is split where the posterior probability of the metric has a kink
 (\eqn{p_c = 1 / crit}{p_c = 1 / crit} for the ratio,
 \eqn{p_c = 1 - crit}{p_c = 1 - crit} or \eqn{p_c = -crit}{p_c = -crit}
 for the difference), so that the results stay accurate when the event
-probabilities are large.
+probabilities are large. The convolution makes the computing time roughly
+proportional to the product of \code{n} and \code{y} (about ten seconds for
+50000 subjects); the Poisson likelihood does not have this limitation.
 
 \strong{Poisson likelihood.} With the total exposure \eqn{E}{E} (\code{n})
 and the control event rate \eqn{\lambda_c}{lambda_c} per unit of exposure,

@@ -370,7 +370,7 @@ computer that built this article.</p>
 <tbody>
 <tr class="odd">
 <td align="left">BDRIBS1</td>
-<td align="right">0.04</td>
+<td align="right">0.08</td>
 <td align="right">0.7909</td>
 </tr>
 <tr class="even">
@@ -380,7 +380,7 @@ computer that built this article.</p>
 </tr>
 <tr class="odd">
 <td align="left">LL_BERN</td>
-<td align="right">6.31</td>
+<td align="right">6.48</td>
 <td align="right">0.9351</td>
 </tr>
 </tbody>
@@ -395,14 +395,14 @@ hours with numerical integration on a laptop, and the results are the
 same on every run with the same seed of the data.</p>
 </div>
 <div class="section level2">
-<h2 id="when-mcmc-would-be-needed">When MCMC would be needed<a class="anchor" aria-label="anchor" href="#when-mcmc-would-be-needed"></a>
+<h2 id="scope-of-the-numerical-integration">Scope of the numerical integration<a class="anchor" aria-label="anchor" href="#scope-of-the-numerical-integration"></a>
 </h2>
-<p>The approach relies on the small number of parameters. Models with
-many parameters, such as hierarchical models over several adverse
+<p>The numerical integration is feasible because the models of blindssd
+have at most four parameters that have to be integrated together. Models
+with many parameters, such as hierarchical models over several adverse
 events, study-specific random effects for many studies, or covariates,
-cannot be integrated on grids, and MCMC (or other approximations) is
-then the tool of choice. The models of blindssd are not of this
-kind.</p>
+cannot be integrated on grids; they need MCMC or other
+approximations.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

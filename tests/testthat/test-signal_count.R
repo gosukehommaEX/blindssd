@@ -39,3 +39,27 @@ test_that("signal_count works for binbeta_post and for several sizes", {
   expect_error(signal_count(100, "canary", prior_c = c(1, 49),
                             likelihood = "poisson"), "y_max")
 })
+
+test_that("signal_count finds the smallest count above the cutoff", {
+  # reference: inst/validation/python/ref_unequal_settings.py (every count
+  # from 0 upwards). For 20, 48 and 112 subjects the probability at the
+  # critical count is less than 0.003 above the cutoff
+  res <- signal_count(n = c(20, 48, 100, 112), method = "canary",
+                      prior_c = c(20, 980), cutoff = 0.8)
+  expect_equal(res$y_crit, c(3, 4, 6, 6))
+  expect_equal(res$prob, c(0.802526920749744, 0.8021222872289261,
+                           0.8421325925973533, 0.8016571389740695),
+               tolerance = 1e-6)
+  expect_equal(res$prob_below, c(0.5943037214929728, 0.6292401193540392,
+                                 0.7167683667442966, 0.6687179878906453),
+               tolerance = 1e-6)
+})
+
+test_that("signal_count checks the length of y_max", {
+  expect_error(signal_count(c(50, 100, 150), "canary", prior_c = c(1, 49),
+                            y_max = c(10, 20)), "'y_max'")
+  one <- signal_count(c(50, 100), "canary", prior_c = c(1, 49), y_max = 20)
+  two <- signal_count(c(50, 100), "canary", prior_c = c(1, 49),
+                      y_max = c(20, 20))
+  expect_identical(one, two)
+})

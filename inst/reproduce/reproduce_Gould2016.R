@@ -22,8 +22,9 @@
 # Approach 3: P(R < 2) = 0.5 and P(R > 4) = 0.1 for R = p_T / p_C. The
 # article finds the parameters by a grid search, so the items compare the
 # prior probabilities of the published parameters (rr_cdf()) with 0.5 and
-# 0.1, with tolerance 0.015; the parameters of rr_prior(method = "ratio")
-# are INFO items.
+# 0.1, with tolerance 0.015. The parameters of rr_prior(method = "ratio"),
+# which solves the two equations, are compared with tolerance 2% of the
+# published value; the differences are registered in explained.csv.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()
@@ -76,7 +77,9 @@ for (ev in events) {
   add(paste0("G16_IQR_", ev$id, "_ratio"), ev$section,
       paste("interquartile range of the published approach 2 prior",
             "divided by that of the control prior,", lab),
-      2, q_iqr(ev$iqr) / q_iqr(ev$control), NA)
+      2, q_iqr(ev$iqr) / q_iqr(ev$control), NA,
+      paste("property of the published prior, not a result of blindssd;",
+            "the prior itself is judged"))
   add(paste0("G16_RATIO_", ev$id, "_crit"), ev$section,
       paste("P(R < 2) under the published approach 3 prior,", lab), 0.5,
       rr_cdf(2, ev$ratio, ev$control, ev$lik), 0.015)
@@ -86,16 +89,18 @@ for (ev in events) {
   r3 <- rr_prior(ev$control, method = "ratio", likelihood = ev$lik)
   add_pair(paste0("G16_RATIO_", ev$id, "_par"), ev$section,
            paste("approach 3 prior from rr_prior(),", lab), ev$ratio,
-           r3$prior_d, NA)
+           r3$prior_d, 0.02)
 }
 # Event 1, binomial: the first parameter 2.05 instead of the published 2.5
 alt <- c(2.05, 5.14)
 add("G16_RATIO_B1_alt_crit", "Section 4.1",
     "P(R < 2) under Beta(2.05, 5.14), Event 1, binomial", 0.5,
-    rr_cdf(2, alt, c(52, 348)), NA)
+    rr_cdf(2, alt, c(52, 348)), NA,
+    "a prior that is not in the article, shown for comparison")
 add("G16_RATIO_B1_alt_max", "Section 4.1",
     "P(R > 4) under Beta(2.05, 5.14), Event 1, binomial", 0.1,
-    rr_cdf(4, alt, c(52, 348), lower.tail = FALSE), NA)
+    rr_cdf(4, alt, c(52, 348), lower.tail = FALSE), NA,
+    "a prior that is not in the article, shown for comparison")
 
 tab <- judge(do.call(rbind, rows), explained)
 print_counts(tab, "reproduce_Gould2016")

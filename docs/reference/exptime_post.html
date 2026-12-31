@@ -232,7 +232,10 @@ the data conflict with an informative prior of \(\lambda_d\).
 When <code>control$check</code> is <code>TRUE</code>, the computation is repeated
 with about 1.5 times as many nodes, the finer result is returned, and the
 largest absolute difference in the posterior probabilities is reported as
-the integration error estimate.</p>
+the integration error estimate. The estimate refers to the probabilities;
+the quantiles and the posterior means can be less accurate, mainly when
+the data are extreme or conflict with the priors. A second fit with more
+nodes shows whether they are stable.</p>
 <p>The prior of the control rate is expected to be informative (for example,
 a posterior from historical control data); without it the blinded data do
 not separate the two rates. With a vague prior of the control rate, the
@@ -244,8 +247,10 @@ density, and the posterior mean of the rate ratio is infinite
 (<code>Inf</code>).</p>
 <p>When <code>rate0</code> is given, a signal is declared when
 \(P(\lambda_d &gt; rate_0 \mid \mathrm{data}) &gt; \)
-<code>cutoff</code>, which is the rule of Schnell and Ball (2016); otherwise
-the rate ratio \(r = \lambda_d / \lambda_c\) is
+<code>cutoff</code>, which is the rule of Schnell and Ball (2016) (they, like
+Duncan, 2026, declare a signal also when the probability equals the
+threshold; all functions of this package require that it exceeds it, which
+differs only for exact equality); otherwise the rate ratio \(r = \lambda_d / \lambda_c\) is
 tested against <code>rr0</code>. Both probabilities are returned in
 <code>probs</code>.</p>
 <p>With event indicators as <code>y</code> and the times at risk (follow-up up to
@@ -282,6 +287,7 @@ Innovation &amp; Regulatory Science</em>, 50(6), 833–838.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tested quantity: event rate lambda_d of study drug</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> P(lambda_d &gt; 0.0156 | data) = 0.5387</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signal (posterior probability &gt; 0.62): no</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Integration error estimate of this probability: 4.7e-11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Posterior of r: mean 1.234, median 1.221, 95% interval (0.8188, 1.721)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Posterior of lambda_d: mean 0.01599, median 0.01587, 95% interval (0.01092, 0.02176)</span>
 <span class="r-in"><span></span></span>

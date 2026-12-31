@@ -36,7 +36,7 @@ the sequential probability ratio test (SPRT) and the maximized SPRT
 | EXP_BERN (Duncan, 2026) | [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md) | event indicator and follow-up time of each subject | rate ratio | [`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md) |
 | LL_BERN (Duncan, 2026) | [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md) | event indicator and follow-up time of each subject | ratio of the cumulative incidences at `t_star` | [`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md) |
 | EXPTIME (Schnell and Ball, 2016) | [`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md) | number of events and follow-up time of each subject | study drug rate or rate ratio | [`vignette("exptime")`](https://gosukehommaex.github.io/blindssd/articles/exptime.md) |
-| MAPBERN (Brock et al., 2023) | [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md) | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | [`vignette("mapbern")`](https://gosukehommaex.github.io/blindssd/articles/mapbern.md) |
+| MAPBERN (Brock et al., 2023) | [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md), [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md) | event indicator and follow-up time of each subject, historical control arms | ratio of the event probabilities | [`vignette("mapbern")`](https://gosukehommaex.github.io/blindssd/articles/mapbern.md) |
 | BDRIBS monitoring (Waterhouse et al., 2022) | [`bdribs_grid()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_grid.md), [`pooled_ratio()`](https://gosukehommaex.github.io/blindssd/reference/pooled_ratio.md) | as BDRIBS, for grids of data and pooled trials | rate ratio | [`vignette("bdribs-monitoring")`](https://gosukehommaex.github.io/blindssd/articles/bdribs-monitoring.md) |
 | BPPT (Ball, 2011; Ye et al., 2020) | [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md), [`bppt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/bppt_boundary.md), [`bppt_oc()`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md) | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | [`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md) |
 | SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020) | [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md), [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md) | as BPPT; frequentist rules for comparison | pooled proportion or rate | [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md) |
@@ -44,6 +44,14 @@ the sequential probability ratio test (SPRT) and the maximized SPRT
 
 Each article describes the model and its numerical integration, with
 examples and comparisons with MCMC or with the published results.
+
+The follow-up time of a subject runs from the entry to the analysis, or
+to the end of the planned follow-up or the dropout if this is earlier,
+whether or not the event occurred. The total exposure time is the sum of
+the follow-up times. In the total time at risk, the time of a subject
+with the event ends at the event.
+[`time_at_risk()`](https://gosukehommaex.github.io/blindssd/reference/time_at_risk.md)
+computes both totals from subject-level data.
 
 The study drug and placebo are randomized in the ratio \\k:1\\. The
 models differ in what they assume about the treatment assignment. In
@@ -90,6 +98,36 @@ methods:
 [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
 compares their boundaries and operating characteristics with those of
 BPPT.
+
+## Which model?
+
+The available data restrict the choice: the table above shows what each
+model needs. If only the pooled count and the total exposure are known,
+BDRIBS and the Poisson versions of CANARY, BPPT, the SPRT, the MaxSPRT
+and the control charts can be used. With the number of subjects instead
+of the exposure, the choice is BINBETA or the binomial versions of the
+same methods. EXP_BERN, LL_BERN, EXPTIME and MAPBERN need the data of
+each subject.
+
+For the four models that Duncan (2026) compares, the conclusions of the
+article (Section 5) are:
+
+- When the event is very rare and the hazard is constant, all models
+  give comparable results, and BDRIBS is preferred because it is simple
+  and fast.
+- When the event is somewhat more frequent and the hazard is constant,
+  BDRIBS(2) must be used instead of BDRIBS(1), because the time after
+  the event is then not negligible.
+- When the event is still more frequent, or when a constant hazard is
+  questionable, EXP_BERN and LL_BERN have advantages, and LL_BERN is the
+  model of choice for a hazard that changes over time.
+
+These conclusions come from simulations under the settings of the
+article. The results of all models depend on the prior of the control
+parameters, so
+[`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
+should be used to compare the candidates in the planned trial, including
+scenarios in which the background rate differs from the prior.
 
 ## Example with aggregate data
 
@@ -219,13 +257,12 @@ and discounted by \\DF = 2\\. For BDRIBS and EXP_BERN, \\\lambda\_{HP}\\
 is the constant hazard per week that gives the placebo incidence at week
 104, and \\PT\_{HP}\\ is in patient-weeks. For LL_BERN, the Gamma priors
 of \\\mu_p\\ and \\\sigma_p\\ have the means `mu_hp` and `sigma_hp`, and
-`pt_hp` divided by `df_p` sets their precision. The simulations use the
-historical patient time in patient-years for it. For LL_BERN, the
-relative risk is the ratio of the cumulative incidences at the time
-\\t^\* = 104\\; Duncan (2026) does not state which relative risk is used
-for this model, and
-[`?llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)
-describes this choice and the priors.
+`pt_hp` divided by `df_p` sets their precision. For this model, `pt_hp`
+is in patient-years (Duncan, 2026, Section 3.4), and another unit
+changes the result
+([`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md)).
+The relative risk of LL_BERN is the ratio of the cumulative incidences
+at `t_star`, here 104 weeks.
 
 ``` r
 
@@ -243,8 +280,9 @@ fits <- list(
                           lambda_hp = lambda_hp, pt_hp = pt_weeks, df = 2,
                           t_star = 104),
   LL_BERN = llbern_post(y = d$event, t = d$follow_up, k = 1, mu_hp = 7.3,
-                        sigma_hp = 0.8, pt_hp = pt_weeks / 52, df_p = 2,
-                        t_star = 104)
+                        sigma_hp = 0.8,
+                        pt_hp = pt_weeks / 52,  # patient-years
+                        df_p = 2, t_star = 104)
 )
 res <- do.call(rbind, lapply(fits, summary))
 res$model <- names(fits)
@@ -317,9 +355,12 @@ applies the selected models at each analysis, and returns the proportion
 of trials with a signal and the posterior mean of the difference in the
 cumulative incidence. The example below uses the BDRIBS models with 200
 simulated trials to keep the run time short; the column `se` is the
-Monte Carlo standard error of `prob_signal`. The cumulative incidence at
-week 52 is 10% on placebo and 20% on the study drug, 350 subjects enter
-over 26 weeks, and the analyses are at weeks 26, 52 and 78.
+Monte Carlo standard error of `prob_signal`. The result also has the
+columns `n_ok` and `n_failed`, the numbers of trials with a result and
+with an error of the model; the proportions refer to the trials with a
+result. The cumulative incidence at week 52 is 10% on placebo and 20% on
+the study drug, 350 subjects enter over 26 weeks, and the analyses are
+at weeks 26, 52 and 78.
 
 ``` r
 
@@ -331,7 +372,7 @@ oc <- sim_oc(n_sim = 200, design = design,
              models = c("BDRIBS1", "BDRIBS2"),
              priors = list(bdribs = list(lambda_hp = rate_of(0.10, 52),
                                          pt_hp = 175 * 52, df = 2)),
-             t_star = 52, seed = 1)
+             t_star = 52, seed = 1, keep = TRUE)
 knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
                             "mean_ip_difference",
                             "mean_observed_difference")],
@@ -354,6 +395,25 @@ analysis, computed from the true group assignment. The scripts in the
 folder `reproduce` (`system.file("reproduce", package = "blindssd")`)
 run the simulations of Duncan (2026) for all four models with 1000
 trials per scenario.
+
+The argument `priors` has one element for each model, with the arguments
+of the function of the model:
+
+| Model in `models` | Element of `priors` | Arguments (see the help page of) |
+|----|----|----|
+| `"BDRIBS1"`, `"BDRIBS2"` | `bdribs` | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) |
+| `"EXP_BERN"` | `expbern` (`bdribs` when it is not given) | [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md) |
+| `"LL_BERN"` | `llbern` | [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md) |
+| `"EXPTIME"` | `exptime` | [`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md) |
+| `"MAPBERN"` | `mapbern` | [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md) |
+| `"BINBETA"` | `binbeta` | [`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md) |
+| `"CANARY"` | `canary` | [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md) |
+| `"BPPT"` | `bppt` | [`bppt_post()`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md) |
+| `"SPRT"` | `sprt` | [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md) |
+| `"MAXSPRT"` | `maxsprt` | [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md) |
+
+[`?sim_oc`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
+lists the arguments that each element needs.
 
 The print method shows these summaries, and the plot method draws the
 proportion of trials with a signal at each analysis with error bars of
@@ -387,6 +447,25 @@ plot(oc)
 
 ![Proportion of trials with a signal at each
 analysis](blindssd_files/figure-html/oc-plot-1.png)
+
+Because of `keep = TRUE`, the result also contains the posterior
+probability of every trial and analysis (`oc$results`). The proportion
+of trials with a signal follows from it for any threshold without
+another simulation, for example at week 78:
+
+``` r
+
+last <- subset(oc$results, analysis_time == 78)
+cutoffs <- c(0.8, 0.9, 0.95, 0.975)
+prob_signal <- vapply(cutoffs, function(cutoff) {
+  tapply(last$prob > cutoff, last$model, mean)
+}, numeric(2))
+colnames(prob_signal) <- cutoffs
+prob_signal
+#>           0.8   0.9  0.95 0.975
+#> BDRIBS1 0.455 0.135 0.045 0.005
+#> BDRIBS2 0.655 0.290 0.120 0.065
+```
 
 [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
 calls
@@ -442,38 +521,42 @@ The installed package contains the scripts and the results of the
 reproduction of published results (folder `reproduce`) and of the
 comparison with independent computations (folder `validation`). Each
 item is judged as PASS (agreement within the tolerance), EXPLAINED (a
-difference whose reason is registered), FAIL (a difference without a
-registered reason) or INFO (no value to compare with). The numbers of
-items are
+difference whose reason is registered), FAIL (a difference without an
+identified reason), NOT JUDGED (a published value that is shown for
+comparison only, because the article does not report the settings or the
+data that are needed to judge it) or NO REFERENCE (no published value).
+The numbers of items are
 
-| file                                | PASS | EXPLAINED | FAIL | INFO |
-|:------------------------------------|-----:|----------:|-----:|-----:|
-| reproduce_Ball2011.csv              |  240 |         0 |    0 |    0 |
-| reproduce_Brock2023.csv             |   55 |         0 |   41 |    0 |
-| reproduce_Duncan2026.csv            |   15 |         6 |    0 |    7 |
-| reproduce_Duncan2026_prior.csv      |   23 |         6 |    0 |    0 |
-| reproduce_Duncan2026_simulation.csv |   14 |         4 |    0 |  113 |
-| reproduce_Goren2020.csv             |   12 |         0 |    0 |    0 |
-| reproduce_Goren2020_table2.csv      |  120 |         0 |    0 |    0 |
-| reproduce_Gould2016.csv             |   20 |         4 |    0 |   14 |
-| reproduce_Gould2017.csv             |   71 |        17 |    0 |    0 |
-| reproduce_Kulldorff2017.csv         |  256 |         0 |    0 |    0 |
-| reproduce_Mukhopadhyay2018.csv      |   82 |         4 |    0 |    1 |
-| reproduce_Schnell2016.csv           |   27 |         4 |    0 |   18 |
-| reproduce_Schnell2016_table1.csv    |    2 |         4 |    0 |    0 |
-| reproduce_Waterhouse2022.csv        |   13 |         0 |    0 |    3 |
-| reproduce_Yao2013.csv               |   10 |         0 |    0 |    0 |
-| reproduce_Ye2020.csv                |   42 |        11 |    0 |   11 |
-| validate_bdribs_package.csv         |   35 |         0 |    0 |    0 |
-| validate_convergence.csv            |   19 |         0 |    0 |    0 |
-| validate_gould2017_author_grid.csv  |   28 |         0 |    0 |    0 |
-| validate_jags.csv                   |   24 |         0 |    0 |    3 |
-| validate_jags_methods.csv           |   16 |         0 |    0 |    1 |
-| validate_maxsprt_package.csv        |   26 |         0 |    0 |    0 |
-| validate_methods_python.csv         |  253 |         0 |    0 |    0 |
-| validate_sequential_python.csv      | 1321 |         0 |    0 |    0 |
-| validate_sim_oc.csv                 |   29 |         0 |    0 |    0 |
-| validate_sim_oc_exact.csv           |   33 |         0 |    0 |    0 |
+| file | PASS | EXPLAINED | FAIL | NOT JUDGED | NO REFERENCE |
+|:---|---:|---:|---:|---:|---:|
+| reproduce_Ball2011.csv | 240 | 0 | 0 | 0 | 0 |
+| reproduce_Brock2023.csv | 80 | 16 | 0 | 0 | 0 |
+| reproduce_Brock2023_mixture.csv | 16 | 0 | 0 | 0 | 0 |
+| reproduce_Duncan2026.csv | 15 | 6 | 0 | 0 | 7 |
+| reproduce_Duncan2026_prior.csv | 23 | 0 | 0 | 6 | 0 |
+| reproduce_Duncan2026_simulation.csv | 14 | 2 | 1 | 114 | 0 |
+| reproduce_Goren2020.csv | 12 | 0 | 0 | 0 | 0 |
+| reproduce_Goren2020_table2.csv | 120 | 0 | 0 | 0 | 0 |
+| reproduce_Gould2016.csv | 20 | 12 | 0 | 6 | 0 |
+| reproduce_Gould2017.csv | 71 | 17 | 0 | 0 | 0 |
+| reproduce_Kulldorff2017.csv | 256 | 0 | 0 | 0 | 0 |
+| reproduce_Mukhopadhyay2018.csv | 82 | 4 | 0 | 0 | 1 |
+| reproduce_Schnell2016.csv | 27 | 4 | 0 | 12 | 6 |
+| reproduce_Schnell2016_table1.csv | 2 | 4 | 0 | 0 | 0 |
+| reproduce_Waterhouse2022.csv | 13 | 0 | 0 | 3 | 0 |
+| reproduce_Yao2013.csv | 10 | 0 | 0 | 0 | 0 |
+| reproduce_Ye2020.csv | 42 | 11 | 0 | 9 | 2 |
+| validate_bdribs_package.csv | 35 | 0 | 0 | 0 | 0 |
+| validate_bssd_package.csv | 22 | 0 | 0 | 0 | 0 |
+| validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
+| validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
+| validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
+| validate_jags_methods.csv | 16 | 0 | 0 | 0 | 1 |
+| validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 253 | 0 | 0 | 0 | 0 |
+| validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
+| validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
+| validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |
 
 The reproduction covers Table 1, the hypothetical examples and the
 operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
@@ -481,25 +564,37 @@ operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 published results of Schnell and Ball (2016), Gould and Wang (2017),
 Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
 (2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff
-and Silva (2017). Many simulation results are INFO, because the articles
-do not report all settings of the simulations and some published values
-are read from the figures. The validation compares
+and Silva (2017).
+
+The following published values are not reproduced:
+
+- 1 of the 18 statements of Duncan (2026) about the simulations (FAIL)
+  and many of the simulated proportions of trials with a signal, for
+  which the article does not report all settings (NOT JUDGED; median
+  difference 0.09, largest difference 0.76), and
+- the critical values of the MaxSPRT of Ye et al. (2020), whose settings
+  the article does not report (NOT JUDGED).
+
+The validation compares
 [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
 with the bdribs package; the other posterior functions with MCMC in JAGS
 (for
 [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md),
-with the Poisson likelihood) and with independent Python computations
-(an exact finite mixture for
-[`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md));
-the default integration grids with finer grids;
-[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md)
-with an independent Python simulation and, for the models of the pooled
-count, with exact probabilities; the functions for the pooled count and
-the control charts with independent Python computations; and
+with the Poisson likelihood);
+[`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)
+and
+[`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
+with the bssd package of the authors of Brock et al. (2023); the default
+integration grids with finer grids;
+[`sim_oc()`](https://gosukehommaex.github.io/blindssd/reference/sim_oc.md),
+for the models of the pooled count, with exact probabilities; and
 [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)
-with the R package Sequential. The number of FAIL items is 41. The files
-`README.md` and `results/SUMMARY.md` in each folder describe the
-scripts, the tolerances and the reasons for the EXPLAINED items.
+with the R package Sequential. The functions are also compared with a
+second implementation in Python, which was written by the author of
+blindssd with other numerical methods. The files `README.md` and
+`results/SUMMARY.md` in each folder describe the scripts, the
+tolerances, the reasons for the EXPLAINED items and the differences of
+the NOT JUDGED items.
 
 ## References
 

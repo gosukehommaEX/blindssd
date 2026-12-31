@@ -8,13 +8,17 @@
 #   explained: data frame with columns id, script and reason
 # PASS if |reproduced - published| <= tolerance; EXPLAINED if the item is
 # registered in explained.csv; FAIL otherwise (including a reproduced value
-# of NA); INFO if nothing is published or no tolerance is given (values shown
-# for comparison only).
+# of NA); NOT JUDGED if a value is published but no tolerance is given,
+# because the article does not report the settings or the data that the value
+# depends on; NO REFERENCE if there is no published value.
+judgement_levels <- c("PASS", "EXPLAINED", "FAIL", "NOT JUDGED",
+                      "NO REFERENCE")
 judge <- function(tab, explained) {
   tab$abs_diff <- abs(tab$reproduced - tab$published)
-  no_ref <- is.na(tab$published) | is.na(tab$tolerance)
   ok <- !is.na(tab$abs_diff) & tab$abs_diff <= tab$tolerance
-  tab$judgement <- ifelse(no_ref, "INFO", ifelse(ok, "PASS", "FAIL"))
+  tab$judgement <- ifelse(is.na(tab$published), "NO REFERENCE",
+                          ifelse(is.na(tab$tolerance), "NOT JUDGED",
+                                 ifelse(ok, "PASS", "FAIL")))
   hit <- tab$judgement == "FAIL" & tab$id %in% explained$id
   tab$judgement[hit] <- "EXPLAINED"
   tab$note[hit] <- explained$reason[match(tab$id[hit], explained$id)]
@@ -52,8 +56,7 @@ read_explained <- function(path = "inst/reproduce/explained.csv") {
 
 # Print the counts of the judgements.
 print_counts <- function(tab, script) {
-  cnt <- table(factor(tab$judgement,
-                      levels = c("PASS", "EXPLAINED", "FAIL", "INFO")))
+  cnt <- table(factor(tab$judgement, levels = judgement_levels))
   cat(script, ":", paste(names(cnt), cnt, sep = " = ", collapse = ", "),
       "\n")
   invisible(cnt)

@@ -116,3 +116,8 @@ test_that("binbeta_post gives the posterior distribution function", {
   check_post_cdf(fp, fp$rate)
   expect_true(all(fp$post_cdf$x >= 0 & fp$post_cdf$x <= 1))
 })
+
+test_that("binbeta_post names a missing prior", {
+  expect_error(binbeta_post(3, 50, prior_d = c(1, 1)), "'prior_c'")
+  expect_error(binbeta_post(3, 50, prior_c = c(5, 95)), "'prior_d'")
+})

@@ -54,6 +54,42 @@ blinded data by Yao et al. (2013) and Ye et al. (2020)
 and the maximized SPRT of Kulldorff et al. (2011)
 ([`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md)).
 
+## Names of the arguments
+
+The arguments follow the notation of the articles, so the same role can
+have different names:
+
+- the critical value of the tested quantity is `rr0` for a ratio,
+  `rate0`
+  ([`exptime_post()`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
+  [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md))
+  or `p0`
+  ([`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md))
+  for the parameter of the study drug, and `crit` for the metric of
+  [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md)
+  and for the pooled proportion or rate of the `bppt_*()` functions. In
+  [`sprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md)
+  and
+  [`maxsprt_boundary()`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
+  `rate0` is the pooled proportion or rate under the null hypothesis;
+
+- `cutoff` is always the threshold of the posterior probability;
+
+- the discount factor of the historical data is `df` in
+  [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
+  and
+  [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md),
+  and `df_p` in
+  [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md);
+
+- the group without the study drug is called placebo in the models of
+  Duncan (2026) and control elsewhere;
+
+- [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md)
+  has the prior of the study drug before that of the control. The other
+  functions have `prior_c` first. Use the names of the arguments when
+  both are given.
+
 ## References
 
 Duncan, B. (2026). Robust safety monitoring and signal detection using

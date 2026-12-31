@@ -23,8 +23,11 @@ mapbern_post(
 \item{y}{Event indicators of the subjects (1 if the subject had at least
 one event).}
 
-\item{t}{Times at risk of the subjects (positive), in the unit of time of
-the probabilities.}
+\item{t}{Follow-up times of the subjects (positive), in the unit of time
+of the probabilities: for every subject the time from entry to the
+analysis, or to the end of the follow-up if that is earlier. This is
+also the value for subjects with the event; it is not the time to the
+event.}
 
 \item{k}{Randomization ratio of study drug to control (\code{k:1}); Brock
 et al. (2023) use \code{k = 3}.}
@@ -32,7 +35,8 @@ et al. (2023) use \code{k = 3}.}
 \item{prior_c}{Prior of the control probability: \code{c(shape1, shape2)}
 of a Beta distribution, or a data frame with columns \code{w},
 \code{shape1} and \code{shape2} of a mixture of Beta distributions, such
-as the result of \code{\link{map_beta}}.}
+as the result of \code{\link{map_beta}}. The weights \code{w} are
+divided by their sum, with a warning if it is not close to 1.}
 
 \item{prior_d}{Shape parameters of the Beta prior of the study drug
 probability.}
@@ -51,7 +55,9 @@ given, it defines the signal instead of \code{rr0}.}
 computed.}
 
 \item{control}{List of settings of the numerical integration, as in
-\code{\link{exptime_post}}.}
+\code{\link{exptime_post}}, whose Details also describe the
+accuracy: the error estimate refers to the posterior probability, and
+the quantiles can be less accurate.}
 }
 \value{
 An object of class \code{blindssd_post} as described in
@@ -69,7 +75,7 @@ prior of Brock et al. (2023).
 Let \eqn{\pi_c}{pi_c} and \eqn{\pi_d}{pi_d} be the probabilities of at
 least one event in one unit of time on control and study drug. With a
 constant hazard, the probability of an event of subject \eqn{i}{i} with
-time at risk \eqn{t_i}{t_i} is \eqn{1 - (1 - \pi)^{t_i}}{1 - (1 - pi)^t_i},
+follow-up time \eqn{t_i}{t_i} is \eqn{1 - (1 - \pi)^{t_i}}{1 - (1 - pi)^t_i},
 and the likelihood of the blinded data is the mixture
 \deqn{\prod_i [p_B(y_i \mid 1 - (1 - \pi_c)^{t_i}) / (k + 1) + k p_B(y_i \mid 1 - (1 - \pi_d)^{t_i}) / (k + 1)],}{prod_i (pB(y_i | 1 - (1 - pi_c)^t_i) / (k + 1) + k * pB(y_i | 1 - (1 - pi_d)^t_i) / (k + 1)),}
 where \eqn{p_B}{pB} is the Bernoulli probability. The prior of

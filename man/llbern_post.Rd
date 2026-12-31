@@ -27,7 +27,10 @@ llbern_post(
 occurrence of the event during follow-up, 0 otherwise).}
 
 \item{t}{Vector of follow-up times (positive), in the time unit for which
-\code{mu_hp} and \code{sigma_hp} were estimated.}
+\code{mu_hp} and \code{sigma_hp} were estimated: for every subject the
+time from entry to the analysis, or to the end of the follow-up if that
+is earlier. This is also the value for subjects with the event; it is
+not the time to the event.}
 
 \item{k}{Randomization ratio of study drug to placebo (\code{k:1}).}
 
@@ -37,9 +40,11 @@ distribution estimated from historical placebo data (positive).}
 \item{sigma_hp}{Scale parameter \eqn{\sigma}{sigma} of the log-logistic
 distribution estimated from historical placebo data (positive).}
 
-\item{pt_hp}{Total patient time of the historical placebo population.}
+\item{pt_hp}{Total patient time of the historical placebo population in
+patient-years, for any time unit of \code{t} (see Details).}
 
-\item{df_p}{Discount factor for the historical placebo data.}
+\item{df_p}{Discount factor for the historical placebo data; a larger
+value gives less weight to them.}
 
 \item{mu_d_prior}{Shape and rate of the Gamma prior for \eqn{\mu_d}{mu_d};
 the default is \code{c(mu_hp, 1)}.}
@@ -95,6 +100,21 @@ with shape and rate parameters, where \eqn{\mu}{mu} and
 \code{sigma_hp}). The priors for the study drug parameters can be changed
 with \code{mu_d_prior} and \code{sigma_d_prior}.
 
+\eqn{PT_{HP}}{pt_hp} is the number of patient-years of the historical
+placebo data (Duncan, 2026, Section 3.4). Its value divided by
+\code{df_p} is the rate parameter of the priors of \eqn{\mu_p}{mu_p} and
+\eqn{\sigma_p}{sigma_p}, whose variances are
+\eqn{\mu DF_p / PT_{HP}}{mu_hp * df_p / pt_hp} and
+\eqn{\sigma DF_p / PT_{HP}}{sigma_hp * df_p / pt_hp}. In contrast to
+\code{\link{bdribs_post}} and \code{\link{expbern_post}}, the time unit
+does not cancel: the same historical data given in patient-weeks would
+make the two variances 52 times smaller and can change the conclusion.
+\code{pt_hp} is therefore given in patient-years also when \code{t} is in
+weeks. The result also depends on the time unit of \code{t}, because
+\eqn{\mu}{mu} is the logarithm of a time and changes with the unit, but
+the rate parameters do not. \code{vignette("llbern")} shows the size of
+both effects for an example.
+
 Duncan (2026) does not state which relative risk is used for the signal
 criterion of this model. This function uses the ratio of the cumulative
 incidences at the time \code{t_star},
@@ -135,8 +155,10 @@ error estimate is too large for the purpose, increase
 \code{control$n_inner} when there are few events and
 \code{control$n_outer} when there are many; with many events, the
 Gauss-Legendre rule of the three outer coordinates limits the accuracy.
-The error estimate refers to \code{prob}; the error of the quantiles of
-\eqn{RR(t^*)}{RR(t_star)} can be larger.
+The error estimate refers to \code{prob}. The quantiles of
+\eqn{RR(t^*)}{RR(t_star)} and the posterior means can be less accurate,
+by several percent in extreme data such as an event in every subject; a
+second fit with more nodes shows whether they are stable.
 
 The posterior mean of \eqn{RR(t^*)}{RR(t_star)} can be unstable because
 its posterior distribution may have a heavy right tail; the posterior

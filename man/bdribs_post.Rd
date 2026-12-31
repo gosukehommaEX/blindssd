@@ -34,8 +34,8 @@ bdribs_post(
 population, or \code{Inf} for a known background rate
 \code{lambda_hp}.}
 
-\item{df}{Discount factor for the historical data (\code{df >= 1} discounts
-the historical information).}
+\item{df}{Discount factor for the historical data; a larger value gives
+less weight to them, and 1 (the default) uses them in full.}
 
 \item{p_prior}{Shape parameters \code{c(a, b)} of the Beta prior for
 \eqn{p}{p}. The default \code{c(0.5, 0.5)} is the prior used by Duncan
@@ -78,7 +78,10 @@ An object of class \code{blindssd_post}, a list with elements
   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
     \code{t_star}}{Settings used.}
   \item{\code{data}, \code{prior}}{Data summary and prior parameters.}
-  \item{\code{integration}}{Description of the numerical integration.}
+  \item{\code{integration}}{Description of the numerical integration. Its
+    element \code{error} is \code{NA} for this model: the adaptive
+    quadrature has a relative tolerance of \code{1e-10}, and no separate
+    estimate of the error is computed.}
 }
 }
 \description{

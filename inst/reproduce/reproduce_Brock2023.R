@@ -16,6 +16,8 @@
 # (a published standard error of 0.00 is taken as 0.005). Brock et al.
 # fitted the model by MCMC (Stan) and approximated the MAP prior by a
 # mixture fitted to the draws (RBesT); blindssd integrates both numerically.
+# The approximation explains the differences for rare events with 120
+# historical subjects (reproduce_Brock2023_mixture.R).
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()

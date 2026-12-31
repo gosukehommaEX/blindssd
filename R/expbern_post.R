@@ -70,8 +70,13 @@
 #' @param y Vector of event indicators (1 if the subject had at least one
 #'   occurrence of the event during follow-up, 0 otherwise).
 #' @param t Vector of follow-up times (positive), in the same time unit as
-#'   \code{lambda_hp}, \code{pt_hp} and \code{t_star}.
+#'   \code{lambda_hp}, \code{pt_hp} and \code{t_star}: for every subject the
+#'   time from entry to the analysis, or to the end of the follow-up if that
+#'   is earlier. This is also the value for subjects with the event; it is
+#'   not the time to the event.
 #' @inheritParams bdribs_post
+#' @param pt_hp Total patient time at risk in the historical placebo
+#'   population (positive and finite).
 #' @param t_star Optional time at which the cumulative incidences are
 #'   summarized.
 #' @param details Logical; if \code{FALSE}, the quantiles of \eqn{r}{r} and
@@ -115,6 +120,10 @@ expbern_post <- function(y, t, k = 1, lambda_hp, pt_hp, df = 1,
                          p_prior = c(0.5, 0.5), rr0 = 1, cutoff = 0.95,
                          t_star = NULL, level = 0.95, details = TRUE,
                          control = list()) {
+  check_given(missing(lambda_hp), "lambda_hp",
+              "event rate in the historical placebo population")
+  check_given(missing(pt_hp), "pt_hp",
+              "total patient time of the historical placebo population")
   dat <- check_subject_data(y, t)
   check_num(k, "k", lower = 0, lower_open = TRUE)
   check_num(lambda_hp, "lambda_hp", lower = 0, lower_open = TRUE)

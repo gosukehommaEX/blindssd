@@ -137,10 +137,13 @@ proportions of trials with a signal (power) of the two models are
 The incidences are at week 52. BDRIBS(1) has much lower power than
 BDRIBS(2), as stated by Duncan (2026, Section 4.1); the corresponding
 statements of the article are judged PASS (Figure 3) and PASS (Figure 4)
-in `inst/reproduce/reproduce_Duncan2026_figures.R`. The article does not
-report all settings of the simulations, so the published powers are not
-reproduced exactly; `results/SUMMARY.md` in the folder `reproduce` gives
-the details.
+in `inst/reproduce/reproduce_Duncan2026_figures.R`. The powers
+themselves are not reproduced: the article does not report all settings
+of the simulations, and for the two models in Figures 3 and 4 the
+differences from the published powers have the median 0.02 and the
+maximum 0.31. They are therefore not judged (NOT JUDGED);
+`results/SUMMARY.md` in the folder `reproduce` gives the differences of
+all figures.
 
 ## Numerical integration and comparison with MCMC
 
@@ -217,15 +220,11 @@ be 0.5. The column Ratio is the absolute difference divided by the SE.
 | B7   | P(r \<= blindssd median) |   0.5000 | 0.5017 |   -1.7e-03 | 2.3e-03 |  0.74 |
 | B7   | mean of r                |   1.9489 | 1.9450 |    3.9e-03 | 4.8e-03 |  0.82 |
 
-In all 35 items, the blindssd value is within 2.6 standard errors of the
-MCMC value, and 33 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0036, while the SEs
-of the MCMC probabilities are between 0.0015 and 0.0023. Differences of
-this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of blindssd and MCMC is
-negligible in practice. The validation script judges an item PASS when
-the difference is at most four standard errors; 35 of the 35 items are
-PASS.
+35 of the 35 items are PASS (a difference of at most four standard
+errors), and the largest difference is 2.6 standard errors.
+[`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
+compares the errors of the numerical integration and of MCMC for all
+models.
 
 ## References
 

@@ -2,7 +2,10 @@
 #'
 #' Summaries that are not available (\code{NA}), such as the posterior mean
 #' of \code{\link{multibin_post}} or the quantiles with
-#' \code{details = FALSE}, are not shown.
+#' \code{details = FALSE}, are not shown. When an estimate of the integration
+#' error of the posterior probability is available, it is shown, with a note
+#' if the distance of the probability from \code{cutoff} is not larger than
+#' the estimate.
 #'
 #' @param x An object of class \code{blindssd_post}.
 #' @param digits Number of significant digits.
@@ -37,6 +40,18 @@ print.blindssd_post <- function(x, digits = 4, ...) {
       sep = "")
   cat("Signal (posterior probability > ", f(x$cutoff), "): ",
       if (x$signal) "yes" else "no", "\n", sep = "")
+  # the error is not estimated for bdribs_post() and with check = FALSE, and
+  # bppt_post() has a closed form
+  err <- x$integration$error
+  if (!is.na(err) && !startsWith(x$integration$method, "closed form")) {
+    cat("Integration error estimate of this probability: ",
+        format(signif(err, 2)), "\n", sep = "")
+    if (abs(x$prob - x$cutoff) <= err) {
+      cat("Note: the distance of the probability from the threshold is not ",
+          "larger than\n  this error estimate; use more nodes ('control') ",
+          "to decide.\n", sep = "")
+    }
+  }
   rr_name <- if (is.null(x$rr_name)) x$rr_label else x$rr_name
   # summaries that are not available (NA) are not shown
   summ <- function(v) {

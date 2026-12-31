@@ -76,7 +76,7 @@ and interpret blinded safety reviews.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">bdribs_grid</span><span class="op">(</span><span class="va">y</span>, <span class="va">exposure</span>, <span class="va">lambda_hp</span>, k <span class="op">=</span> <span class="fl">1</span>, pt_hp <span class="op">=</span> <span class="cn">Inf</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">bdribs_grid</span><span class="op">(</span><span class="va">y</span>, <span class="va">exposure</span>, k <span class="op">=</span> <span class="fl">1</span>, <span class="va">lambda_hp</span>, pt_hp <span class="op">=</span> <span class="cn">Inf</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -84,19 +84,19 @@ and interpret blinded safety reviews.</p>
 
 
 <dl><dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>Numbers of events (non-negative integers).</p></dd>
+<dd><p>Numbers of subjects with the event (non-negative integers).</p></dd>
 
 
 <dt id="arg-exposure">exposure<a class="anchor" aria-label="anchor" href="#arg-exposure"></a></dt>
 <dd><p>Exposures (positive).</p></dd>
 
 
-<dt id="arg-lambda-hp">lambda_hp<a class="anchor" aria-label="anchor" href="#arg-lambda-hp"></a></dt>
-<dd><p>Background event rates of the control group.</p></dd>
-
-
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
 <dd><p>Randomization ratio of study drug to control (<code>k:1</code>).</p></dd>
+
+
+<dt id="arg-lambda-hp">lambda_hp<a class="anchor" aria-label="anchor" href="#arg-lambda-hp"></a></dt>
+<dd><p>Background event rates of the control group.</p></dd>
 
 
 <dt id="arg-pt-hp">pt_hp<a class="anchor" aria-label="anchor" href="#arg-pt-hp"></a></dt>

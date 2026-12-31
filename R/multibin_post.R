@@ -84,6 +84,8 @@
 multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
                           rr0 = 1, cutoff = 0.95, level = 0.95,
                           details = TRUE, control = list()) {
+  check_given(missing(prior_c), "prior_c",
+              "shape parameters of the Beta prior of the control probability")
   check_num(n, "n", len = NULL, lower = 1, integer = TRUE)
   n_s <- length(n)
   check_num(y, "y", len = n_s, lower = 0, integer = TRUE)

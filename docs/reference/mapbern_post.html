@@ -98,8 +98,11 @@ one event).</p></dd>
 
 
 <dt id="arg-t">t<a class="anchor" aria-label="anchor" href="#arg-t"></a></dt>
-<dd><p>Times at risk of the subjects (positive), in the unit of time of
-the probabilities.</p></dd>
+<dd><p>Follow-up times of the subjects (positive), in the unit of time
+of the probabilities: for every subject the time from entry to the
+analysis, or to the end of the follow-up if that is earlier. This is
+also the value for subjects with the event; it is not the time to the
+event.</p></dd>
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
@@ -111,7 +114,8 @@ et al. (2023) use <code>k = 3</code>.</p></dd>
 <dd><p>Prior of the control probability: <code>c(shape1, shape2)</code>
 of a Beta distribution, or a data frame with columns <code>w</code>,
 <code>shape1</code> and <code>shape2</code> of a mixture of Beta distributions, such
-as the result of <code><a href="map_beta.html">map_beta</a></code>.</p></dd>
+as the result of <code><a href="map_beta.html">map_beta</a></code>. The weights <code>w</code> are
+divided by their sum, with a warning if it is not close to 1.</p></dd>
 
 
 <dt id="arg-prior-d">prior_d<a class="anchor" aria-label="anchor" href="#arg-prior-d"></a></dt>
@@ -144,7 +148,9 @@ computed.</p></dd>
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
 <dd><p>List of settings of the numerical integration, as in
-<code><a href="exptime_post.html">exptime_post</a></code>.</p></dd>
+<code><a href="exptime_post.html">exptime_post</a></code>, whose Details also describe the
+accuracy: the error estimate refers to the posterior probability, and
+the quantiles can be less accurate.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -159,7 +165,7 @@ computed.</p></dd>
     <p>Let \(\pi_c\) and \(\pi_d\) be the probabilities of at
 least one event in one unit of time on control and study drug. With a
 constant hazard, the probability of an event of subject \(i\) with
-time at risk \(t_i\) is \(1 - (1 - \pi)^{t_i}\),
+follow-up time \(t_i\) is \(1 - (1 - \pi)^{t_i}\),
 and the likelihood of the blinded data is the mixture
 $$\prod_i [p_B(y_i \mid 1 - (1 - \pi_c)^{t_i}) / (k + 1) + k p_B(y_i \mid 1 - (1 - \pi_d)^{t_i}) / (k + 1)],$$
 where \(p_B\) is the Bernoulli probability. The prior of
@@ -217,6 +223,7 @@ Statistics</em>, 22(2), 378–395. <a href="https://doi.org/10.1002/pst.2278" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tested quantity: ratio rr = pi_d / pi_c</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> P(rr &gt; 1 | data) = 0.8602</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signal (posterior probability &gt; 0.95): no</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Integration error estimate of this probability: 1.1e-05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Posterior of rr: mean Inf, median 1.627, 95% interval (0.6569, 4.263)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)</span>
 <span class="r-in"><span></span></span>

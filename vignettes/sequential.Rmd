@@ -251,7 +251,7 @@ plot(oc_chart)
 
 ```{r g16, include = FALSE}
 g <- read_results("reproduce", "reproduce_Gould2016.csv")
-gj <- g[g$judgement != "INFO", ]
+gj <- g[!g$judgement %in% c("NOT JUDGED", "NO REFERENCE"), ]
 ```
 
 `inst/reproduce/reproduce_Gould2016.R` compares the `r nrow(gj)` judged

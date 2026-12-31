@@ -118,6 +118,7 @@ posterior (one-dimensional for the Poisson likelihood) numerically.</p>
 <span><span class="co">#&gt; Tested quantity: ratio R = p_d / p_c of the event probabilities</span></span>
 <span><span class="co">#&gt; P(R &gt; 1 | data) = 0.8417</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 2.2e-09</span></span>
 <span><span class="co">#&gt; Posterior of R: mean 3.156, median 2.389, 95% interval (0.3521, 10.53)</span></span>
 <span><span class="va">fit_d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/canary_post.html">canary_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, k <span class="op">=</span> <span class="fl">1</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">49</span><span class="op">)</span>,</span>
 <span>                     metric <span class="op">=</span> <span class="st">"difference"</span><span class="op">)</span></span>
@@ -126,6 +127,7 @@ posterior (one-dimensional for the Poisson likelihood) numerically.</p>
 <span><span class="co">#&gt; Tested quantity: difference D = p_d - p_c of the event probabilities</span></span>
 <span><span class="co">#&gt; P(D &gt; 0 | data) = 0.9956</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): yes</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 1.6e-07</span></span>
 <span><span class="co">#&gt; Posterior of D: mean 0.2108, median 0.2113, 95% interval (0.06536, 0.3504)</span></span></code></pre></div>
 <p>The plot method draws the posterior density of the metric with the
 critical value (solid line), the posterior probability above it (shaded)

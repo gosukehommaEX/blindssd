@@ -93,3 +93,8 @@ test_that("mapbern_post gives the posterior distribution function of rr", {
   fit <- mapbern_post(d$y, d$t, k = 3, prior_c = mix_m1())
   check_post_cdf(fit, fit$rr)
 })
+
+test_that("mapbern_post names a missing prior", {
+  d <- data_m1()
+  expect_error(mapbern_post(d$y, d$t), "'prior_c'")
+})

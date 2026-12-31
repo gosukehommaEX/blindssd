@@ -32,8 +32,10 @@ mapbern_post(
 
 - t:
 
-  Times at risk of the subjects (positive), in the unit of time of the
-  probabilities.
+  Follow-up times of the subjects (positive), in the unit of time of the
+  probabilities: for every subject the time from entry to the analysis,
+  or to the end of the follow-up if that is earlier. This is also the
+  value for subjects with the event; it is not the time to the event.
 
 - k:
 
@@ -46,6 +48,8 @@ mapbern_post(
   distribution, or a data frame with columns `w`, `shape1` and `shape2`
   of a mixture of Beta distributions, such as the result of
   [`map_beta`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md).
+  The weights `w` are divided by their sum, with a warning if it is not
+  close to 1.
 
 - prior_d:
 
@@ -76,7 +80,9 @@ mapbern_post(
 - control:
 
   List of settings of the numerical integration, as in
-  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
+  whose Details also describe the accuracy: the error estimate refers to
+  the posterior probability, and the quantiles can be less accurate.
 
 ## Value
 
@@ -89,7 +95,7 @@ ratio `rr`. `prob` is \\\gamma\\.
 
 Let \\\pi_c\\ and \\\pi_d\\ be the probabilities of at least one event
 in one unit of time on control and study drug. With a constant hazard,
-the probability of an event of subject \\i\\ with time at risk \\t_i\\
+the probability of an event of subject \\i\\ with follow-up time \\t_i\\
 is \\1 - (1 - \pi)^{t_i}\\, and the likelihood of the blinded data is
 the mixture \$\$\prod_i \[p_B(y_i \mid 1 - (1 - \pi_c)^{t_i}) /
 (k + 1) + k p_B(y_i \mid 1 - (1 - \pi_d)^{t_i}) / (k + 1)\],\$\$ where
@@ -153,6 +159,7 @@ mapbern_post(y, t = rep(1, n), k = 3, prior_c = prior)
 #> Tested quantity: ratio rr = pi_d / pi_c
 #> P(rr > 1 | data) = 0.8602
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 1.1e-05
 #> Posterior of rr: mean Inf, median 1.627, 95% interval (0.6569, 4.263)
 #> Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)
 ```

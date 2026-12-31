@@ -27,7 +27,7 @@ map_beta(
 - events:
 
   Numbers of subjects with the event in the historical arms (summary
-  data with one unit of time at risk per subject).
+  data with one unit of follow-up time per subject).
 
 - n:
 
@@ -36,7 +36,8 @@ map_beta(
 - y, t, study:
 
   Subject-level data instead of `events` and `n`: event indicators,
-  times at risk, and arm identifiers.
+  follow-up times (for subjects with the event too, not the time to the
+  event), and arm identifiers.
 
 - a_prior:
 
@@ -73,8 +74,8 @@ between the default and a finer grid).
 
 Historical arm \\j\\ of \\J\\ has \\N_j\\ subjects, and \\N = \sum_j
 N_j\\. With the event probability \\\pi_j\\ per unit time and a constant
-hazard, a subject with time at risk \\t\\ has the event with probability
-\\1 - (1 - \pi_j)^t\\. The model is \$\$\pi_j \mid a, b \sim
+hazard, a subject with follow-up time \\t\\ has the event with
+probability \\1 - (1 - \pi_j)^t\\. The model is \$\$\pi_j \mid a, b \sim
 \mathrm{Beta}(a b N, (1 - a) b N), \quad a \sim \mathrm{Beta}(a_1, a_2),
 \quad b \sim \mathrm{Beta}(b_1, b_2),\$\$ so \\a\\ is the mean event
 probability and \\b\\ discounts the historical information. The MAP
@@ -92,7 +93,7 @@ mixture fitted to the draws.
 
 The likelihood of an arm is the Beta-binomial probability when only the
 numbers of events (`events`, `n`) are given, which assumes one unit of
-time at risk for every subject. With subject-level data (`y`, `t`,
+follow-up time for every subject. With subject-level data (`y`, `t`,
 `study`), \\\pi_j\\ is integrated out by Gauss-Legendre quadrature on
 \\\mathrm{logit}(\pi_j)\\.
 

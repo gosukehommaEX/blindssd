@@ -57,7 +57,9 @@
 #'   \code{NA}) and the distribution function \code{post_cdf} are not
 #'   computed.
 #' @param control List of settings of the numerical integration, as in
-#'   \code{\link{exptime_post}}.
+#'   \code{\link{exptime_post}}, whose Details also describe the
+#'   accuracy: the error estimate refers to the posterior probability, and
+#'   the quantiles can be less accurate.
 #'
 #' @return An object of class \code{blindssd_post} as described in
 #'   \code{\link{exptime_post}}, with model \code{"BINBETA"}, the control and
@@ -87,6 +89,10 @@
 binbeta_post <- function(y, n, k = 1, prior_c, prior_d, p0 = NULL, rr0 = 1,
                          cutoff = 0.95, level = 0.95, details = TRUE,
                          control = list()) {
+  check_given(missing(prior_c), "prior_c",
+              "shape parameters of the Beta prior of the control proportion")
+  check_given(missing(prior_d), "prior_d",
+              "shape parameters of the Beta prior of the study drug proportion")
   check_num(n, "n", lower = 1, integer = TRUE)
   check_num(y, "y", lower = 0, upper = n, integer = TRUE)
   check_num(k, "k", lower = 0, lower_open = TRUE)

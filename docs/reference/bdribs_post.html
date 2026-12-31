@@ -124,8 +124,8 @@ population, or <code>Inf</code> for a known background rate
 
 
 <dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
-<dd><p>Discount factor for the historical data (<code>df &gt;= 1</code> discounts
-the historical information).</p></dd>
+<dd><p>Discount factor for the historical data; a larger value gives
+less weight to them, and 1 (the default) uses them in full.</p></dd>
 
 
 <dt id="arg-p-prior">p_prior<a class="anchor" aria-label="anchor" href="#arg-p-prior"></a></dt>
@@ -199,7 +199,10 @@ used in <code><a href="sim_oc.html">sim_oc</a></code>.</p></dd>
 <dd><p>Data summary and prior parameters.</p></dd>
 
   <dt><code>integration</code></dt>
-<dd><p>Description of the numerical integration.</p></dd>
+<dd><p>Description of the numerical integration. Its
+    element <code>error</code> is <code>NA</code> for this model: the adaptive
+    quadrature has a relative tolerance of <code>1e-10</code>, and no separate
+    estimate of the error is computed.</p></dd>
 
 
 </dl></div>

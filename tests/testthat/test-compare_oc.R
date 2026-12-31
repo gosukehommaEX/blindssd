@@ -79,3 +79,54 @@ test_that("compare_oc() checks its arguments", {
   expect_error(compare_oc(5, "design", list(list()), models = "BDRIBS1",
                           priors = pr), "'design'")
 })
+
+test_that("compare_oc() counts the first signal of each trial", {
+  # with a low cutoff many trials have a signal at both analyses
+  design <- list(n = 60, k = 1, accrual = 0, follow_up = 52,
+                 analysis_time = c(26, 52), par_p = -log(0.9) / 52,
+                 par_d = -log(0.7) / 52)
+  pr <- list(bdribs = list(lambda_hp = -log(0.9) / 52, pt_hp = 2000))
+  cmp <- compare_oc(40, design, list(harm = list()), models = "BDRIBS1",
+                    priors = pr, cutoff = 0.5, seed = 4)
+  r <- sim_oc(40, design, models = "BDRIBS1", priors = pr, cutoff = 0.5,
+              seed = 4, keep = TRUE)$results
+  s1 <- r$signal[r$look == 1]
+  s2 <- r$signal[r$look == 2]
+  expect_true(sum(s1 & s2) >= 5L)
+  expect_true(sum(!s1 & s2) >= 1L)
+  expect_equal(cmp$first$prob_first, c(mean(s1), mean(!s1 & s2)))
+  expect_equal(cmp$first$prob_cum, c(mean(s1), mean(s1 | s2)))
+})
+
+test_that("compare_oc() gives the same results with two workers", {
+  design <- list(n = 40, k = 1, accrual = 0, follow_up = 52,
+                 par_p = -log(0.9) / 52, par_d = -log(0.9) / 52)
+  sc <- list(null = list(), harm = list(par_d = -log(0.7) / 52))
+  pr <- list(bdribs = list(lambda_hp = -log(0.9) / 52, pt_hp = 2000))
+  run <- function(n_cores) {
+    compare_oc(5, design, sc, models = "BDRIBS1", priors = pr, seed = 3,
+               n_cores = n_cores)
+  }
+  # the workers load the installed package: when the tests run on the source
+  # code and another version (or none) is installed, compare_oc() stops
+  installed <- suppressWarnings(
+    utils::packageDescription("blindssd", lib.loc = .libPaths(),
+                              fields = "Version"))
+  running <- unname(getNamespaceVersion("blindssd"))
+  if (identical(as.character(installed), as.character(running))) {
+    expect_identical(run(2), run(1))
+  } else {
+    expect_error(run(2), "same version")
+  }
+})
+
+test_that("compare_oc() checks each scenario before the simulation", {
+  design <- list(n = 40, k = 1, accrual = 0, follow_up = 52,
+                 par_p = 0.002, par_d = 0.002)
+  pr <- list(bdribs = list(lambda_hp = 0.002, pt_hp = 2000))
+  expect_error(compare_oc(5, design, list(a = list(), b = list(par = 0.003)),
+                          models = "BDRIBS1", priors = pr),
+               "Unknown element\\(s\\) in 'design': par")
+  expect_error(compare_oc(5, design, list(a = list()), models = "BDRIBS1"),
+               "'priors'")
+})

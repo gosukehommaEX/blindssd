@@ -17,15 +17,14 @@
 # Output: inst/reproduce/results/Brock2023_simulation.rds (read by
 #   reproduce_Brock2023.R; out_file). Do not rerun unless the model code
 #   changes.
-# Run time: about one hour with 20 cores (96 settings of 1000 trials;
-#   extrapolated from two short runs on 2026-11-28), or about four hours on
-#   one core (estimated from the times per trial on 2026-11-28).
+# Run time: about six hours on one core (96 settings of 1000 trials); the saved
+#   results took about 1.5 hours with four cores.
 #
-# Design (Section 2.4): constant hazards with complete follow-up of one year
-# in the historical and the ongoing studies; control hazard 0.1 (common
-# events, Table 1) or 0.02 (rare events, Table 3); hazard ratio 1 or 2;
-# historical arms of 40 x 3 (N = 120), 100 x 3 (N = 300) or
-# 50, 50, 50, 100, 100, 100, 200, 200, 200 (N = 1050) subjects with hazards
+# Design (Section 2.4): constant hazards; complete follow-up of one year in the
+# ongoing study; control hazard 0.1 (common events, Table 1) or 0.02 (rare
+# events, Table 3); hazard ratio 1 or 2; historical arms of 40 x 3 (N = 120),
+# 100 x 3 (N = 300) or 50, 50, 50, 100, 100, 100, 200, 200, 200 (N = 1050)
+# subjects with hazards
 # equal to the control hazard ("None") or 0.5, 1 and 1.5 times it ("High",
 # repeated for each arm size when N = 1050); ongoing study of n = 50, 100,
 # 200 or 1000 subjects with randomization 3:1 (study drug to control; simple
@@ -36,6 +35,15 @@
 # standard error over the trials are saved. The random numbers of setting i
 # start from set.seed(20231124 + i), so the results do not depend on
 # n_cores.
+#
+# Follow-up of the historical subjects: the article mentions the length of time
+# at risk of the patients in the historical studies as an aspect of the
+# scenarios (Section 2.4.2) but does not give it. The 16 test data sets of the
+# package bssd of the authors (https://github.com/openpharma/bssd, folder
+# tests/testthat/simulations/datasets) have historical arms with follow-up
+# times of 0.5, 1 and 1.5 years in this order, which is also the order of the
+# multipliers of the hazard. These times are used here (hist_years). The arms
+# with a high hazard then also have a long follow-up and more information.
 
 if (!exists("n_cores")) n_cores <- 1L
 if (!exists("n_rep")) n_rep <- 1000
@@ -49,6 +57,7 @@ design <- expand.grid(hr = c(1, 2), n = c(50, 100, 200, 1000),
 arm_sizes <- list("120" = rep(40, 3), "300" = rep(100, 3),
                   "1050" = rep(c(50, 100, 200), each = 3))
 mult <- list(None = c(1, 1, 1), High = c(0.5, 1, 1.5))
+hist_years <- c(0.5, 1, 1.5)
 
 # mean and standard error of gamma over the trials of setting i, the
 # number of trials whose fit failed (left out of the mean, so that one
@@ -58,18 +67,29 @@ run_setting <- function(i) {
   lam_c <- if (design$rate[i] == "Common") 0.1 else 0.02
   sizes <- arm_sizes[[as.character(design$N[i])]]
   lam_h <- lam_c * rep(mult[[design$het[i]]], length.out = length(sizes))
+  years <- rep(hist_years, length.out = length(sizes))
+  study <- rep(seq_along(sizes), sizes)
+  priors <- list()
   gam <- rep(NA_real_, n_rep)
   first_error <- NA_character_
   for (s in seq_len(n_rep)) {
-    hist_events <- rbinom(length(sizes), sizes, 1 - exp(-lam_h))
+    hist_events <- rbinom(length(sizes), sizes, 1 - exp(-lam_h * years))
     drug <- rbinom(design$n[i], 1, 0.75)
     p <- 1 - exp(-ifelse(drug == 1, design$hr[i] * lam_c, lam_c))
     y <- rbinom(design$n[i], 1, p)
     gam[s] <- tryCatch({
-      prior <- blindssd::map_beta(events = hist_events, n = sizes,
-                              control = list(check = FALSE))
-      blindssd::mapbern_post(y, rep(1, design$n[i]), k = 3, prior_c = prior,
-                         details = FALSE, control = list(check = FALSE))$prob
+      # trials with the same historical events have the same prior
+      key <- paste(hist_events, collapse = "_")
+      if (is.null(priors[[key]])) {
+        y_hist <- unlist(Map(function(e, m) rep(1:0, c(e, m - e)),
+                             hist_events, sizes))
+        priors[[key]] <- blindssd::map_beta(y = y_hist, t = rep(years, sizes),
+                                            study = study,
+                                            control = list(check = FALSE))
+      }
+      blindssd::mapbern_post(y, rep(1, design$n[i]), k = 3,
+                             prior_c = priors[[key]], details = FALSE,
+                             control = list(check = FALSE))$prob
     }, error = function(e) {
       if (is.na(first_error)) {
         first_error <<- sprintf("trial %d: %s", s, conditionMessage(e))
@@ -88,7 +108,8 @@ t0 <- proc.time()[["elapsed"]]
 out <- if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
   invisible(parallel::clusterEvalQ(cl, library(blindssd)))
-  parallel::clusterExport(cl, c("design", "arm_sizes", "mult", "n_rep"))
+  parallel::clusterExport(cl, c("design", "arm_sizes", "mult",
+                                "hist_years", "n_rep"))
   res_par <- parallel::parLapplyLB(cl, seq_len(nrow(design)), run_setting)
   parallel::stopCluster(cl)
   res_par

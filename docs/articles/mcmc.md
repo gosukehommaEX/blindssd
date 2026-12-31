@@ -143,9 +143,9 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.04 | 0.7909 |
+| BDRIBS1  |    0.08 | 0.7909 |
 | EXP_BERN |    0.27 | 0.8203 |
-| LL_BERN  |    6.31 | 0.9351 |
+| LL_BERN  |    6.48 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,
@@ -157,10 +157,10 @@ analyses per trial, as in
 numerical integration on a laptop, and the results are the same on every
 run with the same seed of the data.
 
-## When MCMC would be needed
+## Scope of the numerical integration
 
-The approach relies on the small number of parameters. Models with many
-parameters, such as hierarchical models over several adverse events,
-study-specific random effects for many studies, or covariates, cannot be
-integrated on grids, and MCMC (or other approximations) is then the tool
-of choice. The models of blindssd are not of this kind.
+The numerical integration is feasible because the models of blindssd
+have at most four parameters that have to be integrated together. Models
+with many parameters, such as hierarchical models over several adverse
+events, study-specific random effects for many studies, or covariates,
+cannot be integrated on grids; they need MCMC or other approximations.

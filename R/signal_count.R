@@ -20,6 +20,11 @@
 #' the probability equals \code{cutoff} exactly. The largest acceptable
 #' count of Ball and Schnell (2016) is the result minus 1.
 #'
+#' With the binomial likelihood of \code{\link{canary_post}}, the time for
+#' each element of \code{n} increases with \code{n} (several seconds for
+#' 10000 subjects). For large trials, use fewer values of \code{n} or the
+#' Poisson likelihood.
+#'
 #' @param n Numbers of subjects (or exposures for the Poisson likelihood of
 #'   \code{\link{canary_post}}).
 #' @param method \code{"canary"} (\code{\link{canary_post}}) or
@@ -29,7 +34,8 @@
 #'   are set here.
 #' @param cutoff Posterior probability threshold for a signal.
 #' @param y_max Largest count to consider; by default \code{n} (rounded
-#'   down). It must be given for the Poisson likelihood.
+#'   down). One value, or one for each element of \code{n}. It must be given
+#'   for the Poisson likelihood.
 #'
 #' @return A data frame of class \code{blindssd_boundary} (with \code{print} and
 #'   \code{plot} methods) with columns \code{n}, \code{y_crit} (the smallest
@@ -76,6 +82,9 @@ signal_count <- function(n, method = c("canary", "binbeta"), ...,
   post <- if (method == "canary") canary_post else binbeta_post
   if (!is.null(y_max)) {
     check_num(y_max, "y_max", len = NULL, lower = 0, integer = TRUE)
+    if (!length(y_max) %in% c(1L, length(n))) {
+      stop("'y_max' must have length 1 or the length of 'n'.", call. = FALSE)
+    }
   } else if (identical(args$likelihood, "poisson")) {
     stop("'y_max' must be given for the Poisson likelihood.", call. = FALSE)
   }

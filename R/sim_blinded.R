@@ -26,8 +26,8 @@
 #'   time 0).
 #' @param follow_up Planned follow-up time of each subject.
 #' @param analysis_time Calendar times (from the start of accrual) of the
-#'   blinded analyses. The default is the time at which all subjects have
-#'   completed follow-up.
+#'   blinded analyses, in increasing order. The default is the time at which
+#'   all subjects have completed follow-up.
 #' @param dist Distribution of the time to the event: \code{"exponential"} or
 #'   \code{"loglogistic"}.
 #' @param par_p,par_d Parameters of the distribution for placebo and study
@@ -71,6 +71,9 @@ sim_blinded <- function(n, k = 1, accrual, follow_up,
   check_num(follow_up, "follow_up", lower = 0, lower_open = TRUE)
   check_num(analysis_time, "analysis_time", len = NULL, lower = 0,
             lower_open = TRUE)
+  if (any(diff(analysis_time) <= 0)) {
+    stop("'analysis_time' must be increasing.", call. = FALSE)
+  }
   dist <- match.arg(dist)
   if (dist == "exponential") {
     check_num(par_p, "par_p", lower = 0, lower_open = TRUE)
@@ -87,6 +90,10 @@ sim_blinded <- function(n, k = 1, accrual, follow_up,
 
   n <- as.integer(round(n))
   n_d <- as.integer(round(n * k / (k + 1)))
+  if (n_d == 0L || n_d == n) {
+    stop("With these 'n' and 'k', all subjects are in one group.",
+         call. = FALSE)
+  }
   group <- sample(rep(c("drug", "placebo"), c(n_d, n - n_d)))
   is_d <- group == "drug"
   entry <- runif(n, 0, accrual)

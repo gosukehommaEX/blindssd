@@ -76,6 +76,10 @@
 #' @export
 bppt_post <- function(y, n = NULL, exposure = NULL, prior, crit,
                       cutoff = 0.95, level = 0.95) {
+  check_given(missing(prior), "prior",
+              "parameters of the prior of the pooled proportion or rate")
+  check_given(missing(crit), "crit",
+              "critical value of the pooled proportion or rate")
   if (is.null(n) == is.null(exposure)) {
     stop("Give exactly one of 'n' and 'exposure'.", call. = FALSE)
   }

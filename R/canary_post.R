@@ -42,7 +42,9 @@
 #' (\eqn{p_c = 1 / crit}{p_c = 1 / crit} for the ratio,
 #' \eqn{p_c = 1 - crit}{p_c = 1 - crit} or \eqn{p_c = -crit}{p_c = -crit}
 #' for the difference), so that the results stay accurate when the event
-#' probabilities are large.
+#' probabilities are large. The convolution makes the computing time roughly
+#' proportional to the product of \code{n} and \code{y} (about ten seconds for
+#' 50000 subjects); the Poisson likelihood does not have this limitation.
 #'
 #' \strong{Poisson likelihood.} With the total exposure \eqn{E}{E} (\code{n})
 #' and the control event rate \eqn{\lambda_c}{lambda_c} per unit of exposure,
@@ -119,6 +121,8 @@ canary_post <- function(y, n, k = 1, prior_c,
                         likelihood = c("binomial", "poisson"), crit = NULL,
                         cutoff = 0.95, level = 0.95, details = TRUE,
                         control = list()) {
+  check_given(missing(prior_c), "prior_c",
+              "parameters of the prior of the control probability or rate")
   metric <- match.arg(metric)
   likelihood <- match.arg(likelihood)
   check_num(k, "k", lower = 0, lower_open = TRUE)

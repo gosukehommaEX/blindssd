@@ -119,13 +119,14 @@ fit
 #> Relative risk: rate ratio r of study drug to placebo
 #> P(r > 1 | data) = 0.751
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 1.2e-10
 #> Posterior of r: mean Inf, median 1.626, 95% interval (0.2321, 5.326)
 #> Cumulative incidence at t_star = 52: placebo 0.1094, study drug 0.1638, difference 0.05434
 summary(fit)
-#>      model      prob signal rr_mean rr_median  rr_lower rr_upper ip_placebo
-#> 1 EXP_BERN 0.7510482  FALSE     Inf  1.625838 0.2321424 5.326323  0.1094196
-#>     ip_drug ip_difference        error
-#> 1 0.1637567    0.05433711 1.163648e-10
+#>      model quantity crit      prob cutoff signal rr_mean rr_median  rr_lower
+#> 1 EXP_BERN        r    1 0.7510482   0.95  FALSE     Inf  1.625838 0.2321424
+#>   rr_upper ip_placebo   ip_drug ip_difference        error
+#> 1 5.326323  0.1094196 0.1637567    0.05433711 1.163648e-10
 ```
 
 The plot method draws the posterior density of \\r\\ with the critical
@@ -248,15 +249,11 @@ divided by the SE.
 | E3   | placebo incidence        |   0.0533 | 0.0533 |   -5.4e-05 | 1.2e-04 |  0.46 |
 | E3   | study drug incidence     |   0.0270 | 0.0269 |    2.2e-05 | 7.5e-05 |  0.30 |
 
-In all 12 items, the blindssd value is within 1.5 standard errors of the
-MCMC value, and 12 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0051, while the SEs
-of the MCMC probabilities are between 0.0013 and 0.0034. Differences of
-this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of blindssd and MCMC is
-negligible in practice. The validation script judges an item PASS when
-the difference is at most four standard errors; 12 of the 12 items are
-PASS.
+12 of the 12 items are PASS (a difference of at most four standard
+errors), and the largest difference is 1.5 standard errors.
+[`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
+compares the errors of the numerical integration and of MCMC for all
+models.
 
 ## References
 

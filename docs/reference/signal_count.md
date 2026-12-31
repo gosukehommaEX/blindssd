@@ -43,8 +43,9 @@ signal_count(
 
 - y_max:
 
-  Largest count to consider; by default `n` (rounded down). It must be
-  given for the Poisson likelihood.
+  Largest count to consider; by default `n` (rounded down). One value,
+  or one for each element of `n`. It must be given for the Poisson
+  likelihood.
 
 ## Value
 
@@ -67,6 +68,12 @@ before it. A signal at count \\y\\ means `prob > cutoff`, the rule of
 all functions of the package; Gould and Wang (2017) use \\\ge\\, which
 differs only when the probability equals `cutoff` exactly. The largest
 acceptable count of Ball and Schnell (2016) is the result minus 1.
+
+With the binomial likelihood of
+[`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md),
+the time for each element of `n` increases with `n` (several seconds for
+10000 subjects). For large trials, use fewer values of `n` or the
+Poisson likelihood.
 
 ## References
 

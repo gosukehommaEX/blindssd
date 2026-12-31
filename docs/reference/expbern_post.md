@@ -36,7 +36,10 @@ expbern_post(
 - t:
 
   Vector of follow-up times (positive), in the same time unit as
-  `lambda_hp`, `pt_hp` and `t_star`.
+  `lambda_hp`, `pt_hp` and `t_star`: for every subject the time from
+  entry to the analysis, or to the end of the follow-up if that is
+  earlier. This is also the value for subjects with the event; it is not
+  the time to the event.
 
 - k:
 
@@ -48,13 +51,13 @@ expbern_post(
 
 - pt_hp:
 
-  Total patient time at risk in the historical placebo population, or
-  `Inf` for a known background rate `lambda_hp`.
+  Total patient time at risk in the historical placebo population
+  (positive and finite).
 
 - df:
 
-  Discount factor for the historical data (`df >= 1` discounts the
-  historical information).
+  Discount factor for the historical data; a larger value gives less
+  weight to them, and 1 (the default) uses them in full.
 
 - p_prior:
 
@@ -188,6 +191,7 @@ fit
 #> Relative risk: rate ratio r of study drug to placebo
 #> P(r > 1 | data) = 0.6589
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 9.6e-09
 #> Posterior of r: mean Inf, median 1.573, 95% interval (0.02978, 10.1)
 #> Cumulative incidence at t_star = 52: placebo 0.1739, study drug 0.2425, difference 0.06865
 ```

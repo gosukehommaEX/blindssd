@@ -187,7 +187,8 @@ bppt_oc <- function(boundary, rate_c, rate_d, k = 1,
     cum <- cumsum(first)
     prob <- cum[m]
     q <- vapply(probs, function(p) {
-      j <- which(cum >= p)[1L]
+      # tolerance for the rounding error of the sum, as in count_chart()
+      j <- which(cum >= p - 1e-12)[1L]
       if (is.na(j)) n_max else size[j]
     }, numeric(1))
     names(q) <- paste0("q", probs)

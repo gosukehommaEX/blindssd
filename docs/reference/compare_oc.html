@@ -177,9 +177,11 @@ for a design with one analysis at which all subjects have been followed up
 for the same time, their exact probabilities of a signal are given by
 <code><a href="count_oc.html">count_oc</a></code> and <code><a href="bppt_oc.html">bppt_oc</a></code>.</p>
 <p>With <code>n_cores &gt; 1</code>, the scenarios are simulated in parallel with
-<code><a href="https://rdrr.io/r/parallel/clusterApply.html" class="external-link">parLapply</a></code>; the workers load the installed package
-(run <code><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">devtools::install()</a></code> first when working with the source).
-The results do not depend on <code>n_cores</code>.</p>
+<code><a href="https://rdrr.io/r/parallel/clusterApply.html" class="external-link">parLapply</a></code>. The workers load the installed package
+from the library paths of the session, and the function stops if they do
+not find the version that is running in the session (when working with
+the source, run <code><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">devtools::install()</a></code> first). The results do not
+depend on <code>n_cores</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

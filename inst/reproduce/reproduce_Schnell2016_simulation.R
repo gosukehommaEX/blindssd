@@ -16,9 +16,10 @@
 # Output: inst/reproduce/results/Schnell2016_simulation.rds
 #   (schnell_out_file; read by reproduce_Schnell2016_table1.R). Do not rerun
 #   unless the model code changes.
-# Run time: about two hours with 20 cores (extrapolated from two short runs
-#   on 2026-11-28), or about 20 hours on one core (exptime_post() takes
-#   about 2 to 5 seconds per analysis with 1000 to 1500 subjects).
+# Run time: two to three hours on one core (exptime_post() takes 0.4 to 0.6
+#   seconds per analysis with up to 1500 subjects; short runs on 2026-12-30).
+#   The saved results took 3.9 hours with 20 cores of a laptop (element
+#   run_time of the output).
 #
 # The design follows the authors' script example/2-simulation-study.R: 1500
 # subjects accrued uniformly over 6 months, 18 months of follow-up, interim

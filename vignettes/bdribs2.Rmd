@@ -41,7 +41,7 @@ fmt_n <- function(x) formatC(x, format = "d", big.mark = ",")
 # Monte Carlo standard errors. For the median, the reference is 0.5 and the
 # compared value is the MCMC proportion of draws below the blindssd median.
 mcmc_table <- function(v, rr = "r") {
-  v <- v[v$judgement != "INFO", ]
+  v <- v[!v$judgement %in% c("NOT JUDGED", "NO REFERENCE"), ]
   stat <- sub("^.*_", "", v$id)
   med <- stat == "MED"
   quantity <- stat
@@ -200,6 +200,8 @@ oc <- data.frame(
   `BDRIBS(1)` = power_of("BDRIBS1"), `BDRIBS(2)` = power_of("BDRIBS2"),
   check.names = FALSE)
 judgement_of <- function(id) sim$judgement[match(id, sim$id)]
+d34 <- sim[grepl("^D_SIM_[34]_.*_BDRIBS[12]_power$", sim$id), ]
+d34 <- abs(d34$published - d34$reproduced)
 ```
 
 The folder `reproduce` of the installed package contains the simulations of
@@ -215,9 +217,13 @@ The incidences are at week 52. BDRIBS(1) has much lower power than BDRIBS(2),
 as stated by Duncan (2026, Section 4.1); the corresponding statements of the
 article are judged `r judgement_of("D_Q_F3a")` (Figure 3) and
 `r judgement_of("D_Q_F4a")` (Figure 4) in
-`inst/reproduce/reproduce_Duncan2026_figures.R`. The article does not report
-all settings of the simulations, so the published powers are not reproduced
-exactly; `results/SUMMARY.md` in the folder `reproduce` gives the details.
+`inst/reproduce/reproduce_Duncan2026_figures.R`. The powers themselves are not
+reproduced: the article does not report all settings of the simulations, and
+for the two models in Figures 3 and 4 the differences from the published
+powers have the median `r fmt(median(d34), 2)` and the maximum
+`r fmt(max(d34), 2)`. They are therefore not judged (NOT JUDGED);
+`results/SUMMARY.md` in the folder `reproduce` gives the differences of all
+figures.
 
 ## Numerical integration and comparison with MCMC
 
@@ -236,7 +242,6 @@ src <- readLines(system.file("validation", "validate_bdribs_package.R",
 n_burn <- as.numeric(sub("^.*burn = ([0-9]+).*$", "\\1",
                          grep("burn = [0-9]+", src, value = TRUE)[1L]))
 ess <- ess_range(v)
-is_prob <- grepl("^P[(]", m$quantity)
 ```
 
 The bdribs package of Mukhopadhyay et al. (2018) samples the same model by
@@ -272,17 +277,10 @@ absolute difference divided by the SE.
 show_mcmc(m)
 ```
 
-In all `r nrow(m)` items, the blindssd value is within
-`r fmt(max(abs(m$difference) / m$se), 1)` standard errors of the MCMC value,
-and `r sum(abs(m$difference) / m$se <= 2)` items are within two standard
-errors. The largest absolute difference in a posterior probability is
-`r fmt(max(abs(m$difference[is_prob])))`, while the SEs of the MCMC
-probabilities are between `r fmt(min(m$se[is_prob]))` and
-`r fmt(max(m$se[is_prob]))`. Differences of this size are expected from the
-Monte Carlo error of MCMC alone, so the difference between the numerical
-integration of blindssd and MCMC is negligible in practice. The validation script
-judges an item PASS when the difference is at most four standard errors;
-`r sum(v$judgement == "PASS")` of the `r nrow(v)` items are PASS.
+`r sum(v$judgement == "PASS")` of the `r nrow(m)` items are PASS (a difference
+of at most four standard errors), and the largest difference is
+`r fmt(max(abs(m$difference) / m$se), 1)` standard errors. `vignette("mcmc")`
+compares the errors of the numerical integration and of MCMC for all models.
 
 ## References
 

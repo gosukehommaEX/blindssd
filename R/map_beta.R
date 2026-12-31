@@ -8,8 +8,8 @@
 #' @details
 #' Historical arm \eqn{j}{j} of \eqn{J}{J} has \eqn{N_j}{N_j} subjects, and
 #' \eqn{N = \sum_j N_j}{N = sum(N_j)}. With the event probability
-#' \eqn{\pi_j}{pi_j} per unit time and a constant hazard, a subject with time
-#' at risk \eqn{t}{t} has the event with probability
+#' \eqn{\pi_j}{pi_j} per unit time and a constant hazard, a subject with
+#' follow-up time \eqn{t}{t} has the event with probability
 #' \eqn{1 - (1 - \pi_j)^t}{1 - (1 - pi_j)^t}. The model is
 #' \deqn{\pi_j \mid a, b \sim \mathrm{Beta}(a b N, (1 - a) b N), \quad a \sim \mathrm{Beta}(a_1, a_2), \quad b \sim \mathrm{Beta}(b_1, b_2),}{pi_j | a, b ~ Beta(a * b * N, (1 - a) * b * N), a ~ Beta(a1, a2), b ~ Beta(b1, b2),}
 #' so \eqn{a}{a} is the mean event probability and \eqn{b}{b} discounts the
@@ -28,15 +28,16 @@
 #'
 #' The likelihood of an arm is the Beta-binomial probability when only the
 #' numbers of events (\code{events}, \code{n}) are given, which assumes one
-#' unit of time at risk for every subject. With subject-level data
+#' unit of follow-up time for every subject. With subject-level data
 #' (\code{y}, \code{t}, \code{study}), \eqn{\pi_j}{pi_j} is integrated out by
 #' Gauss-Legendre quadrature on \eqn{\mathrm{logit}(\pi_j)}{logit(pi_j)}.
 #'
 #' @param events Numbers of subjects with the event in the historical arms
-#'   (summary data with one unit of time at risk per subject).
+#'   (summary data with one unit of follow-up time per subject).
 #' @param n Numbers of subjects in the historical arms (summary data).
 #' @param y,t,study Subject-level data instead of \code{events} and
-#'   \code{n}: event indicators, times at risk, and arm identifiers.
+#'   \code{n}: event indicators, follow-up times (for subjects with the
+#'   event too, not the time to the event), and arm identifiers.
 #' @param a_prior Shape parameters of the Beta prior of \eqn{a}{a}; the
 #'   default is that of Brock et al. (2023).
 #' @param b_prior Shape parameters of the Beta prior of \eqn{b}{b}; the

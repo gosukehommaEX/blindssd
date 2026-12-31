@@ -33,12 +33,13 @@
 # proportion): a signal needs more events than the published number, which is
 # therefore y_crit - 1 of sprt_boundary() (tolerance 0.5). Items
 # Y_T6_SPRT3 and Y_T6_SPRT4 differ by one event and are registered in
-# explained.csv; with beta = 0.2 (items *_SPRTB*) all nine numbers agree.
+# explained.csv; with beta = 0.2 (items *_SPRTB*) all nine numbers agree, as
+# they do for every (1 - beta) / alpha from 14.4 to 16.4.
 # Log likelihood ratios of the MaxSPRT of Tables 3 and 6 (Methods):
 # the column llr of maxsprt_boundary() with min_events equal to the observed
 # count and a critical value near 0, so that y_crit is the observed count
 # (tolerance 0.005, two decimals).
-# INFO items: the critical values of the MaxSPRT of Tables 3 and 6. The
+# NOT JUDGED items: the critical values of the MaxSPRT of Tables 3 and 6. The
 # article does not give the settings of the calculation (the planned
 # analyses, the largest expected number of events and the smallest number of
 # events), so the critical value for analyses at the exposures of the table

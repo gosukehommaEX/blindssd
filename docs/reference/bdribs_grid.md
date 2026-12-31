@@ -9,26 +9,26 @@ interpret blinded safety reviews.
 ## Usage
 
 ``` r
-bdribs_grid(y, exposure, lambda_hp, k = 1, pt_hp = Inf, ...)
+bdribs_grid(y, exposure, k = 1, lambda_hp, pt_hp = Inf, ...)
 ```
 
 ## Arguments
 
 - y:
 
-  Numbers of events (non-negative integers).
+  Numbers of subjects with the event (non-negative integers).
 
 - exposure:
 
   Exposures (positive).
 
-- lambda_hp:
-
-  Background event rates of the control group.
-
 - k:
 
   Randomization ratio of study drug to control (`k:1`).
+
+- lambda_hp:
+
+  Background event rates of the control group.
 
 - pt_hp:
 

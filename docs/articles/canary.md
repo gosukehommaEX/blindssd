@@ -32,6 +32,7 @@ fit_r
 #> Tested quantity: ratio R = p_d / p_c of the event probabilities
 #> P(R > 1 | data) = 0.8417
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 2.2e-09
 #> Posterior of R: mean 3.156, median 2.389, 95% interval (0.3521, 10.53)
 fit_d <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
                      metric = "difference")
@@ -40,6 +41,7 @@ fit_d
 #> Tested quantity: difference D = p_d - p_c of the event probabilities
 #> P(D > 0 | data) = 0.9956
 #> Signal (posterior probability > 0.95): yes
+#> Integration error estimate of this probability: 1.6e-07
 #> Posterior of D: mean 0.2108, median 0.2113, 95% interval (0.06536, 0.3504)
 ```
 

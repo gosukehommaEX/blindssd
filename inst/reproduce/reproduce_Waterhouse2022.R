@@ -58,7 +58,7 @@ add("W_EX1_3", "Example 1",
     "patient-years at which P(RR > 1) falls to 0.80 with 7 events", 125,
     cross7, 5, "published as 'until after 125 patient-years'")
 add("W_EX1_4", "Example 1", "P(RR > 1), 6 events, 125 patient-years", 0.60,
-    prob(6, 125, 1, 0.031), NA, "published as 'just above 60%' (INFO)")
+    prob(6, 125, 1, 0.031), NA, "published as 'just above 60%'")
 add("W_EX1_5", "Example 1, Figure 4",
     "P(RR > 1), 7 events, 140 patient-years", 0.74, prob(7, 140, 1, 0.031),
     0.01)
@@ -107,11 +107,11 @@ add("W_EX3_6", "Example 3",
     0.90, prob(16, 330, kp, 0.031), NA,
     paste("the background rate of Example 1, which this script used before;",
           "Figure 9 shows that the application used the Gamma prior of",
-          "item W_EX3_2 (INFO)"))
+          "item W_EX3_2"))
 add("W_EX3_4", "Example 3", "P(RR > 1) before pooling (trial A alone)",
     0.80, prob(12, 250, 1, 0.031), NA,
     paste("the probability 'had risen from 0.80'; the paper does not say",
-          "which data gave 0.80 (INFO)"))
+          "which data gave 0.80"))
 
 # Figure 3: the probabilities on a grid agree with single calls
 g <- bdribs_grid(y = c(6, 7, 8), exposure = c(80, 100, 125, 140),

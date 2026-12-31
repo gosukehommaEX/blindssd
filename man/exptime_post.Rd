@@ -121,7 +121,10 @@ the data conflict with an informative prior of \eqn{\lambda_d}{lambda_d}.
 When \code{control$check} is \code{TRUE}, the computation is repeated
 with about 1.5 times as many nodes, the finer result is returned, and the
 largest absolute difference in the posterior probabilities is reported as
-the integration error estimate.
+the integration error estimate. The estimate refers to the probabilities;
+the quantiles and the posterior means can be less accurate, mainly when
+the data are extreme or conflict with the priors. A second fit with more
+nodes shows whether they are stable.
 
 The prior of the control rate is expected to be informative (for example,
 a posterior from historical control data); without it the blinded data do
@@ -135,8 +138,10 @@ density, and the posterior mean of the rate ratio is infinite
 
 When \code{rate0} is given, a signal is declared when
 \eqn{P(\lambda_d > rate_0 \mid \mathrm{data}) > }{P(lambda_d > rate0 | data) > }
-\code{cutoff}, which is the rule of Schnell and Ball (2016); otherwise
-the rate ratio \eqn{r = \lambda_d / \lambda_c}{r = lambda_d / lambda_c} is
+\code{cutoff}, which is the rule of Schnell and Ball (2016) (they, like
+Duncan, 2026, declare a signal also when the probability equals the
+threshold; all functions of this package require that it exceeds it, which
+differs only for exact equality); otherwise the rate ratio \eqn{r = \lambda_d / \lambda_c}{r = lambda_d / lambda_c} is
 tested against \code{rr0}. Both probabilities are returned in
 \code{probs}.
 

@@ -27,8 +27,8 @@ time 0).}
 \item{follow_up}{Planned follow-up time of each subject.}
 
 \item{analysis_time}{Calendar times (from the start of accrual) of the
-blinded analyses. The default is the time at which all subjects have
-completed follow-up.}
+blinded analyses, in increasing order. The default is the time at which
+all subjects have completed follow-up.}
 
 \item{dist}{Distribution of the time to the event: \code{"exponential"} or
 \code{"loglogistic"}.}

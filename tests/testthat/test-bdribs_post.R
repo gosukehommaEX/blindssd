@@ -171,3 +171,19 @@ test_that("bdribs_post gives the posterior distribution function of r", {
   expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-7)
   expect_null(f1$post_cdf)
 })
+
+test_that("bdribs_post gives a signal only above the cutoff", {
+  at <- function(cutoff) {
+    bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,
+                pt_hp = 4000, cutoff = cutoff, details = FALSE)
+  }
+  p <- at(0.95)$prob
+  expect_false(at(p)$signal)
+  expect_true(at(p - 1e-9)$signal)
+})
+
+test_that("bdribs_post names a missing argument", {
+  expect_error(bdribs_post(y = 5, exposure = 500), "'lambda_hp'")
+  expect_error(bdribs_post(y = 5, exposure = 500, lambda_hp = 0.01),
+               "'pt_hp'")
+})

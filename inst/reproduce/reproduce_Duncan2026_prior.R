@@ -10,6 +10,13 @@
 # 0.004 for the risk difference axis of Figure 6 with grid lines every 2%).
 # The note of each item gives the value of the main simulation
 # (reproduce_Duncan2026_simulation.R).
+# These priors were chosen after the comparison with the article, so a PASS
+# item shows that the prior can explain the published value; it is not an
+# independent reproduction. The mean risk differences of Figure 6 are NOT
+# JUDGED: the article does not report the prior, the published values lie
+# between the results with this prior and with that of the main simulation,
+# and no prior was fitted to Figure 6, because fitting the assumptions to each
+# figure would make the reproduction circular.
 #
 # Run from the package root after the simulation script:
 #   source("inst/reproduce/reproduce_Duncan2026_prior.R")
@@ -86,8 +93,9 @@ for (j in seq_along(tasks)) {
       add(sprintf("D_PRIOR_6_P%d_%s_rd", tk$point, m), src6,
           sprintf("posterior mean of the risk difference of %s (point %d)",
                   m, tk$point),
-          published("6", tk$point, m, "rd"), v[["value"]],
-          4 * v[["se"]] + read_rd, note_of(v, rd_of(m0, m), 4))
+          published("6", tk$point, m, "rd"), v[["value"]], NA,
+          paste0(note_of(v, rd_of(m0, m), 4),
+                 "; the published value lies between the two priors"))
     }
     v <- obs_of(r)
     add(sprintf("D_PRIOR_6_P%d_SIM_expected_rd", tk$point), src6,

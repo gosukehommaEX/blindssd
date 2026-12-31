@@ -38,6 +38,29 @@
 #' (\code{\link{sprt_boundary}}), and the maximized SPRT of Kulldorff et al.
 #' (2011) (\code{\link{maxsprt_boundary}}).
 #'
+#' @section Names of the arguments:
+#' The arguments follow the notation of the articles, so the same role can
+#' have different names:
+#' \itemize{
+#'   \item the critical value of the tested quantity is \code{rr0} for a
+#'     ratio, \code{rate0} (\code{exptime_post()}, \code{mapbern_post()}) or
+#'     \code{p0} (\code{binbeta_post()}) for the parameter of the study drug,
+#'     and \code{crit} for the metric of \code{canary_post()} and for the
+#'     pooled proportion or rate of the \code{bppt_*()} functions. In
+#'     \code{sprt_boundary()} and \code{maxsprt_boundary()}, \code{rate0} is
+#'     the pooled proportion or rate under the null hypothesis;
+#'   \item \code{cutoff} is always the threshold of the posterior
+#'     probability;
+#'   \item the discount factor of the historical data is \code{df} in
+#'     \code{bdribs_post()} and \code{expbern_post()}, and \code{df_p} in
+#'     \code{llbern_post()};
+#'   \item the group without the study drug is called placebo in the models
+#'     of Duncan (2026) and control elsewhere;
+#'   \item \code{rr_cdf()} has the prior of the study drug before that of the
+#'     control. The other functions have \code{prior_c} first. Use the names
+#'     of the arguments when both are given.
+#' }
+#'
 #' @references
 #' Duncan, B. (2026). Robust safety monitoring and signal detection using
 #' alternatives to the standard Poisson distribution. \emph{Journal of

@@ -100,7 +100,10 @@ occurrence of the event during follow-up, 0 otherwise).</p></dd>
 
 <dt id="arg-t">t<a class="anchor" aria-label="anchor" href="#arg-t"></a></dt>
 <dd><p>Vector of follow-up times (positive), in the time unit for which
-<code>mu_hp</code> and <code>sigma_hp</code> were estimated.</p></dd>
+<code>mu_hp</code> and <code>sigma_hp</code> were estimated: for every subject the
+time from entry to the analysis, or to the end of the follow-up if that
+is earlier. This is also the value for subjects with the event; it is
+not the time to the event.</p></dd>
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
@@ -118,11 +121,13 @@ distribution estimated from historical placebo data (positive).</p></dd>
 
 
 <dt id="arg-pt-hp">pt_hp<a class="anchor" aria-label="anchor" href="#arg-pt-hp"></a></dt>
-<dd><p>Total patient time of the historical placebo population.</p></dd>
+<dd><p>Total patient time of the historical placebo population in
+patient-years, for any time unit of <code>t</code> (see Details).</p></dd>
 
 
 <dt id="arg-df-p">df_p<a class="anchor" aria-label="anchor" href="#arg-df-p"></a></dt>
-<dd><p>Discount factor for the historical placebo data.</p></dd>
+<dd><p>Discount factor for the historical placebo data; a larger
+value gives less weight to them.</p></dd>
 
 
 <dt id="arg-mu-d-prior">mu_d_prior<a class="anchor" aria-label="anchor" href="#arg-mu-d-prior"></a></dt>
@@ -191,6 +196,20 @@ with shape and rate parameters, where \(\mu\) and
 \(\sigma\) are the historical placebo values (<code>mu_hp</code> and
 <code>sigma_hp</code>). The priors for the study drug parameters can be changed
 with <code>mu_d_prior</code> and <code>sigma_d_prior</code>.</p>
+<p>\(PT_{HP}\) is the number of patient-years of the historical
+placebo data (Duncan, 2026, Section 3.4). Its value divided by
+<code>df_p</code> is the rate parameter of the priors of \(\mu_p\) and
+\(\sigma_p\), whose variances are
+\(\mu DF_p / PT_{HP}\) and
+\(\sigma DF_p / PT_{HP}\). In contrast to
+<code><a href="bdribs_post.html">bdribs_post</a></code> and <code><a href="expbern_post.html">expbern_post</a></code>, the time unit
+does not cancel: the same historical data given in patient-weeks would
+make the two variances 52 times smaller and can change the conclusion.
+<code>pt_hp</code> is therefore given in patient-years also when <code>t</code> is in
+weeks. The result also depends on the time unit of <code>t</code>, because
+\(\mu\) is the logarithm of a time and changes with the unit, but
+the rate parameters do not. <code><a href="../articles/llbern.html">vignette("llbern")</a></code> shows the size of
+both effects for an example.</p>
 <p>Duncan (2026) does not state which relative risk is used for the signal
 criterion of this model. This function uses the ratio of the cumulative
 incidences at the time <code>t_star</code>,
@@ -229,8 +248,10 @@ error estimate is too large for the purpose, increase
 <code>control$n_inner</code> when there are few events and
 <code>control$n_outer</code> when there are many; with many events, the
 Gauss-Legendre rule of the three outer coordinates limits the accuracy.
-The error estimate refers to <code>prob</code>; the error of the quantiles of
-\(RR(t^*)\) can be larger.</p>
+The error estimate refers to <code>prob</code>. The quantiles of
+\(RR(t^*)\) and the posterior means can be less accurate,
+by several percent in extreme data such as an event in every subject; a
+second fit with more nodes shows whether they are stable.</p>
 <p>The posterior mean of \(RR(t^*)\) can be unstable because
 its posterior distribution may have a heavy right tail; the posterior
 median is a more stable summary.</p>

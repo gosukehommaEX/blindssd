@@ -41,7 +41,7 @@ fmt_n <- function(x) formatC(x, format = "d", big.mark = ",")
 # Monte Carlo standard errors. For the median, the reference is 0.5 and the
 # compared value is the MCMC proportion of draws below the blindssd median.
 mcmc_table <- function(v, rr = "r") {
-  v <- v[v$judgement != "INFO", ]
+  v <- v[!v$judgement %in% c("NOT JUDGED", "NO REFERENCE"), ]
   stat <- sub("^.*_", "", v$id)
   med <- stat == "MED"
   quantity <- stat
@@ -292,7 +292,6 @@ src <- readLines(system.file("validation", "validate_bdribs_package.R",
 n_burn <- as.numeric(sub("^.*burn = ([0-9]+).*$", "\\1",
                          grep("burn = [0-9]+", src, value = TRUE)[1L]))
 ess <- ess_range(v)
-is_prob <- grepl("^P[(]", m$quantity)
 ```
 
 The bdribs package of Mukhopadhyay et al. (2018) samples the same model by
@@ -333,17 +332,10 @@ be 0.5. The column Ratio is the absolute difference divided by the SE.
 show_mcmc(m)
 ```
 
-In all `r nrow(m)` items, the blindssd value is within
-`r fmt(max(abs(m$difference) / m$se), 1)` standard errors of the MCMC value,
-and `r sum(abs(m$difference) / m$se <= 2)` items are within two standard
-errors. The largest absolute difference in a posterior probability is
-`r fmt(max(abs(m$difference[is_prob])))`, while the SEs of the MCMC
-probabilities are between `r fmt(min(m$se[is_prob]))` and
-`r fmt(max(m$se[is_prob]))`. Differences of this size are expected from the
-Monte Carlo error of MCMC alone, so the difference between the numerical
-integration of blindssd and MCMC is negligible in practice. The validation script
-judges an item PASS when the difference is at most four standard errors;
-`r sum(v$judgement == "PASS")` of the `r nrow(v)` items are PASS.
+`r sum(v$judgement == "PASS")` of the `r nrow(m)` items are PASS (a difference
+of at most four standard errors), and the largest difference is
+`r fmt(max(abs(m$difference) / m$se), 1)` standard errors. `vignette("mcmc")`
+compares the errors of the numerical integration and of MCMC for all models.
 
 ## References
 

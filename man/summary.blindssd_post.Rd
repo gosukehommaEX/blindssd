@@ -12,11 +12,33 @@
 \item{...}{Not used.}
 }
 \value{
-A data frame with one row and the columns \code{model},
-  \code{prob}, \code{signal}, \code{rr_mean}, \code{rr_median},
-  \code{rr_lower}, \code{rr_upper}, \code{ip_placebo}, \code{ip_drug},
-  \code{ip_difference} and \code{error}. The incidence columns are
-  \code{NA} when \code{t_star} was not given.
+A data frame with one row and the columns
+\describe{
+  \item{\code{model}}{Name of the model.}
+  \item{\code{quantity}, \code{crit}, \code{prob}}{The tested quantity,
+    its critical value, and the posterior probability that the quantity
+    exceeds the critical value.}
+  \item{\code{cutoff}, \code{signal}}{The threshold of \code{prob}, and
+    whether \code{prob} exceeds it.}
+  \item{\code{rr_mean}, \code{rr_median}, \code{rr_lower},
+    \code{rr_upper}}{Posterior mean, median and limits of the credible
+    interval of the ratio of study drug to control (placebo). Two models
+    have another quantity here: the difference or the odds ratio for
+    \code{\link{canary_post}} with these metrics, and the pooled
+    proportion or rate for \code{\link{bppt_post}}. When a critical value
+    of the study drug parameter is given (\code{rate0} of
+    \code{\link{exptime_post}} and \code{\link{mapbern_post}}, \code{p0}
+    of \code{\link{binbeta_post}}), \code{quantity}, \code{crit} and
+    \code{prob} refer to that parameter, and these four columns still
+    refer to the ratio.}
+  \item{\code{ip_placebo}, \code{ip_drug}, \code{ip_difference}}{Posterior
+    means of the cumulative incidences at \code{t_star} and of their
+    difference; \code{NA} when \code{t_star} was not given.}
+  \item{\code{error}}{Estimate of the integration error of \code{prob};
+    \code{NA} when it was not computed, which is always the case for
+    \code{\link{bdribs_post}} (adaptive quadrature with a relative
+    tolerance of \code{1e-10}).}
+}
 }
 \description{
 Summarize a posterior for safety signal detection as a data frame

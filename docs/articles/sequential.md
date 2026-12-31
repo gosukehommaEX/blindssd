@@ -320,10 +320,10 @@ plot(oc_chart)
 ![Probability of a count above the upper quantile so
 far](sequential_files/figure-html/chart-oc-plot-1.png)
 
-`inst/reproduce/reproduce_Gould2016.R` compares the 24 judged prior
+`inst/reproduce/reproduce_Gould2016.R` compares the 32 judged prior
 quantities of Section 4 (the control priors, the priors of approach 2,
 and the prior probabilities of the ratio under the priors of approach
-3): 20 PASS and 4 EXPLAINED. The binomial prior \\\mathrm{Beta}(11,
+3): 20 PASS and 12 EXPLAINED. The binomial prior \\\mathrm{Beta}(11,
 539)\\ of approach 2 for Event 2 has an interquartile range 1.86 times
 that of the control prior, not twice; the corresponding Poisson prior of
 the article agrees with doubling. The binomial prior

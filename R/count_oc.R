@@ -52,6 +52,11 @@ count_oc <- function(y_crit, n, rate_c, rate_d, k = 1,
   likelihood <- match.arg(likelihood)
   allocation <- match.arg(allocation)
   check_num(k, "k", lower = 0, lower_open = TRUE)
+  if (length(y_crit) == 0L || length(n) == 0L || length(rate_c) == 0L ||
+        length(rate_d) == 0L) {
+    stop("'y_crit', 'n', 'rate_c' and 'rate_d' must have at least one ",
+         "element.", call. = FALSE)
+  }
   len <- max(length(y_crit), length(n), length(rate_c), length(rate_d))
   y_crit <- rep_len(y_crit, len)
   n <- rep_len(n, len)

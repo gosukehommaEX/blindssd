@@ -47,7 +47,9 @@ signal when \code{p0} is \code{NULL}.}
 computed.}
 
 \item{control}{List of settings of the numerical integration, as in
-\code{\link{exptime_post}}.}
+\code{\link{exptime_post}}, whose Details also describe the
+accuracy: the error estimate refers to the posterior probability, and
+the quantiles can be less accurate.}
 }
 \value{
 An object of class \code{blindssd_post} as described in

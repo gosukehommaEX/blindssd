@@ -33,7 +33,8 @@ sim_oc(
 - design:
 
   List of arguments of
-  [`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md).
+  [`sim_blinded`](https://gosukehommaex.github.io/blindssd/reference/sim_blinded.md),
+  with their full names.
 
 - models:
 
@@ -41,36 +42,68 @@ sim_oc(
 
 - priors:
 
-  List of prior settings: `bdribs` (arguments `lambda_hp`, `pt_hp` and
-  optionally `df` and `p_prior` of
-  [`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
-  used by `"BDRIBS1"` and `"BDRIBS2"`), `expbern` (the same arguments
-  for
-  [`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md);
-  `bdribs` is used when it is not given) `llbern` (arguments `mu_hp`,
-  `sigma_hp`, `pt_hp` and optionally `df_p`, `mu_d_prior` and
-  `sigma_d_prior` of
-  [`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md)),
-  `exptime` (arguments `prior_c`, `prior_d` and optionally `rate0` of
-  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md)),
-  `mapbern` (arguments `prior_c`, `prior_d` and optionally `rate0` of
-  [`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)),
-  `binbeta` (arguments `prior_c`, `prior_d` and optionally `p0` of
-  [`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)),
-  `canary` (arguments `prior_c` and optionally `metric`, `metric_prior`,
-  `likelihood` and `crit` of
-  [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md);
-  `crit` is `rr0` by default, and 0 for the difference), `bppt`
-  (arguments `prior` and `crit` of
-  [`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
-  and optionally `likelihood`, `"binomial"` or `"poisson"`), `sprt`
-  (arguments `rate0`, `rate1` and optionally `alpha`, `beta` or
-  `llr_crit` of
-  [`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md),
-  and `likelihood`) and `maxsprt` (arguments `rate0`, `llr_crit` and
-  optionally `min_events` of
-  [`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
-  and `likelihood`).
+  List with the prior settings of the selected models. Each element is a
+  list of arguments of the posterior function. The names must be exactly
+  those given here; other names are an error.
+
+  `bdribs`
+
+  :   `lambda_hp`, `pt_hp` and optionally `df` and `p_prior` of
+      [`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md),
+      for `"BDRIBS1"` and `"BDRIBS2"`.
+
+  `expbern`
+
+  :   The same arguments of
+      [`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md).
+      When this element is not given, `bdribs` is used.
+
+  `llbern`
+
+  :   `mu_hp`, `sigma_hp`, `pt_hp` (in patient-years) and optionally
+      `df_p`, `mu_d_prior` and `sigma_d_prior` of
+      [`llbern_post`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md).
+
+  `exptime`
+
+  :   `prior_c`, `prior_d` and optionally `rate0` of
+      [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
+
+  `mapbern`
+
+  :   `prior_c` and optionally `prior_d` and `rate0` of
+      [`mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md).
+
+  `binbeta`
+
+  :   `prior_c`, `prior_d` and optionally `p0` of
+      [`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md).
+
+  `canary`
+
+  :   `prior_c` and optionally `metric`, `metric_prior`, `likelihood`
+      and `crit` of
+      [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md).
+      `crit` is `rr0` by default, and 0 for the difference.
+
+  `bppt`
+
+  :   `prior` and `crit` of
+      [`bppt_post`](https://gosukehommaex.github.io/blindssd/reference/bppt_post.md),
+      and optionally `likelihood` (`"binomial"`, the default, or
+      `"poisson"`).
+
+  `sprt`
+
+  :   `rate0`, `rate1` and optionally `alpha`, `beta` or `llr_crit` of
+      [`sprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/sprt_boundary.md),
+      and `likelihood`.
+
+  `maxsprt`
+
+  :   `rate0`, `llr_crit` and optionally `min_events` of
+      [`maxsprt_boundary`](https://gosukehommaex.github.io/blindssd/reference/maxsprt_boundary.md),
+      and `likelihood`.
 
 - rr0:
 
@@ -99,7 +132,10 @@ sim_oc(
   [`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md)
   and
   [`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md).
-  By default the convergence check is turned off.
+  By default the convergence check is turned off, which returns the
+  result of the coarser of the two grids. For `"LL_BERN"`, the error of
+  a posterior probability can then be of the order of `1e-3`, which
+  matters only for trials whose probability is that close to `cutoff`.
 
 - seed:
 
@@ -119,14 +155,15 @@ list with elements
 - `summary`:
 
   Data frame with one row per analysis and model and the columns `look`,
-  `analysis_time`, `model`, `n_ok` (successful fits), `n_failed`,
-  `prob_signal` (proportion of trials with a signal), `se` (its Monte
-  Carlo standard error), `mean_prob` (mean posterior probability, `NA`
-  for `"SPRT"` and `"MAXSPRT"`), `mean_ip_difference` (mean of the
-  posterior means of the difference in cumulative incidence at
-  `t_star`), `mean_observed_difference` (mean of the difference between
-  the proportions of subjects with the event in the study drug and
-  placebo groups at the analysis, computed from the true group
+  `analysis_time`, `model`, `n_ok` (number of trials with a successful
+  fit), `n_failed` (number of trials in which the fit stopped with an
+  error), `prob_signal` (proportion of the `n_ok` trials with a signal),
+  `se` (its Monte Carlo standard error), `mean_prob` (mean posterior
+  probability, `NA` for `"SPRT"` and `"MAXSPRT"`), `mean_ip_difference`
+  (mean of the posterior means of the difference in cumulative incidence
+  at `t_star`), `mean_observed_difference` (mean of the difference
+  between the proportions of subjects with the event in the study drug
+  and placebo groups at the analysis, computed from the true group
   assignment), `mean_n` and `mean_events`.
 
 - `truth`:

@@ -51,7 +51,10 @@
 #'   \code{rate0}. Not used if \code{llr_crit} is given.
 #' @param min_events Smallest count that can give a signal.
 #' @param llr_crit Critical value of the log likelihood ratio; computed by
-#'   default.
+#'   default. A given value (for example, that of the plan when the analyses
+#'   take place at other times) does not limit the probability of a signal
+#'   under \code{rate0} to \code{alpha}; check the attribute
+#'   \code{prob_null} of the result.
 #'
 #' @return A data frame of class \code{blindssd_boundary} (with \code{print}
 #'   and \code{plot} methods) with columns \code{n} (or \code{exposure}),

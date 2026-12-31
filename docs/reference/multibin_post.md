@@ -131,5 +131,6 @@ multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600), k = 1,
 #> Tested quantity: rate ratio delta common to the studies
 #> P(delta > 1 | data) = 0.7692
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 2.5e-07
 #> Posterior of delta: median 1.675, 95% interval (0.1729, 5.239)
 ```

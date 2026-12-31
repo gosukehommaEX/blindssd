@@ -63,6 +63,7 @@ fit
 #> Tested quantity: event rate lambda_d of study drug
 #> P(lambda_d > 0.0156 | data) = 0.6252
 #> Signal (posterior probability > 0.62): yes
+#> Integration error estimate of this probability: 9.6e-11
 #> Posterior of r: mean 1.262, median 1.253, 95% interval (0.9105, 1.667)
 #> Posterior of lambda_d: mean 0.01638, median 0.0163, 95% interval (0.01223, 0.02097)
 ```
@@ -145,11 +146,12 @@ gives the following results for a data set of 60 subjects.
 `inst/reproduce/reproduce_Schnell2016.R` generates the simulated case
 study with the data generation of the authors’ code and seed 1, and
 compares Table 2 and the prior elicitation example: 27 PASS, 4
-EXPLAINED, 0 FAIL and 18 INFO. The posterior summaries in Table 2 are
-Monte Carlo estimates of the authors’ Gibbs sampler, whose Metropolis
-step uses Poisson probabilities of the arm totals; blindssd computes the
-posterior of the subject-level model above. The reasons for the items
-that are not PASS are in `inst/reproduce/results/SUMMARY.md`.
+EXPLAINED, 0 FAIL, 12 NOT JUDGED and 6 NO REFERENCE. The posterior
+summaries in Table 2 are Monte Carlo estimates of the authors’ Gibbs
+sampler, whose Metropolis step uses Poisson probabilities of the arm
+totals; blindssd computes the posterior of the subject-level model
+above. The reasons for the items that are not PASS are in
+`inst/reproduce/results/SUMMARY.md`.
 
 The authors’ code was run outside the package (the code has no stated
 license): with seed 1 it reproduces the published probabilities, and

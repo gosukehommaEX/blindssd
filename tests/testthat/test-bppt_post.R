@@ -99,3 +99,16 @@ test_that("bppt_post() gives the posterior distribution function", {
   expect_equal(g$post_cdf$cdf, pgamma(g$post_cdf$x, 1.001, 12.591),
                tolerance = 1e-12)
 })
+
+test_that("bppt_post() gives a signal only above the cutoff", {
+  # no event in one subject, uniform prior: P(theta > 0.5) = 0.25
+  at <- function(cutoff) {
+    bppt_post(0, n = 1, prior = c(1, 1), crit = 0.5, cutoff = cutoff)
+  }
+  p <- at(0.95)$prob
+  expect_equal(p, 0.25)
+  expect_false(at(p)$signal)
+  expect_true(at(p - 1e-9)$signal)
+  expect_error(bppt_post(0, n = 1, crit = 0.5), "'prior'")
+  expect_error(bppt_post(0, n = 1, prior = c(1, 1)), "'crit'")
+})

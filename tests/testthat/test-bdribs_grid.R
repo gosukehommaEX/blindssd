@@ -9,5 +9,10 @@ test_that("bdribs_grid evaluates bdribs_post on all combinations", {
   # more exposure with the same events lowers the probability
   expect_true(g$prob[g$y == 6 & g$exposure == 140] <
                 g$prob[g$y == 6 & g$exposure == 80])
-  expect_error(bdribs_grid(6, 80, 0.031, details = TRUE), "details")
+  expect_error(bdribs_grid(6, 80, lambda_hp = 0.031, details = TRUE),
+               "details")
+  # the third argument is k, as in bdribs_post(), not the background rate
+  expect_equal(bdribs_grid(6, 80, 2, 0.031)$prob,
+               bdribs_post(6, 80, 2, 0.031, Inf, details = FALSE)$prob)
+  expect_error(bdribs_grid(6, 80, 0.031), "'lambda_hp'")
 })

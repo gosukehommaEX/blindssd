@@ -33,8 +33,8 @@ count_of <- function(tab, j) sum(tab$judgement == j)
 
 Brock et al. (2023) estimate the posterior probability that the event
 probability per unit time on study drug, \(\pi_d\), exceeds that on control,
-\(\pi_c\), in an ongoing blinded study. Each subject with time at risk
-\(t_i\) has the event with probability \(1 - (1 - \pi)^{t_i}\) on the arm
+\(\pi_c\), in an ongoing blinded study. Each subject with follow-up time
+\(t_i\) (not the time to the event) has the event with probability \(1 - (1 - \pi)^{t_i}\) on the arm
 received, and the likelihood of the blinded data is the mixture over the two
 arms weighted by the randomization probabilities. The prior of \(\pi_c\) is
 the meta-analytic predictive (MAP) prior from historical control arms,
@@ -121,38 +121,102 @@ knitr::kable(data.frame(quantity = jm$quantity, MCMC = fmt(jm$reference),
              align = "lrrl")
 ```
 
-## Reproduction of Brock et al. (2023)
+## Comparison with the bssd package
 
-```{r repro, echo = FALSE, results = "asis"}
-f <- res_file("reproduce", "reproduce_Brock2023.csv")
-if (nzchar(f)) {
-  b <- read.csv(f, stringsAsFactors = FALSE)
-  cat("`inst/reproduce/reproduce_Brock2023_simulation.R` repeats the ",
-      "simulation of Tables 1 (common events) and 3 (rare events) for the ",
-      "heterogeneity levels None and High (1000 trials per setting), and ",
-      "`inst/reproduce/reproduce_Brock2023.R` compares the mean of the ",
-      "posterior probability: ", count_of(b, "PASS"), " PASS, ",
-      count_of(b, "EXPLAINED"), " EXPLAINED and ", count_of(b, "FAIL"),
-      " FAIL of ", nrow(b), " settings.\n", sep = "")
-  fl <- b[b$judgement == "FAIL", ]
-  if (nrow(fl) > 0L) {
-    d <- fl$reproduced - fl$published
-    cat("\nIn the FAIL settings, the mean of blindssd minus the published mean ",
-        "is between ", fmt(min(d), 2), " and ", fmt(max(d), 2), ". For ",
-        "single data sets, the posterior probability of `mapbern_post()` ",
-        "agrees with the independent Python computation without the ",
-        "mixture approximation of the MAP prior and with JAGS (previous ",
-        "section), so the differences are not errors of the numerical ",
-        "integration. Their reason has not been identified, and they are ",
-        "kept as FAIL; the simulation code of the authors, which the ",
-        "article offers on request, was not obtained.\n", sep = "")
-  }
+```{r bssd, echo = FALSE, results = "asis"}
+f <- res_file("validation", "validate_bssd_package.csv")
+bs <- if (nzchar(f)) read.csv(f, stringsAsFactors = FALSE) else NULL
+if (!is.null(bs)) {
+  # part 1: four data sets; part 2: means over simulated trials
+  b1 <- bs[!grepl("^BS_B[RC]_MEAN$", bs$id), ]
+  b2 <- bs[grepl("^BS_B[RC]_MEAN$", bs$id), ]
+  cat("The authors of Brock et al. (2023) provide the R package bssd ",
+      "(<https://CRAN.R-project.org/package=bssd>), which samples the same ",
+      "model with Stan. `inst/validation/validate_bssd_package.R` compares ",
+      "both steps, the MAP prior and the posterior with the same mixture ",
+      "prior, for ", length(unique(sub("^BS_(M[0-9]+)_.*$", "\\1", b1$id))),
+      " data sets with version ", sub("^bssd ", "", b1$source[1]), ": ",
+      count_of(b1, "PASS"), " of ", nrow(b1), " values agree within four ",
+      "Monte Carlo standard errors. The mean of the posterior probability ",
+      "over simulated trials of two settings of the article (",
+      paste(sub("^.*first ([0-9]+) trials.*$", "\\1", b2$quantity),
+            collapse = " and "), " trials) is ",
+      paste(fmt(b2$reference, 2), collapse = " and "), " with bssd and ",
+      paste(fmt(b2$blindssd, 2), collapse = " and "),
+      " with blindssd.\n\n", sep = "")
+  print(knitr::kable(data.frame(
+    quantity = b1$quantity, bssd = fmt(b1$reference),
+    blindssd = fmt(b1$blindssd), judgement = b1$judgement), align = "lrrl"))
 } else {
-  cat("The simulation of Tables 1 and 3 (`inst/reproduce/",
-      "reproduce_Brock2023_simulation.R`) has not been run for this ",
+  cat("`inst/validation/validate_bssd_package.R` has not been run for this ",
       "installation.\n", sep = "")
 }
 ```
+
+## Reproduction of Brock et al. (2023)
+
+```{r repro, include = FALSE}
+b <- read_results("reproduce", "reproduce_Brock2023.csv")
+ex <- b[b$judgement == "EXPLAINED", ]
+d <- ex$reproduced - ex$published
+# all differences: rare events and N = 120, the mean of blindssd is lower
+stopifnot(count_of(b, "PASS") + nrow(ex) == nrow(b), all(d < 0),
+          all(grepl("^B_R_[NH]_N120_", ex$id)))
+rb <- read_results("reproduce", "reproduce_Brock2023_mixture.csv")
+range_of <- function(x) paste(fmt(range(abs(x)), 2), collapse = " to ")
+# means with the other two priors, which are given in the note
+from_note <- function(text) {
+  as.numeric(sub(paste0("^.*", text, " ([0-9.]+[0-9]).*$"), "\\1", rb$note))
+}
+```
+
+`inst/reproduce/reproduce_Brock2023_simulation.R` repeats the simulation of
+Tables 1 (common events) and 3 (rare events) for the heterogeneity levels None
+and High with 1000 trials per setting, and
+`inst/reproduce/reproduce_Brock2023.R` compares the mean of the posterior
+probability \(\gamma = P(\pi_d > \pi_c \mid \mathrm{data})\) over the trials.
+
+The article does not give the follow-up times of the historical subjects. The
+test data sets of the package bssd of the authors
+(<https://github.com/openpharma/bssd>) contain historical arms with 0.5, 1 and
+1.5 years of follow-up, in the order of the multipliers of the hazard (0.5, 1
+and 1.5 with high heterogeneity), and the simulation uses these times. The arms
+with a high hazard then also have a long follow-up and more information. The
+published mean is reproduced in `r count_of(b, "PASS")` of the `r nrow(b)`
+settings.
+
+In the other `r nrow(ex)` settings, all with rare events and \(N = 120\)
+historical subjects, the mean of blindssd is lower by `r range_of(d)`. These
+differences come from the approximation of the MAP prior in the article, which
+fits a mixture of Beta densities to MCMC draws with the R package RBesT. Since
+version 1.6-0, RBesT constrains the shape parameters of the fitted densities to
+be greater than 1 by default; the article cites version 1.6-1. The 120 subjects
+have two to three events on average. With zero to two events, a large part of the MAP prior comes from Beta
+densities with a first shape parameter below 1, and the constrained mixture is
+much closer to zero than the MAP prior, so that \(\gamma\) is too large.
+`inst/reproduce/reproduce_Brock2023_mixture.R` repeats the trials with this
+mixture, which reproduces the published mean in `r count_of(rb, "PASS")` of the
+`r nrow(rb)` settings:
+
+```{r mixture-table, echo = FALSE}
+part <- function(pattern) sub(pattern, "\\1", rb$id)
+knitr::kable(data.frame(
+  het = ifelse(part("^B_R_([NH])_.*$") == "N", "None", "High"),
+  n = part("^.*_n([0-9]+)_.*$"), hr = part("^.*_HR([12])_.*$"),
+  published = fmt(rb$published, 2), constrained = fmt(rb$reproduced, 2),
+  unconstrained = fmt(from_note("unconstrained mixture"), 2),
+  blindssd = fmt(from_note("map_beta\\(\\)"), 2)), align = "lrrrrrr",
+  col.names = c("Heterogeneity", "n", "Hazard ratio", "Published",
+                "Constrained mixture", "Unconstrained mixture",
+                "MAP prior (blindssd)"))
+```
+
+The article does not report whether this default was used, so the explanation is
+inferred from the agreement of the results. `mapbern_post()`
+uses the MAP prior of `map_beta()` without such an approximation. When a
+mixture fitted with RBesT is given as `prior_c` and there are few historical
+events, it should be fitted with `constrain_gt1 = FALSE`, which is also the
+default of `bssd::fit_mixture()`.
 
 ## References
 

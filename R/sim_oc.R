@@ -44,33 +44,42 @@
 #' numbers of subjects and pass its attribute \code{llr_crit}.
 #'
 #' @param n_sim Number of simulated trials.
-#' @param design List of arguments of \code{\link{sim_blinded}}.
+#' @param design List of arguments of \code{\link{sim_blinded}}, with their
+#'   full names.
 #' @param models Character vector of models to apply.
-#' @param priors List of prior settings: \code{bdribs} (arguments
-#'   \code{lambda_hp}, \code{pt_hp} and optionally \code{df} and
-#'   \code{p_prior} of \code{\link{bdribs_post}}, used by \code{"BDRIBS1"} and
-#'   \code{"BDRIBS2"}), \code{expbern} (the same arguments for
-#'   \code{\link{expbern_post}}; \code{bdribs} is used when it is not given)
-#'   \code{llbern} (arguments \code{mu_hp}, \code{sigma_hp}, \code{pt_hp}
-#'   and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
-#'   \code{\link{llbern_post}}), \code{exptime} (arguments \code{prior_c},
-#'   \code{prior_d} and optionally \code{rate0} of
-#'   \code{\link{exptime_post}}), \code{mapbern} (arguments
-#'   \code{prior_c}, \code{prior_d} and optionally \code{rate0} of
-#'   \code{\link{mapbern_post}}), \code{binbeta} (arguments \code{prior_c},
-#'   \code{prior_d} and optionally \code{p0} of \code{\link{binbeta_post}}),
-#'   \code{canary} (arguments \code{prior_c} and optionally \code{metric},
-#'   \code{metric_prior}, \code{likelihood} and \code{crit} of
-#'   \code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
-#'   for the difference), \code{bppt} (arguments \code{prior} and
-#'   \code{crit} of \code{\link{bppt_post}}, and optionally
-#'   \code{likelihood}, \code{"binomial"} or \code{"poisson"}),
-#'   \code{sprt} (arguments \code{rate0}, \code{rate1} and optionally
-#'   \code{alpha}, \code{beta} or \code{llr_crit} of
-#'   \code{\link{sprt_boundary}}, and \code{likelihood}) and \code{maxsprt}
-#'   (arguments \code{rate0}, \code{llr_crit} and optionally
-#'   \code{min_events} of \code{\link{maxsprt_boundary}}, and
-#'   \code{likelihood}).
+#' @param priors List with the prior settings of the selected models. Each
+#'   element is a list of arguments of the posterior function. The names must
+#'   be exactly those given here; other names are an error.
+#'   \describe{
+#'     \item{\code{bdribs}}{\code{lambda_hp}, \code{pt_hp} and optionally
+#'       \code{df} and \code{p_prior} of \code{\link{bdribs_post}}, for
+#'       \code{"BDRIBS1"} and \code{"BDRIBS2"}.}
+#'     \item{\code{expbern}}{The same arguments of
+#'       \code{\link{expbern_post}}. When this element is not given,
+#'       \code{bdribs} is used.}
+#'     \item{\code{llbern}}{\code{mu_hp}, \code{sigma_hp}, \code{pt_hp} (in
+#'       patient-years) and optionally \code{df_p}, \code{mu_d_prior} and
+#'       \code{sigma_d_prior} of \code{\link{llbern_post}}.}
+#'     \item{\code{exptime}}{\code{prior_c}, \code{prior_d} and optionally
+#'       \code{rate0} of \code{\link{exptime_post}}.}
+#'     \item{\code{mapbern}}{\code{prior_c} and optionally \code{prior_d} and
+#'       \code{rate0} of \code{\link{mapbern_post}}.}
+#'     \item{\code{binbeta}}{\code{prior_c}, \code{prior_d} and optionally
+#'       \code{p0} of \code{\link{binbeta_post}}.}
+#'     \item{\code{canary}}{\code{prior_c} and optionally \code{metric},
+#'       \code{metric_prior}, \code{likelihood} and \code{crit} of
+#'       \code{\link{canary_post}}. \code{crit} is \code{rr0} by default, and
+#'       0 for the difference.}
+#'     \item{\code{bppt}}{\code{prior} and \code{crit} of
+#'       \code{\link{bppt_post}}, and optionally \code{likelihood}
+#'       (\code{"binomial"}, the default, or \code{"poisson"}).}
+#'     \item{\code{sprt}}{\code{rate0}, \code{rate1} and optionally
+#'       \code{alpha}, \code{beta} or \code{llr_crit} of
+#'       \code{\link{sprt_boundary}}, and \code{likelihood}.}
+#'     \item{\code{maxsprt}}{\code{rate0}, \code{llr_crit} and optionally
+#'       \code{min_events} of \code{\link{maxsprt_boundary}}, and
+#'       \code{likelihood}.}
+#'   }
 #' @param rr0 Critical value of the relative risk (not used by
 #'   \code{"BPPT"}, whose critical value is \code{priors$bppt$crit}, and by
 #'   \code{"SPRT"} and \code{"MAXSPRT"}).
@@ -84,7 +93,10 @@
 #'   \code{\link{llbern_post}}, \code{\link{exptime_post}},
 #'   \code{\link{mapbern_post}}, \code{\link{binbeta_post}} and
 #'   \code{\link{canary_post}}. By default the convergence check is turned
-#'   off.
+#'   off, which returns the result of the coarser of the two grids. For
+#'   \code{"LL_BERN"}, the error of a posterior probability can then be of the
+#'   order of \code{1e-3}, which matters only for trials whose probability is
+#'   that close to \code{cutoff}.
 #' @param seed Optional seed passed to \code{\link{set.seed}}. The random
 #'   number state of the caller is restored when the function returns.
 #' @param keep Logical; if \code{TRUE}, the results of each simulated trial
@@ -95,10 +107,12 @@
 #' \describe{
 #'   \item{\code{summary}}{Data frame with one row per analysis and model and
 #'     the columns \code{look}, \code{analysis_time}, \code{model},
-#'     \code{n_ok} (successful fits), \code{n_failed}, \code{prob_signal}
-#'     (proportion of trials with a signal), \code{se} (its Monte Carlo
-#'     standard error), \code{mean_prob} (mean posterior probability,
-#'     \code{NA} for \code{"SPRT"} and \code{"MAXSPRT"}),
+#'     \code{n_ok} (number of trials with a successful fit),
+#'     \code{n_failed} (number of trials in which the fit stopped with an
+#'     error), \code{prob_signal} (proportion of the \code{n_ok} trials with
+#'     a signal), \code{se} (its Monte Carlo standard error),
+#'     \code{mean_prob} (mean posterior probability, \code{NA} for
+#'     \code{"SPRT"} and \code{"MAXSPRT"}),
 #'     \code{mean_ip_difference} (mean of the posterior means of the
 #'     difference in cumulative incidence at \code{t_star}),
 #'     \code{mean_observed_difference} (mean of the difference between the
@@ -141,49 +155,20 @@ sim_oc <- function(n_sim, design,
                    priors, rr0 = 1, cutoff = 0.95, t_star = NULL,
                    control = list(), seed = NULL, keep = FALSE) {
   check_num(n_sim, "n_sim", lower = 1, integer = TRUE)
-  if (!is.list(design)) {
-    stop("'design' must be a list of arguments of sim_blinded().",
-         call. = FALSE)
+  check_given(missing(priors), "priors",
+              "a list with the prior settings of the models")
+  all_models <- check_oc_args(design, models, priors, rr0, cutoff, t_star,
+                              control)
+  if (!is.null(seed)) {
+    check_num(seed, "seed", integer = TRUE)
   }
-  all_models <- c("BDRIBS1", "BDRIBS2", "EXP_BERN", "LL_BERN", "EXPTIME",
-                  "MAPBERN", "BINBETA", "CANARY", "BPPT", "SPRT", "MAXSPRT")
+  if (!is.logical(keep) || length(keep) != 1L || is.na(keep)) {
+    stop("'keep' must be TRUE or FALSE.", call. = FALSE)
+  }
   # rules without a posterior probability: the fit holds the signal
   rule_models <- c("SPRT", "MAXSPRT")
-  if (!is.character(models) || length(models) == 0L ||
-      any(!models %in% all_models)) {
-    stop("'models' must be a subset of ",
-         paste(all_models, collapse = ", "), ".", call. = FALSE)
-  }
-  if (!is.list(priors)) {
-    stop("'priors' must be a list.", call. = FALSE)
-  }
   if (is.null(priors$expbern)) {
     priors$expbern <- priors$bdribs
-  }
-  need <- c(BDRIBS1 = "bdribs", BDRIBS2 = "bdribs", EXP_BERN = "expbern",
-            LL_BERN = "llbern", EXPTIME = "exptime", MAPBERN = "mapbern",
-            BINBETA = "binbeta", CANARY = "canary", BPPT = "bppt",
-            SPRT = "sprt", MAXSPRT = "maxsprt")[models]
-  missing_prior <- unique(need[vapply(need, function(p) is.null(priors[[p]]),
-                                      logical(1))])
-  if (length(missing_prior) > 0L) {
-    stop("'priors' must contain: ", paste(missing_prior, collapse = ", "),
-         ".", call. = FALSE)
-  }
-  if ("LL_BERN" %in% models && is.null(t_star)) {
-    stop("'t_star' must be given for LL_BERN.", call. = FALSE)
-  }
-  if ("BPPT" %in% models && is.null(priors$bppt$crit)) {
-    stop("'priors$bppt' must contain 'crit'.", call. = FALSE)
-  }
-  if ("SPRT" %in% models &&
-        !all(c("rate0", "rate1") %in% names(priors$sprt))) {
-    stop("'priors$sprt' must contain 'rate0' and 'rate1'.", call. = FALSE)
-  }
-  if ("MAXSPRT" %in% models &&
-        !all(c("rate0", "llr_crit") %in% names(priors$maxsprt))) {
-    stop("'priors$maxsprt' must contain 'rate0' and 'llr_crit' (computed ",
-         "with maxsprt_boundary() for the planned analyses).", call. = FALSE)
   }
   ctrl <- list(EXP_BERN = list(check = FALSE), LL_BERN = list(check = FALSE),
                EXPTIME = list(check = FALSE), MAPBERN = list(check = FALSE),

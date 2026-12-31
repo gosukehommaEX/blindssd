@@ -98,11 +98,10 @@
 </h2>
 <p>Brock et al. (2023) estimate the posterior probability that the event
 probability per unit time on study drug, <span class="math inline">\(\pi_d\)</span>, exceeds that on control, <span class="math inline">\(\pi_c\)</span>, in an ongoing blinded study. Each
-subject with time at risk <span class="math inline">\(t_i\)</span> has
-the event with probability <span class="math inline">\(1 - (1 -
-\pi)^{t_i}\)</span> on the arm received, and the likelihood of the
-blinded data is the mixture over the two arms weighted by the
-randomization probabilities. The prior of <span class="math inline">\(\pi_c\)</span> is the meta-analytic predictive
+subject with follow-up time <span class="math inline">\(t_i\)</span>
+(not the time to the event) has the event with probability <span class="math inline">\(1 - (1 - \pi)^{t_i}\)</span> on the arm received,
+and the likelihood of the blinded data is the mixture over the two arms
+weighted by the randomization probabilities. The prior of <span class="math inline">\(\pi_c\)</span> is the meta-analytic predictive
 (MAP) prior from historical control arms, <span class="math display">\[
 \pi_j \mid a, b \sim \mathrm{Beta}(a b N, (1 - a) b N), \quad
 a \sim \mathrm{Beta}(1/3, 1/3), \quad b \sim \mathrm{Beta}(5, 5),
@@ -145,6 +144,7 @@ differ.</p>
 <span><span class="co">#&gt; Tested quantity: ratio rr = pi_d / pi_c</span></span>
 <span><span class="co">#&gt; P(rr &gt; 1 | data) = 0.8602</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 1.1e-05</span></span>
 <span><span class="co">#&gt; Posterior of rr: mean Inf, median 1.627, 95% interval (0.6569, 4.263)</span></span>
 <span><span class="co">#&gt; Posterior of pi_d: mean 0.166, median 0.1648, 95% interval (0.09953, 0.2396)</span></span></code></pre></div>
 <p>The plot method draws the posterior density of the ratio of the event
@@ -220,22 +220,377 @@ median</td>
 </table>
 </div>
 <div class="section level2">
+<h2 id="comparison-with-the-bssd-package">Comparison with the bssd package<a class="anchor" aria-label="anchor" href="#comparison-with-the-bssd-package"></a>
+</h2>
+<p>The authors of Brock et al. (2023) provide the R package bssd (<a href="https://CRAN.R-project.org/package=bssd" class="external-link uri">https://CRAN.R-project.org/package=bssd</a>), which samples
+the same model with Stan.
+<code>inst/validation/validate_bssd_package.R</code> compares both
+steps, the MAP prior and the posterior with the same mixture prior, for
+4 data sets with version 0.5.2: 20 of 20 values agree within four Monte
+Carlo standard errors. The mean of the posterior probability over
+simulated trials of two settings of the article (20 and 10 trials) is
+0.45 and 0.46 with bssd and 0.47 and 0.46 with blindssd.</p>
+<table class="table">
+<colgroup>
+<col width="82%">
+<col width="4%">
+<col width="6%">
+<col width="6%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">quantity</th>
+<th align="right">bssd</th>
+<th align="right">blindssd</th>
+<th align="left">judgement</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">mean of the MAP prior, historical events 9/11/10 of
+100/100/100, 30 events of 200, k = 3</td>
+<td align="right">0.1030</td>
+<td align="right">0.1033</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">P(pi_c &lt;= 0.1033) under the MAP prior, historical
+events 9/11/10 of 100/100/100, 30 events of 200, k = 3</td>
+<td align="right">0.5353</td>
+<td align="right">0.5339</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">P(pi_d &gt; pi_c | data), historical events 9/11/10 of
+100/100/100, 30 events of 200, k = 3</td>
+<td align="right">0.8692</td>
+<td align="right">0.8635</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">posterior mean of pi_c, historical events 9/11/10 of
+100/100/100, 30 events of 200, k = 3</td>
+<td align="right">0.1041</td>
+<td align="right">0.1044</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">posterior mean of pi_d, historical events 9/11/10 of
+100/100/100, 30 events of 200, k = 3</td>
+<td align="right">0.1673</td>
+<td align="right">0.1661</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">mean of the MAP prior, historical events 1/0/1 of
+40/40/40, 5 events of 200, k = 3</td>
+<td align="right">0.0255</td>
+<td align="right">0.0254</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">P(pi_c &lt;= 0.0254) under the MAP prior, historical
+events 1/0/1 of 40/40/40, 5 events of 200, k = 3</td>
+<td align="right">0.6208</td>
+<td align="right">0.6267</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">P(pi_d &gt; pi_c | data), historical events 1/0/1 of
+40/40/40, 5 events of 200, k = 3</td>
+<td align="right">0.4774</td>
+<td align="right">0.4816</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">posterior mean of pi_c, historical events 1/0/1 of
+40/40/40, 5 events of 200, k = 3</td>
+<td align="right">0.0324</td>
+<td align="right">0.0324</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">posterior mean of pi_d, historical events 1/0/1 of
+40/40/40, 5 events of 200, k = 3</td>
+<td align="right">0.0230</td>
+<td align="right">0.0231</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">mean of the MAP prior, historical events 3/5/8/5/9/14
+of 50/50/50/100/100/100, 14 events of 150, k = 1</td>
+<td align="right">0.0984</td>
+<td align="right">0.0989</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">P(pi_c &lt;= 0.0989) under the MAP prior, historical
+events 3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k =
+1</td>
+<td align="right">0.5353</td>
+<td align="right">0.5284</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">P(pi_d &gt; pi_c | data), historical events
+3/5/8/5/9/14 of 50/50/50/100/100/100, 14 events of 150, k = 1</td>
+<td align="right">0.3387</td>
+<td align="right">0.3341</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">posterior mean of pi_c, historical events 3/5/8/5/9/14
+of 50/50/50/100/100/100, 14 events of 150, k = 1</td>
+<td align="right">0.1054</td>
+<td align="right">0.1052</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">posterior mean of pi_d, historical events 3/5/8/5/9/14
+of 50/50/50/100/100/100, 14 events of 150, k = 1</td>
+<td align="right">0.0739</td>
+<td align="right">0.0736</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">mean of the MAP prior, historical events 4/6 of 80/120,
+16 events of 180, k = 2</td>
+<td align="right">0.0562</td>
+<td align="right">0.0560</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">P(pi_c &lt;= 0.0560) under the MAP prior, historical
+events 4/6 of 80/120, 16 events of 180, k = 2</td>
+<td align="right">0.5591</td>
+<td align="right">0.5640</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">P(pi_d &gt; pi_c | data), historical events 4/6 of
+80/120, 16 events of 180, k = 2</td>
+<td align="right">0.7234</td>
+<td align="right">0.7188</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">posterior mean of pi_c, historical events 4/6 of
+80/120, 16 events of 180, k = 2</td>
+<td align="right">0.0613</td>
+<td align="right">0.0619</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">posterior mean of pi_d, historical events 4/6 of
+80/120, 16 events of 180, k = 2</td>
+<td align="right">0.0914</td>
+<td align="right">0.0914</td>
+<td align="left">PASS</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
 <h2 id="reproduction-of-brock-et-al--2023">Reproduction of Brock et al. (2023)<a class="anchor" aria-label="anchor" href="#reproduction-of-brock-et-al--2023"></a>
 </h2>
 <p><code>inst/reproduce/reproduce_Brock2023_simulation.R</code> repeats
 the simulation of Tables 1 (common events) and 3 (rare events) for the
-heterogeneity levels None and High (1000 trials per setting), and
+heterogeneity levels None and High with 1000 trials per setting, and
 <code>inst/reproduce/reproduce_Brock2023.R</code> compares the mean of
-the posterior probability: 55 PASS, 0 EXPLAINED and 41 FAIL of 96
-settings.</p>
-<p>In the FAIL settings, the mean of blindssd minus the published mean
-is between -0.15 and 0.19. For single data sets, the posterior
-probability of <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> agrees with the independent
-Python computation without the mixture approximation of the MAP prior
-and with JAGS (previous section), so the differences are not errors of
-the numerical integration. Their reason has not been identified, and
-they are kept as FAIL; the simulation code of the authors, which the
-article offers on request, was not obtained.</p>
+the posterior probability <span class="math inline">\(\gamma = P(\pi_d
+&gt; \pi_c \mid \mathrm{data})\)</span> over the trials.</p>
+<p>The article does not give the follow-up times of the historical
+subjects. The test data sets of the package bssd of the authors (<a href="https://github.com/openpharma/bssd" class="external-link uri">https://github.com/openpharma/bssd</a>) contain historical
+arms with 0.5, 1 and 1.5 years of follow-up, in the order of the
+multipliers of the hazard (0.5, 1 and 1.5 with high heterogeneity), and
+the simulation uses these times. The arms with a high hazard then also
+have a long follow-up and more information. The published mean is
+reproduced in 80 of the 96 settings.</p>
+<p>In the other 16 settings, all with rare events and <span class="math inline">\(N = 120\)</span> historical subjects, the mean of
+blindssd is lower by 0.05 to 0.17. These differences come from the
+approximation of the MAP prior in the article, which fits a mixture of
+Beta densities to MCMC draws with the R package RBesT. Since version
+1.6-0, RBesT constrains the shape parameters of the fitted densities to
+be greater than 1 by default; the article cites version 1.6-1. The 120
+subjects have two to three events on average. With zero to two events, a
+large part of the MAP prior comes from Beta densities with a first shape
+parameter below 1, and the constrained mixture is much closer to zero
+than the MAP prior, so that <span class="math inline">\(\gamma\)</span>
+is too large. <code>inst/reproduce/reproduce_Brock2023_mixture.R</code>
+repeats the trials with this mixture, which reproduces the published
+mean in 16 of the 16 settings:</p>
+<table class="table">
+<colgroup>
+<col width="13%">
+<col width="4%">
+<col width="12%">
+<col width="9%">
+<col width="19%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Heterogeneity</th>
+<th align="right">n</th>
+<th align="right">Hazard ratio</th>
+<th align="right">Published</th>
+<th align="right">Constrained mixture</th>
+<th align="right">Unconstrained mixture</th>
+<th align="right">MAP prior (blindssd)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">None</td>
+<td align="right">50</td>
+<td align="right">1</td>
+<td align="right">0.55</td>
+<td align="right">0.54</td>
+<td align="right">0.47</td>
+<td align="right">0.47</td>
+</tr>
+<tr class="even">
+<td align="left">None</td>
+<td align="right">50</td>
+<td align="right">2</td>
+<td align="right">0.65</td>
+<td align="right">0.66</td>
+<td align="right">0.58</td>
+<td align="right">0.58</td>
+</tr>
+<tr class="odd">
+<td align="left">None</td>
+<td align="right">100</td>
+<td align="right">1</td>
+<td align="right">0.56</td>
+<td align="right">0.58</td>
+<td align="right">0.46</td>
+<td align="right">0.46</td>
+</tr>
+<tr class="even">
+<td align="left">None</td>
+<td align="right">100</td>
+<td align="right">2</td>
+<td align="right">0.69</td>
+<td align="right">0.69</td>
+<td align="right">0.58</td>
+<td align="right">0.58</td>
+</tr>
+<tr class="odd">
+<td align="left">None</td>
+<td align="right">200</td>
+<td align="right">1</td>
+<td align="right">0.57</td>
+<td align="right">0.59</td>
+<td align="right">0.44</td>
+<td align="right">0.44</td>
+</tr>
+<tr class="even">
+<td align="left">None</td>
+<td align="right">200</td>
+<td align="right">2</td>
+<td align="right">0.70</td>
+<td align="right">0.71</td>
+<td align="right">0.59</td>
+<td align="right">0.59</td>
+</tr>
+<tr class="odd">
+<td align="left">None</td>
+<td align="right">1000</td>
+<td align="right">1</td>
+<td align="right">0.59</td>
+<td align="right">0.63</td>
+<td align="right">0.44</td>
+<td align="right">0.43</td>
+</tr>
+<tr class="even">
+<td align="left">None</td>
+<td align="right">1000</td>
+<td align="right">2</td>
+<td align="right">0.73</td>
+<td align="right">0.74</td>
+<td align="right">0.61</td>
+<td align="right">0.61</td>
+</tr>
+<tr class="odd">
+<td align="left">High</td>
+<td align="right">50</td>
+<td align="right">1</td>
+<td align="right">0.51</td>
+<td align="right">0.54</td>
+<td align="right">0.46</td>
+<td align="right">0.46</td>
+</tr>
+<tr class="even">
+<td align="left">High</td>
+<td align="right">50</td>
+<td align="right">2</td>
+<td align="right">0.62</td>
+<td align="right">0.62</td>
+<td align="right">0.54</td>
+<td align="right">0.54</td>
+</tr>
+<tr class="odd">
+<td align="left">High</td>
+<td align="right">100</td>
+<td align="right">1</td>
+<td align="right">0.52</td>
+<td align="right">0.52</td>
+<td align="right">0.42</td>
+<td align="right">0.42</td>
+</tr>
+<tr class="even">
+<td align="left">High</td>
+<td align="right">100</td>
+<td align="right">2</td>
+<td align="right">0.66</td>
+<td align="right">0.66</td>
+<td align="right">0.55</td>
+<td align="right">0.55</td>
+</tr>
+<tr class="odd">
+<td align="left">High</td>
+<td align="right">200</td>
+<td align="right">1</td>
+<td align="right">0.53</td>
+<td align="right">0.54</td>
+<td align="right">0.41</td>
+<td align="right">0.41</td>
+</tr>
+<tr class="even">
+<td align="left">High</td>
+<td align="right">200</td>
+<td align="right">2</td>
+<td align="right">0.67</td>
+<td align="right">0.69</td>
+<td align="right">0.57</td>
+<td align="right">0.57</td>
+</tr>
+<tr class="odd">
+<td align="left">High</td>
+<td align="right">1000</td>
+<td align="right">1</td>
+<td align="right">0.55</td>
+<td align="right">0.55</td>
+<td align="right">0.38</td>
+<td align="right">0.38</td>
+</tr>
+<tr class="even">
+<td align="left">High</td>
+<td align="right">1000</td>
+<td align="right">2</td>
+<td align="right">0.70</td>
+<td align="right">0.71</td>
+<td align="right">0.58</td>
+<td align="right">0.58</td>
+</tr>
+</tbody>
+</table>
+<p>The article does not report whether this default was used, so the
+explanation is inferred from the agreement of the results.
+<code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> uses the MAP prior of
+<code><a href="../reference/map_beta.html">map_beta()</a></code> without such an approximation. When a mixture
+fitted with RBesT is given as <code>prior_c</code> and there are few
+historical events, it should be fitted with
+<code>constrain_gt1 = FALSE</code>, which is also the default of
+<code><a href="https://openpharma.github.io/bssd/reference/fit_mixture.html" class="external-link">bssd::fit_mixture()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

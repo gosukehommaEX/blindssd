@@ -19,3 +19,16 @@ test_that("count_oc gives 0 for a missing critical value", {
   expect_identical(count_oc(NA, 100, 0.02, 0.04), 0)
   expect_error(count_oc(6, 100, 0.02, 1.5), "'rate_d'")
 })
+
+test_that("count_oc uses the arm sizes of the allocation ratio", {
+  # reference: inst/validation/python/ref_unequal_settings.py
+  expect_equal(count_oc(6, 100, rate_c = 0.02, rate_d = c(0.02, 0.04, 0.08),
+                        k = 3),
+               c(0.015483640641779386, 0.1385927280292334,
+                 0.6395385292697996), tolerance = 1e-10)
+})
+
+test_that("count_oc needs at least one value of each argument", {
+  expect_error(count_oc(numeric(0), 100, 0.02, 0.04), "at least one")
+  expect_error(count_oc(6, 100, 0.02, numeric(0)), "at least one")
+})

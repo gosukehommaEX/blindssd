@@ -168,7 +168,7 @@ for (cs in list(list(id = "P1", e = c(9, 11, 10), n = c(100, 100, 100)),
   add(sprintf("PY_MAP_%s_mean", cs$id), attr(p, "moments")[["mean"]])
   add(sprintf("PY_MAP_%s_sd", cs$id), attr(p, "moments")[["sd"]])
   for (x in c(0.05, 0.08, 0.1, 0.12, 0.15)) {
-    add(sprintf("PY_MAP_%s_cdf_%g", cs$id, x), pmixbeta(x, p))
+    add(sprintf("PY_MAP_%s_cdf_%g", cs$id, x), blindssd:::pmixbeta(x, p))
   }
 }
 # MS1 to MS7: MAP priors from map_beta() for historical control arms with

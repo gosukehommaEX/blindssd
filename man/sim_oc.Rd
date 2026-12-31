@@ -20,35 +20,44 @@ sim_oc(
 \arguments{
 \item{n_sim}{Number of simulated trials.}
 
-\item{design}{List of arguments of \code{\link{sim_blinded}}.}
+\item{design}{List of arguments of \code{\link{sim_blinded}}, with their
+full names.}
 
 \item{models}{Character vector of models to apply.}
 
-\item{priors}{List of prior settings: \code{bdribs} (arguments
-\code{lambda_hp}, \code{pt_hp} and optionally \code{df} and
-\code{p_prior} of \code{\link{bdribs_post}}, used by \code{"BDRIBS1"} and
-\code{"BDRIBS2"}), \code{expbern} (the same arguments for
-\code{\link{expbern_post}}; \code{bdribs} is used when it is not given)
-\code{llbern} (arguments \code{mu_hp}, \code{sigma_hp}, \code{pt_hp}
-and optionally \code{df_p}, \code{mu_d_prior} and \code{sigma_d_prior} of
-\code{\link{llbern_post}}), \code{exptime} (arguments \code{prior_c},
-\code{prior_d} and optionally \code{rate0} of
-\code{\link{exptime_post}}), \code{mapbern} (arguments
-\code{prior_c}, \code{prior_d} and optionally \code{rate0} of
-\code{\link{mapbern_post}}), \code{binbeta} (arguments \code{prior_c},
-\code{prior_d} and optionally \code{p0} of \code{\link{binbeta_post}}),
-\code{canary} (arguments \code{prior_c} and optionally \code{metric},
-\code{metric_prior}, \code{likelihood} and \code{crit} of
-\code{\link{canary_post}}; \code{crit} is \code{rr0} by default, and 0
-for the difference), \code{bppt} (arguments \code{prior} and
-\code{crit} of \code{\link{bppt_post}}, and optionally
-\code{likelihood}, \code{"binomial"} or \code{"poisson"}),
-\code{sprt} (arguments \code{rate0}, \code{rate1} and optionally
-\code{alpha}, \code{beta} or \code{llr_crit} of
-\code{\link{sprt_boundary}}, and \code{likelihood}) and \code{maxsprt}
-(arguments \code{rate0}, \code{llr_crit} and optionally
-\code{min_events} of \code{\link{maxsprt_boundary}}, and
-\code{likelihood}).}
+\item{priors}{List with the prior settings of the selected models. Each
+element is a list of arguments of the posterior function. The names must
+be exactly those given here; other names are an error.
+\describe{
+  \item{\code{bdribs}}{\code{lambda_hp}, \code{pt_hp} and optionally
+    \code{df} and \code{p_prior} of \code{\link{bdribs_post}}, for
+    \code{"BDRIBS1"} and \code{"BDRIBS2"}.}
+  \item{\code{expbern}}{The same arguments of
+    \code{\link{expbern_post}}. When this element is not given,
+    \code{bdribs} is used.}
+  \item{\code{llbern}}{\code{mu_hp}, \code{sigma_hp}, \code{pt_hp} (in
+    patient-years) and optionally \code{df_p}, \code{mu_d_prior} and
+    \code{sigma_d_prior} of \code{\link{llbern_post}}.}
+  \item{\code{exptime}}{\code{prior_c}, \code{prior_d} and optionally
+    \code{rate0} of \code{\link{exptime_post}}.}
+  \item{\code{mapbern}}{\code{prior_c} and optionally \code{prior_d} and
+    \code{rate0} of \code{\link{mapbern_post}}.}
+  \item{\code{binbeta}}{\code{prior_c}, \code{prior_d} and optionally
+    \code{p0} of \code{\link{binbeta_post}}.}
+  \item{\code{canary}}{\code{prior_c} and optionally \code{metric},
+    \code{metric_prior}, \code{likelihood} and \code{crit} of
+    \code{\link{canary_post}}. \code{crit} is \code{rr0} by default, and
+    0 for the difference.}
+  \item{\code{bppt}}{\code{prior} and \code{crit} of
+    \code{\link{bppt_post}}, and optionally \code{likelihood}
+    (\code{"binomial"}, the default, or \code{"poisson"}).}
+  \item{\code{sprt}}{\code{rate0}, \code{rate1} and optionally
+    \code{alpha}, \code{beta} or \code{llr_crit} of
+    \code{\link{sprt_boundary}}, and \code{likelihood}.}
+  \item{\code{maxsprt}}{\code{rate0}, \code{llr_crit} and optionally
+    \code{min_events} of \code{\link{maxsprt_boundary}}, and
+    \code{likelihood}.}
+}}
 
 \item{rr0}{Critical value of the relative risk (not used by
 \code{"BPPT"}, whose critical value is \code{priors$bppt$crit}, and by
@@ -66,7 +75,10 @@ cumulative incidences are evaluated. Required for \code{"LL_BERN"}.}
 \code{\link{llbern_post}}, \code{\link{exptime_post}},
 \code{\link{mapbern_post}}, \code{\link{binbeta_post}} and
 \code{\link{canary_post}}. By default the convergence check is turned
-off.}
+off, which returns the result of the coarser of the two grids. For
+\code{"LL_BERN"}, the error of a posterior probability can then be of the
+order of \code{1e-3}, which matters only for trials whose probability is
+that close to \code{cutoff}.}
 
 \item{seed}{Optional seed passed to \code{\link{set.seed}}. The random
 number state of the caller is restored when the function returns.}
@@ -80,10 +92,12 @@ An object of class \code{blindssd_sim} (with \code{print} and
 \describe{
   \item{\code{summary}}{Data frame with one row per analysis and model and
     the columns \code{look}, \code{analysis_time}, \code{model},
-    \code{n_ok} (successful fits), \code{n_failed}, \code{prob_signal}
-    (proportion of trials with a signal), \code{se} (its Monte Carlo
-    standard error), \code{mean_prob} (mean posterior probability,
-    \code{NA} for \code{"SPRT"} and \code{"MAXSPRT"}),
+    \code{n_ok} (number of trials with a successful fit),
+    \code{n_failed} (number of trials in which the fit stopped with an
+    error), \code{prob_signal} (proportion of the \code{n_ok} trials with
+    a signal), \code{se} (its Monte Carlo standard error),
+    \code{mean_prob} (mean posterior probability, \code{NA} for
+    \code{"SPRT"} and \code{"MAXSPRT"}),
     \code{mean_ip_difference} (mean of the posterior means of the
     difference in cumulative incidence at \code{t_star}),
     \code{mean_observed_difference} (mean of the difference between the

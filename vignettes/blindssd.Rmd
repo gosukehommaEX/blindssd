@@ -44,7 +44,7 @@ maximized SPRT (MaxSPRT).
 | EXP_BERN (Duncan, 2026) | `expbern_post()` | event indicator and follow-up time of each subject | rate ratio | `vignette("expbern")` |
 | LL_BERN (Duncan, 2026) | `llbern_post()` | event indicator and follow-up time of each subject | ratio of the cumulative incidences at `t_star` | `vignette("llbern")` |
 | EXPTIME (Schnell and Ball, 2016) | `exptime_post()` | number of events and follow-up time of each subject | study drug rate or rate ratio | `vignette("exptime")` |
-| MAPBERN (Brock et al., 2023) | `mapbern_post()`, `map_beta()` | event indicator and time at risk of each subject, historical control arms | ratio of the event probabilities | `vignette("mapbern")` |
+| MAPBERN (Brock et al., 2023) | `mapbern_post()`, `map_beta()` | event indicator and follow-up time of each subject, historical control arms | ratio of the event probabilities | `vignette("mapbern")` |
 | BDRIBS monitoring (Waterhouse et al., 2022) | `bdribs_grid()`, `pooled_ratio()` | as BDRIBS, for grids of data and pooled trials | rate ratio | `vignette("bdribs-monitoring")` |
 | BPPT (Ball, 2011; Ye et al., 2020) | `bppt_post()`, `bppt_boundary()`, `bppt_oc()` | pooled number of subjects with the event, or of events and exposure | pooled proportion or rate | `vignette("sequential")` |
 | SPRT and MaxSPRT (Yao et al., 2013; Kulldorff et al., 2011; Ye et al., 2020) | `sprt_boundary()`, `maxsprt_boundary()` | as BPPT; frequentist rules for comparison | pooled proportion or rate | `vignette("sprt")` |
@@ -52,6 +52,12 @@ maximized SPRT (MaxSPRT).
 
 Each article describes the model and its numerical integration, with
 examples and comparisons with MCMC or with the published results.
+
+The follow-up time of a subject runs from the entry to the analysis, or to
+the end of the planned follow-up or the dropout if this is earlier, whether or
+not the event occurred. The total exposure time is the sum of the follow-up
+times. In the total time at risk, the time of a subject with the event ends at
+the event. `time_at_risk()` computes both totals from subject-level data.
 
 The study drug and placebo are randomized in the ratio $k:1$. The models
 differ in what they assume about the treatment assignment. In EXP_BERN,
@@ -85,6 +91,32 @@ rules for the same pooled count. They compare it with a background value
 that is taken as known, without a prior, and they are included for comparison
 with the Bayesian methods: `vignette("sprt")` compares their boundaries and
 operating characteristics with those of BPPT.
+
+## Which model?
+
+The available data restrict the choice: the table above shows what each model
+needs. If only the pooled count and the total exposure are known, BDRIBS and
+the Poisson versions of CANARY, BPPT, the SPRT, the MaxSPRT and the control
+charts can be used. With the number of subjects instead of the exposure, the
+choice is BINBETA or the binomial versions of the same methods. EXP_BERN,
+LL_BERN, EXPTIME and MAPBERN need the data of each subject.
+
+For the four models that Duncan (2026) compares, the conclusions of the
+article (Section 5) are:
+
+* When the event is very rare and the hazard is constant, all models give
+  comparable results, and BDRIBS is preferred because it is simple and fast.
+* When the event is somewhat more frequent and the hazard is constant,
+  BDRIBS(2) must be used instead of BDRIBS(1), because the time after the event
+  is then not negligible.
+* When the event is still more frequent, or when a constant hazard is
+  questionable, EXP_BERN and LL_BERN have advantages, and LL_BERN is the model
+  of choice for a hazard that changes over time.
+
+These conclusions come from simulations under the settings of the article. The
+results of all models depend on the prior of the control parameters, so
+`compare_oc()` should be used to compare the candidates in the planned trial,
+including scenarios in which the background rate differs from the prior.
 
 ## Example with aggregate data
 
@@ -184,11 +216,9 @@ For BDRIBS and EXP_BERN, $\lambda_{HP}$ is the constant hazard per week that
 gives the placebo incidence at week 104, and $PT_{HP}$ is in patient-weeks.
 For LL_BERN, the Gamma priors of $\mu_p$ and $\sigma_p$ have the means
 `mu_hp` and `sigma_hp`, and `pt_hp` divided by `df_p` sets their precision.
-The simulations use the historical patient time in patient-years for it.
-For LL_BERN, the relative risk is the ratio of the cumulative incidences at
-the time $t^* = 104$; Duncan (2026) does not state which relative risk is
-used for this model, and `?llbern_post` describes this choice and the
-priors.
+For this model, `pt_hp` is in patient-years (Duncan, 2026, Section 3.4), and
+another unit changes the result (`vignette("llbern")`). The relative risk of
+LL_BERN is the ratio of the cumulative incidences at `t_star`, here 104 weeks.
 
 ```{r subject-fit}
 lambda_hp <- -log(1 - ll_cdf(104, mu = 7.3, sigma = 0.8)) / 104
@@ -205,8 +235,9 @@ fits <- list(
                           lambda_hp = lambda_hp, pt_hp = pt_weeks, df = 2,
                           t_star = 104),
   LL_BERN = llbern_post(y = d$event, t = d$follow_up, k = 1, mu_hp = 7.3,
-                        sigma_hp = 0.8, pt_hp = pt_weeks / 52, df_p = 2,
-                        t_star = 104)
+                        sigma_hp = 0.8,
+                        pt_hp = pt_weeks / 52,  # patient-years
+                        df_p = 2, t_star = 104)
 )
 res <- do.call(rbind, lapply(fits, summary))
 res$model <- names(fits)
@@ -256,6 +287,9 @@ at each analysis, and returns the proportion of trials with a signal and the
 posterior mean of the difference in the cumulative incidence. The example
 below uses the BDRIBS models with 200 simulated trials to keep the run time
 short; the column `se` is the Monte Carlo standard error of `prob_signal`.
+The result also has the columns `n_ok` and `n_failed`, the numbers of trials
+with a result and with an error of the model; the proportions refer to the
+trials with a result.
 The cumulative incidence at week 52 is 10% on placebo and 20% on the study
 drug, 350 subjects enter over 26 weeks, and the analyses are at weeks 26, 52
 and 78.
@@ -269,7 +303,7 @@ oc <- sim_oc(n_sim = 200, design = design,
              models = c("BDRIBS1", "BDRIBS2"),
              priors = list(bdribs = list(lambda_hp = rate_of(0.10, 52),
                                          pt_hp = 175 * 52, df = 2)),
-             t_star = 52, seed = 1)
+             t_star = 52, seed = 1, keep = TRUE)
 knitr::kable(oc$summary[, c("analysis_time", "model", "prob_signal", "se",
                             "mean_ip_difference",
                             "mean_observed_difference")],
@@ -284,6 +318,24 @@ true group assignment. The scripts in the folder `reproduce`
 (`system.file("reproduce", package = "blindssd")`) run the simulations of
 Duncan (2026) for all four models with 1000 trials per scenario.
 
+The argument `priors` has one element for each model, with the arguments of
+the function of the model:
+
+| Model in `models` | Element of `priors` | Arguments (see the help page of) |
+|---|---|---|
+| `"BDRIBS1"`, `"BDRIBS2"` | `bdribs` | `bdribs_post()` |
+| `"EXP_BERN"` | `expbern` (`bdribs` when it is not given) | `expbern_post()` |
+| `"LL_BERN"` | `llbern` | `llbern_post()` |
+| `"EXPTIME"` | `exptime` | `exptime_post()` |
+| `"MAPBERN"` | `mapbern` | `mapbern_post()` |
+| `"BINBETA"` | `binbeta` | `binbeta_post()` |
+| `"CANARY"` | `canary` | `canary_post()` |
+| `"BPPT"` | `bppt` | `bppt_post()` |
+| `"SPRT"` | `sprt` | `sprt_boundary()` |
+| `"MAXSPRT"` | `maxsprt` | `maxsprt_boundary()` |
+
+`?sim_oc` lists the arguments that each element needs.
+
 The print method shows these summaries, and the plot method draws the
 proportion of trials with a signal at each analysis with error bars of plus
 and minus 1.96 standard errors:
@@ -294,6 +346,21 @@ oc
 
 ```{r oc-plot, fig.alt = "Proportion of trials with a signal at each analysis"}
 plot(oc)
+```
+
+Because of `keep = TRUE`, the result also contains the posterior probability of
+every trial and analysis (`oc$results`). The proportion of trials with a signal
+follows from it for any threshold without another simulation, for example at
+week 78:
+
+```{r oc-cutoff}
+last <- subset(oc$results, analysis_time == 78)
+cutoffs <- c(0.8, 0.9, 0.95, 0.975)
+prob_signal <- vapply(cutoffs, function(cutoff) {
+  tapply(last$prob > cutoff, last$model, mean)
+}, numeric(2))
+colnames(prob_signal) <- cutoffs
+prob_signal
 ```
 
 `compare_oc()` calls `sim_oc()` with the same seed for several scenarios,
@@ -330,21 +397,23 @@ The installed package contains the scripts and the results of the
 reproduction of published results (folder `reproduce`) and of the comparison
 with independent computations (folder `validation`). Each item is judged as
 PASS (agreement within the tolerance), EXPLAINED (a difference whose reason
-is registered), FAIL (a difference without a registered reason) or INFO (no
-value to compare with). The numbers of items are
+is registered), FAIL (a difference without an identified reason), NOT JUDGED
+(a published value that is shown for comparison only, because the article does
+not report the settings or the data that are needed to judge it) or NO
+REFERENCE (no published value). The numbers of items are
 
 ```{r validation, echo = FALSE}
 count_judgements <- function(folder, pattern) {
   dir <- system.file(folder, "results", package = "blindssd")
   files <- list.files(dir, pattern = pattern, full.names = TRUE)
-  rows <- lapply(files, function(f) {
+  categories <- c("PASS", "EXPLAINED", "FAIL", "NOT JUDGED", "NO REFERENCE")
+  counts <- vapply(files, function(f) {
     j <- read.csv(f, stringsAsFactors = FALSE)$judgement
-    n <- table(factor(j, levels = c("PASS", "EXPLAINED", "FAIL", "INFO")))
-    data.frame(file = basename(f), PASS = n[["PASS"]],
-               EXPLAINED = n[["EXPLAINED"]], FAIL = n[["FAIL"]],
-               INFO = n[["INFO"]])
-  })
-  do.call(rbind, rows)
+    stopifnot(j %in% categories)
+    c(table(factor(j, levels = categories)))
+  }, integer(length(categories)))
+  data.frame(file = basename(files), t(counts), check.names = FALSE,
+             row.names = NULL)
 }
 judgements <- rbind(count_judgements("reproduce", "^reproduce_.*[.]csv$"),
                     count_judgements("validation", "^validate_.*[.]csv$"))
@@ -356,22 +425,44 @@ characteristics of Mukhopadhyay et al. (2018), Table 1, Figure 1 and the
 simulations of Figures 2 to 10 of Duncan (2026), and the published results
 of Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren
 et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020),
-Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017). Many
-simulation results are
-INFO, because the articles do not report all settings of the simulations
-and some published values are read from the figures. The validation
-compares `bdribs_post()` with the bdribs package; the other posterior
-functions with MCMC in JAGS (for `canary_post()`, with the Poisson
-likelihood) and with independent Python computations (an exact finite
-mixture for `binbeta_post()`); the default integration grids
-with finer grids; `sim_oc()` with an independent Python simulation and, for
-the models of the pooled count, with exact probabilities; the functions for
-the pooled count and the control charts with independent Python
-computations; and `maxsprt_boundary()` with the R package Sequential. The
-number of FAIL items is
-`r sum(judgements$FAIL)`. The files
-`README.md` and `results/SUMMARY.md` in each folder describe the scripts,
-the tolerances and the reasons for the EXPLAINED items.
+Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017).
+
+```{r not-reproduced, include = FALSE}
+read_repro <- function(name) {
+  read.csv(system.file("reproduce", "results", name, package = "blindssd",
+                       mustWork = TRUE), stringsAsFactors = FALSE)
+}
+duncan <- read_repro("reproduce_Duncan2026_simulation.csv")
+fail_duncan <- sum(duncan$judgement == "FAIL")
+n_statements <- sum(grepl("^D_Q_", duncan$id))
+duncan <- duncan[duncan$judgement == "NOT JUDGED" &
+                   grepl("_power$", duncan$id), ]
+duncan_d <- abs(duncan$reproduced - duncan$published)
+stopifnot(sum(judgements$FAIL[grepl("^reproduce", judgements$file)]) ==
+            fail_duncan)
+```
+
+The following published values are not reproduced:
+
+* `r fail_duncan` of the `r n_statements` statements of Duncan (2026) about the
+  simulations (FAIL) and many of the simulated proportions of trials with a
+  signal, for which the article does not report all settings (NOT JUDGED;
+  median difference
+  `r sprintf("%.2f", median(duncan_d))`, largest difference
+  `r sprintf("%.2f", max(duncan_d))`), and
+* the critical values of the MaxSPRT of Ye et al. (2020), whose settings the
+  article does not report (NOT JUDGED).
+
+The validation compares `bdribs_post()` with the bdribs package; the other
+posterior functions with MCMC in JAGS (for `canary_post()`, with the Poisson
+likelihood); `map_beta()` and `mapbern_post()` with the bssd package of the
+authors of Brock et al. (2023); the default integration grids with finer grids; `sim_oc()`, for
+the models of the pooled count, with exact probabilities; and
+`maxsprt_boundary()` with the R package Sequential. The functions are also
+compared with a second implementation in Python, which was written by the
+author of blindssd with other numerical methods. The files `README.md` and
+`results/SUMMARY.md` in each folder describe the scripts, the tolerances, the
+reasons for the EXPLAINED items and the differences of the NOT JUDGED items.
 
 ## References
 

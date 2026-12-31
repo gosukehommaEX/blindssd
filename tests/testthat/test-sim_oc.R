@@ -28,6 +28,10 @@ test_that("sim_oc returns summaries for each analysis and model", {
                     r$prob[r$model == "BDRIBS1"] - 1e-12))
   oc2 <- sim_oc(10, design, models = c("BDRIBS1", "BDRIBS2", "EXP_BERN"),
                 priors = pr, t_star = 52, seed = 1)
+  # standard error of a proportion estimated from n_ok trials
+  p <- s$prob_signal
+  expect_true(any(p > 0 & p < 1))
+  expect_equal(s$se, sqrt(p * (1 - p) / 10))
   expect_identical(oc2$summary, oc$summary)
   expect_null(oc2$results)
 })
@@ -44,7 +48,8 @@ test_that("sim_oc runs LL_BERN and checks its input", {
   expect_error(sim_oc(2, design, models = "LL_BERN", priors = pr), "t_star")
   expect_error(sim_oc(2, design, models = "BDRIBS1", priors = pr), "bdribs")
   expect_error(sim_oc(2, design, models = "XYZ", priors = pr), "subset")
-  bad <- list(bdribs = list(lambda_hp = 0.001, pt_hp = 100, wrong = 1))
+  # a prior that cannot be used gives failed fits, with a warning
+  bad <- list(bdribs = list(lambda_hp = -0.001, pt_hp = 100))
   expect_warning(sim_oc(2, design, models = "BDRIBS1", priors = bad,
                         seed = 1), "fits failed")
 })
@@ -205,4 +210,31 @@ test_that("sim_oc restores the random number state when a seed is given", {
   # without a seed, the random numbers of the caller are used
   oc3 <- sim_oc(2, design, models = "BDRIBS1", priors = pr)
   expect_false(identical(get(".Random.seed", envir = globalenv()), before))
+})
+
+test_that("sim_oc gives a signal only above the cutoff", {
+  # no events in two subjects: P(theta > 0.5) = 0.5^3 in every trial
+  design <- list(n = 2, accrual = 0, follow_up = 1, par_p = 1e-9,
+                 par_d = 1e-9)
+  pr <- list(bppt = list(prior = c(1, 1), crit = 0.5))
+  at <- function(cutoff) {
+    sim_oc(3, design, models = "BPPT", priors = pr, cutoff = cutoff,
+           seed = 1)$summary$prob_signal
+  }
+  p <- bppt_post(0, n = 2, prior = c(1, 1), crit = 0.5)$prob
+  expect_equal(p, 0.125)
+  expect_identical(at(p), 0)
+  expect_identical(at(p - 1e-9), 1)
+})
+
+test_that("sim_oc checks n_sim, seed and keep", {
+  design <- list(n = 20, accrual = 0, follow_up = 1, par_p = 0.1,
+                 par_d = 0.1)
+  pr <- list(bppt = list(prior = c(1, 1), crit = 0.5))
+  expect_error(sim_oc(0, design, models = "BPPT", priors = pr), "'n_sim'")
+  expect_error(sim_oc(2, design, models = "BPPT", priors = pr, seed = "a"),
+               "'seed'")
+  expect_error(sim_oc(2, design, models = "BPPT", priors = pr, keep = NA),
+               "'keep'")
+  expect_error(sim_oc(2, design, models = "BPPT"), "'priors'")
 })

@@ -155,7 +155,8 @@ difference of the `r nrow(vm)` compared quantities is
 
 ```{r mcmc, include = FALSE}
 j <- read_results("validation", "validate_jags_methods.csv")
-j <- j[grepl("^J2_(BINBETA|MULTIBIN)", j$id) & j$judgement != "INFO", ]
+j <- j[grepl("^J2_(BINBETA|MULTIBIN)", j$id) &
+         j$judgement != "NO REFERENCE", ]
 ```
 
 ```{r mcmc-table, echo = FALSE}

@@ -192,8 +192,8 @@ probability ratio test (SPRT) and the maximized SPRT (MaxSPRT).</p>
 <td>
 <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code>, <code><a href="../reference/map_beta.html">map_beta()</a></code>
 </td>
-<td>event indicator and time at risk of each subject, historical control
-arms</td>
+<td>event indicator and follow-up time of each subject, historical
+control arms</td>
 <td>ratio of the event probabilities</td>
 <td><code><a href="../articles/mapbern.html">vignette("mapbern")</a></code></td>
 </tr>
@@ -241,6 +241,12 @@ al., 2020)</td>
 </table>
 <p>Each article describes the model and its numerical integration, with
 examples and comparisons with MCMC or with the published results.</p>
+<p>The follow-up time of a subject runs from the entry to the analysis,
+or to the end of the planned follow-up or the dropout if this is
+earlier, whether or not the event occurred. The total exposure time is
+the sum of the follow-up times. In the total time at risk, the time of a
+subject with the event ends at the event. <code><a href="../reference/time_at_risk.html">time_at_risk()</a></code>
+computes both totals from subject-level data.</p>
 <p>The study drug and placebo are randomized in the ratio <span class="math inline">\(k:1\)</span>. The models differ in what they
 assume about the treatment assignment. In EXP_BERN, LL_BERN, BINBETA,
 MULTIBIN, EXPTIME and MAPBERN, each subject is on study drug with
@@ -275,6 +281,35 @@ compare it with a background value that is taken as known, without a
 prior, and they are included for comparison with the Bayesian methods:
 <code><a href="../articles/sprt.html">vignette("sprt")</a></code> compares their boundaries and operating
 characteristics with those of BPPT.</p>
+</div>
+<div class="section level2">
+<h2 id="which-model">Which model?<a class="anchor" aria-label="anchor" href="#which-model"></a>
+</h2>
+<p>The available data restrict the choice: the table above shows what
+each model needs. If only the pooled count and the total exposure are
+known, BDRIBS and the Poisson versions of CANARY, BPPT, the SPRT, the
+MaxSPRT and the control charts can be used. With the number of subjects
+instead of the exposure, the choice is BINBETA or the binomial versions
+of the same methods. EXP_BERN, LL_BERN, EXPTIME and MAPBERN need the
+data of each subject.</p>
+<p>For the four models that Duncan (2026) compares, the conclusions of
+the article (Section 5) are:</p>
+<ul>
+<li>When the event is very rare and the hazard is constant, all models
+give comparable results, and BDRIBS is preferred because it is simple
+and fast.</li>
+<li>When the event is somewhat more frequent and the hazard is constant,
+BDRIBS(2) must be used instead of BDRIBS(1), because the time after the
+event is then not negligible.</li>
+<li>When the event is still more frequent, or when a constant hazard is
+questionable, EXP_BERN and LL_BERN have advantages, and LL_BERN is the
+model of choice for a hazard that changes over time.</li>
+</ul>
+<p>These conclusions come from simulations under the settings of the
+article. The results of all models depend on the prior of the control
+parameters, so <code><a href="../reference/compare_oc.html">compare_oc()</a></code> should be used to compare the
+candidates in the planned trial, including scenarios in which the
+background rate differs from the prior.</p>
 </div>
 <div class="section level2">
 <h2 id="example-with-aggregate-data">Example with aggregate data<a class="anchor" aria-label="anchor" href="#example-with-aggregate-data"></a>
@@ -413,12 +448,11 @@ group, followed for 104 weeks and discounted by <span class="math inline">\(DF =
 week that gives the placebo incidence at week 104, and <span class="math inline">\(PT_{HP}\)</span> is in patient-weeks. For LL_BERN,
 the Gamma priors of <span class="math inline">\(\mu_p\)</span> and <span class="math inline">\(\sigma_p\)</span> have the means
 <code>mu_hp</code> and <code>sigma_hp</code>, and <code>pt_hp</code>
-divided by <code>df_p</code> sets their precision. The simulations use
-the historical patient time in patient-years for it. For LL_BERN, the
-relative risk is the ratio of the cumulative incidences at the time
-<span class="math inline">\(t^* = 104\)</span>; Duncan (2026) does not
-state which relative risk is used for this model, and
-<code><a href="../reference/llbern_post.html">?llbern_post</a></code> describes this choice and the priors.</p>
+divided by <code>df_p</code> sets their precision. For this model,
+<code>pt_hp</code> is in patient-years (Duncan, 2026, Section 3.4), and
+another unit changes the result (<code><a href="../articles/llbern.html">vignette("llbern")</a></code>). The
+relative risk of LL_BERN is the ratio of the cumulative incidences at
+<code>t_star</code>, here 104 weeks.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lambda_hp</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="../reference/ll_cdf.html">ll_cdf</a></span><span class="op">(</span><span class="fl">104</span>, mu <span class="op">=</span> <span class="fl">7.3</span>, sigma <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">104</span></span>
 <span><span class="va">pt_weeks</span> <span class="op">&lt;-</span> <span class="fl">75</span> <span class="op">*</span> <span class="fl">104</span></span>
@@ -434,8 +468,9 @@ state which relative risk is used for this model, and
 <span>                          lambda_hp <span class="op">=</span> <span class="va">lambda_hp</span>, pt_hp <span class="op">=</span> <span class="va">pt_weeks</span>, df <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>                          t_star <span class="op">=</span> <span class="fl">104</span><span class="op">)</span>,</span>
 <span>  LL_BERN <span class="op">=</span> <span class="fu"><a href="../reference/llbern_post.html">llbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span>, k <span class="op">=</span> <span class="fl">1</span>, mu_hp <span class="op">=</span> <span class="fl">7.3</span>,</span>
-<span>                        sigma_hp <span class="op">=</span> <span class="fl">0.8</span>, pt_hp <span class="op">=</span> <span class="va">pt_weeks</span> <span class="op">/</span> <span class="fl">52</span>, df_p <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>                        t_star <span class="op">=</span> <span class="fl">104</span><span class="op">)</span></span>
+<span>                        sigma_hp <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>                        pt_hp <span class="op">=</span> <span class="va">pt_weeks</span> <span class="op">/</span> <span class="fl">52</span>,  <span class="co"># patient-years</span></span>
+<span>                        df_p <span class="op">=</span> <span class="fl">2</span>, t_star <span class="op">=</span> <span class="fl">104</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">fits</span>, <span class="va">summary</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span>
@@ -544,9 +579,12 @@ analysis, and returns the proportion of trials with a signal and the
 posterior mean of the difference in the cumulative incidence. The
 example below uses the BDRIBS models with 200 simulated trials to keep
 the run time short; the column <code>se</code> is the Monte Carlo
-standard error of <code>prob_signal</code>. The cumulative incidence at
-week 52 is 10% on placebo and 20% on the study drug, 350 subjects enter
-over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
+standard error of <code>prob_signal</code>. The result also has the
+columns <code>n_ok</code> and <code>n_failed</code>, the numbers of
+trials with a result and with an error of the model; the proportions
+refer to the trials with a result. The cumulative incidence at week 52
+is 10% on placebo and 20% on the study drug, 350 subjects enter over 26
+weeks, and the analyses are at weeks 26, 52 and 78.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">ip</span>, <span class="va">t</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ip</span><span class="op">)</span> <span class="op">/</span> <span class="va">t</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">350</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">26</span>, follow_up <span class="op">=</span> <span class="fl">52</span>,</span>
@@ -556,7 +594,7 @@ over 26 weeks, and the analyses are at weeks 26, 52 and 78.</p>
 <span>             models <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BDRIBS1"</span>, <span class="st">"BDRIBS2"</span><span class="op">)</span>,</span>
 <span>             priors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bdribs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lambda_hp <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span>,</span>
 <span>                                         pt_hp <span class="op">=</span> <span class="fl">175</span> <span class="op">*</span> <span class="fl">52</span>, df <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>             t_star <span class="op">=</span> <span class="fl">52</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>             t_star <span class="op">=</span> <span class="fl">52</span>, seed <span class="op">=</span> <span class="fl">1</span>, keep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">oc</span><span class="op">$</span><span class="va">summary</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"analysis_time"</span>, <span class="st">"model"</span>, <span class="st">"prob_signal"</span>, <span class="st">"se"</span>,</span>
 <span>                            <span class="st">"mean_ip_difference"</span>,</span>
 <span>                            <span class="st">"mean_observed_difference"</span><span class="op">)</span><span class="op">]</span>,</span>
@@ -637,6 +675,78 @@ the folder <code>reproduce</code>
 (<code>system.file("reproduce", package = "blindssd")</code>) run the
 simulations of Duncan (2026) for all four models with 1000 trials per
 scenario.</p>
+<p>The argument <code>priors</code> has one element for each model, with
+the arguments of the function of the model:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Model in <code>models</code>
+</th>
+<th>Element of <code>priors</code>
+</th>
+<th>Arguments (see the help page of)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>"BDRIBS1"</code>, <code>"BDRIBS2"</code>
+</td>
+<td><code>bdribs</code></td>
+<td><code><a href="../reference/bdribs_post.html">bdribs_post()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>"EXP_BERN"</code></td>
+<td>
+<code>expbern</code> (<code>bdribs</code> when it is not given)</td>
+<td><code><a href="../reference/expbern_post.html">expbern_post()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code>"LL_BERN"</code></td>
+<td><code>llbern</code></td>
+<td><code><a href="../reference/llbern_post.html">llbern_post()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>"EXPTIME"</code></td>
+<td><code>exptime</code></td>
+<td><code><a href="../reference/exptime_post.html">exptime_post()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code>"MAPBERN"</code></td>
+<td><code>mapbern</code></td>
+<td><code><a href="../reference/mapbern_post.html">mapbern_post()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>"BINBETA"</code></td>
+<td><code>binbeta</code></td>
+<td><code><a href="../reference/binbeta_post.html">binbeta_post()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code>"CANARY"</code></td>
+<td><code>canary</code></td>
+<td><code><a href="../reference/canary_post.html">canary_post()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>"BPPT"</code></td>
+<td><code>bppt</code></td>
+<td><code><a href="../reference/bppt_post.html">bppt_post()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code>"SPRT"</code></td>
+<td><code>sprt</code></td>
+<td><code><a href="../reference/sprt_boundary.html">sprt_boundary()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>"MAXSPRT"</code></td>
+<td><code>maxsprt</code></td>
+<td><code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><code><a href="../reference/sim_oc.html">?sim_oc</a></code> lists the arguments that each element needs.</p>
 <p>The print method shows these summaries, and the plot method draws the
 proportion of trials with a signal at each analysis with error bars of
 plus and minus 1.96 standard errors:</p>
@@ -661,11 +771,27 @@ plus and minus 1.96 standard errors:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">oc</span><span class="op">)</span></span></code></pre></div>
 <p><img src="blindssd_files/figure-html/oc-plot-1.png" class="r-plt" alt="Proportion of trials with a signal at each analysis" width="576"></p>
+<p>Because of <code>keep = TRUE</code>, the result also contains the
+posterior probability of every trial and analysis
+(<code>oc$results</code>). The proportion of trials with a signal
+follows from it for any threshold without another simulation, for
+example at week 78:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">last</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">oc</span><span class="op">$</span><span class="va">results</span>, <span class="va">analysis_time</span> <span class="op">==</span> <span class="fl">78</span><span class="op">)</span></span>
+<span><span class="va">cutoffs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.975</span><span class="op">)</span></span>
+<span><span class="va">prob_signal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">cutoffs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">cutoff</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">last</span><span class="op">$</span><span class="va">prob</span> <span class="op">&gt;</span> <span class="va">cutoff</span>, <span class="va">last</span><span class="op">$</span><span class="va">model</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="op">}</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">prob_signal</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">cutoffs</span></span>
+<span><span class="va">prob_signal</span></span>
+<span><span class="co">#&gt;           0.8   0.9  0.95 0.975</span></span>
+<span><span class="co">#&gt; BDRIBS1 0.455 0.135 0.045 0.005</span></span>
+<span><span class="co">#&gt; BDRIBS2 0.655 0.290 0.120 0.065</span></span></code></pre></div>
 <p><code><a href="../reference/compare_oc.html">compare_oc()</a></code> calls <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with the same
 seed for several scenarios, for example without and with an increased
 risk, so that the models are compared on the same simulated trials. With
 the design above:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                  doubled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.20</span>, <span class="fl">52</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_oc.html">compare_oc</a></span><span class="op">(</span>n_sim <span class="op">=</span> <span class="fl">200</span>, <span class="va">design</span>, <span class="va">scenarios</span>,</span>
@@ -684,7 +810,7 @@ the design above:</p>
 above, with the same seed and therefore the same trials. The plot method
 draws the proportion of trials with a signal at any analysis in each
 scenario:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">)</span></span></code></pre></div>
 <p><img src="blindssd_files/figure-html/compare-plot-1.png" class="r-plt" alt="Proportion of trials with a signal at any analysis" width="576"></p>
 <p>The models of the pooled count (BINBETA, CANARY and BPPT) can be
@@ -701,15 +827,26 @@ reproduction of published results (folder <code>reproduce</code>) and of
 the comparison with independent computations (folder
 <code>validation</code>). Each item is judged as PASS (agreement within
 the tolerance), EXPLAINED (a difference whose reason is registered),
-FAIL (a difference without a registered reason) or INFO (no value to
-compare with). The numbers of items are</p>
-<table class="table">
+FAIL (a difference without an identified reason), NOT JUDGED (a
+published value that is shown for comparison only, because the article
+does not report the settings or the data that are needed to judge it) or
+NO REFERENCE (no published value). The numbers of items are</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="45%">
+<col width="6%">
+<col width="12%">
+<col width="6%">
+<col width="13%">
+<col width="16%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">file</th>
 <th align="right">PASS</th>
 <th align="right">EXPLAINED</th>
 <th align="right">FAIL</th>
-<th align="right">INFO</th>
+<th align="right">NOT JUDGED</th>
+<th align="right">NO REFERENCE</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -718,115 +855,148 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Brock2023.csv</td>
-<td align="right">55</td>
+<td align="right">80</td>
+<td align="right">16</td>
 <td align="right">0</td>
-<td align="right">41</td>
+<td align="right">0</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
+<td align="left">reproduce_Brock2023_mixture.csv</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
 <td align="left">reproduce_Duncan2026.csv</td>
 <td align="right">15</td>
 <td align="right">6</td>
 <td align="right">0</td>
+<td align="right">0</td>
 <td align="right">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Duncan2026_prior.csv</td>
 <td align="right">23</td>
+<td align="right">0</td>
+<td align="right">0</td>
 <td align="right">6</td>
 <td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">reproduce_Duncan2026_simulation.csv</td>
+<td align="right">14</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">114</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
-<td align="left">reproduce_Duncan2026_simulation.csv</td>
-<td align="right">14</td>
-<td align="right">4</td>
-<td align="right">0</td>
-<td align="right">113</td>
-</tr>
-<tr class="even">
 <td align="left">reproduce_Goren2020.csv</td>
 <td align="right">12</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Goren2020_table2.csv</td>
 <td align="right">120</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-</tr>
-<tr class="even">
-<td align="left">reproduce_Gould2016.csv</td>
-<td align="right">20</td>
-<td align="right">4</td>
 <td align="right">0</td>
-<td align="right">14</td>
 </tr>
 <tr class="odd">
+<td align="left">reproduce_Gould2016.csv</td>
+<td align="right">20</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">6</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
 <td align="left">reproduce_Gould2017.csv</td>
 <td align="right">71</td>
 <td align="right">17</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Kulldorff2017.csv</td>
 <td align="right">256</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Mukhopadhyay2018.csv</td>
 <td align="right">82</td>
 <td align="right">4</td>
 <td align="right">0</td>
+<td align="right">0</td>
 <td align="right">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Schnell2016.csv</td>
 <td align="right">27</td>
 <td align="right">4</td>
 <td align="right">0</td>
-<td align="right">18</td>
+<td align="right">12</td>
+<td align="right">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Schnell2016_table1.csv</td>
 <td align="right">2</td>
 <td align="right">4</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Waterhouse2022.csv</td>
 <td align="right">13</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">3</td>
+<td align="right">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">reproduce_Yao2013.csv</td>
 <td align="right">10</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">reproduce_Ye2020.csv</td>
 <td align="right">42</td>
 <td align="right">11</td>
 <td align="right">0</td>
-<td align="right">11</td>
+<td align="right">9</td>
+<td align="right">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">validate_bdribs_package.csv</td>
 <td align="right">35</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">validate_bssd_package.csv</td>
+<td align="right">22</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -837,10 +1007,12 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">validate_gould2017_author_grid.csv</td>
 <td align="right">28</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -850,11 +1022,13 @@ compare with). The numbers of items are</p>
 <td align="right">24</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 <td align="right">3</td>
 </tr>
 <tr class="odd">
 <td align="left">validate_jags_methods.csv</td>
 <td align="right">16</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">1</td>
@@ -865,10 +1039,12 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">validate_methods_python.csv</td>
 <td align="right">253</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -879,6 +1055,7 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">validate_sim_oc.csv</td>
@@ -886,10 +1063,12 @@ compare with). The numbers of items are</p>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">validate_sim_oc_exact.csv</td>
 <td align="right">33</td>
+<td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -902,21 +1081,30 @@ operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 published results of Schnell and Ball (2016), Gould and Wang (2017),
 Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
 (2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff
-and Silva (2017). Many simulation results are INFO, because the articles
-do not report all settings of the simulations and some published values
-are read from the figures. The validation compares
-<code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs package; the other posterior
-functions with MCMC in JAGS (for <code><a href="../reference/canary_post.html">canary_post()</a></code>, with the
-Poisson likelihood) and with independent Python computations (an exact
-finite mixture for <code><a href="../reference/binbeta_post.html">binbeta_post()</a></code>); the default integration
-grids with finer grids; <code><a href="../reference/sim_oc.html">sim_oc()</a></code> with an independent Python
-simulation and, for the models of the pooled count, with exact
-probabilities; the functions for the pooled count and the control charts
-with independent Python computations; and
+and Silva (2017).</p>
+<p>The following published values are not reproduced:</p>
+<ul>
+<li>1 of the 18 statements of Duncan (2026) about the simulations (FAIL)
+and many of the simulated proportions of trials with a signal, for which
+the article does not report all settings (NOT JUDGED; median difference
+0.09, largest difference 0.76), and</li>
+<li>the critical values of the MaxSPRT of Ye et al. (2020), whose
+settings the article does not report (NOT JUDGED).</li>
+</ul>
+<p>The validation compares <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> with the bdribs
+package; the other posterior functions with MCMC in JAGS (for
+<code><a href="../reference/canary_post.html">canary_post()</a></code>, with the Poisson likelihood);
+<code><a href="../reference/map_beta.html">map_beta()</a></code> and <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> with the bssd
+package of the authors of Brock et al. (2023); the default integration
+grids with finer grids; <code><a href="../reference/sim_oc.html">sim_oc()</a></code>, for the models of the
+pooled count, with exact probabilities; and
 <code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code> with the R package Sequential. The
-number of FAIL items is 41. The files <code>README.md</code> and
+functions are also compared with a second implementation in Python,
+which was written by the author of blindssd with other numerical
+methods. The files <code>README.md</code> and
 <code>results/SUMMARY.md</code> in each folder describe the scripts, the
-tolerances and the reasons for the EXPLAINED items.</p>
+tolerances, the reasons for the EXPLAINED items and the differences of
+the NOT JUDGED items.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

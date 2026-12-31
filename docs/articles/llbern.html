@@ -162,7 +162,8 @@ data</td>
 <tr class="odd">
 <td><span class="math inline">\(PT_{HP}\)</span></td>
 <td><code>pt_hp</code></td>
-<td>total patient time of the historical placebo data</td>
+<td>total patient time of the historical placebo data in
+patient-years</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(DF_p\)</span></td>
@@ -237,13 +238,14 @@ risk is evaluated at the end of follow-up, <span class="math inline">\(t^* = 104
 <span><span class="co">#&gt; Relative risk: ratio of cumulative incidences at t_star = 104 </span></span>
 <span><span class="co">#&gt; P(RR(t_star) &gt; 1 | data) = 0.6967</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 0.001</span></span>
 <span><span class="co">#&gt; Posterior of RR(t_star): mean 3.205, median 2.097, 95% interval (5.798e-28, 13.52)</span></span>
 <span><span class="co">#&gt; Cumulative incidence at t_star = 104: placebo 0.04739, study drug 0.08356, difference 0.03616</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     model      prob signal  rr_mean rr_median     rr_lower rr_upper ip_placebo</span></span>
-<span><span class="co">#&gt; 1 LL_BERN 0.6966964  FALSE 3.204699  2.096947 5.798076e-28 13.52066  0.0473919</span></span>
-<span><span class="co">#&gt;      ip_drug ip_difference       error</span></span>
-<span><span class="co">#&gt; 1 0.08355556    0.03616366 0.001012859</span></span></code></pre></div>
+<span><span class="co">#&gt;     model   quantity crit      prob cutoff signal  rr_mean rr_median</span></span>
+<span><span class="co">#&gt; 1 LL_BERN RR(t_star)    1 0.6966964   0.95  FALSE 3.204699  2.096947</span></span>
+<span><span class="co">#&gt;       rr_lower rr_upper ip_placebo    ip_drug ip_difference       error</span></span>
+<span><span class="co">#&gt; 1 5.798076e-28 13.52066  0.0473919 0.08355556    0.03616366 0.001012859</span></span></code></pre></div>
 <p>The plot method draws the posterior density of <span class="math inline">\(RR(104)\)</span> with the critical value (solid
 line), the posterior probability above it (shaded) and the 95% credible
 interval (dashed lines), from the distribution function at 41 points
@@ -271,6 +273,41 @@ extremely small (here 5.798e-28), because the study drug incidence at
 prior of <span class="math inline">\(\mu_d\)</span>, which the blinded
 data hardly restrict. The posterior median and the upper limit of the
 interval are the summaries to use.</p>
+<div class="section level3">
+<h3 id="units">Units of the patient time and of the follow-up time<a class="anchor" aria-label="anchor" href="#units"></a>
+</h3>
+<p>The Gamma priors of <span class="math inline">\(\mu_p\)</span> and
+<span class="math inline">\(\sigma_p\)</span> have the rate <span class="math inline">\(PT_{HP} / DF_p\)</span>, so a larger value of
+<code>pt_hp</code> makes them narrower. Duncan (2026, Section 3.4) gives
+<span class="math inline">\(PT_{HP}\)</span> in patient-years, and
+<code>pt_hp</code> should be given in this unit, also when
+<code>t</code> and <code>t_star</code> are in weeks. With the same
+historical data in patient-years, patient-months and patient-weeks, the
+posterior probability for the example is</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">prob_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">pt_hp</span>, <span class="va">weeks</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="co"># weeks: number of weeks in the time unit of t and t_star</span></span>
+<span>  <span class="fu"><a href="../reference/llbern_post.html">llbern_post</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">event</span>, t <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">follow_up</span> <span class="op">/</span> <span class="va">weeks</span>, k <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>              mu_hp <span class="op">=</span> <span class="fl">7.3</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">weeks</span><span class="op">)</span>, sigma_hp <span class="op">=</span> <span class="fl">0.8</span>, pt_hp <span class="op">=</span> <span class="va">pt_hp</span>,</span>
+<span>              df_p <span class="op">=</span> <span class="fl">2</span>, t_star <span class="op">=</span> <span class="fl">104</span> <span class="op">/</span> <span class="va">weeks</span>, details <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>              control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">prob</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">pt_years</span> <span class="op">&lt;-</span> <span class="fl">75</span> <span class="op">*</span> <span class="fl">104</span> <span class="op">/</span> <span class="fl">52</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>years <span class="op">=</span> <span class="fu">prob_of</span><span class="op">(</span><span class="va">pt_years</span><span class="op">)</span>, months <span class="op">=</span> <span class="fu">prob_of</span><span class="op">(</span><span class="fl">12</span> <span class="op">*</span> <span class="va">pt_years</span><span class="op">)</span>,</span>
+<span>  weeks <span class="op">=</span> <span class="fu">prob_of</span><span class="op">(</span><span class="fl">52</span> <span class="op">*</span> <span class="va">pt_years</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     years    months     weeks </span></span>
+<span><span class="co">#&gt; 0.6972028 0.9405730 0.9559471</span></span></code></pre></div>
+<p>The time unit of <code>t</code> changes the result as well, because
+<span class="math inline">\(\mu\)</span> is the logarithm of a time and
+the variances of its priors depend on its value. With <code>t</code>,
+<code>t_star</code> and <code>mu_hp</code> in years instead of
+weeks:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">prob_of</span><span class="op">(</span><span class="va">pt_years</span>, weeks <span class="op">=</span> <span class="fl">52</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.7897208</span></span></code></pre></div>
+<p>Both units should therefore be fixed when the analysis is planned and
+stated with the results.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="numerical-integration">Numerical integration<a class="anchor" aria-label="anchor" href="#numerical-integration"></a>
@@ -660,16 +697,10 @@ The column Ratio is the absolute difference divided by the SE.</p>
 </tr>
 </tbody>
 </table>
-<p>In all 12 items, the blindssd value is within 1.2 standard errors of
-the MCMC value, and 12 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0030, while the SEs
-of the MCMC probabilities are between 0.0017 and 0.0025. The integration
-error estimates of blindssd for these data sets are between 2.5e-04 and
-1.1e-03. Differences of this size are expected from the Monte Carlo
-error of MCMC alone, so the difference between the numerical integration
-of blindssd and MCMC is negligible in practice. The validation script
-judges an item PASS when the difference is at most four standard errors;
-12 of the 12 compared items are PASS.</p>
+<p>12 of the 12 items are PASS (a difference of at most four standard
+errors), and the largest difference is 1.2 standard errors.
+<code><a href="../articles/mcmc.html">vignette("mcmc")</a></code> compares the errors of the numerical
+integration and of MCMC for all models.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

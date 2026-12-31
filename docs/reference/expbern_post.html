@@ -104,7 +104,10 @@ occurrence of the event during follow-up, 0 otherwise).</p></dd>
 
 <dt id="arg-t">t<a class="anchor" aria-label="anchor" href="#arg-t"></a></dt>
 <dd><p>Vector of follow-up times (positive), in the same time unit as
-<code>lambda_hp</code>, <code>pt_hp</code> and <code>t_star</code>.</p></dd>
+<code>lambda_hp</code>, <code>pt_hp</code> and <code>t_star</code>: for every subject the
+time from entry to the analysis, or to the end of the follow-up if that
+is earlier. This is also the value for subjects with the event; it is
+not the time to the event.</p></dd>
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
@@ -117,13 +120,12 @@ occurrence of the event during follow-up, 0 otherwise).</p></dd>
 
 <dt id="arg-pt-hp">pt_hp<a class="anchor" aria-label="anchor" href="#arg-pt-hp"></a></dt>
 <dd><p>Total patient time at risk in the historical placebo
-population, or <code>Inf</code> for a known background rate
-<code>lambda_hp</code>.</p></dd>
+population (positive and finite).</p></dd>
 
 
 <dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
-<dd><p>Discount factor for the historical data (<code>df &gt;= 1</code> discounts
-the historical information).</p></dd>
+<dd><p>Discount factor for the historical data; a larger value gives
+less weight to them, and 1 (the default) uses them in full.</p></dd>
 
 
 <dt id="arg-p-prior">p_prior<a class="anchor" aria-label="anchor" href="#arg-p-prior"></a></dt>
@@ -257,6 +259,7 @@ Biopharmaceutical Statistics</em>, 36(2), 227–244.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Relative risk: rate ratio r of study drug to placebo</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> P(r &gt; 1 | data) = 0.6589</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signal (posterior probability &gt; 0.95): no</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Integration error estimate of this probability: 9.6e-09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Posterior of r: mean Inf, median 1.573, 95% interval (0.02978, 10.1)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cumulative incidence at t_star = 52: placebo 0.1739, study drug 0.2425, difference 0.06865</span>
 <span class="r-in"><span></span></span>

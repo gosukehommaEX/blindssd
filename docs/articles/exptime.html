@@ -149,6 +149,7 @@ control rate 0.013, and the threshold is 0.62.</p>
 <span><span class="co">#&gt; Tested quantity: event rate lambda_d of study drug</span></span>
 <span><span class="co">#&gt; P(lambda_d &gt; 0.0156 | data) = 0.6252</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.62): yes</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 9.6e-11</span></span>
 <span><span class="co">#&gt; Posterior of r: mean 1.262, median 1.253, 95% interval (0.9105, 1.667)</span></span>
 <span><span class="co">#&gt; Posterior of lambda_d: mean 0.01638, median 0.0163, 95% interval (0.01223, 0.02097)</span></span></code></pre></div>
 <p>The plot method draws the posterior density of the tested quantity,
@@ -252,11 +253,11 @@ median</td>
 <p><code>inst/reproduce/reproduce_Schnell2016.R</code> generates the
 simulated case study with the data generation of the authors’ code and
 seed 1, and compares Table 2 and the prior elicitation example: 27 PASS,
-4 EXPLAINED, 0 FAIL and 18 INFO. The posterior summaries in Table 2 are
-Monte Carlo estimates of the authors’ Gibbs sampler, whose Metropolis
-step uses Poisson probabilities of the arm totals; blindssd computes the
-posterior of the subject-level model above. The reasons for the items
-that are not PASS are in
+4 EXPLAINED, 0 FAIL, 12 NOT JUDGED and 6 NO REFERENCE. The posterior
+summaries in Table 2 are Monte Carlo estimates of the authors’ Gibbs
+sampler, whose Metropolis step uses Poisson probabilities of the arm
+totals; blindssd computes the posterior of the subject-level model
+above. The reasons for the items that are not PASS are in
 <code>inst/reproduce/results/SUMMARY.md</code>.</p>
 <p>The authors’ code was run outside the package (the code has no stated
 license): with seed 1 it reproduces the published probabilities, and

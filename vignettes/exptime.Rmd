@@ -165,8 +165,9 @@ r2 <- read_results("reproduce", "reproduce_Schnell2016.csv")
 `inst/reproduce/reproduce_Schnell2016.R` generates the simulated case study
 with the data generation of the authors' code and seed 1, and compares
 Table 2 and the prior elicitation example: `r count_of(r2, "PASS")` PASS,
-`r count_of(r2, "EXPLAINED")` EXPLAINED, `r count_of(r2, "FAIL")` FAIL and
-`r count_of(r2, "INFO")` INFO. The posterior summaries in Table 2 are
+`r count_of(r2, "EXPLAINED")` EXPLAINED, `r count_of(r2, "FAIL")` FAIL,
+`r count_of(r2, "NOT JUDGED")` NOT JUDGED and
+`r count_of(r2, "NO REFERENCE")` NO REFERENCE. The posterior summaries in Table 2 are
 Monte Carlo estimates of the authors' Gibbs sampler, whose Metropolis step
 uses Poisson probabilities of the arm totals; blindssd computes the posterior of
 the subject-level model above. The reasons for the items that are not PASS

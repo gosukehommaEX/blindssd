@@ -28,6 +28,7 @@ fit
 #> Tested quantity: proportion theta_d of study drug
 #> P(theta_d > 0.15 | data) = 0.6615
 #> Signal (posterior probability > 0.8): no
+#> Integration error estimate of this probability: 3.8e-10
 #> Posterior of rr: mean 1.724, median 1.652, 95% interval (0.7135, 3.151)
 #> Posterior of theta_d: mean 0.1689, median 0.1677, 95% interval (0.08793, 0.2566)
 ```
@@ -112,6 +113,7 @@ fit
 #> Tested quantity: rate ratio delta common to the studies
 #> P(delta > 2 | data) = 0.9828
 #> Signal (posterior probability > 0.95): yes
+#> Integration error estimate of this probability: 1.2e-11
 #> Posterior of delta: median 2.951, 95% interval (2.061, 4.093)
 ```
 

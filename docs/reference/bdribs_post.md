@@ -54,8 +54,8 @@ bdribs_post(
 
 - df:
 
-  Discount factor for the historical data (`df >= 1` discounts the
-  historical information).
+  Discount factor for the historical data; a larger value gives less
+  weight to them, and 1 (the default) uses them in full.
 
 - p_prior:
 
@@ -134,7 +134,9 @@ An object of class `blindssd_post`, a list with elements
 
 - `integration`:
 
-  Description of the numerical integration.
+  Description of the numerical integration. Its element `error` is `NA`
+  for this model: the adaptive quadrature has a relative tolerance of
+  `1e-10`, and no separate estimate of the error is computed.
 
 ## Details
 

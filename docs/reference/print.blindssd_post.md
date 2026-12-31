@@ -2,7 +2,10 @@
 
 Summaries that are not available (`NA`), such as the posterior mean of
 [`multibin_post`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
-or the quantiles with `details = FALSE`, are not shown.
+or the quantiles with `details = FALSE`, are not shown. When an estimate
+of the integration error of the posterior probability is available, it
+is shown, with a note if the distance of the probability from `cutoff`
+is not larger than the estimate.
 
 ## Usage
 

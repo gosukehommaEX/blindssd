@@ -116,11 +116,12 @@ and
 [`bppt_oc`](https://gosukehommaex.github.io/blindssd/reference/bppt_oc.md).
 
 With `n_cores > 1`, the scenarios are simulated in parallel with
-[`parLapply`](https://rdrr.io/r/parallel/clusterApply.html); the workers
-load the installed package (run
+[`parLapply`](https://rdrr.io/r/parallel/clusterApply.html). The workers
+load the installed package from the library paths of the session, and
+the function stops if they do not find the version that is running in
+the session (when working with the source, run
 [`devtools::install()`](https://devtools.r-lib.org/reference/install.html)
-first when working with the source). The results do not depend on
-`n_cores`.
+first). The results do not depend on `n_cores`.
 
 ## See also
 

@@ -73,7 +73,9 @@ binbeta_post(
 - control:
 
   List of settings of the numerical integration, as in
-  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md).
+  [`exptime_post`](https://gosukehommaex.github.io/blindssd/reference/exptime_post.md),
+  whose Details also describe the accuracy: the error estimate refers to
+  the posterior probability, and the quantiles can be less accurate.
 
 ## Value
 
@@ -142,6 +144,7 @@ fit
 #> Tested quantity: proportion theta_d of study drug
 #> P(theta_d > 0.15 | data) = 0.6615
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 3.8e-10
 #> Posterior of rr: mean 1.724, median 1.652, 95% interval (0.7135, 3.151)
 #> Posterior of theta_d: mean 0.1689, median 0.1677, 95% interval (0.08793, 0.2566)
 ```

@@ -47,8 +47,9 @@ above which an observed count would suggest more events than expected.
 \details{
 For the binomial likelihood, \code{n} subjects are divided into
 \eqn{N_d = \mathrm{round}(k n / (k + 1))}{N_d = round(k * n / (k + 1))}
-on study drug and \eqn{N_c = n - N_d}{N_c = n - N_d} on control, and the
-total count is the sum of independent beta-binomial counts
+on study drug (a fraction of 0.5 is rounded to the even number, as by
+\code{\link{round}}) and \eqn{N_c = n - N_d}{N_c = n - N_d} on control, and
+the total count is the sum of independent beta-binomial counts
 \eqn{X \sim \mathrm{BetaBinomial}(N_d, a_d, b_d)}{X ~ BetaBinomial(N_d, a_d, b_d)} and
 \eqn{Y \sim \mathrm{BetaBinomial}(N_c, a_c, b_c)}{Y ~ BetaBinomial(N_c, a_c, b_c)}
 (Gould, 2016, expression 1). For the Poisson likelihood, \code{n} is the
@@ -60,7 +61,8 @@ probabilities \eqn{b_d / (b_d + E_d)}{b_d / (b_d + E_d)},
 distributions are convolved exactly, after removing the tails of each
 whose probabilities are below \code{1e-20} times the largest one. The
 quantile for probability \eqn{q}{q} is the smallest count \eqn{s}{s} with
-\eqn{P(S \le s) \ge q}{P(S <= s) >= q}; the code of Gould (2016,
+\eqn{P(S \le s) \ge q}{P(S <= s) >= q}, compared with a tolerance of
+\code{1e-12} for the rounding error of the sum; the code of Gould (2016,
 Appendix 2) takes the count whose distribution function is closest to
 \eqn{q}{q} instead.
 

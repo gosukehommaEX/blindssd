@@ -61,3 +61,13 @@ test_that("sim_blinded handles dropout and checks its input", {
   expect_error(sim_blinded(n = 10, accrual = 0, follow_up = 52,
                            par_p = 0, par_d = 0.1), "out of range")
 })
+
+test_that("sim_blinded checks the analysis times and the arm sizes", {
+  run <- function(...) {
+    sim_blinded(accrual = 0, follow_up = 52, par_p = 0.01, par_d = 0.01, ...)
+  }
+  expect_error(run(n = 10, analysis_time = c(52, 26)), "increasing")
+  expect_error(run(n = 10, analysis_time = c(26, 26)), "increasing")
+  expect_error(run(n = 4, k = 100), "one group")
+  expect_error(run(n = 4, k = 0.01), "one group")
+})

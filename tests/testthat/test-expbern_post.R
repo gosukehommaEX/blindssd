@@ -145,3 +145,16 @@ test_that("expbern_post gives the posterior distribution function of r", {
   expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-6)
   expect_null(f1$post_cdf)
 })
+
+test_that("expbern_post gives a signal only above the cutoff", {
+  d <- data_e2()
+  at <- function(cutoff) {
+    expbern_post(d$y, d$t, lambda_hp = 0.2, pt_hp = 100, cutoff = cutoff,
+                 details = FALSE, control = list(check = FALSE))
+  }
+  p <- at(0.95)$prob
+  expect_false(at(p)$signal)
+  expect_true(at(p - 1e-9)$signal)
+  expect_error(expbern_post(d$y, d$t), "'lambda_hp'")
+  expect_error(expbern_post(d$y, d$t, lambda_hp = 0.2), "'pt_hp'")
+})

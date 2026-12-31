@@ -70,8 +70,8 @@
 #' @param pt_hp Total patient time at risk in the historical placebo
 #'   population, or \code{Inf} for a known background rate
 #'   \code{lambda_hp}.
-#' @param df Discount factor for the historical data (\code{df >= 1} discounts
-#'   the historical information).
+#' @param df Discount factor for the historical data; a larger value gives
+#'   less weight to them, and 1 (the default) uses them in full.
 #' @param p_prior Shape parameters \code{c(a, b)} of the Beta prior for
 #'   \eqn{p}{p}. The default \code{c(0.5, 0.5)} is the prior used by Duncan
 #'   (2026).
@@ -107,7 +107,10 @@
 #'   \item{\code{rr_label}, \code{rr0}, \code{cutoff}, \code{level},
 #'     \code{t_star}}{Settings used.}
 #'   \item{\code{data}, \code{prior}}{Data summary and prior parameters.}
-#'   \item{\code{integration}}{Description of the numerical integration.}
+#'   \item{\code{integration}}{Description of the numerical integration. Its
+#'     element \code{error} is \code{NA} for this model: the adaptive
+#'     quadrature has a relative tolerance of \code{1e-10}, and no separate
+#'     estimate of the error is computed.}
 #' }
 #'
 #' @references
@@ -139,6 +142,10 @@
 bdribs_post <- function(y, exposure, k = 1, lambda_hp, pt_hp, df = 1,
                         p_prior = c(0.5, 0.5), rr0 = 1, cutoff = 0.95,
                         t_star = NULL, level = 0.95, details = TRUE) {
+  check_given(missing(lambda_hp), "lambda_hp",
+              "event rate in the historical placebo population")
+  check_given(missing(pt_hp), "pt_hp",
+              "total patient time of the historical placebo population")
   check_num(y, "y", lower = 0, integer = TRUE)
   check_num(exposure, "exposure", lower = 0, lower_open = TRUE)
   check_num(k, "k", lower = 0, lower_open = TRUE)

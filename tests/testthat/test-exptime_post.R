@@ -145,3 +145,17 @@ test_that("exptime_post gives the posterior distribution function", {
                            prior_d = c(2, 70), rr0 = 1.2,
                            details = FALSE)$post_cdf)
 })
+
+test_that("exptime_post gives an infinite mean of the ratio when it diverges", {
+  # E(1 / lambda_c) is infinite for a shape parameter of 1 or less
+  d <- data_e1()
+  at <- function(a) {
+    summary(exptime_post(d$y, d$t, prior_c = c(a, 50), prior_d = c(1, 50),
+                         control = list(check = FALSE)))$rr_mean
+  }
+  expect_identical(at(1), Inf)
+  expect_identical(at(0.5), Inf)
+  expect_true(is.finite(at(1.5)))
+  expect_error(exptime_post(d$y, d$t, prior_d = c(1, 50)), "'prior_c'")
+  expect_error(exptime_post(d$y, d$t, prior_c = c(1, 50)), "'prior_d'")
+})

@@ -11,9 +11,11 @@
 # the header of reproduce_Duncan2026_simulation.R), and the published values
 # were read from the figures (inst/reproduce/Duncan2026_digitized.csv, about
 # 0.015 reading error). The reproduced values are therefore listed next to
-# the published values as INFO items, and only the statements of the article
-# about the comparison of the models are judged (PASS or FAIL). The criteria
-# of these statements are written in the items below.
+# the published values as NOT JUDGED items, and only the statements of the
+# article about the comparison of the models are judged. The criteria of these
+# statements are written in the items below. The statement D_Q_F6a is not
+# judged either, because its result depends on the prior, which the article
+# does not report.
 
 source("inst/reproduce/judge.R")
 explained <- read_explained()
@@ -68,7 +70,7 @@ add <- function(id, source, quantity, published, reproduced, tolerance,
 }
 
 # published values read from the figures and the text, next to the
-# reproduced values (INFO)
+# reproduced values (NOT JUDGED)
 for (i in seq_len(nrow(dig))) {
   d <- dig[i, ]
   v <- switch(d$quantity,
@@ -90,8 +92,9 @@ for (i in seq_len(nrow(dig))) {
 }
 
 # statements of the article about the comparison of the models (PASS/FAIL)
-statement <- function(id, source, text, ok) {
-  add(id, source, text, 1, as.numeric(isTRUE(ok)), 0.5)
+statement <- function(id, source, text, ok, judged = TRUE, note = "") {
+  add(id, source, text, 1, as.numeric(isTRUE(ok)), if (judged) 0.5 else NA,
+      note)
 }
 pw <- function(f, p, m, c, l = 1) power(f, p, m, c, l)[["value"]]
 rd <- function(f, p, m, l = 1) est_rd(f, p, m, l)[["value"]]
@@ -143,7 +146,15 @@ statement("D_Q_F6a", "Section 4.2.1, Figure 6",
                 "risk difference (by >= 0.01)"),
           all(vapply(1:3, function(p) {
             min(rd(6, p, "EXP_BERN"), rd(6, p, "BDRIBS2")) - ob(6, p) >= 0.01
-          }, logical(1))))
+          }, logical(1))), judged = FALSE, note = paste(
+            "The overestimation depends on the prior, which the article does",
+            "not report. With the prior of the main simulation it is about",
+            "-0.004 and 0.006 at points 1 and 2 (below the criterion 0.01)",
+            "and about 0.02 at point 3. With the prior from the placebo",
+            "incidence of 4% at week 104 it is 0.05 to 0.09, and the",
+            "criterion holds (item D_PRIOR_Q_F6a of",
+            "reproduce_Duncan2026_prior.R). The published overestimation",
+            "(about 0.025) lies between the two."))
 statement("D_Q_F6b", "Section 4.2.1, Figure 6",
           paste("decreasing hazard: LL_BERN estimates the risk difference",
                 "within 0.015"),
@@ -182,7 +193,17 @@ statement("D_Q_F8b", "Section 4.2.1, Figure 8",
           all(vapply(1:3, function(l) {
             max(abs(rd(8, 1, "EXP_BERN", l) - ob(8, 1, l)),
                 abs(rd(8, 1, "BDRIBS2", l) - ob(8, 1, l))) <= 0.015
-          }, logical(1))))
+          }, logical(1))), note = paste(
+            "EXP_BERN and BDRIBS(2) underestimate the risk difference by",
+            "about 0.04 at look 1 and 0.02 to 0.03 at look 3, while the",
+            "article shows at most about 0.012. The bias of EXP_BERN agrees",
+            "with an independent Python implementation (items",
+            "S_F8_P1_L1_EXP_BERN_rd to S_F8_P1_L3_EXP_BERN_rd of",
+            "inst/validation/validate_sim_oc.R), so it is not an error of",
+            "blindssd. The article attributes these errors to the weight of",
+            "the prior at the early looks (Section 4.2.1) but does not",
+            "report the prior; the reason for the difference in size is not",
+            "identified."))
 statement("D_Q_F9", "Section 4.2.2, Figure 9",
           paste("increasing hazard: power of LL_BERN > EXP_BERN >=",
                 "BDRIBS(2) (slack 0.01) at the two largest effects"),

@@ -15,7 +15,7 @@
 # true rates 0.011 (control) and 0.016 (treatment) per person-month; the
 # authors' script for the example (example/3-data-analysis.R) uses 0.02 for
 # the treatment. Both are generated; the counts of the published table
-# decide which one is compared (the other is INFO).
+# decide which one is compared (the other is NOT JUDGED).
 #
 # The posterior summaries of the paper are Monte Carlo estimates from 1000
 # draws of the authors' Gibbs sampler, whose Metropolis step for the
@@ -70,11 +70,11 @@ mc_tail <- stats::pbinom(floor(n_draw * p0 - dev + 1e-9), n_draw, p0) +
                 lower.tail = FALSE)
 add("S_T2_P0_PR_SE", "Table 2",
     "Monte Carlo standard error of S_T2_P0_PR from 1000 independent draws",
-    NA, sqrt(p0 * (1 - p0) / n_draw), NA, "INFO")
+    NA, sqrt(p0 * (1 - p0) / n_draw), NA)
 add("S_T2_P0_PR_MC", "Table 2",
     paste("probability that an estimate from 1000 independent draws is at",
           "least as far from the exact value as the published 0.551"),
-    NA, mc_tail, NA, "INFO")
+    NA, mc_tail, NA)
 
 # Table 2: interim analyses of the simulated case study --------------------
 interim <- c(4, 8, 12, 16)
@@ -93,7 +93,7 @@ for (rate_d in c(0.016, 0.02)) {
   tag <- if (rate_d == 0.016) "A" else "B"
   lab <- sprintf("data generated with treatment rate %g", rate_d)
   note <- if (counts_ok) "" else
-    "the event counts of these data differ from Table 2 (INFO)"
+    "the event counts of these data differ from Table 2"
   for (j in seq_along(interim)) {
     d <- snap[[j]]
     add(sprintf("S_T2_%s_N%d", tag, j), "Table 2",

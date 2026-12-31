@@ -19,7 +19,10 @@
 \description{
 Summaries that are not available (\code{NA}), such as the posterior mean
 of \code{\link{multibin_post}} or the quantiles with
-\code{details = FALSE}, are not shown.
+\code{details = FALSE}, are not shown. When an estimate of the integration
+error of the posterior probability is available, it is shown, with a note
+if the distance of the probability from \code{cutoff} is not larger than
+the estimate.
 }
 \examples{
 fit <- bdribs_post(y = 5, exposure = 500, k = 2, lambda_hp = 18 / 4000,

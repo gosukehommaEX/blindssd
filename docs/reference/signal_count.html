@@ -111,7 +111,8 @@ are set here.</p></dd>
 
 <dt id="arg-y-max">y_max<a class="anchor" aria-label="anchor" href="#arg-y-max"></a></dt>
 <dd><p>Largest count to consider; by default <code>n</code> (rounded
-down). It must be given for the Poisson likelihood.</p></dd>
+down). One value, or one for each element of <code>n</code>. It must be given
+for the Poisson likelihood.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -137,6 +138,10 @@ the one before it. A signal at count
 package; Gould and Wang (2017) use \(\ge\), which differs only when
 the probability equals <code>cutoff</code> exactly. The largest acceptable
 count of Ball and Schnell (2016) is the result minus 1.</p>
+<p>With the binomial likelihood of <code><a href="canary_post.html">canary_post</a></code>, the time for
+each element of <code>n</code> increases with <code>n</code> (several seconds for
+10000 subjects). For large trials, use fewer values of <code>n</code> or the
+Poisson likelihood.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

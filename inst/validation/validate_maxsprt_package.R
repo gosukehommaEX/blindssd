@@ -34,7 +34,8 @@
 # example exposure = seq(50, 500, by = 50), rate0 = 0.01) the next value is
 # then so large that the search does not end. The Poisson cases below are
 # schedules for which it ends. As this depends on rounding errors, each call
-# is stopped after time_limit seconds, and the case is then INFO.
+# is stopped after time_limit seconds, and the case is then
+# NO REFERENCE.
 
 if (!requireNamespace("Sequential", quietly = TRUE)) {
   stop("Package 'Sequential' is needed.")

@@ -49,7 +49,10 @@ maxsprt_boundary(
 
 - llr_crit:
 
-  Critical value of the log likelihood ratio; computed by default.
+  Critical value of the log likelihood ratio; computed by default. A
+  given value (for example, that of the plan when the analyses take
+  place at other times) does not limit the probability of a signal under
+  `rate0` to `alpha`; check the attribute `prob_null` of the result.
 
 ## Value
 

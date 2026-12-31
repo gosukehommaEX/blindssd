@@ -30,5 +30,10 @@ as_mixbeta <- function(x, name) {
   if (sum(x$w) <= 0) {
     stop("The weights in '", name, "' must not all be zero.", call. = FALSE)
   }
+  # rounded weights are accepted without a message
+  if (abs(sum(x$w) - 1) > 0.01 + 1e-8) {
+    warning("The weights in '", name, "' sum to ", format(sum(x$w)),
+            " and were divided by their sum.", call. = FALSE)
+  }
   data.frame(w = x$w / sum(x$w), shape1 = x$shape1, shape2 = x$shape2)
 }

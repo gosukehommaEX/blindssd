@@ -7,12 +7,12 @@ library(blindssd)
 
 ## Two rules without a prior
 
-blindssd is a package of Bayesian methods. This article describes the
-two frequentist rules that it contains for comparison: the sequential
-probability ratio test (SPRT) of Wald (1945), which Yao et al. (2013)
-and Ye et al. (2020) apply to blinded safety data, and the maximized
-SPRT (MaxSPRT) of Kulldorff et al. (2011), which Ye et al. (2020) also
-apply. Like the Bayesian posterior probability threshold (BPPT) method
+This article describes two frequentist rules that blindssd contains for
+comparison with the Bayesian methods: the sequential probability ratio
+test (SPRT) of Wald (1945), which Yao et al. (2013) and Ye et al. (2020)
+apply to blinded safety data, and the maximized SPRT (MaxSPRT) of
+Kulldorff et al. (2011), which Ye et al. (2020) also apply. Like the
+Bayesian posterior probability threshold (BPPT) method
 ([`vignette("sequential")`](https://gosukehommaex.github.io/blindssd/articles/sequential.md)),
 both rules use only the pooled data: the number of subjects with the
 event among all subjects, or the number of events in the total exposure.
@@ -152,6 +152,35 @@ maxsprt_boundary(n = c(38, 85, 121), rate0 = p0,
 #> 3 121     13 3.208054  2.424899
 ```
 
+This boundary does not keep the type I error of the plan. The critical
+value belongs to the planned analyses, and with more analyses, or with
+analyses at other numbers of subjects, the probability of a signal under
+\\p_0\\ can exceed \\\alpha\\. The result shows this probability
+(attribute `prob_null`). With the critical value of the plan above (an
+analysis after every 40 subjects) and analyses after every 40, 20, 10
+and 1 subjects, it is
+
+``` r
+
+steps <- c(40, 20, 10, 1)
+prob_null <- vapply(steps, function(step) {
+  b <- maxsprt_boundary(n = seq(step, 400, by = step), rate0 = p0,
+                        llr_crit = attr(maxsprt, "llr_crit"))
+  attr(b, "prob_null")
+}, numeric(1))
+data.frame(step = steps, prob_null = round(prob_null, 4))
+#>   step prob_null
+#> 1   40    0.0480
+#> 2   20    0.0642
+#> 3   10    0.0794
+#> 4    1    0.1412
+```
+
+`prob_null` should therefore be checked when the analyses differ from
+the plan. If it exceeds \\\alpha\\, the critical value has to be
+computed again with `alpha` for the actual and the remaining planned
+analyses.
+
 For the total exposure, the arguments are `exposure` and a rate per unit
 of exposure. Early in a trial, very few events can give a signal. The
 argument `min_events` sets the smallest number of events with a signal;
@@ -278,14 +307,14 @@ analysis, and
 and
 [`compare_oc()`](https://gosukehommaex.github.io/blindssd/reference/compare_oc.md)
 apply the rules to simulated trials as the models `"SPRT"` and
-`"MAXSPRT"`. The settings are given in the argument `priors`, although
-they are not priors. In the following design, 400 subjects enter
-uniformly over 52 weeks and are followed up for 26 weeks, and the
-analyses are at weeks 26, 52 and 78. The Poisson likelihood with the
-total time at risk takes the different follow-up times into account. The
-critical value of the MaxSPRT is computed for the exposure that is
-expected at the three analyses under the background rate, which
-corresponds to an incidence of 5% in 26 weeks:
+`"MAXSPRT"`. The settings are given in `priors$sprt` and
+`priors$maxsprt`. In the following design, 400 subjects enter uniformly
+over 52 weeks and are followed up for 26 weeks, and the analyses are at
+weeks 26, 52 and 78. The Poisson likelihood with the total time at risk
+takes the different follow-up times into account. The critical value of
+the MaxSPRT is computed for the exposure that is expected at the three
+analyses under the background rate, which corresponds to an incidence of
+5% in 26 weeks:
 
 ``` r
 
@@ -370,9 +399,12 @@ proportions of trials with a signal with exact probabilities: 12 of the
   (`inst/reproduce/reproduce_Ye2020.R`). The log likelihood ratios that
   are published as numbers are reproduced (8 of 8 PASS). With \\\beta =
   0.1\\ as stated in the article, 7 of the 9 critical numbers of the
-  SPRT are reproduced, and with \\\beta = 0.2\\, 9 of 9. The article
-  does not give the settings of the critical values of the MaxSPRT, so
-  these 9 values are not judged (INFO).
+  SPRT are reproduced, and with \\\beta = 0.2\\, 9 of 9. This does not
+  show that the article used \\\beta = 0.2\\: all values are obtained
+  when \\(1 - \beta) / \alpha\\ is between about 14.4 and 16.4. The
+  critical values of the MaxSPRT are not reproduced: the article does
+  not give their settings, so these 9 values are not judged (NOT
+  JUDGED).
 - Kulldorff and Silva (2017) give exact critical values of the MaxSPRT
   for Poisson data that are monitored continuously, up to an upper limit
   of the expected number of events. As a signal can occur only at the

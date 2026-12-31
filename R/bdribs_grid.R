@@ -6,10 +6,10 @@
 #' plots and the sensitivity plots used by Waterhouse et al. (2022) to plan
 #' and interpret blinded safety reviews.
 #'
-#' @param y Numbers of events (non-negative integers).
+#' @param y Numbers of subjects with the event (non-negative integers).
 #' @param exposure Exposures (positive).
-#' @param lambda_hp Background event rates of the control group.
 #' @param k Randomization ratio of study drug to control (\code{k:1}).
+#' @param lambda_hp Background event rates of the control group.
 #' @param pt_hp Total patient time of the historical control data, or
 #'   \code{Inf} for known background rates (the default, as in the examples
 #'   of Waterhouse et al., 2022).
@@ -36,7 +36,9 @@
 #' head(g)
 #'
 #' @export
-bdribs_grid <- function(y, exposure, lambda_hp, k = 1, pt_hp = Inf, ...) {
+bdribs_grid <- function(y, exposure, k = 1, lambda_hp, pt_hp = Inf, ...) {
+  check_given(missing(lambda_hp), "lambda_hp",
+              "background event rates of the control group")
   check_num(y, "y", len = NULL, lower = 0, integer = TRUE)
   check_num(exposure, "exposure", len = NULL, lower = 0, lower_open = TRUE)
   check_num(lambda_hp, "lambda_hp", len = NULL, lower = 0, lower_open = TRUE)

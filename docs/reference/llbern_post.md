@@ -36,7 +36,10 @@ llbern_post(
 - t:
 
   Vector of follow-up times (positive), in the time unit for which
-  `mu_hp` and `sigma_hp` were estimated.
+  `mu_hp` and `sigma_hp` were estimated: for every subject the time from
+  entry to the analysis, or to the end of the follow-up if that is
+  earlier. This is also the value for subjects with the event; it is not
+  the time to the event.
 
 - k:
 
@@ -54,11 +57,13 @@ llbern_post(
 
 - pt_hp:
 
-  Total patient time of the historical placebo population.
+  Total patient time of the historical placebo population in
+  patient-years, for any time unit of `t` (see Details).
 
 - df_p:
 
-  Discount factor for the historical placebo data.
+  Discount factor for the historical placebo data; a larger value gives
+  less weight to them.
 
 - mu_d_prior:
 
@@ -126,6 +131,23 @@ DF_p),\$\$ \$\$\mu_d \sim \mathrm{Gamma}(\mu, 1), \quad \sigma_d \sim
 `sigma_hp`). The priors for the study drug parameters can be changed
 with `mu_d_prior` and `sigma_d_prior`.
 
+\\PT\_{HP}\\ is the number of patient-years of the historical placebo
+data (Duncan, 2026, Section 3.4). Its value divided by `df_p` is the
+rate parameter of the priors of \\\mu_p\\ and \\\sigma_p\\, whose
+variances are \\\mu DF_p / PT\_{HP}\\ and \\\sigma DF_p / PT\_{HP}\\. In
+contrast to
+[`bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)
+and
+[`expbern_post`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md),
+the time unit does not cancel: the same historical data given in
+patient-weeks would make the two variances 52 times smaller and can
+change the conclusion. `pt_hp` is therefore given in patient-years also
+when `t` is in weeks. The result also depends on the time unit of `t`,
+because \\\mu\\ is the logarithm of a time and changes with the unit,
+but the rate parameters do not.
+[`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md)
+shows the size of both effects for an example.
+
 Duncan (2026) does not state which relative risk is used for the signal
 criterion of this model. This function uses the ratio of the cumulative
 incidences at the time `t_star`, \$\$RR(t^\*) = F(t^\*; \mu_d, \sigma_d)
@@ -162,8 +184,10 @@ for the same reason, and the error estimate is not reliable when
 error estimate is too large for the purpose, increase `control$n_inner`
 when there are few events and `control$n_outer` when there are many;
 with many events, the Gauss-Legendre rule of the three outer coordinates
-limits the accuracy. The error estimate refers to `prob`; the error of
-the quantiles of \\RR(t^\*)\\ can be larger.
+limits the accuracy. The error estimate refers to `prob`. The quantiles
+of \\RR(t^\*)\\ and the posterior means can be less accurate, by several
+percent in extreme data such as an event in every subject; a second fit
+with more nodes shows whether they are stable.
 
 The posterior mean of \\RR(t^\*)\\ can be unstable because its posterior
 distribution may have a heavy right tail; the posterior median is a more

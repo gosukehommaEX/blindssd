@@ -93,10 +93,10 @@ bdribs_post(y = 16, exposure = 330, k = k, lambda_hp = 496 / 15730,
 
 `inst/reproduce/reproduce_Waterhouse2022.R` compares the probabilities,
 exposures and the pooled randomization ratio given in the text and
-figures (13 PASS, 0 FAIL). The published values were read from an R
-Shiny application that samples by MCMC; the tolerance is 0.01 for
-probabilities given in percent and 0.02 for those given as “about” (the
-other tolerances are in the table).
+figures (13 PASS, 0 FAIL and 3 NOT JUDGED, which are not in the table).
+The published values were read from an R Shiny application that samples
+by MCMC; the tolerance is 0.01 for probabilities given in percent and
+0.02 for those given as “about” (the other tolerances are in the table).
 
 | quantity | published | blindssd | tolerance | judgement |
 |:---|---:|---:|---:|:---|

@@ -165,7 +165,11 @@ accurate when the data conflict with an informative prior of
 \\\lambda_d\\. When `control$check` is `TRUE`, the computation is
 repeated with about 1.5 times as many nodes, the finer result is
 returned, and the largest absolute difference in the posterior
-probabilities is reported as the integration error estimate.
+probabilities is reported as the integration error estimate. The
+estimate refers to the probabilities; the quantiles and the posterior
+means can be less accurate, mainly when the data are extreme or conflict
+with the priors. A second fit with more nodes shows whether they are
+stable.
 
 The prior of the control rate is expected to be informative (for
 example, a posterior from historical control data); without it the
@@ -178,8 +182,11 @@ and the posterior mean of the rate ratio is infinite (`Inf`).
 
 When `rate0` is given, a signal is declared when \\P(\lambda_d \> rate_0
 \mid \mathrm{data}) \> \\ `cutoff`, which is the rule of Schnell and
-Ball (2016); otherwise the rate ratio \\r = \lambda_d / \lambda_c\\ is
-tested against `rr0`. Both probabilities are returned in `probs`.
+Ball (2016) (they, like Duncan, 2026, declare a signal also when the
+probability equals the threshold; all functions of this package require
+that it exceeds it, which differs only for exact equality); otherwise
+the rate ratio \\r = \lambda_d / \lambda_c\\ is tested against `rr0`.
+Both probabilities are returned in `probs`.
 
 With event indicators as `y` and the times at risk (follow-up up to the
 first event) as `t`, the model is the exponential model for the time to
@@ -217,6 +224,7 @@ fit
 #> Tested quantity: event rate lambda_d of study drug
 #> P(lambda_d > 0.0156 | data) = 0.5387
 #> Signal (posterior probability > 0.62): no
+#> Integration error estimate of this probability: 4.7e-11
 #> Posterior of r: mean 1.234, median 1.221, 95% interval (0.8188, 1.721)
 #> Posterior of lambda_d: mean 0.01599, median 0.01587, 95% interval (0.01092, 0.02176)
 ```

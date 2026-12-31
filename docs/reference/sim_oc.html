@@ -99,7 +99,8 @@ difference in cumulative incidence.</p>
 
 
 <dt id="arg-design">design<a class="anchor" aria-label="anchor" href="#arg-design"></a></dt>
-<dd><p>List of arguments of <code><a href="sim_blinded.html">sim_blinded</a></code>.</p></dd>
+<dd><p>List of arguments of <code><a href="sim_blinded.html">sim_blinded</a></code>, with their
+full names.</p></dd>
 
 
 <dt id="arg-models">models<a class="anchor" aria-label="anchor" href="#arg-models"></a></dt>
@@ -107,31 +108,58 @@ difference in cumulative incidence.</p>
 
 
 <dt id="arg-priors">priors<a class="anchor" aria-label="anchor" href="#arg-priors"></a></dt>
-<dd><p>List of prior settings: <code>bdribs</code> (arguments
-<code>lambda_hp</code>, <code>pt_hp</code> and optionally <code>df</code> and
-<code>p_prior</code> of <code><a href="bdribs_post.html">bdribs_post</a></code>, used by <code>"BDRIBS1"</code> and
-<code>"BDRIBS2"</code>), <code>expbern</code> (the same arguments for
-<code><a href="expbern_post.html">expbern_post</a></code>; <code>bdribs</code> is used when it is not given)
-<code>llbern</code> (arguments <code>mu_hp</code>, <code>sigma_hp</code>, <code>pt_hp</code>
-and optionally <code>df_p</code>, <code>mu_d_prior</code> and <code>sigma_d_prior</code> of
-<code><a href="llbern_post.html">llbern_post</a></code>), <code>exptime</code> (arguments <code>prior_c</code>,
-<code>prior_d</code> and optionally <code>rate0</code> of
-<code><a href="exptime_post.html">exptime_post</a></code>), <code>mapbern</code> (arguments
-<code>prior_c</code>, <code>prior_d</code> and optionally <code>rate0</code> of
-<code><a href="mapbern_post.html">mapbern_post</a></code>), <code>binbeta</code> (arguments <code>prior_c</code>,
-<code>prior_d</code> and optionally <code>p0</code> of <code><a href="binbeta_post.html">binbeta_post</a></code>),
-<code>canary</code> (arguments <code>prior_c</code> and optionally <code>metric</code>,
-<code>metric_prior</code>, <code>likelihood</code> and <code>crit</code> of
-<code><a href="canary_post.html">canary_post</a></code>; <code>crit</code> is <code>rr0</code> by default, and 0
-for the difference), <code>bppt</code> (arguments <code>prior</code> and
-<code>crit</code> of <code><a href="bppt_post.html">bppt_post</a></code>, and optionally
-<code>likelihood</code>, <code>"binomial"</code> or <code>"poisson"</code>),
-<code>sprt</code> (arguments <code>rate0</code>, <code>rate1</code> and optionally
-<code>alpha</code>, <code>beta</code> or <code>llr_crit</code> of
-<code><a href="sprt_boundary.html">sprt_boundary</a></code>, and <code>likelihood</code>) and <code>maxsprt</code>
-(arguments <code>rate0</code>, <code>llr_crit</code> and optionally
-<code>min_events</code> of <code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>, and
-<code>likelihood</code>).</p></dd>
+<dd><p>List with the prior settings of the selected models. Each
+element is a list of arguments of the posterior function. The names must
+be exactly those given here; other names are an error.</p><dl><dt><code>bdribs</code></dt>
+<dd><p><code>lambda_hp</code>, <code>pt_hp</code> and optionally
+    <code>df</code> and <code>p_prior</code> of <code><a href="bdribs_post.html">bdribs_post</a></code>, for
+    <code>"BDRIBS1"</code> and <code>"BDRIBS2"</code>.</p></dd>
+
+  <dt><code>expbern</code></dt>
+<dd><p>The same arguments of
+    <code><a href="expbern_post.html">expbern_post</a></code>. When this element is not given,
+    <code>bdribs</code> is used.</p></dd>
+
+  <dt><code>llbern</code></dt>
+<dd><p><code>mu_hp</code>, <code>sigma_hp</code>, <code>pt_hp</code> (in
+    patient-years) and optionally <code>df_p</code>, <code>mu_d_prior</code> and
+    <code>sigma_d_prior</code> of <code><a href="llbern_post.html">llbern_post</a></code>.</p></dd>
+
+  <dt><code>exptime</code></dt>
+<dd><p><code>prior_c</code>, <code>prior_d</code> and optionally
+    <code>rate0</code> of <code><a href="exptime_post.html">exptime_post</a></code>.</p></dd>
+
+  <dt><code>mapbern</code></dt>
+<dd><p><code>prior_c</code> and optionally <code>prior_d</code> and
+    <code>rate0</code> of <code><a href="mapbern_post.html">mapbern_post</a></code>.</p></dd>
+
+  <dt><code>binbeta</code></dt>
+<dd><p><code>prior_c</code>, <code>prior_d</code> and optionally
+    <code>p0</code> of <code><a href="binbeta_post.html">binbeta_post</a></code>.</p></dd>
+
+  <dt><code>canary</code></dt>
+<dd><p><code>prior_c</code> and optionally <code>metric</code>,
+    <code>metric_prior</code>, <code>likelihood</code> and <code>crit</code> of
+    <code><a href="canary_post.html">canary_post</a></code>. <code>crit</code> is <code>rr0</code> by default, and
+    0 for the difference.</p></dd>
+
+  <dt><code>bppt</code></dt>
+<dd><p><code>prior</code> and <code>crit</code> of
+    <code><a href="bppt_post.html">bppt_post</a></code>, and optionally <code>likelihood</code>
+    (<code>"binomial"</code>, the default, or <code>"poisson"</code>).</p></dd>
+
+  <dt><code>sprt</code></dt>
+<dd><p><code>rate0</code>, <code>rate1</code> and optionally
+    <code>alpha</code>, <code>beta</code> or <code>llr_crit</code> of
+    <code><a href="sprt_boundary.html">sprt_boundary</a></code>, and <code>likelihood</code>.</p></dd>
+
+  <dt><code>maxsprt</code></dt>
+<dd><p><code>rate0</code>, <code>llr_crit</code> and optionally
+    <code>min_events</code> of <code><a href="maxsprt_boundary.html">maxsprt_boundary</a></code>, and
+    <code>likelihood</code>.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-rr-">rr0<a class="anchor" aria-label="anchor" href="#arg-rr-"></a></dt>
@@ -157,7 +185,10 @@ cumulative incidences are evaluated. Required for <code>"LL_BERN"</code>.</p></d
 <code><a href="llbern_post.html">llbern_post</a></code>, <code><a href="exptime_post.html">exptime_post</a></code>,
 <code><a href="mapbern_post.html">mapbern_post</a></code>, <code><a href="binbeta_post.html">binbeta_post</a></code> and
 <code><a href="canary_post.html">canary_post</a></code>. By default the convergence check is turned
-off.</p></dd>
+off, which returns the result of the coarser of the two grids. For
+<code>"LL_BERN"</code>, the error of a posterior probability can then be of the
+order of <code>1e-3</code>, which matters only for trials whose probability is
+that close to <code>cutoff</code>.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
@@ -176,10 +207,12 @@ are returned.</p></dd>
   <code>plot</code> methods), a list with elements</p><dl><dt><code>summary</code></dt>
 <dd><p>Data frame with one row per analysis and model and
     the columns <code>look</code>, <code>analysis_time</code>, <code>model</code>,
-    <code>n_ok</code> (successful fits), <code>n_failed</code>, <code>prob_signal</code>
-    (proportion of trials with a signal), <code>se</code> (its Monte Carlo
-    standard error), <code>mean_prob</code> (mean posterior probability,
-    <code>NA</code> for <code>"SPRT"</code> and <code>"MAXSPRT"</code>),
+    <code>n_ok</code> (number of trials with a successful fit),
+    <code>n_failed</code> (number of trials in which the fit stopped with an
+    error), <code>prob_signal</code> (proportion of the <code>n_ok</code> trials with
+    a signal), <code>se</code> (its Monte Carlo standard error),
+    <code>mean_prob</code> (mean posterior probability, <code>NA</code> for
+    <code>"SPRT"</code> and <code>"MAXSPRT"</code>),
     <code>mean_ip_difference</code> (mean of the posterior means of the
     difference in cumulative incidence at <code>t_star</code>),
     <code>mean_observed_difference</code> (mean of the difference between the

@@ -25,18 +25,20 @@ expbern_post(
 occurrence of the event during follow-up, 0 otherwise).}
 
 \item{t}{Vector of follow-up times (positive), in the same time unit as
-\code{lambda_hp}, \code{pt_hp} and \code{t_star}.}
+\code{lambda_hp}, \code{pt_hp} and \code{t_star}: for every subject the
+time from entry to the analysis, or to the end of the follow-up if that
+is earlier. This is also the value for subjects with the event; it is
+not the time to the event.}
 
 \item{k}{Randomization ratio of study drug to placebo (\code{k:1}).}
 
 \item{lambda_hp}{Event rate in the historical placebo population.}
 
 \item{pt_hp}{Total patient time at risk in the historical placebo
-population, or \code{Inf} for a known background rate
-\code{lambda_hp}.}
+population (positive and finite).}
 
-\item{df}{Discount factor for the historical data (\code{df >= 1} discounts
-the historical information).}
+\item{df}{Discount factor for the historical data; a larger value gives
+less weight to them, and 1 (the default) uses them in full.}
 
 \item{p_prior}{Shape parameters \code{c(a, b)} of the Beta prior for
 \eqn{p}{p}. The default \code{c(0.5, 0.5)} is the prior used by Duncan

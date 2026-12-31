@@ -92,7 +92,7 @@ mixture of Beta distributions for <code><a href="mapbern_post.html">mapbern_post
 
 <dl><dt id="arg-events">events<a class="anchor" aria-label="anchor" href="#arg-events"></a></dt>
 <dd><p>Numbers of subjects with the event in the historical arms
-(summary data with one unit of time at risk per subject).</p></dd>
+(summary data with one unit of follow-up time per subject).</p></dd>
 
 
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
@@ -101,7 +101,8 @@ mixture of Beta distributions for <code><a href="mapbern_post.html">mapbern_post
 
 <dt id="arg-y-t-study">y, t, study<a class="anchor" aria-label="anchor" href="#arg-y-t-study"></a></dt>
 <dd><p>Subject-level data instead of <code>events</code> and
-<code>n</code>: event indicators, times at risk, and arm identifiers.</p></dd>
+<code>n</code>: event indicators, follow-up times (for subjects with the
+event too, not the time to the event), and arm identifiers.</p></dd>
 
 
 <dt id="arg-a-prior">a_prior<a class="anchor" aria-label="anchor" href="#arg-a-prior"></a></dt>
@@ -141,8 +142,8 @@ subject-level data, default 16), <code>eps</code> (default 1e-8),
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Historical arm \(j\) of \(J\) has \(N_j\) subjects, and
 \(N = \sum_j N_j\). With the event probability
-\(\pi_j\) per unit time and a constant hazard, a subject with time
-at risk \(t\) has the event with probability
+\(\pi_j\) per unit time and a constant hazard, a subject with
+follow-up time \(t\) has the event with probability
 \(1 - (1 - \pi_j)^t\). The model is
 $$\pi_j \mid a, b \sim \mathrm{Beta}(a b N, (1 - a) b N), \quad a \sim \mathrm{Beta}(a_1, a_2), \quad b \sim \mathrm{Beta}(b_1, b_2),$$
 so \(a\) is the mean event probability and \(b\) discounts the
@@ -160,7 +161,7 @@ MCMC and approximate the predictive distribution by a mixture fitted to the
 draws.</p>
 <p>The likelihood of an arm is the Beta-binomial probability when only the
 numbers of events (<code>events</code>, <code>n</code>) are given, which assumes one
-unit of time at risk for every subject. With subject-level data
+unit of follow-up time for every subject. With subject-level data
 (<code>y</code>, <code>t</code>, <code>study</code>), \(\pi_j\) is integrated out by
 Gauss-Legendre quadrature on \(\mathrm{logit}(\pi_j)\).</p>
     </div>

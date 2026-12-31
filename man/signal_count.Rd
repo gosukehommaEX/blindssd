@@ -26,7 +26,8 @@ are set here.}
 \item{cutoff}{Posterior probability threshold for a signal.}
 
 \item{y_max}{Largest count to consider; by default \code{n} (rounded
-down). It must be given for the Poisson likelihood.}
+down). One value, or one for each element of \code{n}. It must be given
+for the Poisson likelihood.}
 }
 \value{
 A data frame of class \code{blindssd_boundary} (with \code{print} and
@@ -56,6 +57,11 @@ the one before it. A signal at count
 package; Gould and Wang (2017) use \eqn{\ge}{>=}, which differs only when
 the probability equals \code{cutoff} exactly. The largest acceptable
 count of Ball and Schnell (2016) is the result minus 1.
+
+With the binomial likelihood of \code{\link{canary_post}}, the time for
+each element of \code{n} increases with \code{n} (several seconds for
+10000 subjects). For large trials, use fewer values of \code{n} or the
+Poisson likelihood.
 }
 \examples{
 # Gould and Wang (2017), Table III: control prior Beta(20, 980), signal if

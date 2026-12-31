@@ -41,7 +41,7 @@ fmt_n <- function(x) formatC(x, format = "d", big.mark = ",")
 # Monte Carlo standard errors. For the median, the reference is 0.5 and the
 # compared value is the MCMC proportion of draws below the blindssd median.
 mcmc_table <- function(v, rr = "r") {
-  v <- v[v$judgement != "INFO", ]
+  v <- v[!v$judgement %in% c("NOT JUDGED", "NO REFERENCE"), ]
   stat <- sub("^.*_", "", v$id)
   med <- stat == "MED"
   quantity <- stat
@@ -128,7 +128,7 @@ The arguments of `llbern_post()` correspond to the symbols as follows.
 | $t_i$ | `t` | follow-up time of each subject |
 | $k$ | `k` | randomization ratio of study drug to placebo |
 | $\mu$, $\sigma$ | `mu_hp`, `sigma_hp` | log-logistic parameters estimated from the historical placebo data |
-| $PT_{HP}$ | `pt_hp` | total patient time of the historical placebo data |
+| $PT_{HP}$ | `pt_hp` | total patient time of the historical placebo data in patient-years |
 | $DF_p$ | `df_p` | discount factor |
 | | `mu_d_prior`, `sigma_d_prior` | shape and rate of the priors of $\mu_d$ and $\sigma_d$ (defaults `r deparse(formals(llbern_post)$mu_d_prior)` and `r deparse(formals(llbern_post)$sigma_d_prior)`) |
 | $t^*$ | `t_star` | time at which the relative risk and the cumulative incidences are evaluated |
@@ -204,6 +204,38 @@ incidence at $t^*$ tends to 0 in the tail of the prior of $\mu_d$, which the
 blinded data hardly restrict. The posterior median and the upper limit of
 the interval are the summaries to use.
 
+### Units of the patient time and of the follow-up time {#units}
+
+The Gamma priors of $\mu_p$ and $\sigma_p$ have the rate $PT_{HP} / DF_p$, so a
+larger value of `pt_hp` makes them narrower. Duncan (2026, Section 3.4) gives
+$PT_{HP}$ in patient-years, and `pt_hp` should be given in this unit, also when
+`t` and `t_star` are in weeks. With the same historical data in patient-years,
+patient-months and patient-weeks, the posterior probability for the example is
+
+```{r units-pt}
+prob_of <- function(pt_hp, weeks = 1) {
+  # weeks: number of weeks in the time unit of t and t_star
+  llbern_post(y = d$event, t = d$follow_up / weeks, k = 1,
+              mu_hp = 7.3 - log(weeks), sigma_hp = 0.8, pt_hp = pt_hp,
+              df_p = 2, t_star = 104 / weeks, details = FALSE,
+              control = list(check = FALSE))$prob
+}
+pt_years <- 75 * 104 / 52
+c(years = prob_of(pt_years), months = prob_of(12 * pt_years),
+  weeks = prob_of(52 * pt_years))
+```
+
+The time unit of `t` changes the result as well, because $\mu$ is the logarithm
+of a time and the variances of its priors depend on its value. With `t`,
+`t_star` and `mu_hp` in years instead of weeks:
+
+```{r units-t}
+prob_of(pt_years, weeks = 52)
+```
+
+Both units should therefore be fixed when the analysis is planned and stated
+with the results.
+
 ## Numerical integration
 
 `llbern_post()` integrates the four-dimensional posterior numerically on the
@@ -249,14 +281,12 @@ exceed the error estimate; all `r nrow(conv)` items are
 jags <- read_results("validation", "validate_jags.csv")
 v <- jags[grepl("^J_L", jags$id), ]
 m <- mcmc_table(v, rr = "RR")
-err <- v$blindssd[grepl("_ERR$", v$id)]
 ll_cases <- script_value("validate_jags.R", "ll_cases")
 n_burn <- script_value("validate_jags.R", "n_burn")
 n_iter <- script_value("validate_jags.R", "n_iter")
 n_chain <- script_value("validate_jags.R", "n_chain")
 model_ll <- script_value("validate_jags.R", "model_ll")
 ess <- ess_range(v)
-is_prob <- grepl("^P[(]", m$quantity)
 pick <- function(name) vapply(ll_cases, function(cs) cs[[name]], numeric(1))
 pair <- function(name) {
   vapply(ll_cases, function(cs) sprintf("(%g, %g)", cs[[name]][1L],
@@ -317,20 +347,10 @@ is the absolute difference divided by the SE.
 show_mcmc(m)
 ```
 
-In all `r nrow(m)` items, the blindssd value is within
-`r fmt(max(abs(m$difference) / m$se), 1)` standard errors of the MCMC value,
-and `r sum(abs(m$difference) / m$se <= 2)` items are within two standard
-errors. The largest absolute difference in a posterior probability is
-`r fmt(max(abs(m$difference[is_prob])))`, while the SEs of the MCMC
-probabilities are between `r fmt(min(m$se[is_prob]))` and
-`r fmt(max(m$se[is_prob]))`. The integration error estimates of blindssd for
-these data sets are between `r fmt_e(min(err))` and `r fmt_e(max(err))`.
-Differences of this size are expected from the Monte Carlo error of MCMC
-alone, so the difference between the numerical integration of blindssd and MCMC
-is negligible in practice. The validation script judges an item PASS when
-the difference is at most four standard errors;
-`r sum(v$judgement == "PASS")` of the `r sum(v$judgement != "INFO")` compared
-items are PASS.
+`r sum(v$judgement == "PASS")` of the `r nrow(m)` items are PASS (a difference
+of at most four standard errors), and the largest difference is
+`r fmt(max(abs(m$difference) / m$se), 1)` standard errors. `vignette("mcmc")`
+compares the errors of the numerical integration and of MCMC for all models.
 
 ## References
 

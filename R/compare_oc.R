@@ -27,9 +27,11 @@
 #' \code{\link{count_oc}} and \code{\link{bppt_oc}}.
 #'
 #' With \code{n_cores > 1}, the scenarios are simulated in parallel with
-#' \code{\link[parallel]{parLapply}}; the workers load the installed package
-#' (run \code{devtools::install()} first when working with the source).
-#' The results do not depend on \code{n_cores}.
+#' \code{\link[parallel]{parLapply}}. The workers load the installed package
+#' from the library paths of the session, and the function stops if they do
+#' not find the version that is running in the session (when working with
+#' the source, run \code{devtools::install()} first). The results do not
+#' depend on \code{n_cores}.
 #'
 #' @param n_sim Number of simulated trials per scenario.
 #' @param design List of arguments of \code{\link{sim_blinded}} shared by the
@@ -85,6 +87,8 @@ compare_oc <- function(n_sim, design, scenarios,
                        control = list(), seed = NULL, n_cores = 1L) {
   check_num(n_sim, "n_sim", lower = 1, integer = TRUE)
   check_num(n_cores, "n_cores", lower = 1, integer = TRUE)
+  check_given(missing(priors), "priors",
+              "a list with the prior settings of the models")
   if (!is.list(design)) {
     stop("'design' must be a list of arguments of sim_blinded().",
          call. = FALSE)
@@ -102,6 +106,12 @@ compare_oc <- function(n_sim, design, scenarios,
   if (anyDuplicated(nm) > 0L) {
     stop("The names of 'scenarios' must be different.", call. = FALSE)
   }
+  # sim_oc() checks the same arguments, but only after the workers start
+  for (sc in scenarios) {
+    d <- design
+    d[names(sc)] <- sc
+    check_oc_args(d, models, priors, rr0, cutoff, t_star, control)
+  }
   if (is.null(seed)) {
     seed <- sample.int(.Machine$integer.max, 1L)
   }
@@ -113,6 +123,22 @@ compare_oc <- function(n_sim, design, scenarios,
   out <- if (n_cores > 1L) {
     cl <- parallel::makeCluster(min(n_cores, length(scenarios)))
     on.exit(parallel::stopCluster(cl), add = TRUE)
+    # the workers use the library paths of this session, and the installed
+    # package has to be of the version that is running here; a function of
+    # this namespace would load the package before the paths are set
+    version <- unname(getNamespaceVersion("blindssd"))
+    ready <- function(paths, version) {
+      .libPaths(paths)
+      requireNamespace("blindssd", quietly = TRUE) &&
+        identical(unname(getNamespaceVersion("blindssd")), version)
+    }
+    environment(ready) <- globalenv()
+    ok <- parallel::clusterCall(cl, ready, .libPaths(), version)
+    if (!all(unlist(ok))) {
+      stop("The workers cannot load an installed blindssd of the same ",
+           "version (", version, "). Install the package, or use ",
+           "n_cores = 1.", call. = FALSE)
+    }
     parallel::parLapply(cl, seq_along(scenarios), oc_scenario, args = args)
   } else {
     lapply(seq_along(scenarios), oc_scenario, args = args)

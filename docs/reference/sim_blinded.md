@@ -39,9 +39,9 @@ sim_blinded(
 
 - analysis_time:
 
-  Calendar times (from the start of accrual) of the blinded analyses.
-  The default is the time at which all subjects have completed
-  follow-up.
+  Calendar times (from the start of accrual) of the blinded analyses, in
+  increasing order. The default is the time at which all subjects have
+  completed follow-up.
 
 - dist:
 

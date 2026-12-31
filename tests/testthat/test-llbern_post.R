@@ -95,3 +95,18 @@ test_that("llbern_post gives the posterior distribution function of RR", {
   expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-8)
   expect_null(f1$post_cdf)
 })
+
+test_that("llbern_post uses the prior of each parameter of the study drug", {
+  # reference: inst/validation/python/ref_unequal_settings.py
+  d <- make_data()
+  fit <- llbern_post(d$y, d$t, k = 1, mu_hp = 6, sigma_hp = 0.8, pt_hp = 200,
+                     t_star = 104, mu_d_prior = c(12, 2),
+                     sigma_d_prior = c(4, 5))
+  expect_equal(fit$prob, 0.7391372873646651, tolerance = 1e-3)
+  expect_equal(unname(fit$estimates),
+               c(5.984046129746223, 0.8069744385395752, 5.887494453998465,
+                 1.002192166520794), tolerance = 2e-3)
+  expect_equal(unname(fit$incidence),
+               c(0.16128992746818321, 0.2616489779541264,
+                 0.10035905048594318), tolerance = 2e-3)
+})

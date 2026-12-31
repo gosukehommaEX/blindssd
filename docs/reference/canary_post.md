@@ -130,6 +130,9 @@ point \\R = 1 / p_c\\. The Gauss-Legendre rule is split where the
 posterior probability of the metric has a kink (\\p_c = 1 / crit\\ for
 the ratio, \\p_c = 1 - crit\\ or \\p_c = -crit\\ for the difference), so
 that the results stay accurate when the event probabilities are large.
+The convolution makes the computing time roughly proportional to the
+product of `n` and `y` (about ten seconds for 50000 subjects); the
+Poisson likelihood does not have this limitation.
 
 **Poisson likelihood.** With the total exposure \\E\\ (`n`) and the
 control event rate \\\lambda_c\\ per unit of exposure, \\X \sim
@@ -172,6 +175,7 @@ canary_post(y = 12, n = 100, prior_c = c(1, 49))
 #> Tested quantity: ratio R = p_d / p_c of the event probabilities
 #> P(R > 1 | data) = 0.8417
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 2.2e-09
 #> Posterior of R: mean 3.156, median 2.389, 95% interval (0.3521, 10.53)
 # the same data with the risk difference
 canary_post(y = 12, n = 100, prior_c = c(1, 49), metric = "difference")
@@ -179,5 +183,6 @@ canary_post(y = 12, n = 100, prior_c = c(1, 49), metric = "difference")
 #> Tested quantity: difference D = p_d - p_c of the event probabilities
 #> P(D > 0 | data) = 0.9956
 #> Signal (posterior probability > 0.95): yes
+#> Integration error estimate of this probability: 1.6e-07
 #> Posterior of D: mean 0.2108, median 0.2113, 95% interval (0.06536, 0.3504)
 ```

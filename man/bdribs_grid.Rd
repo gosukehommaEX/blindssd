@@ -4,16 +4,16 @@
 \alias{bdribs_grid}
 \title{Posterior probabilities of the BDRIBS model on a grid of data}
 \usage{
-bdribs_grid(y, exposure, lambda_hp, k = 1, pt_hp = Inf, ...)
+bdribs_grid(y, exposure, k = 1, lambda_hp, pt_hp = Inf, ...)
 }
 \arguments{
-\item{y}{Numbers of events (non-negative integers).}
+\item{y}{Numbers of subjects with the event (non-negative integers).}
 
 \item{exposure}{Exposures (positive).}
 
-\item{lambda_hp}{Background event rates of the control group.}
-
 \item{k}{Randomization ratio of study drug to control (\code{k:1}).}
+
+\item{lambda_hp}{Background event rates of the control group.}
 
 \item{pt_hp}{Total patient time of the historical control data, or
 \code{Inf} for known background rates (the default, as in the examples

@@ -45,7 +45,7 @@ correspond to the symbols as follows.
 | \\t_i\\ | `t` | follow-up time of each subject |
 | \\k\\ | `k` | randomization ratio of study drug to placebo |
 | \\\mu\\, \\\sigma\\ | `mu_hp`, `sigma_hp` | log-logistic parameters estimated from the historical placebo data |
-| \\PT\_{HP}\\ | `pt_hp` | total patient time of the historical placebo data |
+| \\PT\_{HP}\\ | `pt_hp` | total patient time of the historical placebo data in patient-years |
 | \\DF_p\\ | `df_p` | discount factor |
 |  | `mu_d_prior`, `sigma_d_prior` | shape and rate of the priors of \\\mu_d\\ and \\\sigma_d\\ (defaults c(mu_hp, 1) and c(sigma_hp, 1)) |
 | \\t^\*\\ | `t_star` | time at which the relative risk and the cumulative incidences are evaluated |
@@ -101,13 +101,14 @@ fit
 #> Relative risk: ratio of cumulative incidences at t_star = 104 
 #> P(RR(t_star) > 1 | data) = 0.6967
 #> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 0.001
 #> Posterior of RR(t_star): mean 3.205, median 2.097, 95% interval (5.798e-28, 13.52)
 #> Cumulative incidence at t_star = 104: placebo 0.04739, study drug 0.08356, difference 0.03616
 summary(fit)
-#>     model      prob signal  rr_mean rr_median     rr_lower rr_upper ip_placebo
-#> 1 LL_BERN 0.6966964  FALSE 3.204699  2.096947 5.798076e-28 13.52066  0.0473919
-#>      ip_drug ip_difference       error
-#> 1 0.08355556    0.03616366 0.001012859
+#>     model   quantity crit      prob cutoff signal  rr_mean rr_median
+#> 1 LL_BERN RR(t_star)    1 0.6966964   0.95  FALSE 3.204699  2.096947
+#>       rr_lower rr_upper ip_placebo    ip_drug ip_difference       error
+#> 1 5.798076e-28 13.52066  0.0473919 0.08355556    0.03616366 0.001012859
 ```
 
 The plot method draws the posterior density of \\RR(104)\\ with the
@@ -146,6 +147,44 @@ can be extremely small (here 5.798e-28), because the study drug
 incidence at \\t^\*\\ tends to 0 in the tail of the prior of \\\mu_d\\,
 which the blinded data hardly restrict. The posterior median and the
 upper limit of the interval are the summaries to use.
+
+### Units of the patient time and of the follow-up time
+
+The Gamma priors of \\\mu_p\\ and \\\sigma_p\\ have the rate \\PT\_{HP}
+/ DF_p\\, so a larger value of `pt_hp` makes them narrower. Duncan
+(2026, Section 3.4) gives \\PT\_{HP}\\ in patient-years, and `pt_hp`
+should be given in this unit, also when `t` and `t_star` are in weeks.
+With the same historical data in patient-years, patient-months and
+patient-weeks, the posterior probability for the example is
+
+``` r
+
+prob_of <- function(pt_hp, weeks = 1) {
+  # weeks: number of weeks in the time unit of t and t_star
+  llbern_post(y = d$event, t = d$follow_up / weeks, k = 1,
+              mu_hp = 7.3 - log(weeks), sigma_hp = 0.8, pt_hp = pt_hp,
+              df_p = 2, t_star = 104 / weeks, details = FALSE,
+              control = list(check = FALSE))$prob
+}
+pt_years <- 75 * 104 / 52
+c(years = prob_of(pt_years), months = prob_of(12 * pt_years),
+  weeks = prob_of(52 * pt_years))
+#>     years    months     weeks 
+#> 0.6972028 0.9405730 0.9559471
+```
+
+The time unit of `t` changes the result as well, because \\\mu\\ is the
+logarithm of a time and the variances of its priors depend on its value.
+With `t`, `t_star` and `mu_hp` in years instead of weeks:
+
+``` r
+
+prob_of(pt_years, weeks = 52)
+#> [1] 0.7897208
+```
+
+Both units should therefore be fixed when the analysis is planned and
+stated with the results.
 
 ## Numerical integration
 
@@ -254,16 +293,11 @@ difference divided by the SE.
 | L3   | placebo incidence         |   0.0505 | 0.0505 |   -2.5e-05 | 8.6e-05 |  0.29 |
 | L3   | study drug incidence      |   0.0583 | 0.0583 |   -1.1e-05 | 5.1e-04 |  0.02 |
 
-In all 12 items, the blindssd value is within 1.2 standard errors of the
-MCMC value, and 12 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0030, while the SEs
-of the MCMC probabilities are between 0.0017 and 0.0025. The integration
-error estimates of blindssd for these data sets are between 2.5e-04 and
-1.1e-03. Differences of this size are expected from the Monte Carlo
-error of MCMC alone, so the difference between the numerical integration
-of blindssd and MCMC is negligible in practice. The validation script
-judges an item PASS when the difference is at most four standard errors;
-12 of the 12 compared items are PASS.
+12 of the 12 items are PASS (a difference of at most four standard
+errors), and the largest difference is 1.2 standard errors.
+[`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
+compares the errors of the numerical integration and of MCMC for all
+models.
 
 ## References
 

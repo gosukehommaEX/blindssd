@@ -96,12 +96,12 @@
 <div class="section level2">
 <h2 id="two-rules-without-a-prior">Two rules without a prior<a class="anchor" aria-label="anchor" href="#two-rules-without-a-prior"></a>
 </h2>
-<p>blindssd is a package of Bayesian methods. This article describes the
-two frequentist rules that it contains for comparison: the sequential
-probability ratio test (SPRT) of Wald (1945), which Yao et al. (2013)
-and Ye et al. (2020) apply to blinded safety data, and the maximized
-SPRT (MaxSPRT) of Kulldorff et al. (2011), which Ye et al. (2020) also
-apply. Like the Bayesian posterior probability threshold (BPPT) method
+<p>This article describes two frequentist rules that blindssd contains
+for comparison with the Bayesian methods: the sequential probability
+ratio test (SPRT) of Wald (1945), which Yao et al. (2013) and Ye et
+al. (2020) apply to blinded safety data, and the maximized SPRT
+(MaxSPRT) of Kulldorff et al. (2011), which Ye et al. (2020) also apply.
+Like the Bayesian posterior probability threshold (BPPT) method
 (<code><a href="../articles/sequential.html">vignette("sequential")</a></code>), both rules use only the pooled
 data: the number of subjects with the event among all subjects, or the
 number of events in the total exposure. They compare the pooled
@@ -228,12 +228,36 @@ subjects for the critical value of the plan:</p>
 <span><span class="co">#&gt; 1  38      6 3.041611  1.875005</span></span>
 <span><span class="co">#&gt; 2  85     10 3.016422  2.145279</span></span>
 <span><span class="co">#&gt; 3 121     13 3.208054  2.424899</span></span></code></pre></div>
+<p>This boundary does not keep the type I error of the plan. The
+critical value belongs to the planned analyses, and with more analyses,
+or with analyses at other numbers of subjects, the probability of a
+signal under <span class="math inline">\(p_0\)</span> can exceed <span class="math inline">\(\alpha\)</span>. The result shows this probability
+(attribute <code>prob_null</code>). With the critical value of the plan
+above (an analysis after every 40 subjects) and analyses after every 40,
+20, 10 and 1 subjects, it is</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">steps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">20</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">prob_null</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">steps</span>, <span class="kw">function</span><span class="op">(</span><span class="va">step</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/maxsprt_boundary.html">maxsprt_boundary</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="va">step</span>, <span class="fl">400</span>, by <span class="op">=</span> <span class="va">step</span><span class="op">)</span>, rate0 <span class="op">=</span> <span class="va">p0</span>,</span>
+<span>                        llr_crit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">maxsprt</span>, <span class="st">"llr_crit"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">b</span>, <span class="st">"prob_null"</span><span class="op">)</span></span>
+<span><span class="op">}</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>step <span class="op">=</span> <span class="va">steps</span>, prob_null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">prob_null</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   step prob_null</span></span>
+<span><span class="co">#&gt; 1   40    0.0480</span></span>
+<span><span class="co">#&gt; 2   20    0.0642</span></span>
+<span><span class="co">#&gt; 3   10    0.0794</span></span>
+<span><span class="co">#&gt; 4    1    0.1412</span></span></code></pre></div>
+<p><code>prob_null</code> should therefore be checked when the analyses
+differ from the plan. If it exceeds <span class="math inline">\(\alpha\)</span>, the critical value has to be
+computed again with <code>alpha</code> for the actual and the remaining
+planned analyses.</p>
 <p>For the total exposure, the arguments are <code>exposure</code> and a
 rate per unit of exposure. Early in a trial, very few events can give a
 signal. The argument <code>min_events</code> sets the smallest number of
 events with a signal; Kulldorff and Silva (2017) recommend 3 to 6
 events. For a background rate of 1 per 100 patient-years:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/maxsprt_boundary.html">maxsprt_boundary</a></span><span class="op">(</span>exposure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">500</span>, by <span class="op">=</span> <span class="fl">50</span><span class="op">)</span>, rate0 <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>                 min_events <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Smallest event count with a signal (MaxSPRT)</span></span>
@@ -258,7 +282,7 @@ events. For a background rate of 1 per 100 patient-years:</p>
 The prior of the pooled proportion is <span class="math inline">\(\mathrm{Beta}(1, 19)\)</span>, whose mean is <span class="math inline">\(p_0\)</span>, and the thresholds of the posterior
 probability that the pooled proportion exceeds <span class="math inline">\(p_0\)</span> are 0.95 and 0.98. The values are the
 exact probabilities of a signal at any analysis:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">sprt</span>, <span class="va">maxsprt</span><span class="op">)</span></span>
 <span><span class="va">rules</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.95</span>, <span class="fl">0.98</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">cutoff</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/bppt_boundary.html">bppt_boundary</a></span><span class="op">(</span>n <span class="op">=</span> <span class="va">looks</span>, prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">19</span><span class="op">)</span>, crit <span class="op">=</span> <span class="va">p0</span>, cutoff <span class="op">=</span> <span class="va">cutoff</span><span class="op">)</span></span>
@@ -300,7 +324,7 @@ by a prior distribution, such as <code><a href="../reference/bdribs_post.html">b
 results take the uncertainty into account.</li>
 </ul>
 <p>The critical counts of the four rules:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="va">looks</span>, times <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">y_crit</span><span class="op">)</span>,</span>
 <span>                rule <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">looks</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                              levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">rules</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -318,7 +342,7 @@ results take the uncertainty into account.</li>
 <p><img src="sprt_files/figure-html/boundaries-1.png" class="r-plt" alt="Smallest count with a signal of the four rules" width="576"></p>
 <p><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> of the result of <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> draws the
 probability of a signal so far for one rule:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/bppt_oc.html">bppt_oc</a></span><span class="op">(</span><span class="va">maxsprt</span>, rate_c <span class="op">=</span> <span class="fl">0.05</span>, rate_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.15</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="sprt_files/figure-html/oc-plot-1.png" class="r-plt" alt="Probability of a signal of the MaxSPRT so far" width="576"></p>
 </div>
@@ -330,15 +354,15 @@ subjects of an arm. With staggered entry, the subjects have different
 follow-up times at an analysis, and <code><a href="../reference/sim_oc.html">sim_oc()</a></code> and
 <code><a href="../reference/compare_oc.html">compare_oc()</a></code> apply the rules to simulated trials as the
 models <code>"SPRT"</code> and <code>"MAXSPRT"</code>. The settings are
-given in the argument <code>priors</code>, although they are not priors.
-In the following design, 400 subjects enter uniformly over 52 weeks and
-are followed up for 26 weeks, and the analyses are at weeks 26, 52 and
-78. The Poisson likelihood with the total time at risk takes the
-different follow-up times into account. The critical value of the
-MaxSPRT is computed for the exposure that is expected at the three
-analyses under the background rate, which corresponds to an incidence of
-5% in 26 weeks:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+given in <code>priors$sprt</code> and <code>priors$maxsprt</code>. In
+the following design, 400 subjects enter uniformly over 52 weeks and are
+followed up for 26 weeks, and the analyses are at weeks 26, 52 and 78.
+The Poisson likelihood with the total time at risk takes the different
+follow-up times into account. The critical value of the MaxSPRT is
+computed for the exposure that is expected at the three analyses under
+the background rate, which corresponds to an incidence of 5% in 26
+weeks:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rate_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span> <span class="op">/</span> <span class="fl">26</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">400</span>, k <span class="op">=</span> <span class="fl">1</span>, accrual <span class="op">=</span> <span class="fl">52</span>, follow_up <span class="op">=</span> <span class="fl">26</span>,</span>
 <span>               analysis_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">26</span>, <span class="fl">52</span>, <span class="fl">78</span><span class="op">)</span>, dist <span class="op">=</span> <span class="st">"exponential"</span>,</span>
@@ -357,7 +381,7 @@ analyses under the background rate, which corresponds to an incidence of
 <span><span class="co">#&gt; 1  2556.110     11 2.622139  1.889092</span></span>
 <span><span class="co">#&gt; 2  7624.999     24 2.254539  1.808509</span></span>
 <span><span class="co">#&gt; 3 10137.777     30 2.163953  1.775343</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>null <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.05</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                  doubled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.10</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                  tripled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>par_d <span class="op">=</span> <span class="fu">rate_of</span><span class="op">(</span><span class="fl">0.15</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -385,7 +409,7 @@ analyses under the background rate, which corresponds to an incidence of
 <span><span class="co">#&gt;   tripled    BPPT 0.5425 0.9425 0.9750 0.975</span></span>
 <span><span class="co">#&gt;   tripled    SPRT 0.1575 0.8425 0.9325 0.935</span></span>
 <span><span class="co">#&gt;   tripled MAXSPRT 0.4650 0.9050 0.9675 0.968</span></span></code></pre></div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">)</span></span></code></pre></div>
 <p><img src="sprt_files/figure-html/sim-plot-1.png" class="r-plt" alt="Proportion of trials with a signal in each scenario" width="576"></p>
 <p>The Bayesian models of blindssd can be added to <code>models</code>,
@@ -412,9 +436,12 @@ of the SPRT and log likelihood ratios of the MaxSPRT
 ratios that are published as numbers are reproduced (8 of 8 PASS). With
 <span class="math inline">\(\beta = 0.1\)</span> as stated in the
 article, 7 of the 9 critical numbers of the SPRT are reproduced, and
-with <span class="math inline">\(\beta = 0.2\)</span>, 9 of 9. The
-article does not give the settings of the critical values of the
-MaxSPRT, so these 9 values are not judged (INFO).</li>
+with <span class="math inline">\(\beta = 0.2\)</span>, 9 of 9. This does
+not show that the article used <span class="math inline">\(\beta =
+0.2\)</span>: all values are obtained when <span class="math inline">\((1 - \beta) / \alpha\)</span> is between about
+14.4 and 16.4. The critical values of the MaxSPRT are not reproduced:
+the article does not give their settings, so these 9 values are not
+judged (NOT JUDGED).</li>
 <li>Kulldorff and Silva (2017) give exact critical values of the MaxSPRT
 for Poisson data that are monitored continuously, up to an upper limit
 of the expected number of events. As a signal can occur only at the time

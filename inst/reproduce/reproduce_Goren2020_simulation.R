@@ -17,9 +17,9 @@
 # Output: inst/reproduce/results/Goren2020_simulation.rds (goren_out_file;
 #   read by reproduce_Goren2020_table2.R). Do not rerun unless the model code
 #   changes.
-# Run time: about 30 minutes with 20 cores (extrapolated from two short
-#   runs on 2026-11-28), or one to two hours on one core (multibin_post()
-#   takes about 0.1 to 0.15 seconds per data set).
+# Run time: 30 to 50 minutes on one core (multibin_post() takes 0.05 to 0.07
+#   seconds per data set; short runs on 2026-12-30). The saved results took
+#   35 minutes with 20 cores of a laptop (element run_time of the output).
 #
 # Design: four studies of 200, 400, 800 and 1600 subjects with
 # randomization 1:1 (the number on control is Binomial(N, 1/2), Table 1 of

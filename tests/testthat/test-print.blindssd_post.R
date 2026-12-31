@@ -40,3 +40,25 @@ test_that("print.blindssd_post does not show the summaries that are NA", {
   expect_true(any(grepl("Posterior of rr: mean [0-9.]+$", out2)))
   expect_false(any(grepl("NA", out2, fixed = TRUE)))
 })
+
+test_that("print.blindssd_post shows the error estimate of the probability", {
+  line <- "Integration error estimate of this probability:"
+  has <- function(x, what) {
+    any(grepl(what, capture.output(print(x)), fixed = TRUE))
+  }
+  fit <- canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+  expect_true(has(fit, line))
+  expect_false(has(fit, "Note:"))
+  # a note when the probability is within the error of the threshold
+  near <- fit
+  near$integration$error <- 1e-5
+  near$cutoff <- fit$prob - 0.9e-5
+  expect_true(has(near, "Note:"))
+  near$cutoff <- fit$prob - 1.1e-5
+  expect_false(has(near, "Note:"))
+  # no estimate, and a closed form
+  expect_false(has(bdribs_post(y = 5, exposure = 500, k = 2,
+                               lambda_hp = 18 / 4000, pt_hp = 4000), line))
+  expect_false(has(bppt_post(y = 3, n = 50, prior = c(1, 9), crit = 0.1),
+                   line))
+})

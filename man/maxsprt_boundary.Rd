@@ -30,7 +30,10 @@ null hypothesis.}
 \item{min_events}{Smallest count that can give a signal.}
 
 \item{llr_crit}{Critical value of the log likelihood ratio; computed by
-default.}
+default. A given value (for example, that of the plan when the analyses
+take place at other times) does not limit the probability of a signal
+under \code{rate0} to \code{alpha}; check the attribute
+\code{prob_null} of the result.}
 }
 \value{
 A data frame of class \code{blindssd_boundary} (with \code{print}

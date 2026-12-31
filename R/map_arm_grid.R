@@ -7,7 +7,7 @@
 #' maximum on \eqn{z \in [-30, 30]}{z in [-30, 30]}).
 #'
 #' @param y Event indicators.
-#' @param t Times at risk.
+#' @param t Follow-up times.
 #' @param n_pi Gauss-Legendre nodes per panel (8 panels).
 #'
 #' @return A list with \code{l1} (\eqn{\log \pi}{log(pi)}), \code{l0}

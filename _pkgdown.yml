@@ -4,6 +4,10 @@ template:
   bootstrap: 5
   math-rendering: mathjax
 
+authors:
+  sidebar:
+    roles: [aut, cre, ctb]
+
 reference:
 - title: Posterior probability of a safety signal
   desc: >

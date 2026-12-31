@@ -130,3 +130,16 @@ test_that("canary_post gives the posterior distribution function", {
                        likelihood = "poisson", crit = 2)
   check_post_cdf(fpois, fpois$rr)
 })
+
+test_that("canary_post matches the reference with Poisson counts and k = 3", {
+  # reference: inst/validation/python/ref_unequal_settings.py
+  fit <- canary_post(y = 12, n = 100, k = 3, prior_c = c(2, 100),
+                     likelihood = "poisson")
+  expect_equal(fit$prob, 0.9764489359276184, tolerance = 1e-6)
+  expect_equal(unname(fit$rr[c("lower", "median", "upper")]),
+               c(1.0166686193056234, 3.3223715071279374,
+                 10.895836492806389), tolerance = 1e-5)
+  expect_equal(unname(fit$estimates[c("lambda_c", "metric")]),
+               c(0.038690915669453964, 3.9876007237651097),
+               tolerance = 1e-6)
+})

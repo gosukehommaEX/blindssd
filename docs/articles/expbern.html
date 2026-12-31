@@ -270,13 +270,14 @@ the incidence of 10%, discounted by <span class="math inline">\(DF =
 <span><span class="co">#&gt; Relative risk: rate ratio r of study drug to placebo</span></span>
 <span><span class="co">#&gt; P(r &gt; 1 | data) = 0.751</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 1.2e-10</span></span>
 <span><span class="co">#&gt; Posterior of r: mean Inf, median 1.626, 95% interval (0.2321, 5.326)</span></span>
 <span><span class="co">#&gt; Cumulative incidence at t_star = 52: placebo 0.1094, study drug 0.1638, difference 0.05434</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      model      prob signal rr_mean rr_median  rr_lower rr_upper ip_placebo</span></span>
-<span><span class="co">#&gt; 1 EXP_BERN 0.7510482  FALSE     Inf  1.625838 0.2321424 5.326323  0.1094196</span></span>
-<span><span class="co">#&gt;     ip_drug ip_difference        error</span></span>
-<span><span class="co">#&gt; 1 0.1637567    0.05433711 1.163648e-10</span></span></code></pre></div>
+<span><span class="co">#&gt;      model quantity crit      prob cutoff signal rr_mean rr_median  rr_lower</span></span>
+<span><span class="co">#&gt; 1 EXP_BERN        r    1 0.7510482   0.95  FALSE     Inf  1.625838 0.2321424</span></span>
+<span><span class="co">#&gt;   rr_upper ip_placebo   ip_drug ip_difference        error</span></span>
+<span><span class="co">#&gt; 1 5.326323  0.1094196 0.1637567    0.05433711 1.163648e-10</span></span></code></pre></div>
 <p>The plot method draws the posterior density of <span class="math inline">\(r\)</span> with the critical value (solid line),
 the posterior probability above it (shaded) and the 95% credible
 interval (dashed lines); <code>type = "cdf"</code> draws the
@@ -640,15 +641,10 @@ Ratio is the absolute difference divided by the SE.</p>
 </tr>
 </tbody>
 </table>
-<p>In all 12 items, the blindssd value is within 1.5 standard errors of
-the MCMC value, and 12 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0051, while the SEs
-of the MCMC probabilities are between 0.0013 and 0.0034. Differences of
-this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of blindssd and MCMC is
-negligible in practice. The validation script judges an item PASS when
-the difference is at most four standard errors; 12 of the 12 items are
-PASS.</p>
+<p>12 of the 12 items are PASS (a difference of at most four standard
+errors), and the largest difference is 1.5 standard errors.
+<code><a href="../articles/mcmc.html">vignette("mcmc")</a></code> compares the errors of the numerical
+integration and of MCMC for all models.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

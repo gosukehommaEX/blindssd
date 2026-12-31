@@ -299,15 +299,11 @@ be 0.5. The column Ratio is the absolute difference divided by the SE.
 | B7   | P(r \<= blindssd median) |   0.5000 | 0.5017 |   -1.7e-03 | 2.3e-03 |  0.74 |
 | B7   | mean of r                |   1.9489 | 1.9450 |    3.9e-03 | 4.8e-03 |  0.82 |
 
-In all 35 items, the blindssd value is within 2.6 standard errors of the
-MCMC value, and 33 items are within two standard errors. The largest
-absolute difference in a posterior probability is 0.0036, while the SEs
-of the MCMC probabilities are between 0.0015 and 0.0023. Differences of
-this size are expected from the Monte Carlo error of MCMC alone, so the
-difference between the numerical integration of blindssd and MCMC is
-negligible in practice. The validation script judges an item PASS when
-the difference is at most four standard errors; 35 of the 35 items are
-PASS.
+35 of the 35 items are PASS (a difference of at most four standard
+errors), and the largest difference is 2.6 standard errors.
+[`vignette("mcmc")`](https://gosukehommaex.github.io/blindssd/articles/mcmc.md)
+compares the errors of the numerical integration and of MCMC for all
+models.
 
 ## References
 

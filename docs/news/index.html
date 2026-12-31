@@ -72,7 +72,30 @@
 <li>
 <code><a href="../articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="../articles/expbern.html">vignette("expbern")</a></code> and the help pages of <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> and <code><a href="../reference/expbern_post.html">expbern_post()</a></code> show how <code>lambda_hp</code> and <code>pt_hp</code> follow from a proportion, a rate or a number of events in historical data.</li>
 <li>
-<code>inst/reproduce</code> also reproduces the SPRT boundary of Yao et al. (2013) and the exact critical values, powers and type I errors of the MaxSPRT of Kulldorff and Silva (2017), and judges the critical numbers of the SPRT of Ye et al. (2020), which were shown for information only before. <code>inst/validation</code> compares the new functions with independent Python computations and with the R package Sequential.</li>
+<code>inst/reproduce</code> also reproduces the SPRT boundary of Yao et al. (2013) and the exact critical values, powers and type I errors of the MaxSPRT of Kulldorff and Silva (2017), and judges the critical numbers of the SPRT of Ye et al. (2020), which were not judged before. <code>inst/validation</code> compares the new functions with independent Python computations and with the R package Sequential.</li>
+<li>Changes of the interface:
+<ul><li>
+<code><a href="../reference/bdribs_grid.html">bdribs_grid()</a></code> has the order of arguments of <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> (<code>k</code> before <code>lambda_hp</code>). Calls that give <code>lambda_hp</code> or <code>k</code> by position have to be changed; calls with names are not affected.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a <code>blindssd_post</code> object has the new columns <code>quantity</code>, <code>crit</code> and <code>cutoff</code>, which show the tested quantity and the rule.</li>
+<li>
+<code><a href="../reference/sim_oc.html">sim_oc()</a></code> and <code><a href="../reference/compare_oc.html">compare_oc()</a></code> stop when <code>design</code>, <code>priors</code> or an element of <code>priors</code> contains a name that is not used, instead of ignoring it, and when a model is given twice. <code><a href="../reference/compare_oc.html">compare_oc()</a></code> checks all scenarios before the first simulation.</li>
+<li>The functions name the missing argument and its meaning when a required prior is not given, and check the values of <code>control</code>. <code><a href="../reference/sim_blinded.html">sim_blinded()</a></code> needs increasing values of <code>analysis_time</code> and stops when all subjects would be in one group. A mixture prior whose weights do not sum to 1 gives a warning.</li>
+</ul></li>
+<li>
+<code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> of a <code>blindssd_post</code> object shows the estimate of the integration error, with a note when the posterior probability is so close to the threshold that the error could change the signal.</li>
+<li>
+<code><a href="../reference/count_chart.html">count_chart()</a></code> returned a quantile that was too large by one when the distribution function equals the probability exactly (for example the median for one subject); the quantiles of the sample size in <code><a href="../reference/bppt_oc.html">bppt_oc()</a></code> have the same correction. No other computed value has changed.</li>
+<li>
+<code><a href="../reference/compare_oc.html">compare_oc()</a></code> with <code>n_cores &gt; 1</code> works when blindssd is installed in a library that is not in the default library paths.</li>
+<li>The help page of <code><a href="../reference/llbern_post.html">llbern_post()</a></code> and <code><a href="../articles/llbern.html">vignette("llbern")</a></code> state that <code>pt_hp</code> is in patient-years and show how other units change the result.</li>
+<li>The help page of <code><a href="../reference/maxsprt_boundary.html">maxsprt_boundary()</a></code> and <code><a href="../articles/sprt.html">vignette("sprt")</a></code> explain that a critical value that is used at other analyses than planned does not keep the type I error, and how to check it.</li>
+<li>The README and <code><a href="../articles/blindssd.html">vignette("blindssd")</a></code> define the exposure time, the time at risk and the follow-up time, state what blinded data cannot show, and give guidance on the choice of the model.</li>
+<li>The results of <code>inst/reproduce</code> and <code>inst/validation</code> have the new categories NOT JUDGED (a published value that cannot be judged, because the article does not report the settings) and NO REFERENCE (no published value) instead of INFO. The README lists the published values that are not reproduced.</li>
+<li>
+<code>inst/reproduce</code> reproduces the simulation of Brock et al. (2023): the historical subjects now have the follow-up times of the test data of the authors’ package bssd (0.5, 1 and 1.5 years) instead of one year, and the remaining differences for few historical events are explained by the default constraint of the mixture approximation with RBesT. The functions <code><a href="../reference/map_beta.html">map_beta()</a></code> and <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> are unchanged.</li>
+<li>
+<code>inst/validation/validate_bssd_package.R</code> compares <code><a href="../reference/map_beta.html">map_beta()</a></code> and <code><a href="../reference/mapbern_post.html">mapbern_post()</a></code> with the package bssd of the authors of Brock et al. (2023).</li>
 <li>The title of the package is now “Safety Signal Detection for Blinded Clinical Trial Data”. Md Nazir Uddin is added as a contributor.</li>
 <li>The README gives the installation from CRAN and shows badges with the version on CRAN and the numbers of downloads.</li>
 </ul></div>

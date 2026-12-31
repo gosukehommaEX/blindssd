@@ -17,6 +17,21 @@
 #' \code{sigma_hp}). The priors for the study drug parameters can be changed
 #' with \code{mu_d_prior} and \code{sigma_d_prior}.
 #'
+#' \eqn{PT_{HP}}{pt_hp} is the number of patient-years of the historical
+#' placebo data (Duncan, 2026, Section 3.4). Its value divided by
+#' \code{df_p} is the rate parameter of the priors of \eqn{\mu_p}{mu_p} and
+#' \eqn{\sigma_p}{sigma_p}, whose variances are
+#' \eqn{\mu DF_p / PT_{HP}}{mu_hp * df_p / pt_hp} and
+#' \eqn{\sigma DF_p / PT_{HP}}{sigma_hp * df_p / pt_hp}. In contrast to
+#' \code{\link{bdribs_post}} and \code{\link{expbern_post}}, the time unit
+#' does not cancel: the same historical data given in patient-weeks would
+#' make the two variances 52 times smaller and can change the conclusion.
+#' \code{pt_hp} is therefore given in patient-years also when \code{t} is in
+#' weeks. The result also depends on the time unit of \code{t}, because
+#' \eqn{\mu}{mu} is the logarithm of a time and changes with the unit, but
+#' the rate parameters do not. \code{vignette("llbern")} shows the size of
+#' both effects for an example.
+#'
 #' Duncan (2026) does not state which relative risk is used for the signal
 #' criterion of this model. This function uses the ratio of the cumulative
 #' incidences at the time \code{t_star},
@@ -57,8 +72,10 @@
 #' \code{control$n_inner} when there are few events and
 #' \code{control$n_outer} when there are many; with many events, the
 #' Gauss-Legendre rule of the three outer coordinates limits the accuracy.
-#' The error estimate refers to \code{prob}; the error of the quantiles of
-#' \eqn{RR(t^*)}{RR(t_star)} can be larger.
+#' The error estimate refers to \code{prob}. The quantiles of
+#' \eqn{RR(t^*)}{RR(t_star)} and the posterior means can be less accurate,
+#' by several percent in extreme data such as an event in every subject; a
+#' second fit with more nodes shows whether they are stable.
 #'
 #' The posterior mean of \eqn{RR(t^*)}{RR(t_star)} can be unstable because
 #' its posterior distribution may have a heavy right tail; the posterior
@@ -67,14 +84,19 @@
 #' @param y Vector of event indicators (1 if the subject had at least one
 #'   occurrence of the event during follow-up, 0 otherwise).
 #' @param t Vector of follow-up times (positive), in the time unit for which
-#'   \code{mu_hp} and \code{sigma_hp} were estimated.
+#'   \code{mu_hp} and \code{sigma_hp} were estimated: for every subject the
+#'   time from entry to the analysis, or to the end of the follow-up if that
+#'   is earlier. This is also the value for subjects with the event; it is
+#'   not the time to the event.
 #' @param k Randomization ratio of study drug to placebo (\code{k:1}).
 #' @param mu_hp Location parameter \eqn{\mu}{mu} of the log-logistic
 #'   distribution estimated from historical placebo data (positive).
 #' @param sigma_hp Scale parameter \eqn{\sigma}{sigma} of the log-logistic
 #'   distribution estimated from historical placebo data (positive).
-#' @param pt_hp Total patient time of the historical placebo population.
-#' @param df_p Discount factor for the historical placebo data.
+#' @param pt_hp Total patient time of the historical placebo population in
+#'   patient-years, for any time unit of \code{t} (see Details).
+#' @param df_p Discount factor for the historical placebo data; a larger
+#'   value gives less weight to them.
 #' @param mu_d_prior Shape and rate of the Gamma prior for \eqn{\mu_d}{mu_d};
 #'   the default is \code{c(mu_hp, 1)}.
 #' @param sigma_d_prior Shape and rate of the Gamma prior for
@@ -127,6 +149,12 @@ llbern_post <- function(y, t, k = 1, mu_hp, sigma_hp, pt_hp, df_p = 1,
                         sigma_d_prior = c(sigma_hp, 1), t_star, rr0 = 1,
                         cutoff = 0.95, level = 0.95, details = TRUE,
                         control = list()) {
+  check_given(missing(mu_hp), "mu_hp",
+              "location parameter from the historical placebo data")
+  check_given(missing(sigma_hp), "sigma_hp",
+              "scale parameter from the historical placebo data")
+  check_given(missing(pt_hp), "pt_hp",
+              "patient-years of the historical placebo population")
   dat <- check_subject_data(y, t)
   check_num(k, "k", lower = 0, lower_open = TRUE)
   check_num(mu_hp, "mu_hp", lower = 0, lower_open = TRUE)
