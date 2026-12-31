@@ -194,13 +194,16 @@ The article examines the influence of the weight with several values. Here,
 the interval becomes narrower as the weight increases, and the estimate changes
 little:
 
+```{r lin-ggplot2, message = FALSE, warning = FALSE}
+library(ggplot2)
+```
+
 ```{r lin-weights, fig.height = 3.2, fig.alt = "Posterior median and 95 percent interval of the common rate ratio for five weights of the blinded studies"}
 w <- c(0, 0.2, 0.5, 0.8, 1)
 tab <- do.call(rbind, lapply(w, function(v) {
   summary(multibin_post(y, n, k = k, prior_c = c(7, 493),
                         unblinded = unblinded, weight = v))
 }))
-library(ggplot2)
 ggplot(cbind(tab, weight = w),
        aes(x = rr_median, xmin = rr_lower, xmax = rr_upper,
            y = factor(weight))) +
