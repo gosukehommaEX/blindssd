@@ -14,10 +14,12 @@ Description: Computes the posterior probability of a safety signal from
     risk, with the monitoring tools of Waterhouse et al. (2022)
     <doi:10.1002/pst.2175>; the binomial model of Ball and Schnell (2016)
     <doi:10.1007/978-3-319-42568-9_17>; the meta-analysis of several blinded
-    studies of Goren et al. (2020) <doi:10.1007/s43441-020-00183-7>; the
-    method of Gould and Wang (2017) <doi:10.1002/sim.7129>; the
-    exponential Bernoulli and log-logistic Bernoulli mixture models of Duncan
-    (2026) <doi:10.1080/10543406.2024.2395532>; the exposure-time Poisson
+    studies of Goren et al. (2020) <doi:10.1007/s43441-020-00183-7>, also
+    combined with unblinded studies as in Lin et al. (2020)
+    <doi:10.1016/j.cct.2020.106068>; the method of Gould and Wang (2017)
+    <doi:10.1002/sim.7129>; the exponential Bernoulli and log-logistic
+    Bernoulli mixture models of Duncan (2026)
+    <doi:10.1080/10543406.2024.2395532>; the exposure-time Poisson
     model of Schnell and Ball (2016) <doi:10.1177/2168479016656702>; the
     meta-analytic predictive prior and mixture likelihood of Brock et al.
     (2023) <doi:10.1002/pst.2278>; the Bayesian posterior probability

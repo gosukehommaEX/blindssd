@@ -61,7 +61,7 @@ and
 | BINBETA        | Python               |     56 |            8.2e-06 |
 | EXPTIME        | Python               |     36 |            4.1e-08 |
 | MAPBERN        | Python               |     62 |            1.2e-06 |
-| MULTIBIN       | Python               |     20 |            2.5e-07 |
+| MULTIBIN       | Python               |     45 |            2.9e-06 |
 | CANARY         | Python               |     33 |            5.8e-07 |
 | EXP_BERN       | Python               |     30 |            5.3e-08 |
 | EXP_BERN       | finer grid           |      8 |            7.7e-09 |
@@ -73,7 +73,7 @@ and
 | Priors         | Python               |     26 |            2.6e-10 |
 
 - The models with one or two integration variables, the MAP prior, BPPT,
-  the control charts and the priors: all 1012 values agree within
+  the control charts and the priors: all 1037 values agree within
   8.2e-06. BDRIBS, whose single integral is computed by adaptive
   quadrature, is compared with Python in the tests of the package
   (`tests/testthat/test-bdribs_post.R`).
@@ -92,7 +92,7 @@ and
 - MCMC with JAGS (`validate_jags.R`, `validate_jags_methods.R`) and with
   the bdribs package of the authors of BDRIBS
   (`validate_bdribs_package.R`), with 4 chains of 50,000 iterations
-  after a burn-in of 5,000 for the JAGS models: 75 of the 75 values
+  after a burn-in of 5,000 for the JAGS models: 81 of the 81 values
   agree within four Monte Carlo standard errors, and the largest
   difference is 2.6 standard errors. The median Monte Carlo standard
   error of these values is 1.7e-03.
@@ -143,9 +143,9 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.08 | 0.7909 |
-| EXP_BERN |    0.27 | 0.8203 |
-| LL_BERN  |    6.48 | 0.9351 |
+| BDRIBS1  |    0.07 | 0.7909 |
+| EXP_BERN |    0.32 | 0.8203 |
+| LL_BERN  |    6.64 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,

@@ -31,7 +31,7 @@ the sequential probability ratio test (SPRT) and the maximized SPRT
 | BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) | number of subjects with the event and total exposure time | rate ratio | [`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md) |
 | BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | [`bdribs_post()`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md) | number of subjects with the event and total time at risk | rate ratio | [`vignette("bdribs2")`](https://gosukehommaex.github.io/blindssd/articles/bdribs2.md) |
 | BINBETA (Ball and Schnell, 2016) | [`binbeta_post()`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md) | numbers of subjects and of subjects with the event | study drug proportion or ratio | [`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md) |
-| MULTIBIN (Goren et al., 2020) | [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md) | the same, for each of several studies | common rate ratio | [`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md) |
+| MULTIBIN (Goren et al., 2020; Lin et al., 2020) | [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md) | the same, for each of several studies; completed studies also with unblinded data | common rate ratio | [`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md) |
 | CANARY (Gould and Wang, 2017) | [`canary_post()`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md) | total event count, with external control data | ratio, difference or odds ratio | [`vignette("canary")`](https://gosukehommaex.github.io/blindssd/articles/canary.md) |
 | EXP_BERN (Duncan, 2026) | [`expbern_post()`](https://gosukehommaex.github.io/blindssd/reference/expbern_post.md) | event indicator and follow-up time of each subject | rate ratio | [`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md) |
 | LL_BERN (Duncan, 2026) | [`llbern_post()`](https://gosukehommaex.github.io/blindssd/reference/llbern_post.md) | event indicator and follow-up time of each subject | ratio of the cumulative incidences at `t_star` | [`vignette("llbern")`](https://gosukehommaex.github.io/blindssd/articles/llbern.md) |
@@ -540,6 +540,7 @@ The numbers of items are
 | reproduce_Gould2016.csv | 20 | 12 | 0 | 6 | 0 |
 | reproduce_Gould2017.csv | 71 | 17 | 0 | 0 | 0 |
 | reproduce_Kulldorff2017.csv | 256 | 0 | 0 | 0 | 0 |
+| reproduce_Lin2020.csv | 66 | 13 | 0 | 3 | 0 |
 | reproduce_Mukhopadhyay2018.csv | 82 | 4 | 0 | 0 | 1 |
 | reproduce_Schnell2016.csv | 27 | 4 | 0 | 12 | 6 |
 | reproduce_Schnell2016_table1.csv | 2 | 4 | 0 | 0 | 0 |
@@ -551,9 +552,9 @@ The numbers of items are
 | validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
 | validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
 | validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
-| validate_jags_methods.csv | 16 | 0 | 0 | 0 | 1 |
+| validate_jags_methods.csv | 22 | 0 | 0 | 0 | 1 |
 | validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
-| validate_methods_python.csv | 253 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 278 | 0 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
 | validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |
@@ -562,9 +563,9 @@ The reproduction covers Table 1, the hypothetical examples and the
 operating characteristics of Mukhopadhyay et al. (2018), Table 1, Figure
 1 and the simulations of Figures 2 to 10 of Duncan (2026), and the
 published results of Schnell and Ball (2016), Gould and Wang (2017),
-Brock et al. (2023), Goren et al. (2020), Waterhouse et al. (2022), Ball
-(2011), Ye et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff
-and Silva (2017).
+Brock et al. (2023), Goren et al. (2020), Lin et al. (2020), Waterhouse
+et al. (2022), Ball (2011), Ye et al. (2020), Gould (2016), Yao et
+al. (2013) and Kulldorff and Silva (2017).
 
 The following published values are not reproduced:
 
@@ -642,6 +643,11 @@ vaccine safety surveillance. *Sequential Analysis*, 30(1), 58-78.
 Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
 safety surveillance with minimum events to signal. *REVSTAT Statistical
 Journal*, 15(3), 373-394.
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+blinded and unblinded studies for ongoing aggregate safety monitoring
+and evaluation. *Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>
 
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.

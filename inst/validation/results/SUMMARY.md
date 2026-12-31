@@ -10,9 +10,9 @@ this folder.
 | validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
 | validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
 | validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
-| validate_jags_methods.csv | 16 | 0 | 0 | 0 | 1 |
+| validate_jags_methods.csv | 22 | 0 | 0 | 0 | 1 |
 | validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
-| validate_methods_python.csv | 253 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 278 | 0 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
 | validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |

@@ -150,7 +150,178 @@ The coverage of the 95% credible intervals in the simulation of Table 2
 EXPLAINED and 0 FAIL items.
 
 Against nested adaptive quadrature in Python, the largest absolute
-difference of the 20 compared quantities is 2.5e-07.
+difference of the 45 compared quantities is 2.9e-06. They include the
+unblinded studies and the weights of the next section.
+
+## Blinded and unblinded studies: Lin et al. (2020)
+
+During the development of a drug, some studies are completed and
+unblinded while others are ongoing and blinded. Lin et al. (2020)
+combine both. An unblinded study \\u\\ has the numbers of subjects with
+the event by group, \\Y\_{cu} \sim \mathrm{Binomial}(N\_{cu},
+\theta_u)\\ with control and \\Y\_{du} \sim \mathrm{Binomial}(N\_{du},
+\theta_u \delta)\\ with study drug, with \\\theta_u \sim
+\mathrm{Beta}(1, 1)\\. The blinded studies follow the model of the
+previous section, and the rate ratio \\\delta\\ is common to all
+studies. A weight \\\omega\\ between 0 and 1 reduces the influence of
+the blinded studies, which depend on an informative prior: \\p(\delta
+\mid \mathrm{data}) \propto p(\delta) \Big\\\prod_s
+L_s(\delta)\Big\\^{\omega} \prod_u L_u(\delta),\\ where \\L_s\\ and
+\\L_u\\ are the likelihoods of \\\delta\\ after integration over the
+control probability of each study.
+
+In the first example of the article, three studies are unblinded and
+four are blinded. They have the same counts as seven of the eight
+studies above.
+
+``` r
+
+unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                        y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+y <- c(5, 6, 2, 7)
+n <- c(307, 582, 68, 307)
+k <- c(1, 1, 1, 2)
+multibin_post(y, n, k = k, prior_c = c(7, 493), unblinded = unblinded,
+              weight = 0.5)
+#> Model: MULTIBIN 
+#> Tested quantity: rate ratio delta common to the studies
+#> Studies: 3 unblinded, 4 blinded with weight 0.5
+#> P(delta > 1 | data) = 0.9292
+#> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 4e-11
+#> Posterior of delta: median 1.613, 95% interval (0.8541, 3.112)
+```
+
+The blinded and the unblinded studies can also be analyzed separately,
+to see whether they agree:
+
+``` r
+
+rbind(unblinded = summary(multibin_post(unblinded = unblinded)),
+      blinded = summary(multibin_post(y, n, k = k, prior_c = c(7, 493)))
+      )[, c("prob", "rr_median", "rr_lower", "rr_upper")]
+#>                prob rr_median  rr_lower rr_upper
+#> unblinded 0.9260652  1.724836 0.8333310 4.033849
+#> blinded   0.6708136  1.278244 0.2170039 3.044888
+```
+
+The article examines the influence of the weight with several values.
+Here, the interval becomes narrower as the weight increases, and the
+estimate changes little:
+
+``` r
+
+w <- c(0, 0.2, 0.5, 0.8, 1)
+tab <- do.call(rbind, lapply(w, function(v) {
+  summary(multibin_post(y, n, k = k, prior_c = c(7, 493),
+                        unblinded = unblinded, weight = v))
+}))
+library(ggplot2)
+#> Warning: package 'ggplot2' was built under R version 4.6.2
+ggplot(cbind(tab, weight = w),
+       aes(x = rr_median, xmin = rr_lower, xmax = rr_upper,
+           y = factor(weight))) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_pointrange() +
+  scale_x_log10() +
+  labs(x = expression(delta), y = "Weight of the blinded studies") +
+  theme_bw()
+```
+
+![Posterior median and 95 percent interval of the common rate ratio for
+five weights of the blinded
+studies](binbeta_files/figure-html/lin-weights-1.png)
+
+### Points to consider
+
+- **Prior of the control probability of the unblinded studies.** The
+  article uses Beta(1, 1) to minimize the influence of the prior. For
+  rare events the influence is not small, because this prior acts like
+  one additional control subject with the event and one without in each
+  study. In the example, the unblinded studies have 5 events with
+  control, and the posterior probability is above or below the threshold
+  0.95 depending on the prior:
+
+``` r
+
+shape <- c(0.5, 1, 2)
+prior_u <- do.call(rbind, lapply(shape, function(a) {
+  summary(multibin_post(unblinded = unblinded, prior_c_unblinded = c(a, a)))
+}))
+data.frame(prior = sprintf("Beta(%g, %g)", shape, shape),
+           prior_u[, c("prob", "signal", "rr_median", "rr_lower",
+                       "rr_upper")])
+#>            prior      prob signal rr_median  rr_lower rr_upper
+#> 1 Beta(0.5, 0.5) 0.9687488   TRUE  2.108007 0.9643628 5.416413
+#> 2     Beta(1, 1) 0.9260652  FALSE  1.724836 0.8333310 4.033849
+#> 3     Beta(2, 2) 0.7622140  FALSE  1.277280 0.6632094 2.652011
+```
+
+- **Common rate ratio.** The model assumes the same \\\delta\\ in all
+  studies. A clear difference between the separate analyses is a reason
+  to look for its cause instead of combining the studies.
+- **Weight.** The weight should be fixed before the data are seen. The
+  article gives no rule for its choice.
+- **Blinding.** Only studies that were unblinded according to their
+  protocols belong in `unblinded`.
+
+### Definition of the weight
+
+The article raises the product of the likelihood of the blinded studies
+and the prior density of their control probabilities to the power
+\\\omega\\, and does not state how the control probabilities are
+integrated out. The results depend on it.
+`inst/validation/python/ref_lin2020_weight.py` compares four readings
+with the published values (within the tolerance of the reproduction
+script, three Monte Carlo standard errors of 4000 draws plus rounding; w
+is the weight \\\omega\\):
+
+| Reading | Figure 3 | Figure 5 (event AA) |
+|:---|:---|:---|
+| power w of the likelihood of delta after integration ([`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)) | 20 of 20 | 15 of 15 |
+| power w of the likelihood, prior Beta(w a, w b) | 20 of 20 | 15 of 15 |
+| power w of the likelihood, prior Beta(a, b) | 16 of 20 | 11 of 15 |
+| power w of the likelihood and of the prior density | 12 of 20 | 13 of 15 |
+
+The first two readings agree with all published values, so the article
+does not distinguish them.
+[`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
+uses the first one, because its result tends to that of the unblinded
+studies alone when the weight tends to 0. The second one does not do
+this when events are frequent: in a constructed example with a control
+probability of 0.4, \\P(\delta \> 1)\\ is 0.61 without the blinded
+studies, and with the weight 0.01 it is 0.61 with the first and 0.48
+with the second reading.
+
+### Reproduction of the published results
+
+`inst/reproduce/reproduce_Lin2020.R` compares the posterior means,
+medians, intervals and probabilities of Figures 2 to 5 with
+[`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md):
+
+| Results                              | PASS | EXPLAINED | FAIL | NOT JUDGED |
+|:-------------------------------------|-----:|----------:|-----:|-----------:|
+| Figure 1                             |    0 |         0 |    0 |          3 |
+| Figure 2 with the prior Beta(7, 493) |   16 |         0 |    0 |          0 |
+| Figure 2 with the prior Beta(8, 492) |    3 |        13 |    0 |          0 |
+| Figure 3                             |   20 |         0 |    0 |          0 |
+| Figure 4                             |   12 |         0 |    0 |          0 |
+| Figure 5                             |   15 |         0 |    0 |          0 |
+
+The article does not report all settings. The following ones were chosen
+because they give the published values; they are inferred, not known:
+
+- The article states the control prior Beta(8, 492) for the blinded
+  studies. With it, 13 of the 16 values of Figure 2 are not reproduced.
+  With Beta(7, 493), all values of Figures 2 and 3 are.
+- The prior of \\\log \delta\\, which the article leaves open, is the
+  \\N(0, 5^2)\\ of Goren et al. (2020).
+- The point estimates are posterior means in Figures 2 and 3 and
+  posterior medians in Figures 4 and 5.
+
+The relative risks of the single studies in Figure 1 are not judged,
+because the article does not state how they were computed. The values of
+Figure 4 were read from the figure.
 
 ## Comparison with MCMC
 
@@ -162,6 +333,12 @@ difference of the 20 compared quantities is 2.5e-07.
 | MULTIBIN | P(delta \> 1 \| data) | 0.7656 | 0.7692 | PASS |
 | MULTIBIN | posterior mean of log(delta) | 0.3546 | 0.3694 | PASS |
 | MULTIBIN | MCMC proportion below the blindssd posterior median | 0.5000 | 0.4994 | PASS |
+| MULTIBIN | P(delta \> 1 \| data), unblinded studies | 0.9265 | 0.9261 | PASS |
+| MULTIBIN | posterior mean of log(delta), unblinded studies | 0.5615 | 0.5610 | PASS |
+| MULTIBIN | MCMC proportion below the blindssd posterior median, unblinded studies | 0.5000 | 0.5022 | PASS |
+| MULTIBIN | P(delta \> 1 \| data), blinded and unblinded studies | 0.9361 | 0.9360 | PASS |
+| MULTIBIN | posterior mean of log(delta), blinded and unblinded studies | 0.4457 | 0.4455 | PASS |
+| MULTIBIN | MCMC proportion below the blindssd posterior median, blinded and unblinded studies | 0.5000 | 0.5001 | PASS |
 
 The JAGS models are in `inst/validation/validate_jags_methods.R`; for
 BINBETA, the number on control and the numbers with the event in each
@@ -179,3 +356,8 @@ Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian
 meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557–1565.
 <https://doi.org/10.1007/s43441-020-00183-7>
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+blinded and unblinded studies for ongoing aggregate safety monitoring
+and evaluation. *Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>

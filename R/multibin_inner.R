@@ -12,6 +12,11 @@
 #' composite Gauss-Legendre rule with panels of length at most 2 (at least
 #' 4 panels).
 #'
+#' For an unblinded study, \eqn{y}{y} and \eqn{n}{n} are the numbers of the
+#' study drug group, \eqn{r = 1}{r = 1}, and the numbers of subjects with and
+#' without the event in the control group are added to \eqn{a}{a} and
+#' \eqn{b}{b}.
+#'
 #' @param w Values of \eqn{\log \delta}{log(delta)}.
 #' @param y,n Number of subjects with the event and number of subjects.
 #' @param r Probability of study drug.

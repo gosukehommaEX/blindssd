@@ -2,7 +2,10 @@
 #'
 #' Computes the posterior distribution of a rate ratio common to several
 #' blinded studies from the total numbers of subjects with the event in each
-#' study, with the Bayesian model of Goren et al. (2020).
+#' study, with the Bayesian model of Goren et al. (2020). Completed studies
+#' that have been unblinded can be included with their event counts by
+#' group, and the blinded studies can be given less weight, as in the
+#' meta-analysis of blinded and unblinded studies of Lin et al. (2020).
 #'
 #' @details
 #' Study \eqn{s}{s} has \eqn{N_s}{N_s} enrolled subjects, \eqn{Y_s}{Y_s}
@@ -38,13 +41,52 @@
 #' credible interval are reported instead, and \code{estimates} holds the
 #' posterior mean of \eqn{\log \delta}{log(delta)}.
 #'
-#' @param y Numbers of subjects with the event, one per study.
-#' @param n Numbers of enrolled subjects, one per study.
-#' @param k Randomization ratios of study drug to control, one per study or
-#'   one for all.
+#' @section Blinded and unblinded studies:
+#' A completed study \eqn{u}{u} that has been unblinded has the numbers of
+#' subjects with the event \eqn{Y_{cu}}{Y_cu} among \eqn{N_{cu}}{N_cu} subjects
+#' with control and \eqn{Y_{du}}{Y_du} among \eqn{N_{du}}{N_du} subjects with
+#' study drug. In the model of Lin et al. (2020),
+#' \deqn{Y_{cu} \sim \mathrm{Binomial}(N_{cu}, \theta_u), \quad Y_{du} \sim \mathrm{Binomial}(N_{du}, \theta_u \delta), \quad \theta_u \sim \mathrm{Beta}(a_u, b_u),}{Y_cu ~ Binomial(N_cu, theta_u), Y_du ~ Binomial(N_du, theta_u * delta), theta_u ~ Beta(a_u, b_u),}
+#' restricted to \eqn{\theta_u \le 1 / \delta}{theta_u <= 1 / delta}, and
+#' \eqn{\delta}{delta} is common to the blinded and the unblinded studies.
+#' The posterior is
+#' \deqn{p(\delta \mid \mathrm{data}) \propto p(\delta) \Big\{\prod_s L_s(\delta)\Big\}^{\omega} \prod_u L_u(\delta),}{p(delta | data) = const * p(delta) * (product of L_s(delta))^omega * product of L_u(delta),}
+#' where \eqn{L_s}{L_s} and \eqn{L_u}{L_u} are the likelihoods of
+#' \eqn{\delta}{delta} of the blinded and the unblinded studies after
+#' integration over their control probabilities, and
+#' \eqn{\omega}{omega} is \code{weight}: 1 uses the blinded studies fully and
+#' 0 leaves them out. Without unblinded studies and with \code{weight = 1},
+#' this is the model of Goren et al. (2020).
+#'
+#' Lin et al. (2020) write the weight as the power of the product of the
+#' likelihood and the prior density of the control probabilities, and do not
+#' state how these are integrated out. The power of the integrated
+#' likelihood is used here because it reproduces the published results,
+#' unlike the power of the likelihood alone (the usual power prior) or of the
+#' density of \eqn{\theta_s}{theta_s}, and because it tends to the result
+#' without the blinded studies when the weight tends to 0; see
+#' \code{vignette("binbeta")}.
+#'
+#' The default prior Beta(1, 1) of the control probabilities of the unblinded
+#' studies is that of Lin et al. (2020). It acts like one additional control
+#' subject with the event and one without in each study, so for rare events
+#' it moves \eqn{\delta}{delta} to smaller values. With few events in the
+#' control groups, compare the result with that of another prior, for
+#' example \code{prior_c_unblinded = c(0.5, 0.5)}.
+#'
+#' Only studies that have been unblinded according to their protocols belong
+#' in \code{unblinded}. Fix the weight before looking at the data, and show
+#' the results for several weights, including 0 and 1.
+#'
+#' @param y Numbers of subjects with the event, one per blinded study.
+#' @param n Numbers of enrolled subjects, one per blinded study. \code{y},
+#'   \code{n} and \code{prior_c} can be omitted when \code{unblinded} is
+#'   given.
+#' @param k Randomization ratios of study drug to control of the blinded
+#'   studies, one per study or one for all.
 #' @param prior_c Shape parameters of the Beta prior of the control
-#'   probabilities: \code{c(a, b)} for all studies, or a matrix with one row
-#'   \code{c(a_s, b_s)} per study.
+#'   probabilities of the blinded studies: \code{c(a, b)} for all studies, or
+#'   a matrix with one row \code{c(a_s, b_s)} per study.
 #' @param lrr_prior Mean and standard deviation \code{c(m, v)} of the normal
 #'   prior of \eqn{\log \delta}{log(delta)}; the default is that of Goren et
 #'   al. (2020).
@@ -59,6 +101,13 @@
 #'   \code{n_theta} (Gauss-Legendre nodes per panel of the integral over each
 #'   control probability, default 12), \code{check} (default \code{TRUE}),
 #'   \code{eps} (default 1e-8) and \code{max_iter} (default 12).
+#' @param unblinded Data frame with one row per unblinded study and the
+#'   columns \code{y_c} and \code{n_c} (numbers of subjects with the event and
+#'   of subjects in the control group), \code{y_d} and \code{n_d} (the same
+#'   for study drug), or \code{NULL} for none. Other columns are not used.
+#' @param prior_c_unblinded Shape parameters of the Beta prior of the control
+#'   probabilities of the unblinded studies, in the form of \code{prior_c}.
+#' @param weight Weight of the blinded studies, a number between 0 and 1.
 #'
 #' @return An object of class \code{blindssd_post} with model
 #'   \code{"MULTIBIN"}, \code{prob}, \code{signal}, \code{rr} (posterior
@@ -67,7 +116,8 @@
 #'   \eqn{\log \delta}{log(delta)}), \code{post_cdf} (the posterior
 #'   distribution function of \eqn{\delta}{delta} on a grid, used by
 #'   \code{\link{plot.blindssd_post}}; \code{NULL} with \code{details = FALSE}),
-#'   labels and settings, \code{data}, \code{prior} and \code{integration}.
+#'   labels and settings, \code{data} (with \code{unblinded} and
+#'   \code{weight}), \code{prior} and \code{integration}.
 #'
 #' @references
 #' Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian
@@ -75,38 +125,69 @@
 #' \emph{Therapeutic Innovation & Regulatory Science}, 54, 1557--1565.
 #' \doi{10.1007/s43441-020-00183-7}
 #'
+#' Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+#' blinded and unblinded studies for ongoing aggregate safety monitoring and
+#' evaluation. \emph{Contemporary Clinical Trials}, 95, 106068.
+#' \doi{10.1016/j.cct.2020.106068}
+#'
 #' @examples
 #' # four studies with randomization 1:1 and a control prior with mean 0.02
 #' multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600), k = 1,
 #'               prior_c = c(2, 98))
 #'
+#' # three unblinded and four blinded studies of Lin et al. (2020), with the
+#' # weight 0.5 of the blinded studies
+#' unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+#'                         y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+#' multibin_post(y = c(5, 6, 2, 7), n = c(307, 582, 68, 307),
+#'               k = c(1, 1, 1, 2), prior_c = c(7, 493),
+#'               unblinded = unblinded, weight = 0.5)
+#'
 #' @export
 multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
                           rr0 = 1, cutoff = 0.95, level = 0.95,
-                          details = TRUE, control = list()) {
-  check_given(missing(prior_c), "prior_c",
-              "shape parameters of the Beta prior of the control probability")
-  check_num(n, "n", len = NULL, lower = 1, integer = TRUE)
-  n_s <- length(n)
-  check_num(y, "y", len = n_s, lower = 0, integer = TRUE)
-  if (any(y > n)) {
-    stop("'y' must not exceed 'n'.", call. = FALSE)
+                          details = TRUE, control = list(),
+                          unblinded = NULL, prior_c_unblinded = c(1, 1),
+                          weight = 1) {
+  check_num(weight, "weight", lower = 0, upper = 1)
+  n_u <- 0L
+  if (!is.null(unblinded)) {
+    unblinded <- check_unblinded(unblinded)
+    n_u <- nrow(unblinded)
+    prior_c_unblinded <- beta_prior_rows(prior_c_unblinded,
+                                         "prior_c_unblinded", n_u)
+  } else if (!missing(prior_c_unblinded)) {
+    stop("'prior_c_unblinded' is used only with 'unblinded'.", call. = FALSE)
   }
-  if (length(k) == 1L) {
-    k <- rep(k, n_s)
-  }
-  check_num(k, "k", len = n_s, lower = 0, lower_open = TRUE)
-  if (is.matrix(prior_c)) {
-    if (nrow(prior_c) != n_s || ncol(prior_c) != 2L) {
-      stop("'prior_c' must be c(a, b) or a matrix with one row per study.",
+  if (n_u > 0L && missing(y) && missing(n)) {
+    # unblinded studies only
+    if (!missing(k) || !missing(prior_c) || !missing(weight)) {
+      stop("'k', 'prior_c' and 'weight' refer to blinded studies, but 'y' ",
+           "and 'n' are not given.", call. = FALSE)
+    }
+    n_s <- 0L
+    y <- n <- k <- prior_c <- NULL
+  } else {
+    check_given(missing(prior_c), "prior_c",
+                "shape parameters of the Beta prior of the control probability")
+    check_num(n, "n", len = NULL, lower = 1, integer = TRUE)
+    n_s <- length(n)
+    check_num(y, "y", len = n_s, lower = 0, integer = TRUE)
+    if (any(y > n)) {
+      stop("'y' must not exceed 'n'.", call. = FALSE)
+    }
+    if (length(k) == 1L) {
+      k <- rep(k, n_s)
+    }
+    check_num(k, "k", len = n_s, lower = 0, lower_open = TRUE)
+    prior_c <- beta_prior_rows(prior_c, "prior_c", n_s)
+    if (weight <= 0 && n_u == 0L) {
+      stop("'weight' must be positive without unblinded studies.",
            call. = FALSE)
     }
-  } else {
-    check_num(prior_c, "prior_c", len = 2L)
-    prior_c <- matrix(prior_c, n_s, 2L, byrow = TRUE)
+    y <- round(y)
+    n <- round(n)
   }
-  check_num(as.vector(prior_c), "prior_c", len = NULL, lower = 0,
-            lower_open = TRUE)
   check_num(lrr_prior, "lrr_prior", len = 2L)
   if (lrr_prior[2L] <= 0) {
     stop("The standard deviation in 'lrr_prior' must be positive.",
@@ -116,19 +197,29 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
   ctrl <- merge_control(control, list(n_coarse = 41L, n_v = 49L,
                                       n_theta = 12L, check = TRUE,
                                       eps = 1e-8, max_iter = 12L))
-  y <- round(y)
-  n <- round(n)
   r <- k / (k + 1)
   m <- lrr_prior[[1L]]
   sd <- lrr_prior[[2L]]
   w_v <- function(v) qnorm(pmax(v, .Machine$double.xmin), m, sd)
 
+  # the blinded studies are left out when their weight is 0
+  use_s <- if (weight > 0) seq_len(n_s) else integer(0)
   loglik_w <- function(w) {
     out <- 0
-    for (j in seq_len(n_s)) {
+    for (j in use_s) {
       cc <- 1 - r[j] + r[j] * exp(w)
       out <- out + (if (y[j] > 0) y[j] * log(cc) else 0) +
         multibin_inner(w, y[j], n[j], r[j], prior_c[j, 1L], prior_c[j, 2L],
+                       ctrl$n_theta)
+    }
+    out <- weight * out
+    # an unblinded study is a study with study drug only (r = 1) whose prior
+    # is updated by the control group
+    for (j in seq_len(n_u)) {
+      u <- unblinded[j, ]
+      out <- out + u$y_d * w +
+        multibin_inner(w, u$y_d, u$n_d, 1, prior_c_unblinded[j, 1L] + u$y_c,
+                       prior_c_unblinded[j, 2L] + u$n_c - u$y_c,
                        ctrl$n_theta)
     }
     out
@@ -204,6 +295,12 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
     err <- NA_real_
   }
 
+  description <- "Tested quantity: rate ratio delta common to the studies"
+  if (n_u > 0L || weight < 1) {
+    description <- paste0(description, "\nStudies: ", n_u, " unblinded, ",
+                          n_s, " blinded",
+                          if (n_s > 0L) paste(" with weight", weight))
+  }
   out <- list(
     model = "MULTIBIN",
     prob = res$prob,
@@ -215,12 +312,14 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
     post_cdf = res$post_cdf,
     rr_label = "delta",
     rr0 = rr0,
-    description = "Tested quantity: rate ratio delta common to the studies",
+    description = description,
     cutoff = cutoff,
     level = level,
     t_star = NULL,
-    data = list(n = n, n_event = y, k = k),
-    prior = list(prior_c = prior_c, lrr_prior = lrr_prior),
+    data = list(n = n, n_event = y, k = k, unblinded = unblinded,
+                weight = if (n_s > 0L) weight),
+    prior = list(prior_c = prior_c, lrr_prior = lrr_prior,
+                 prior_c_unblinded = if (n_u > 0L) prior_c_unblinded),
     integration = list(method = "Chebyshev and Gauss-Legendre quadrature",
                        coordinate = if (use_v) "pnorm(z)" else "z",
                        nodes = c(v = n_v, theta = ctrl$n_theta),

@@ -44,7 +44,7 @@ evidence that the study drug causes the event.
 | BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total exposure time | `bdribs_post()` | rate ratio |
 | BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total time at risk | `bdribs_post()` | rate ratio |
 | BINBETA (Ball and Schnell, 2016) | numbers of subjects and of subjects with the event | `binbeta_post()` | study drug proportion or ratio |
-| MULTIBIN (Goren et al., 2020) | the same, for each of several studies | `multibin_post()` | common rate ratio |
+| MULTIBIN (Goren et al., 2020; Lin et al., 2020) | the same, for each of several studies; completed studies also with unblinded data | `multibin_post()` | common rate ratio |
 | CANARY (Gould and Wang, 2017) | total event count, with external control data | `canary_post()` | ratio, difference or odds ratio |
 | EXP_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | `expbern_post()` | rate ratio |
 | LL_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | `llbern_post()` | ratio of the cumulative incidences at `t_star` |
@@ -182,7 +182,7 @@ documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 83 test files with 266 `testthat::test_that()`
+- `tests/testthat` has 85 test files with 275 `testthat::test_that()`
   blocks. Their expected values were computed beforehand in Python.
 - [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   compares the package with the published tables, worked examples and
@@ -214,6 +214,7 @@ data that are needed to judge it) or NO REFERENCE (no published value):
 | reproduce_Gould2016.csv | 20 | 12 | 0 | 6 | 0 |
 | reproduce_Gould2017.csv | 71 | 17 | 0 | 0 | 0 |
 | reproduce_Kulldorff2017.csv | 256 | 0 | 0 | 0 | 0 |
+| reproduce_Lin2020.csv | 66 | 13 | 0 | 3 | 0 |
 | reproduce_Mukhopadhyay2018.csv | 82 | 4 | 0 | 0 | 1 |
 | reproduce_Schnell2016.csv | 27 | 4 | 0 | 12 | 6 |
 | reproduce_Schnell2016_table1.csv | 2 | 4 | 0 | 0 | 0 |
@@ -225,9 +226,9 @@ data that are needed to judge it) or NO REFERENCE (no published value):
 | validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
 | validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
 | validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
-| validate_jags_methods.csv | 16 | 0 | 0 | 0 | 1 |
+| validate_jags_methods.csv | 22 | 0 | 0 | 0 | 1 |
 | validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
-| validate_methods_python.csv | 253 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 278 | 0 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
 | validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |
@@ -291,6 +292,11 @@ vaccine safety surveillance. *Sequential Analysis*, 30(1), 58-78.
 Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
 safety surveillance with minimum events to signal. *REVSTAT Statistical
 Journal*, 15(3), 373-394.
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+blinded and unblinded studies for ongoing aggregate safety monitoring
+and evaluation. *Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>
 
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.

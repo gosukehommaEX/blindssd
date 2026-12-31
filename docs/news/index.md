@@ -25,6 +25,16 @@
 - [`vignette("sprt")`](https://gosukehommaex.github.io/blindssd/articles/sprt.md)
   describes the two rules and compares them with the Bayesian posterior
   probability threshold (BPPT) method.
+- [`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
+  has the new arguments `unblinded`, `prior_c_unblinded` and `weight`
+  for the meta-analysis of blinded and unblinded studies of Lin et
+  al. (2020): completed studies that have been unblinded are included
+  with their event counts by group, and the blinded studies can be given
+  less weight. The results without these arguments are unchanged.
+  [`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md)
+  has a new section about it, `inst/reproduce` reproduces Figures 2 to 5
+  of the article, and `inst/validation` compares the function with
+  Python and with MCMC.
 - [`vignette("bdribs1")`](https://gosukehommaex.github.io/blindssd/articles/bdribs1.md),
   [`vignette("expbern")`](https://gosukehommaex.github.io/blindssd/articles/expbern.md)
   and the help pages of

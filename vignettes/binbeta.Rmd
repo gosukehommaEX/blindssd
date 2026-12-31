@@ -149,7 +149,179 @@ vm <- v[grepl("^PY_MULTIBIN", v$id), ]
 
 Against nested adaptive quadrature in Python, the largest absolute
 difference of the `r nrow(vm)` compared quantities is
-`r fmt_e(max(vm$abs_diff))`.
+`r fmt_e(max(vm$abs_diff))`. They include the unblinded studies and the
+weights of the next section.
+
+## Blinded and unblinded studies: Lin et al. (2020)
+
+During the development of a drug, some studies are completed and unblinded
+while others are ongoing and blinded. Lin et al. (2020) combine both. An
+unblinded study \(u\) has the numbers of subjects with the event by group,
+\(Y_{cu} \sim \mathrm{Binomial}(N_{cu}, \theta_u)\) with control and
+\(Y_{du} \sim \mathrm{Binomial}(N_{du}, \theta_u \delta)\) with study drug,
+with \(\theta_u \sim \mathrm{Beta}(1, 1)\). The blinded studies follow the
+model of the previous section, and the rate ratio \(\delta\) is common to all
+studies. A weight \(\omega\) between 0 and 1 reduces the influence of the
+blinded studies, which depend on an informative prior:
+\[p(\delta \mid \mathrm{data}) \propto p(\delta)
+\Big\{\prod_s L_s(\delta)\Big\}^{\omega} \prod_u L_u(\delta),\]
+where \(L_s\) and \(L_u\) are the likelihoods of \(\delta\) after integration
+over the control probability of each study.
+
+In the first example of the article, three studies are unblinded and four are
+blinded. They have the same counts as seven of the eight studies above.
+
+```{r lin}
+unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                        y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+y <- c(5, 6, 2, 7)
+n <- c(307, 582, 68, 307)
+k <- c(1, 1, 1, 2)
+multibin_post(y, n, k = k, prior_c = c(7, 493), unblinded = unblinded,
+              weight = 0.5)
+```
+
+The blinded and the unblinded studies can also be analyzed separately, to see
+whether they agree:
+
+```{r lin-separate}
+rbind(unblinded = summary(multibin_post(unblinded = unblinded)),
+      blinded = summary(multibin_post(y, n, k = k, prior_c = c(7, 493)))
+      )[, c("prob", "rr_median", "rr_lower", "rr_upper")]
+```
+
+The article examines the influence of the weight with several values. Here,
+the interval becomes narrower as the weight increases, and the estimate changes
+little:
+
+```{r lin-weights, fig.height = 3.2, fig.alt = "Posterior median and 95 percent interval of the common rate ratio for five weights of the blinded studies"}
+w <- c(0, 0.2, 0.5, 0.8, 1)
+tab <- do.call(rbind, lapply(w, function(v) {
+  summary(multibin_post(y, n, k = k, prior_c = c(7, 493),
+                        unblinded = unblinded, weight = v))
+}))
+library(ggplot2)
+ggplot(cbind(tab, weight = w),
+       aes(x = rr_median, xmin = rr_lower, xmax = rr_upper,
+           y = factor(weight))) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_pointrange() +
+  scale_x_log10() +
+  labs(x = expression(delta), y = "Weight of the blinded studies") +
+  theme_bw()
+```
+
+### Points to consider
+
+* **Prior of the control probability of the unblinded studies.** The article
+  uses Beta(1, 1) to minimize the influence of the prior. For rare events
+  the influence is not small, because this prior acts like one additional
+  control subject with the event and one without in each study. In the
+  example, the unblinded studies have `r sum(unblinded$y_c)` events with
+  control, and the posterior probability is above or below the threshold 0.95
+  depending on the prior:
+
+```{r lin-prior}
+shape <- c(0.5, 1, 2)
+prior_u <- do.call(rbind, lapply(shape, function(a) {
+  summary(multibin_post(unblinded = unblinded, prior_c_unblinded = c(a, a)))
+}))
+data.frame(prior = sprintf("Beta(%g, %g)", shape, shape),
+           prior_u[, c("prob", "signal", "rr_median", "rr_lower",
+                       "rr_upper")])
+```
+
+* **Common rate ratio.** The model assumes the same \(\delta\) in all studies.
+  A clear difference between the separate analyses is a reason to look for its
+  cause instead of combining the studies.
+* **Weight.** The weight should be fixed before the data are seen. The article
+  gives no rule for its choice.
+* **Blinding.** Only studies that were unblinded according to their protocols
+  belong in `unblinded`.
+
+### Definition of the weight
+
+```{r lin-readings, include = FALSE}
+rd <- read.csv(system.file("validation", "python", "ref_lin2020_weight.csv",
+                           package = "blindssd", mustWork = TRUE),
+               stringsAsFactors = FALSE)
+within_of <- function(reading, figure) {
+  x <- rd$within[rd$reading == reading & rd$figure == figure]
+  sprintf("%d of %d", sum(x), length(x))
+}
+ex <- rd[rd$figure == "example" & rd$weight == 0.01, ]
+ex_of <- function(reading) fmt(ex$computed[ex$reading == reading], 2)
+```
+
+The article raises the product of the likelihood of the blinded studies and
+the prior density of their control probabilities to the power \(\omega\), and
+does not state how the control probabilities are integrated out. The results
+depend on it. `inst/validation/python/ref_lin2020_weight.py` compares four
+readings with the published values (within the tolerance of the reproduction
+script, three Monte Carlo standard errors of 4000 draws plus rounding; w is
+the weight \(\omega\)):
+
+```{r lin-readings-table, echo = FALSE}
+key <- c("integrated", "beta", "likelihood", "density")
+knitr::kable(data.frame(
+  reading = c(paste("power w of the likelihood of delta after integration",
+                    "(`multibin_post()`)"),
+              "power w of the likelihood, prior Beta(w a, w b)",
+              "power w of the likelihood, prior Beta(a, b)",
+              "power w of the likelihood and of the prior density"),
+  fig3 = vapply(key, within_of, "", figure = "Figure 3"),
+  fig5 = vapply(key, within_of, "", figure = "Figure 5")),
+  col.names = c("Reading", "Figure 3", "Figure 5 (event AA)"),
+  row.names = FALSE)
+```
+
+The first two readings agree with all published values, so the article does
+not distinguish them. `multibin_post()` uses the first one, because its result
+tends to that of the unblinded studies alone when the weight tends to 0. The
+second one does not do this when events are frequent: in a constructed
+example with a control probability of 0.4, \(P(\delta > 1)\) is
+`r fmt(ex$published[1], 2)` without the blinded studies, and with the weight
+0.01 it is `r ex_of("integrated")` with the first and `r ex_of("beta")` with
+the second reading.
+
+### Reproduction of the published results
+
+```{r lin-repro, include = FALSE}
+l <- read_results("reproduce", "reproduce_Lin2020.csv")
+stated <- grepl("^LI_F2S_", l$id)
+```
+
+`inst/reproduce/reproduce_Lin2020.R` compares the posterior means, medians,
+intervals and probabilities of Figures 2 to 5 with `multibin_post()`:
+
+```{r lin-table, echo = FALSE}
+part <- ifelse(stated, "Figure 2 with the prior Beta(8, 492)", l$source)
+part[part == "Figure 2"] <- "Figure 2 with the prior Beta(7, 493)"
+cnt <- table(part, factor(l$judgement, c("PASS", "EXPLAINED", "FAIL",
+                                         "NOT JUDGED")))
+knitr::kable(data.frame(Results = rownames(cnt), unclass(cnt),
+                        check.names = FALSE), row.names = FALSE)
+```
+
+```{r lin-check, include = FALSE}
+stopifnot(all(l$judgement[!stated & l$source != "Figure 1"] == "PASS"))
+```
+
+The article does not report all settings. The following ones were chosen
+because they give the published values; they are inferred, not known:
+
+* The article states the control prior Beta(8, 492) for the blinded studies.
+  With it, `r sum(l$judgement[stated] == "EXPLAINED")` of the
+  `r sum(stated)` values of Figure 2 are not reproduced. With Beta(7, 493),
+  all values of Figures 2 and 3 are.
+* The prior of \(\log \delta\), which the article leaves open, is the
+  \(N(0, 5^2)\) of Goren et al. (2020).
+* The point estimates are posterior means in Figures 2 and 3 and posterior
+  medians in Figures 4 and 5.
+
+The relative risks of the single studies in Figure 1 are not judged, because
+the article does not state how they were computed. The values of Figure 4 were
+read from the figure.
 
 ## Comparison with MCMC
 
@@ -181,3 +353,8 @@ Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian
 meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557--1565.
 <https://doi.org/10.1007/s43441-020-00183-7>
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of blinded
+and unblinded studies for ongoing aggregate safety monitoring and evaluation.
+*Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>

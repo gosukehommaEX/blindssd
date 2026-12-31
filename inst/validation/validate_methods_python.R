@@ -7,9 +7,10 @@
 # nested adaptive quadrature for multibin_post(). The cases include data
 # that conflict with informative priors (E3, B3 to B5, M3, G3, G4, X1 to X3),
 # all subjects with the event (C5), MAP priors from historical arms with few
-# events (MS1 to MS7) and control priors with a shape parameter below 1
-# (BS1, ES1, CS1 to CS3). The reference values are collected in python/ref_methods.csv
-# and the data in python/data_methods.csv.
+# events (MS1 to MS7), control priors with a shape parameter below 1
+# (BS1, ES1, CS1 to CS3), and unblinded studies with a weight of the blinded
+# studies (U1 to U5). The reference values are collected in
+# python/ref_methods.csv and the data in python/data_methods.csv.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_methods_python.R")
@@ -273,6 +274,35 @@ f <- multibin_post(c(2, 3), c(1000, 2000), k = 1,
 add("PY_MULTIBIN_G4_prob", f$prob)
 add("PY_MULTIBIN_G4_mean_log_delta", f$estimates[["log_delta"]])
 add_q("PY_MULTIBIN_G4_q", f$rr)
+# U1 to U5: unblinded studies and a weight of the blinded studies (Lin et
+# al., 2020); in U5, all subjects with study drug of one study had the event
+sti <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                  y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+fits <- list(
+  U1 = multibin_post(unblinded = sti),
+  U2 = multibin_post(c(5, 6, 2, 7), c(307, 582, 68, 307), k = c(1, 1, 1, 2),
+                     prior_c = c(7, 493), unblinded = sti),
+  U3 = multibin_post(c(5, 6, 2, 7), c(307, 582, 68, 307), k = c(1, 1, 1, 2),
+                     prior_c = rbind(c(7, 493), c(7, 493), c(3, 97),
+                                     c(8, 492)), rr0 = 1.5, unblinded = sti,
+                     prior_c_unblinded = rbind(c(0.5, 0.5), c(1, 1),
+                                               c(2, 38)), weight = 0.5),
+  U4 = multibin_post(c(48, 61, 21), c(453, 399, 178), k = c(1, 2, 1),
+                     prior_c = c(57, 789), rr0 = 2,
+                     unblinded = data.frame(y_c = c(6, 14), n_c = c(120, 179),
+                                            y_d = c(27, 27),
+                                            n_d = c(230, 195)), weight = 0.2),
+  U5 = multibin_post(4, 40, k = 1, prior_c = c(2, 18), lrr_prior = c(0, 2),
+                     rr0 = 2,
+                     unblinded = data.frame(y_c = c(2, 0), n_c = c(6, 20),
+                                            y_d = c(6, 3), n_d = c(6, 25)),
+                     weight = 0.8))
+for (id in names(fits)) {
+  pre <- paste0("PY_MULTIBIN_", id)
+  add(paste0(pre, "_prob"), fits[[id]]$prob)
+  add(paste0(pre, "_mean_log_delta"), fits[[id]]$estimates[["log_delta"]])
+  add_q(paste0(pre, "_q"), fits[[id]]$rr)
+}
 
 # EXP_BERN ----------------------------------------------------------------
 # X1 to X3: informative priors of p that conflict with the data (the event

@@ -39,7 +39,7 @@ maximized SPRT (MaxSPRT).
 | BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | `bdribs_post()` | number of subjects with the event and total exposure time | rate ratio | `vignette("bdribs1")` |
 | BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | `bdribs_post()` | number of subjects with the event and total time at risk | rate ratio | `vignette("bdribs2")` |
 | BINBETA (Ball and Schnell, 2016) | `binbeta_post()` | numbers of subjects and of subjects with the event | study drug proportion or ratio | `vignette("binbeta")` |
-| MULTIBIN (Goren et al., 2020) | `multibin_post()` | the same, for each of several studies | common rate ratio | `vignette("binbeta")` |
+| MULTIBIN (Goren et al., 2020; Lin et al., 2020) | `multibin_post()` | the same, for each of several studies; completed studies also with unblinded data | common rate ratio | `vignette("binbeta")` |
 | CANARY (Gould and Wang, 2017) | `canary_post()` | total event count, with external control data | ratio, difference or odds ratio | `vignette("canary")` |
 | EXP_BERN (Duncan, 2026) | `expbern_post()` | event indicator and follow-up time of each subject | rate ratio | `vignette("expbern")` |
 | LL_BERN (Duncan, 2026) | `llbern_post()` | event indicator and follow-up time of each subject | ratio of the cumulative incidences at `t_star` | `vignette("llbern")` |
@@ -424,8 +424,8 @@ The reproduction covers Table 1, the hypothetical examples and the operating
 characteristics of Mukhopadhyay et al. (2018), Table 1, Figure 1 and the
 simulations of Figures 2 to 10 of Duncan (2026), and the published results
 of Schnell and Ball (2016), Gould and Wang (2017), Brock et al. (2023), Goren
-et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye et al. (2020),
-Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017).
+et al. (2020), Lin et al. (2020), Waterhouse et al. (2022), Ball (2011), Ye
+et al. (2020), Gould (2016), Yao et al. (2013) and Kulldorff and Silva (2017).
 
 ```{r not-reproduced, include = FALSE}
 read_repro <- function(name) {
@@ -509,6 +509,11 @@ safety surveillance. *Sequential Analysis*, 30(1), 58-78.
 Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
 safety surveillance with minimum events to signal. *REVSTAT Statistical
 Journal*, 15(3), 373-394.
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of blinded
+and unblinded studies for ongoing aggregate safety monitoring and evaluation.
+*Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>
 
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.

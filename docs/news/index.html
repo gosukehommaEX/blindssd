@@ -70,6 +70,8 @@
 <li>
 <code><a href="../articles/sprt.html">vignette("sprt")</a></code> describes the two rules and compares them with the Bayesian posterior probability threshold (BPPT) method.</li>
 <li>
+<code><a href="../reference/multibin_post.html">multibin_post()</a></code> has the new arguments <code>unblinded</code>, <code>prior_c_unblinded</code> and <code>weight</code> for the meta-analysis of blinded and unblinded studies of Lin et al. (2020): completed studies that have been unblinded are included with their event counts by group, and the blinded studies can be given less weight. The results without these arguments are unchanged. <code><a href="../articles/binbeta.html">vignette("binbeta")</a></code> has a new section about it, <code>inst/reproduce</code> reproduces Figures 2 to 5 of the article, and <code>inst/validation</code> compares the function with Python and with MCMC.</li>
+<li>
 <code><a href="../articles/bdribs1.html">vignette("bdribs1")</a></code>, <code><a href="../articles/expbern.html">vignette("expbern")</a></code> and the help pages of <code><a href="../reference/bdribs_post.html">bdribs_post()</a></code> and <code><a href="../reference/expbern_post.html">expbern_post()</a></code> show how <code>lambda_hp</code> and <code>pt_hp</code> follow from a proportion, a rate or a number of events in historical data.</li>
 <li>
 <code>inst/reproduce</code> also reproduces the SPRT boundary of Yao et al. (2013) and the exact critical values, powers and type I errors of the MaxSPRT of Kulldorff and Silva (2017), and judges the critical numbers of the SPRT of Ye et al. (2020), which were not judged before. <code>inst/validation</code> compares the new functions with independent Python computations and with the R package Sequential.</li>

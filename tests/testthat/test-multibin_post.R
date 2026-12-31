@@ -1,6 +1,20 @@
 # Reference values: inst/validation/python/ref_multibin.py (nested adaptive
 # quadrature with scipy.integrate.quad).
 
+# first example of Lin et al. (2020)
+sti <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                  y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+sti_y <- c(5, 6, 2, 7)
+sti_n <- c(307, 582, 68, 307)
+sti_k <- c(1, 1, 1, 2)
+check_reference <- function(fit, prob, quantiles, log_delta) {
+  expect_equal(fit$prob, prob, tolerance = 1e-6)
+  expect_failure(expect_equal(fit$prob, prob * (1 + 1e-4), tolerance = 1e-6))
+  expect_equal(unname(fit$rr[c("lower", "median", "upper")]), quantiles,
+               tolerance = 1e-5)
+  expect_equal(fit$estimates[["log_delta"]], log_delta, tolerance = 1e-5)
+}
+
 test_that("multibin_post matches the reference values for four studies", {
   fit <- multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600),
                        k = 1, prior_c = c(2, 98))
@@ -73,4 +87,110 @@ test_that("multibin_post gives the posterior distribution function", {
                       details = FALSE)
   expect_equal(fit$post_cdf$cdf[j], 1 - f1$prob, tolerance = 1e-8)
   expect_null(f1$post_cdf)
+})
+
+test_that("multibin_post matches the reference values for unblinded studies", {
+  # U1: the first study has no event with control
+  fit <- multibin_post(unblinded = sti)
+  expect_identical(fit$model, "MULTIBIN")
+  check_reference(fit, 0.9260651846291696,
+                  c(0.8333310010978994, 1.7248356630301884,
+                    4.033849365310933), 0.5609907098397743)
+  expect_identical(fit$data$unblinded, sti)
+  expect_null(fit$data$weight)
+  expect_null(fit$prior$prior_c)
+  # U5: all subjects with study drug of one study had the event
+  fit <- multibin_post(4, 40, k = 1, prior_c = c(2, 18), lrr_prior = c(0, 2),
+                       rr0 = 2, weight = 0.8,
+                       unblinded = data.frame(y_c = c(2, 0), n_c = c(6, 20),
+                                              y_d = c(6, 3), n_d = c(6, 25)))
+  check_reference(fit, 0.5456057803109013,
+                  c(1.082820106236916, 2.0893501142731385, 5.16992229837872),
+                  0.7703153237512953)
+  expect_lt(abs(fit$prob - 0.5456057803109013), fit$integration$error)
+})
+
+test_that("multibin_post matches the reference values for both kinds of studies", {
+  # U2: weight 1
+  fit <- multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493),
+                       unblinded = sti)
+  check_reference(fit, 0.9359589539932714,
+                  c(0.878011647627907, 1.563083434782753,
+                    2.7576285341771323), 0.4454806378637862)
+  expect_identical(fit$data$weight, 1)
+  check_post_cdf(fit, fit$rr)
+  # U3: weight 0.5 and another prior for each study
+  fit <- multibin_post(sti_y, sti_n, k = sti_k,
+                       prior_c = rbind(c(7, 493), c(7, 493), c(3, 97),
+                                       c(8, 492)), rr0 = 1.5,
+                       unblinded = sti, weight = 0.5,
+                       prior_c_unblinded = rbind(c(0.5, 0.5), c(1, 1),
+                                                 c(2, 38)))
+  check_reference(fit, 0.6887641742596413,
+                  c(0.9542317233516248, 1.7478975440615419,
+                    3.255340880159108), 0.5605790028945821)
+  # U4: event AA of the second example of Lin et al. (2020), weight 0.2
+  fit <- multibin_post(c(48, 61, 21), c(453, 399, 178), k = c(1, 2, 1),
+                       prior_c = c(57, 789), rr0 = 2, weight = 0.2,
+                       unblinded = data.frame(y_c = c(6, 14),
+                                              n_c = c(120, 179),
+                                              y_d = c(27, 27),
+                                              n_d = c(230, 195)))
+  check_reference(fit, 0.519829538541285,
+                  c(1.3499929612899562, 2.020579923502978,
+                    3.0292025928985047), 0.7035977011188133)
+})
+
+test_that("multibin_post applies the weight to the blinded studies", {
+  part <- function(f) c(f$prob, f$rr[-1L], f$estimates)
+  # weight 0: the unblinded studies only
+  f0 <- multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493),
+                      unblinded = sti, weight = 0)
+  expect_equal(part(f0), part(multibin_post(unblinded = sti)),
+               tolerance = 1e-12)
+  # a small weight gives nearly the same result
+  f <- multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493),
+                     unblinded = sti, weight = 1e-6)
+  expect_equal(part(f), part(f0), tolerance = 1e-5)
+  # the blinded studies twice with weight 0.5 are the studies once
+  f1 <- multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493),
+                      unblinded = sti)
+  f2 <- multibin_post(rep(sti_y, 2), rep(sti_n, 2), k = rep(sti_k, 2),
+                      prior_c = c(7, 493), unblinded = sti, weight = 0.5)
+  expect_equal(part(f2), part(f1), tolerance = 1e-10)
+  expect_failure(expect_equal(part(f2), part(f0), tolerance = 1e-3))
+  # also without unblinded studies
+  g1 <- multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493))
+  g2 <- multibin_post(rep(sti_y, 2), rep(sti_n, 2), k = rep(sti_k, 2),
+                      prior_c = c(7, 493), weight = 0.5)
+  expect_equal(part(g2), part(g1), tolerance = 1e-10)
+})
+
+test_that("multibin_post does not depend on the order of the studies", {
+  o <- c(3L, 1L, 2L)
+  p <- rbind(c(0.5, 0.5), c(1, 1), c(2, 38))
+  f1 <- multibin_post(unblinded = sti, prior_c_unblinded = p)
+  f2 <- multibin_post(unblinded = sti[o, ], prior_c_unblinded = p[o, ])
+  expect_equal(f2$prob, f1$prob, tolerance = 1e-12)
+  expect_equal(f2$rr, f1$rr, tolerance = 1e-12)
+})
+
+test_that("multibin_post checks the unblinded studies and the weight", {
+  both <- function(...) {
+    multibin_post(sti_y, sti_n, k = sti_k, prior_c = c(7, 493), ...)
+  }
+  expect_error(both(unblinded = sti[1:3]), "'unblinded'")
+  expect_error(both(unblinded = sti, weight = 1.2), "'weight'")
+  expect_error(both(unblinded = sti, weight = -0.1), "'weight'")
+  expect_error(both(weight = 0), "positive without unblinded")
+  expect_error(both(unblinded = sti, prior_c_unblinded = matrix(1, 2, 2)),
+               "'prior_c_unblinded' must be c(a, b) or a matrix",
+               fixed = TRUE)
+  expect_error(both(prior_c_unblinded = c(1, 1)), "only with 'unblinded'")
+  # arguments of blinded studies without these studies
+  expect_error(multibin_post(unblinded = sti, prior_c = c(7, 493)),
+               "refer to blinded studies")
+  expect_error(multibin_post(unblinded = sti, weight = 0.5),
+               "refer to blinded studies")
+  expect_error(multibin_post(sti_y, sti_n, unblinded = sti), "'prior_c'")
 })

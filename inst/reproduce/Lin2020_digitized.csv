@@ -1,0 +1,13 @@
+event,quantity,value
+GG,point,1.20
+GG,lower,0.93
+GG,upper,1.57
+QQ,point,0.83
+QQ,lower,0.54
+QQ,upper,1.26
+TT,point,0.60
+TT,lower,0.36
+TT,upper,0.95
+XX,point,0.30
+XX,lower,0.23
+XX,upper,0.39

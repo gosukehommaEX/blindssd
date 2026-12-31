@@ -25,6 +25,14 @@ test_that("print.blindssd_post prints the tested quantity of the new models", {
   fit2 <- multibin_post(y = c(3, 9), n = c(150, 300), prior_c = c(2, 98))
   out2 <- capture.output(print(fit2))
   expect_true(any(grepl("P(delta > 1 | data) =", out2, fixed = TRUE)))
+  expect_false(any(grepl("Studies:", out2, fixed = TRUE)))
+  u <- data.frame(y_c = 1, n_c = 102, y_d = 3, n_d = 203)
+  out3 <- capture.output(print(multibin_post(unblinded = u)))
+  expect_true("Studies: 1 unblinded, 0 blinded" %in% out3)
+  fit4 <- multibin_post(y = c(3, 9), n = c(150, 300), prior_c = c(2, 98),
+                        unblinded = u, weight = 0.5)
+  out4 <- capture.output(print(fit4))
+  expect_true("Studies: 1 unblinded, 2 blinded with weight 0.5" %in% out4)
 })
 
 test_that("print.blindssd_post does not show the summaries that are NA", {

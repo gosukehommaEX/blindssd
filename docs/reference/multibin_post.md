@@ -2,7 +2,10 @@
 
 Computes the posterior distribution of a rate ratio common to several
 blinded studies from the total numbers of subjects with the event in
-each study, with the Bayesian model of Goren et al. (2020).
+each study, with the Bayesian model of Goren et al. (2020). Completed
+studies that have been unblinded can be included with their event counts
+by group, and the blinded studies can be given less weight, as in the
+meta-analysis of blinded and unblinded studies of Lin et al. (2020).
 
 ## Usage
 
@@ -17,7 +20,10 @@ multibin_post(
   cutoff = 0.95,
   level = 0.95,
   details = TRUE,
-  control = list()
+  control = list(),
+  unblinded = NULL,
+  prior_c_unblinded = c(1, 1),
+  weight = 1
 )
 ```
 
@@ -25,22 +31,23 @@ multibin_post(
 
 - y:
 
-  Numbers of subjects with the event, one per study.
+  Numbers of subjects with the event, one per blinded study.
 
 - n:
 
-  Numbers of enrolled subjects, one per study.
+  Numbers of enrolled subjects, one per blinded study. `y`, `n` and
+  `prior_c` can be omitted when `unblinded` is given.
 
 - k:
 
-  Randomization ratios of study drug to control, one per study or one
-  for all.
+  Randomization ratios of study drug to control of the blinded studies,
+  one per study or one for all.
 
 - prior_c:
 
-  Shape parameters of the Beta prior of the control probabilities:
-  `c(a, b)` for all studies, or a matrix with one row `c(a_s, b_s)` per
-  study.
+  Shape parameters of the Beta prior of the control probabilities of the
+  blinded studies: `c(a, b)` for all studies, or a matrix with one row
+  `c(a_s, b_s)` per study.
 
 - lrr_prior:
 
@@ -72,6 +79,22 @@ multibin_post(
   12), `check` (default `TRUE`), `eps` (default 1e-8) and `max_iter`
   (default 12).
 
+- unblinded:
+
+  Data frame with one row per unblinded study and the columns `y_c` and
+  `n_c` (numbers of subjects with the event and of subjects in the
+  control group), `y_d` and `n_d` (the same for study drug), or `NULL`
+  for none. Other columns are not used.
+
+- prior_c_unblinded:
+
+  Shape parameters of the Beta prior of the control probabilities of the
+  unblinded studies, in the form of `prior_c`.
+
+- weight:
+
+  Weight of the blinded studies, a number between 0 and 1.
+
 ## Value
 
 An object of class `blindssd_post` with model `"MULTIBIN"`, `prob`,
@@ -80,8 +103,8 @@ the mean is `NA`), `estimates` (posterior mean of \\\log \delta\\),
 `post_cdf` (the posterior distribution function of \\\delta\\ on a grid,
 used by
 [`plot.blindssd_post`](https://gosukehommaex.github.io/blindssd/reference/plot.blindssd_post.md);
-`NULL` with `details = FALSE`), labels and settings, `data`, `prior` and
-`integration`.
+`NULL` with `details = FALSE`), labels and settings, `data` (with
+`unblinded` and `weight`), `prior` and `integration`.
 
 ## Details
 
@@ -114,12 +137,55 @@ far right tail of the prior; the posterior median and the credible
 interval are reported instead, and `estimates` holds the posterior mean
 of \\\log \delta\\.
 
+## Blinded and unblinded studies
+
+A completed study \\u\\ that has been unblinded has the numbers of
+subjects with the event \\Y\_{cu}\\ among \\N\_{cu}\\ subjects with
+control and \\Y\_{du}\\ among \\N\_{du}\\ subjects with study drug. In
+the model of Lin et al. (2020), \$\$Y\_{cu} \sim
+\mathrm{Binomial}(N\_{cu}, \theta_u), \quad Y\_{du} \sim
+\mathrm{Binomial}(N\_{du}, \theta_u \delta), \quad \theta_u \sim
+\mathrm{Beta}(a_u, b_u),\$\$ restricted to \\\theta_u \le 1 / \delta\\,
+and \\\delta\\ is common to the blinded and the unblinded studies. The
+posterior is \$\$p(\delta \mid \mathrm{data}) \propto p(\delta)
+\Big\\\prod_s L_s(\delta)\Big\\^{\omega} \prod_u L_u(\delta),\$\$ where
+\\L_s\\ and \\L_u\\ are the likelihoods of \\\delta\\ of the blinded and
+the unblinded studies after integration over their control
+probabilities, and \\\omega\\ is `weight`: 1 uses the blinded studies
+fully and 0 leaves them out. Without unblinded studies and with
+`weight = 1`, this is the model of Goren et al. (2020).
+
+Lin et al. (2020) write the weight as the power of the product of the
+likelihood and the prior density of the control probabilities, and do
+not state how these are integrated out. The power of the integrated
+likelihood is used here because it reproduces the published results,
+unlike the power of the likelihood alone (the usual power prior) or of
+the density of \\\theta_s\\, and because it tends to the result without
+the blinded studies when the weight tends to 0; see
+[`vignette("binbeta")`](https://gosukehommaex.github.io/blindssd/articles/binbeta.md).
+
+The default prior Beta(1, 1) of the control probabilities of the
+unblinded studies is that of Lin et al. (2020). It acts like one
+additional control subject with the event and one without in each study,
+so for rare events it moves \\\delta\\ to smaller values. With few
+events in the control groups, compare the result with that of another
+prior, for example `prior_c_unblinded = c(0.5, 0.5)`.
+
+Only studies that have been unblinded according to their protocols
+belong in `unblinded`. Fix the weight before looking at the data, and
+show the results for several weights, including 0 and 1.
+
 ## References
 
 Goren, E., Lin, L.-A., Blaustein, R. O. and Ball, G. (2020). Bayesian
 meta-analysis of safety outcomes using blinded clinical trial data.
 *Therapeutic Innovation & Regulatory Science*, 54, 1557–1565.
 [doi:10.1007/s43441-020-00183-7](https://doi.org/10.1007/s43441-020-00183-7)
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+blinded and unblinded studies for ongoing aggregate safety monitoring
+and evaluation. *Contemporary Clinical Trials*, 95, 106068.
+[doi:10.1016/j.cct.2020.106068](https://doi.org/10.1016/j.cct.2020.106068)
 
 ## Examples
 
@@ -133,4 +199,19 @@ multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600), k = 1,
 #> Signal (posterior probability > 0.95): no
 #> Integration error estimate of this probability: 2.5e-07
 #> Posterior of delta: median 1.675, 95% interval (0.1729, 5.239)
+
+# three unblinded and four blinded studies of Lin et al. (2020), with the
+# weight 0.5 of the blinded studies
+unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                        y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+multibin_post(y = c(5, 6, 2, 7), n = c(307, 582, 68, 307),
+              k = c(1, 1, 1, 2), prior_c = c(7, 493),
+              unblinded = unblinded, weight = 0.5)
+#> Model: MULTIBIN 
+#> Tested quantity: rate ratio delta common to the studies
+#> Studies: 3 unblinded, 4 blinded with weight 0.5
+#> P(delta > 1 | data) = 0.9292
+#> Signal (posterior probability > 0.95): no
+#> Integration error estimate of this probability: 4e-11
+#> Posterior of delta: median 1.613, 95% interval (0.8541, 3.112)
 ```

@@ -16,6 +16,14 @@
   results of the other models are unchanged.
 * `vignette("sprt")` describes the two rules and compares them with the
   Bayesian posterior probability threshold (BPPT) method.
+* `multibin_post()` has the new arguments `unblinded`, `prior_c_unblinded` and
+  `weight` for the meta-analysis of blinded and unblinded studies of Lin et
+  al. (2020): completed studies that have been unblinded are included with
+  their event counts by group, and the blinded studies can be given less
+  weight. The results without these arguments are unchanged.
+  `vignette("binbeta")` has a new section about it, `inst/reproduce`
+  reproduces Figures 2 to 5 of the article, and `inst/validation` compares the
+  function with Python and with MCMC.
 * `vignette("bdribs1")`, `vignette("expbern")` and the help pages of
   `bdribs_post()` and `expbern_post()` show how `lambda_hp` and `pt_hp` follow
   from a proportion, a rate or a number of events in historical data.

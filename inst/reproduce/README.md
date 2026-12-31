@@ -21,6 +21,7 @@ methods are implemented in blindssd, with the functions of the package.
 | `reproduce_Goren2020.R` | Goren et al. (2020), Therapeutic Innovation & Regulatory Science 54:1557-1565: the posterior probabilities of Table 4 (real data) | seconds |
 | `reproduce_Goren2020_simulation.R` | Goren et al. (2020): simulation of Table 2 | 30 to 50 minutes on one core |
 | `reproduce_Goren2020_table2.R` | Goren et al. (2020): judgements from the results of `reproduce_Goren2020_simulation.R` | seconds |
+| `reproduce_Lin2020.R` | Lin et al. (2020), Contemporary Clinical Trials 95:106068: the meta-analyses of blinded and unblinded studies in Figures 2 to 5 (the values of Figure 4 were read from the figure into `Lin2020_digitized.csv`) and, for comparison only, the relative risks of the single studies in Figure 1 | about two minutes |
 | `reproduce_Waterhouse2022.R` | Waterhouse et al. (2022), Pharmaceutical Statistics 21(2):372-385: the probabilities, exposures and the pooled randomization ratio of Examples 1 to 3 | seconds |
 | `reproduce_Ball2011.R` | Ball (2011), Contemporary Clinical Trials 32(Suppl. 1):S11-S17: the operating characteristics of continuous monitoring in Tables 1 to 5 (exact values from `bppt_oc()` against the published simulation results) | seconds |
 | `reproduce_Ye2020.R` | Ye et al. (2020), Therapeutic Innovation & Regulatory Science 54:1175-1184: the BPPT posterior probabilities, the SPRT critical numbers of events and the MaxSPRT log likelihood ratios of Tables 2, 3 and 6 | seconds |
@@ -96,6 +97,19 @@ in the article and were identified as follows.
   the posterior probability is too large. With this mixture, the published
   means of all 16 settings are reproduced (`reproduce_Brock2023_mixture.R`,
   items `*_RBEST`). blindssd integrates the prior without this approximation.
+
+**Lin et al. (2020), EXPLAINED.** The article states the control prior
+Beta(8, 492) for the blinded studies of the first example. With this prior,
+13 of the 16 values of Figure 2 are not reproduced (items `LI_F2S_*`). With
+Beta(7, 493), all values of Figures 2 and 3 are reproduced, so this prior was
+probably used. Three other settings are not reported and were chosen because
+they give the published values: the prior N(0, 5^2) of the logarithm of the
+rate ratio, the definition of the weight of the blinded studies
+(`inst/validation/python/ref_lin2020_weight.py` compares four readings of the
+article), and posterior medians as point estimates in Figures 4 and 5. The
+relative risks of the single studies in Figure 1 are NOT JUDGED, because the
+article does not state how they were computed. The events BB, CC and DD of
+Figure 5 have no data in the article.
 
 **Duncan (2026), NOT JUDGED and one FAIL.** The proportions of trials with a
 signal and the mean risk differences in Figures 2 to 10 and Section 4.2 differ

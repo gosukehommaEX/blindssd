@@ -304,18 +304,262 @@ priors</td>
 2 (<code>inst/reproduce/reproduce_Goren2020_simulation.R</code>) gives
 120 PASS, 0 EXPLAINED and 0 FAIL items.</p>
 <p>Against nested adaptive quadrature in Python, the largest absolute
-difference of the 20 compared quantities is 2.5e-07.</p>
+difference of the 45 compared quantities is 2.9e-06. They include the
+unblinded studies and the weights of the next section.</p>
+</div>
+<div class="section level2">
+<h2 id="blinded-and-unblinded-studies-lin-et-al--2020">Blinded and unblinded studies: Lin et al. (2020)<a class="anchor" aria-label="anchor" href="#blinded-and-unblinded-studies-lin-et-al--2020"></a>
+</h2>
+<p>During the development of a drug, some studies are completed and
+unblinded while others are ongoing and blinded. Lin et al. (2020)
+combine both. An unblinded study <span class="math inline">\(u\)</span>
+has the numbers of subjects with the event by group, <span class="math inline">\(Y_{cu} \sim \mathrm{Binomial}(N_{cu},
+\theta_u)\)</span> with control and <span class="math inline">\(Y_{du}
+\sim \mathrm{Binomial}(N_{du}, \theta_u \delta)\)</span> with study
+drug, with <span class="math inline">\(\theta_u \sim \mathrm{Beta}(1,
+1)\)</span>. The blinded studies follow the model of the previous
+section, and the rate ratio <span class="math inline">\(\delta\)</span>
+is common to all studies. A weight <span class="math inline">\(\omega\)</span> between 0 and 1 reduces the
+influence of the blinded studies, which depend on an informative prior:
+<span class="math display">\[p(\delta \mid \mathrm{data}) \propto
+p(\delta)
+\Big\{\prod_s L_s(\delta)\Big\}^{\omega} \prod_u L_u(\delta),\]</span>
+where <span class="math inline">\(L_s\)</span> and <span class="math inline">\(L_u\)</span> are the likelihoods of <span class="math inline">\(\delta\)</span> after integration over the control
+probability of each study.</p>
+<p>In the first example of the article, three studies are unblinded and
+four are blinded. They have the same counts as seven of the eight
+studies above.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">unblinded</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>y_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span>, n_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">118</span>, <span class="fl">102</span>, <span class="fl">80</span><span class="op">)</span>,</span>
+<span>                        y_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">3</span>, <span class="fl">16</span><span class="op">)</span>, n_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">236</span>, <span class="fl">203</span>, <span class="fl">164</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">2</span>, <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">307</span>, <span class="fl">582</span>, <span class="fl">68</span>, <span class="fl">307</span><span class="op">)</span></span>
+<span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/multibin_post.html">multibin_post</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">n</span>, k <span class="op">=</span> <span class="va">k</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">493</span><span class="op">)</span>, unblinded <span class="op">=</span> <span class="va">unblinded</span>,</span>
+<span>              weight <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Model: MULTIBIN </span></span>
+<span><span class="co">#&gt; Tested quantity: rate ratio delta common to the studies</span></span>
+<span><span class="co">#&gt; Studies: 3 unblinded, 4 blinded with weight 0.5</span></span>
+<span><span class="co">#&gt; P(delta &gt; 1 | data) = 0.9292</span></span>
+<span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 4e-11</span></span>
+<span><span class="co">#&gt; Posterior of delta: median 1.613, 95% interval (0.8541, 3.112)</span></span></code></pre></div>
+<p>The blinded and the unblinded studies can also be analyzed
+separately, to see whether they agree:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>unblinded <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="../reference/multibin_post.html">multibin_post</a></span><span class="op">(</span>unblinded <span class="op">=</span> <span class="va">unblinded</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      blinded <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="../reference/multibin_post.html">multibin_post</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">n</span>, k <span class="op">=</span> <span class="va">k</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">493</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>      <span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prob"</span>, <span class="st">"rr_median"</span>, <span class="st">"rr_lower"</span>, <span class="st">"rr_upper"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                prob rr_median  rr_lower rr_upper</span></span>
+<span><span class="co">#&gt; unblinded 0.9260652  1.724836 0.8333310 4.033849</span></span>
+<span><span class="co">#&gt; blinded   0.6708136  1.278244 0.2170039 3.044888</span></span></code></pre></div>
+<p>The article examines the influence of the weight with several values.
+Here, the interval becomes narrower as the weight increases, and the
+estimate changes little:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">w</span>, <span class="kw">function</span><span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="../reference/multibin_post.html">multibin_post</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">n</span>, k <span class="op">=</span> <span class="va">k</span>, prior_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">493</span><span class="op">)</span>,</span>
+<span>                        unblinded <span class="op">=</span> <span class="va">unblinded</span>, weight <span class="op">=</span> <span class="va">v</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: package 'ggplot2' was built under R version 4.6.2</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">tab</span>, weight <span class="op">=</span> <span class="va">w</span><span class="op">)</span>,</span>
+<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">rr_median</span>, xmin <span class="op">=</span> <span class="va">rr_lower</span>, xmax <span class="op">=</span> <span class="va">rr_upper</span>,</span>
+<span>           y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">weight</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_log10</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">delta</span><span class="op">)</span>, y <span class="op">=</span> <span class="st">"Weight of the blinded studies"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="binbeta_files/figure-html/lin-weights-1.png" class="r-plt" alt="Posterior median and 95 percent interval of the common rate ratio for five weights of the blinded studies" width="576"></p>
+<div class="section level3">
+<h3 id="points-to-consider">Points to consider<a class="anchor" aria-label="anchor" href="#points-to-consider"></a>
+</h3>
+<ul>
+<li>
+<strong>Prior of the control probability of the unblinded
+studies.</strong> The article uses Beta(1, 1) to minimize the influence
+of the prior. For rare events the influence is not small, because this
+prior acts like one additional control subject with the event and one
+without in each study. In the example, the unblinded studies have 5
+events with control, and the posterior probability is above or below the
+threshold 0.95 depending on the prior:</li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">shape</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">prior_u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">shape</span>, <span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="../reference/multibin_post.html">multibin_post</a></span><span class="op">(</span>unblinded <span class="op">=</span> <span class="va">unblinded</span>, prior_c_unblinded <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">a</span>, <span class="va">a</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"Beta(%g, %g)"</span>, <span class="va">shape</span>, <span class="va">shape</span><span class="op">)</span>,</span>
+<span>           <span class="va">prior_u</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"prob"</span>, <span class="st">"signal"</span>, <span class="st">"rr_median"</span>, <span class="st">"rr_lower"</span>,</span>
+<span>                       <span class="st">"rr_upper"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt;            prior      prob signal rr_median  rr_lower rr_upper</span></span>
+<span><span class="co">#&gt; 1 Beta(0.5, 0.5) 0.9687488   TRUE  2.108007 0.9643628 5.416413</span></span>
+<span><span class="co">#&gt; 2     Beta(1, 1) 0.9260652  FALSE  1.724836 0.8333310 4.033849</span></span>
+<span><span class="co">#&gt; 3     Beta(2, 2) 0.7622140  FALSE  1.277280 0.6632094 2.652011</span></span></code></pre></div>
+<ul>
+<li>
+<strong>Common rate ratio.</strong> The model assumes the same <span class="math inline">\(\delta\)</span> in all studies. A clear difference
+between the separate analyses is a reason to look for its cause instead
+of combining the studies.</li>
+<li>
+<strong>Weight.</strong> The weight should be fixed before the data
+are seen. The article gives no rule for its choice.</li>
+<li>
+<strong>Blinding.</strong> Only studies that were unblinded
+according to their protocols belong in <code>unblinded</code>.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="definition-of-the-weight">Definition of the weight<a class="anchor" aria-label="anchor" href="#definition-of-the-weight"></a>
+</h3>
+<p>The article raises the product of the likelihood of the blinded
+studies and the prior density of their control probabilities to the
+power <span class="math inline">\(\omega\)</span>, and does not state
+how the control probabilities are integrated out. The results depend on
+it. <code>inst/validation/python/ref_lin2020_weight.py</code> compares
+four readings with the published values (within the tolerance of the
+reproduction script, three Monte Carlo standard errors of 4000 draws
+plus rounding; w is the weight <span class="math inline">\(\omega\)</span>):</p>
+<table class="table">
+<colgroup>
+<col width="71%">
+<col width="8%">
+<col width="19%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Reading</th>
+<th align="left">Figure 3</th>
+<th align="left">Figure 5 (event AA)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">power w of the likelihood of delta after integration
+(<code><a href="../reference/multibin_post.html">multibin_post()</a></code>)</td>
+<td align="left">20 of 20</td>
+<td align="left">15 of 15</td>
+</tr>
+<tr class="even">
+<td align="left">power w of the likelihood, prior Beta(w a, w b)</td>
+<td align="left">20 of 20</td>
+<td align="left">15 of 15</td>
+</tr>
+<tr class="odd">
+<td align="left">power w of the likelihood, prior Beta(a, b)</td>
+<td align="left">16 of 20</td>
+<td align="left">11 of 15</td>
+</tr>
+<tr class="even">
+<td align="left">power w of the likelihood and of the prior density</td>
+<td align="left">12 of 20</td>
+<td align="left">13 of 15</td>
+</tr>
+</tbody>
+</table>
+<p>The first two readings agree with all published values, so the
+article does not distinguish them. <code><a href="../reference/multibin_post.html">multibin_post()</a></code> uses the
+first one, because its result tends to that of the unblinded studies
+alone when the weight tends to 0. The second one does not do this when
+events are frequent: in a constructed example with a control probability
+of 0.4, <span class="math inline">\(P(\delta &gt; 1)\)</span> is 0.61
+without the blinded studies, and with the weight 0.01 it is 0.61 with
+the first and 0.48 with the second reading.</p>
+</div>
+<div class="section level3">
+<h3 id="reproduction-of-the-published-results">Reproduction of the published results<a class="anchor" aria-label="anchor" href="#reproduction-of-the-published-results"></a>
+</h3>
+<p><code>inst/reproduce/reproduce_Lin2020.R</code> compares the
+posterior means, medians, intervals and probabilities of Figures 2 to 5
+with <code><a href="../reference/multibin_post.html">multibin_post()</a></code>:</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="54%">
+<col width="7%">
+<col width="14%">
+<col width="7%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Results</th>
+<th align="right">PASS</th>
+<th align="right">EXPLAINED</th>
+<th align="right">FAIL</th>
+<th align="right">NOT JUDGED</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Figure 1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">Figure 2 with the prior Beta(7, 493)</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Figure 2 with the prior Beta(8, 492)</td>
+<td align="right">3</td>
+<td align="right">13</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Figure 3</td>
+<td align="right">20</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Figure 4</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Figure 5</td>
+<td align="right">15</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>The article does not report all settings. The following ones were
+chosen because they give the published values; they are inferred, not
+known:</p>
+<ul>
+<li>The article states the control prior Beta(8, 492) for the blinded
+studies. With it, 13 of the 16 values of Figure 2 are not reproduced.
+With Beta(7, 493), all values of Figures 2 and 3 are.</li>
+<li>The prior of <span class="math inline">\(\log \delta\)</span>, which
+the article leaves open, is the <span class="math inline">\(N(0,
+5^2)\)</span> of Goren et al. (2020).</li>
+<li>The point estimates are posterior means in Figures 2 and 3 and
+posterior medians in Figures 4 and 5.</li>
+</ul>
+<p>The relative risks of the single studies in Figure 1 are not judged,
+because the article does not state how they were computed. The values of
+Figure 4 were read from the figure.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="comparison-with-mcmc">Comparison with MCMC<a class="anchor" aria-label="anchor" href="#comparison-with-mcmc"></a>
 </h2>
 <table class="table">
 <colgroup>
-<col width="10%">
-<col width="59%">
+<col width="7%">
+<col width="70%">
+<col width="5%">
+<col width="7%">
 <col width="8%">
-<col width="10%">
-<col width="11%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">model</th>
@@ -369,6 +613,52 @@ median</td>
 <td align="right">0.4994</td>
 <td align="left">PASS</td>
 </tr>
+<tr class="odd">
+<td align="left">MULTIBIN</td>
+<td align="left">P(delta &gt; 1 | data), unblinded studies</td>
+<td align="right">0.9265</td>
+<td align="right">0.9261</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">MULTIBIN</td>
+<td align="left">posterior mean of log(delta), unblinded studies</td>
+<td align="right">0.5615</td>
+<td align="right">0.5610</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">MULTIBIN</td>
+<td align="left">MCMC proportion below the blindssd posterior median,
+unblinded studies</td>
+<td align="right">0.5000</td>
+<td align="right">0.5022</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">MULTIBIN</td>
+<td align="left">P(delta &gt; 1 | data), blinded and unblinded
+studies</td>
+<td align="right">0.9361</td>
+<td align="right">0.9360</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="odd">
+<td align="left">MULTIBIN</td>
+<td align="left">posterior mean of log(delta), blinded and unblinded
+studies</td>
+<td align="right">0.4457</td>
+<td align="right">0.4455</td>
+<td align="left">PASS</td>
+</tr>
+<tr class="even">
+<td align="left">MULTIBIN</td>
+<td align="left">MCMC proportion below the blindssd posterior median,
+blinded and unblinded studies</td>
+<td align="right">0.5000</td>
+<td align="right">0.5001</td>
+<td align="left">PASS</td>
+</tr>
 </tbody>
 </table>
 <p>The JAGS models are in
@@ -388,6 +678,9 @@ Statistics, 201–209. Springer, Cham. <a href="https://doi.org/10.1007/978-3-31
 meta-analysis of safety outcomes using blinded clinical trial data.
 <em>Therapeutic Innovation &amp; Regulatory Science</em>, 54, 1557–1565.
 <a href="https://doi.org/10.1007/s43441-020-00183-7" class="external-link uri">https://doi.org/10.1007/s43441-020-00183-7</a></p>
+<p>Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of
+blinded and unblinded studies for ongoing aggregate safety monitoring
+and evaluation. <em>Contemporary Clinical Trials</em>, 95, 106068. <a href="https://doi.org/10.1016/j.cct.2020.106068" class="external-link uri">https://doi.org/10.1016/j.cct.2020.106068</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

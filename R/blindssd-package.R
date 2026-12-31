@@ -11,7 +11,8 @@
 #'     \code{\link{pooled_ratio}});
 #'   \item the binomial model of Ball and Schnell (2016)
 #'     (\code{\link{binbeta_post}}) and the model of Goren et al. (2020) for
-#'     several studies (\code{\link{multibin_post}});
+#'     several studies (\code{\link{multibin_post}}), also with completed
+#'     studies that have been unblinded (Lin et al., 2020);
 #'   \item the method of Gould and Wang (2017) (\code{\link{canary_post}});
 #'   \item the exponential Bernoulli and log-logistic Bernoulli mixture models
 #'     of Duncan (2026) (\code{\link{expbern_post}},

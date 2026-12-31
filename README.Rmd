@@ -43,7 +43,7 @@ causes the event.
 | BDRIBS(1) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total exposure time | `bdribs_post()` | rate ratio |
 | BDRIBS(2) (Mukhopadhyay et al., 2018; Duncan, 2026) | number of subjects with the event and total time at risk | `bdribs_post()` | rate ratio |
 | BINBETA (Ball and Schnell, 2016) | numbers of subjects and of subjects with the event | `binbeta_post()` | study drug proportion or ratio |
-| MULTIBIN (Goren et al., 2020) | the same, for each of several studies | `multibin_post()` | common rate ratio |
+| MULTIBIN (Goren et al., 2020; Lin et al., 2020) | the same, for each of several studies; completed studies also with unblinded data | `multibin_post()` | common rate ratio |
 | CANARY (Gould and Wang, 2017) | total event count, with external control data | `canary_post()` | ratio, difference or odds ratio |
 | EXP_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | `expbern_post()` | rate ratio |
 | LL_BERN (Duncan, 2026) | event indicator and follow-up time of each subject | `llbern_post()` | ratio of the cumulative incidences at `t_star` |
@@ -281,6 +281,11 @@ safety surveillance. *Sequential Analysis*, 30(1), 58-78.
 Kulldorff, M. and Silva, I. R. (2017). Continuous post-market sequential
 safety surveillance with minimum events to signal. *REVSTAT Statistical
 Journal*, 15(3), 373-394.
+
+Lin, L.-A., Yuan, S. S., Li, L. and Ball, G. (2020). Meta-analysis of blinded
+and unblinded studies for ongoing aggregate safety monitoring and evaluation.
+*Contemporary Clinical Trials*, 95, 106068.
+<https://doi.org/10.1016/j.cct.2020.106068>
 
 Mukhopadhyay, S., Waterhouse, B., and Hartford, A. (2018). Bayesian
 detection of potential risk using inference on blinded safety data.

@@ -14,7 +14,9 @@ blinded clinical trial data with published Bayesian methods:
 - the binomial model of Ball and Schnell (2016)
   ([`binbeta_post`](https://gosukehommaex.github.io/blindssd/reference/binbeta_post.md))
   and the model of Goren et al. (2020) for several studies
-  ([`multibin_post`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md));
+  ([`multibin_post`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)),
+  also with completed studies that have been unblinded (Lin et al.,
+  2020);
 
 - the method of Gould and Wang (2017)
   ([`canary_post`](https://gosukehommaex.github.io/blindssd/reference/canary_post.md));

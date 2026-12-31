@@ -2,9 +2,9 @@
 # multibin_post() and canary_post() (Poisson likelihood) against MCMC with
 # JAGS. The JAGS models below are written directly from the model
 # specifications of Schnell and Ball (2016), Ball and Schnell (2016), Brock
-# et al. (2023), Goren et al. (2020) and Gould and Wang (2017), with the
-# treatment assignments of the subjects as latent variables where the papers
-# define them, and share no code with blindssd.
+# et al. (2023), Goren et al. (2020), Lin et al. (2020) and Gould and Wang
+# (2017), with the treatment assignments of the subjects as latent variables
+# where the papers define them, and share no code with blindssd.
 #
 # Requirements: JAGS 4.x and the R packages rjags and coda.
 # Run from the package root after devtools::load_all() or library(blindssd):
@@ -58,8 +58,9 @@ add_mc <- function(id, model, quantity, mc, blindssd) {
   add(id, model, quantity, mc[["value"]], blindssd, 4 * mc[["se"]],
       sprintf("MCMC SE %.4f, ESS %.0f", mc[["se"]], mc[["ess"]]))
 }
-add_median <- function(id, model, x, med) {
-  add_mc(id, model, "MCMC proportion below the blindssd posterior median",
+add_median <- function(id, model, x, med, studies = "") {
+  add_mc(id, model,
+         paste0("MCMC proportion below the blindssd posterior median", studies),
          c(value = 0.5, mc_prop(as.numeric(x <= med))[-1]), mean(x <= med))
 }
 inits_of <- function(seed, ...) {
@@ -186,6 +187,59 @@ add_mc("J2_MULTIBIN_PROB", "MULTIBIN", "P(delta > 1 | data)",
 add_mc("J2_MULTIBIN_LD", "MULTIBIN", "posterior mean of log(delta)",
        mc_mean(dr$ld), fit$estimates[["log_delta"]])
 add_median("J2_MULTIBIN_MED", "MULTIBIN", dr$delta, fit$rr[["median"]])
+
+# MULTIBIN with unblinded studies: Lin et al. (2020), first example, with the
+# weight 0 (unblinded studies only) and 1 of the blinded studies. A weight
+# between 0 and 1 is the power of an integrated likelihood, which JAGS cannot
+# sample; it is compared in validate_methods_python.R.
+model_unblinded <- "
+model {
+  ld ~ dnorm(m, 1 / (v * v))
+  delta <- exp(ld)
+  for (u in 1:U) {
+    tu[u] ~ dbeta(1, 1)
+    ones_u[u] ~ dbern(step(1 - delta * tu[u]))
+    y_c[u] ~ dbin(tu[u], n_c[u])
+    y_d[u] ~ dbin(min(tu[u] * delta, 1), n_d[u])
+  }
+}"
+model_both <- sub("model {", "model {
+  for (s in 1:S) {
+    th[s] ~ dbeta(a, b)
+    ones[s] ~ dbern(step(1 - delta * th[s]))
+    y[s] ~ dbin(min(th[s] * (1 - r[s] + r[s] * delta), 1), n[s])
+  }", model_unblinded, fixed = TRUE)
+sti <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                  y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+y <- c(5, 6, 2, 7)
+n <- c(307, 582, 68, 307)
+data_u <- c(as.list(sti), list(U = 3, ones_u = rep(1, 3), m = 0, v = 5))
+fit <- multibin_post(unblinded = sti)
+dr <- run_jags(model_unblinded, data_u, inits_of(6, ld = 0, tu = rep(0.02, 3)),
+               c("delta", "ld"))
+add_mc("J2_MULTIBIN_U_PROB", "MULTIBIN",
+       "P(delta > 1 | data), unblinded studies",
+       mc_prop(as.numeric(dr$delta > 1)), fit$prob)
+add_mc("J2_MULTIBIN_U_LD", "MULTIBIN",
+       "posterior mean of log(delta), unblinded studies", mc_mean(dr$ld),
+       fit$estimates[["log_delta"]])
+add_median("J2_MULTIBIN_U_MED", "MULTIBIN", dr$delta, fit$rr[["median"]],
+           ", unblinded studies")
+fit <- multibin_post(y, n, k = c(1, 1, 1, 2), prior_c = c(7, 493),
+                     unblinded = sti)
+dr <- run_jags(model_both,
+               c(data_u, list(S = 4, y = y, n = n, a = 7, b = 493,
+                              r = c(1, 1, 1, 4 / 3) / 2, ones = rep(1, 4))),
+               inits_of(7, ld = 0, tu = rep(0.02, 3), th = rep(0.014, 4)),
+               c("delta", "ld"))
+add_mc("J2_MULTIBIN_BU_PROB", "MULTIBIN",
+       "P(delta > 1 | data), blinded and unblinded studies",
+       mc_prop(as.numeric(dr$delta > 1)), fit$prob)
+add_mc("J2_MULTIBIN_BU_LD", "MULTIBIN",
+       "posterior mean of log(delta), blinded and unblinded studies",
+       mc_mean(dr$ld), fit$estimates[["log_delta"]])
+add_median("J2_MULTIBIN_BU_MED", "MULTIBIN", dr$delta, fit$rr[["median"]],
+           ", blinded and unblinded studies")
 
 # CANARY (Poisson): Gould and Wang (2017) -----------------------------------
 model_canary <- "
