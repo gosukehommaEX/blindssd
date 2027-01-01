@@ -136,7 +136,8 @@ subject-level data, default 16), <code>eps</code> (default 1e-8),
   <code>moments</code> (mean and standard deviation of the MAP prior) and
   <code>error</code> (with <code>control$check = TRUE</code>, the largest absolute
   difference of the MAP prior distribution function at its 2.5, 50 and
-  97.5 percent points between the default and a finer grid).</p>
+  97.5 percent points between the default and a finer grid, plus the
+  posterior mass beyond the limits of the integration; see Details).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -162,8 +163,16 @@ draws.</p>
 <p>The likelihood of an arm is the Beta-binomial probability when only the
 numbers of events (<code>events</code>, <code>n</code>) are given, which assumes one
 unit of follow-up time for every subject. With subject-level data
-(<code>y</code>, <code>t</code>, <code>study</code>), \(\pi_j\) is integrated out by
-Gauss-Legendre quadrature on \(\mathrm{logit}(\pi_j)\).</p>
+(<code>y</code>, <code>t</code>, <code>study</code>), the integral over \(\pi_j\)
+has a closed form for an arm without events, and it is computed by
+Gauss-Legendre quadrature on \(\mathrm{logit}(\pi_j)\) for
+the other arms.</p>
+<p>The integration over \(\mathrm{logit}(a)\) and
+\(\mathrm{logit}(b)\) ends at \(-40\) and
+\(40\). The posterior mass beyond these limits is negligible with
+the default priors (about \(10^{-5}\) or less), but not with much
+smaller shape parameters in <code>a_prior</code> or <code>b_prior</code> and few arms
+with events. It is included in the attribute <code>error</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

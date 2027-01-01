@@ -254,10 +254,12 @@ MULTIBIN, EXPTIME and MAPBERN, each subject is on study drug with
 probability <span class="math inline">\(k / (k + 1)\)</span> (simple
 randomization); in BDRIBS the exposure is divided between the arms in
 the ratio <span class="math inline">\(k:1\)</span>, and in CANARY the
-arm sizes are fixed at their expected values (Gould and Wang, 2017). The
-prior of the placebo parameters must be informative in all models (for
-example, from historical placebo data), because the blinded data alone
-do not separate the two arms.</p>
+arm sizes are fixed at their expected values (Gould and Wang, 2017). For
+blinded data, the prior of the placebo parameters must be informative in
+all models (for example, from historical placebo data), because the
+blinded data alone do not separate the two arms. Only the unblinded
+studies that <code><a href="../reference/multibin_post.html">multibin_post()</a></code> accepts do not need an
+informative prior.</p>
 <p>A signal is declared when the posterior probability that the tested
 quantity exceeds its critical value is larger than a threshold, for
 example <span class="math inline">\(P(RR &gt; rr_0 \mid \mathrm{data})
@@ -825,13 +827,15 @@ as shown in <code><a href="../articles/sprt.html">vignette("sprt")</a></code>.</
 </h2>
 <p>The installed package contains the scripts and the results of the
 reproduction of published results (folder <code>reproduce</code>) and of
-the comparison with independent computations (folder
-<code>validation</code>). Each item is judged as PASS (agreement within
-the tolerance), EXPLAINED (a difference whose reason is registered),
-FAIL (a difference without an identified reason), NOT JUDGED (a
-published value that is shown for comparison only, because the article
-does not report the settings or the data that are needed to judge it) or
-NO REFERENCE (no published value). The numbers of items are</p>
+the comparison with other computations: MCMC, the packages of other
+authors, finer grids and a second implementation in Python by the author
+of blindssd (folder <code>validation</code>). Each item is judged as
+PASS (agreement within the tolerance), EXPLAINED (a difference whose
+reason is registered), FAIL (a difference without an identified reason),
+NOT JUDGED (a published value that is shown for comparison only, because
+the article does not report the settings or the data that are needed to
+judge it) or NO REFERENCE (no published value). The numbers of items
+are</p>
 <table style="width:100%;" class="table">
 <colgroup>
 <col width="45%">
@@ -860,8 +864,8 @@ NO REFERENCE (no published value). The numbers of items are</p>
 </tr>
 <tr class="even">
 <td align="left">reproduce_Brock2023.csv</td>
-<td align="right">80</td>
-<td align="right">16</td>
+<td align="right">81</td>
+<td align="right">15</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -1004,7 +1008,7 @@ NO REFERENCE (no published value). The numbers of items are</p>
 </tr>
 <tr class="even">
 <td align="left">validate_bssd_package.csv</td>
-<td align="right">22</td>
+<td align="right">27</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -1052,7 +1056,7 @@ NO REFERENCE (no published value). The numbers of items are</p>
 </tr>
 <tr class="even">
 <td align="left">validate_methods_python.csv</td>
-<td align="right">278</td>
+<td align="right">328</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>

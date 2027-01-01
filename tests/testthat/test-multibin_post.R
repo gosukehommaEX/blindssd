@@ -1,5 +1,5 @@
 # Reference values: inst/validation/python/ref_multibin.py (nested adaptive
-# quadrature with scipy.integrate.quad).
+# quadrature with scipy.integrate.quad) and ref_multibin_limits.py (K1 to K5).
 
 # first example of Lin et al. (2020)
 sti <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
@@ -107,7 +107,10 @@ test_that("multibin_post matches the reference values for unblinded studies", {
   check_reference(fit, 0.5456057803109013,
                   c(1.082820106236916, 2.0893501142731385, 5.16992229837872),
                   0.7703153237512953)
-  expect_lt(abs(fit$prob - 0.5456057803109013), fit$integration$error)
+  # the error estimate does not include the mass outside the region of the
+  # integration (control$eps = 1e-8)
+  expect_lt(abs(fit$prob - 0.5456057803109013),
+            fit$integration$error + 1e-8)
 })
 
 test_that("multibin_post matches the reference values for both kinds of studies", {
@@ -139,6 +142,42 @@ test_that("multibin_post matches the reference values for both kinds of studies"
   check_reference(fit, 0.519829538541285,
                   c(1.3499929612899562, 2.020579923502978,
                     3.0292025928985047), 0.7035977011188133)
+})
+
+test_that("multibin_post is accurate when the limit 1 / delta matters", {
+  group <- function(y_c, n_c, y_d, n_d) {
+    data.frame(y_c = y_c, n_c = n_c, y_d = y_d, n_d = n_d)
+  }
+  # K1: all subjects of a blinded study had the event
+  fit <- multibin_post(12, 12, prior_c = c(1, 1))
+  check_reference(fit, 0.45097792492846916,
+                  c(0.4595911669647375, 0.9825605494706042,
+                    1.659168419559294), -0.06067136447105154)
+  expect_lt(abs(fit$prob - 0.45097792492846916), 1e-7)
+  # K2 and K3: all subjects with control of an unblinded study
+  fit <- multibin_post(unblinded = group(10, 10, 10, 10))
+  check_reference(fit, 0.4762077606949769,
+                  c(0.7379229941051315, 0.9953639783426643,
+                    1.3069399014190832), -0.009074364862830905)
+  fit <- multibin_post(unblinded = group(10, 10, 4, 10))
+  check_reference(fit, 0.0010565969103767483,
+                  c(0.134908517891943, 0.3904582213120709,
+                    0.7402055803368459), -0.9955999123069551)
+  # K5: the density has an unbounded derivative at delta = 1; the error is
+  # larger, and the estimate shows it
+  fit <- multibin_post(unblinded = group(10, 10, 10, 10),
+                       prior_c_unblinded = c(0.5, 0.5))
+  d <- abs(fit$prob - 0.2885004744946355)
+  expect_lt(d, 1e-4)
+  expect_lt(d, fit$integration$error)
+})
+
+test_that("multibin_post is accurate for a small shape parameter", {
+  # K4: no events
+  fit <- multibin_post(0, 200, prior_c = c(0.05, 5))
+  check_reference(fit, 0.4531192736858187,
+                  c(4.526935382107319e-05, 0.5769578326415069,
+                    6786.223446833739), -0.566240304319179)
 })
 
 test_that("multibin_post applies the weight to the blinded studies", {
@@ -193,4 +232,8 @@ test_that("multibin_post checks the unblinded studies and the weight", {
   expect_error(multibin_post(unblinded = sti, weight = 0.5),
                "refer to blinded studies")
   expect_error(multibin_post(sti_y, sti_n, unblinded = sti), "'prior_c'")
+  # the missing argument is named
+  expect_error(multibin_post(y = 5, unblinded = sti), "'n' \\(.* must be given")
+  expect_error(multibin_post(n = 100, prior_c = c(2, 98)),
+               "'y' \\(.* must be given")
 })

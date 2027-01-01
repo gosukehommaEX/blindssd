@@ -419,8 +419,9 @@ posterior quantities are one-dimensional integrals over <span class="math inline
 adaptive quadrature (<code><a href="https://rdrr.io/r/stats/integrate.html" class="external-link">stats::integrate()</a></code>) with a relative
 tolerance of <span class="math inline">\(10^{-10}\)</span> (see
 <code><a href="../reference/bdribs_post.html">?bdribs_post</a></code>). The expected values of the tests in
-<code>tests/testthat</code> were computed beforehand by independent
-Python implementations
+<code>tests/testthat</code> were computed beforehand by a second
+implementation in Python, which was written by the author of blindssd
+with other numerical methods
 (<code>inst/validation/python/ref_bdribs.py</code> and
 <code>ref_bdribs_fixed.py</code>).</p>
 </div>

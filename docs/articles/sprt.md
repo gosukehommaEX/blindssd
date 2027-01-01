@@ -427,8 +427,9 @@ proportions of trials with a signal with exact probabilities: 12 of the
 The boundaries and their operating characteristics are computed without
 random numbers. `inst/validation/validate_sequential_python.R` compares
 the counts, the log likelihood ratios, the critical values and the
-probabilities with independent Python computations: 570 of the 570 items
-for the two rules are PASS.
+probabilities with a second implementation in Python, which was written
+by the author of blindssd with other numerical methods: 570 of the 570
+items for the two rules are PASS.
 
 The R package Sequential (Silva and Kulldorff) computes critical values
 of the MaxSPRT for post-market surveillance, with the functions

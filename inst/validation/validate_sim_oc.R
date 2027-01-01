@@ -1,4 +1,4 @@
-# Validation of the simulations of sim_oc() against an independent
+# Validation of the simulations of sim_oc() against a second
 # implementation in Python (python/ref_sim_oc.py). The Python script
 # simulates the trials with NumPy from the same design and computes the
 # posterior quantities of BDRIBS and EXP_BERN without the code of the

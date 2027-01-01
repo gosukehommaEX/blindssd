@@ -6,8 +6,8 @@
 # as the default (a grid with 241 Chebyshev points was used before, but its
 # own error was about half of the error of the default for the data set L1).
 # For L1, whose posterior of sigma_d has much mass near zero, the default
-# result and the finer grid are also compared with an independent reference
-# computed in Python (python/ref_llbern_breakpoints.py).
+# result and the finer grid are also compared with a second implementation
+# in Python (python/ref_llbern_breakpoints.py).
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_convergence.R")

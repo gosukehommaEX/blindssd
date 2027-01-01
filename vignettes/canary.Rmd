@@ -145,8 +145,9 @@ For the binomial likelihood, the posterior is integrated over
 nodes over an interval of \(\log R\) (or \(p_d\)) located from the
 conditional posterior; for the ratio the interval ends at the truncation
 point \(R = 1 / p_c\), where the density of \(\log R\) can be largest
-when many subjects had the event. Against independent Python computations
-on dense grids split exactly at the thresholds, the largest absolute
+when many subjects had the event. Against a second implementation in Python,
+which was written by the author of blindssd and uses dense grids split exactly
+at the thresholds, the largest absolute
 difference of the `r nrow(vc)` compared quantities (five data sets: the
 ratio, the difference, the odds ratio, the Poisson likelihood, and the
 ratio when all 100 subjects had the event) is `r fmt_e(max(vc$abs_diff))`. For the Poisson

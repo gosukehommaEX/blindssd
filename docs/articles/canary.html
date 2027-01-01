@@ -364,13 +364,14 @@ default of the authors’ code, which is used here as well.</p>
 <p>For the binomial likelihood, the posterior is integrated over <span class="math inline">\(\mathrm{logit}(p_c)\)</span> by Gauss-Legendre
 quadrature, and for each of its nodes over an interval of <span class="math inline">\(\log R\)</span> (or <span class="math inline">\(p_d\)</span>) located from the conditional
 posterior; for the ratio the interval ends at the truncation point <span class="math inline">\(R = 1 / p_c\)</span>, where the density of <span class="math inline">\(\log R\)</span> can be largest when many subjects
-had the event. Against independent Python computations on dense grids
-split exactly at the thresholds, the largest absolute difference of the
-33 compared quantities (five data sets: the ratio, the difference, the
-odds ratio, the Poisson likelihood, and the ratio when all 100 subjects
-had the event) is 5.8e-07. For the Poisson likelihood, MCMC in JAGS
-gives 0.2214 for <span class="math inline">\(P(R &gt; 2 \mid X)\)</span>
-against 0.2213 from blindssd (PASS).</p>
+had the event. Against a second implementation in Python, which was
+written by the author of blindssd and uses dense grids split exactly at
+the thresholds, the largest absolute difference of the 33 compared
+quantities (five data sets: the ratio, the difference, the odds ratio,
+the Poisson likelihood, and the ratio when all 100 subjects had the
+event) is 5.8e-07. For the Poisson likelihood, MCMC in JAGS gives 0.2214
+for <span class="math inline">\(P(R &gt; 2 \mid X)\)</span> against
+0.2213 from blindssd (PASS).</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

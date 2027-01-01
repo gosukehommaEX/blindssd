@@ -29,8 +29,17 @@
 #' The likelihood of an arm is the Beta-binomial probability when only the
 #' numbers of events (\code{events}, \code{n}) are given, which assumes one
 #' unit of follow-up time for every subject. With subject-level data
-#' (\code{y}, \code{t}, \code{study}), \eqn{\pi_j}{pi_j} is integrated out by
-#' Gauss-Legendre quadrature on \eqn{\mathrm{logit}(\pi_j)}{logit(pi_j)}.
+#' (\code{y}, \code{t}, \code{study}), the integral over \eqn{\pi_j}{pi_j}
+#' has a closed form for an arm without events, and it is computed by
+#' Gauss-Legendre quadrature on \eqn{\mathrm{logit}(\pi_j)}{logit(pi_j)} for
+#' the other arms.
+#'
+#' The integration over \eqn{\mathrm{logit}(a)}{logit(a)} and
+#' \eqn{\mathrm{logit}(b)}{logit(b)} ends at \eqn{-40}{-40} and
+#' \eqn{40}{40}. The posterior mass beyond these limits is negligible with
+#' the default priors (about \eqn{10^{-5}}{1e-5} or less), but not with much
+#' smaller shape parameters in \code{a_prior} or \code{b_prior} and few arms
+#' with events. It is included in the attribute \code{error}.
 #'
 #' @param events Numbers of subjects with the event in the historical arms
 #'   (summary data with one unit of follow-up time per subject).
@@ -56,7 +65,8 @@
 #'   \code{moments} (mean and standard deviation of the MAP prior) and
 #'   \code{error} (with \code{control$check = TRUE}, the largest absolute
 #'   difference of the MAP prior distribution function at its 2.5, 50 and
-#'   97.5 percent points between the default and a finer grid).
+#'   97.5 percent points between the default and a finer grid, plus the
+#'   posterior mass beyond the limits of the integration; see Details).
 #'
 #' @references
 #' Brock, K., Chen, C., Ho, S., Fuller, G., Woolfolk, J., McShea, C. and
@@ -93,6 +103,7 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
       stop("'events' must not exceed 'n'.", call. = FALSE)
     }
     n_j <- round(n)
+    e_j <- round(events)
     arm_ll <- NULL
   } else {
     dat <- check_subject_data(y, t)
@@ -101,9 +112,19 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
     }
     arms <- split(seq_along(dat$y), as.character(study))
     n_j <- vapply(arms, length, numeric(1))
-    arm_ll <- lapply(arms, function(idx) {
-      map_arm_grid(dat$y[idx], dat$t[idx], ctrl$n_pi)
-    })
+    e_j <- vapply(arms, function(idx) sum(dat$y[idx] > 0.5), numeric(1))
+    # without events, the likelihood of the arm is (1 - pi)^sum(t)
+    arm_grids <- function(n_pi) {
+      lapply(seq_along(arms), function(j) {
+        idx <- arms[[j]]
+        if (e_j[j] > 0) {
+          map_arm_grid(dat$y[idx], dat$t[idx], n_pi, sum(n_j))
+        } else {
+          list(t0 = sum(dat$t[idx]))
+        }
+      })
+    }
+    arm_ll <- arm_grids(ctrl$n_pi)
   }
   n_total <- sum(n_j)
 
@@ -112,14 +133,23 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
     out <- 0
     if (summary_data) {
       for (j in seq_along(n_j)) {
-        out <- out + lbeta(s1 + events[j], s2 + n_j[j] - events[j]) -
+        out <- out + lbeta(s1 + events[j], s2 + (n_j[j] - events[j])) -
           lbeta(s1, s2)
       }
     } else {
       for (g in arm_ll) {
+        if (is.null(g$lw)) {
+          out <- out + lbeta(s1, s2 + g$t0) - lbeta(s1, s2)
+          next
+        }
         L <- outer(s1, g$l1) + outer(s2, g$l0) +
           rep(g$lw, each = length(s1))
-        m <- apply(L, 1L, max)
+        if (!is.null(g$tail)) {
+          # integral of the likelihood times the Beta density above the grid
+          r <- s2 + g$tail[["t0"]]
+          L <- cbind(L, -r * g$tail[["z"]] - log(r))
+        }
+        m <- L[cbind(seq_along(s1), max.col(L, ties.method = "first"))]
         out <- out + m + log(rowSums(exp(L - m))) - lbeta(s1, s2)
       }
     }
@@ -133,7 +163,7 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
     b <- plogis(nodes[[2L]])
     na <- length(a)
     s1 <- as.vector(outer(a, b)) * n_total
-    s2 <- as.vector(outer(1 - a, b)) * n_total
+    s2 <- as.vector(outer(plogis(-nodes[[1L]]), b)) * n_total
     L <- matrix(log_marg(s1, s2), na, length(b))
     L + outer(lp_logit(nodes[[1L]], a_prior), lp_logit(nodes[[2L]], b_prior),
               "+")
@@ -141,6 +171,11 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
   box <- refine_box(logpost, c(-15, -15), c(15, 15), ctrl$n_coarse,
                     ctrl$eps, ctrl$max_iter, lim_lo = c(-40, -40),
                     lim_hi = c(40, 40))
+  # rates of the exponential decrease of the posterior density at the limits
+  # -40 and 40 of logit(a) and logit(b)
+  rate_lo <- c(a_prior[1L] + sum(e_j > 0),
+               b_prior[1L] + sum(e_j > 0 & e_j < n_j))
+  rate_hi <- c(a_prior[2L] + sum(e_j < n_j), b_prior[2L])
 
   build <- function(n_ab) {
     g <- gl_nodes(n_ab)
@@ -151,25 +186,42 @@ map_beta <- function(events = NULL, n = NULL, y = NULL, t = NULL,
     L <- logpost(list(ua, ub)) + outer(log(wa), log(wb), "+")
     L[is.na(L)] <- -Inf
     w <- exp(L - max(L))
+    log_total <- max(L) + log(sum(w))
     w <- as.vector(w / sum(w))
+    # posterior mass outside the box where the box ends at the limits
+    mass <- function(l, rate) sum(exp(l - log_total)) / rate
+    at_lo <- function(i) box$lo[i] <= -40
+    at_hi <- function(i) box$hi[i] >= 40
+    outside <-
+      (if (at_lo(1L)) mass(logpost(list(-40, ub)) + log(wb), rate_lo[1L]) else 0) +
+      (if (at_hi(1L)) mass(logpost(list(40, ub)) + log(wb), rate_hi[1L]) else 0) +
+      (if (at_lo(2L)) mass(logpost(list(ua, -40)) + log(wa), rate_lo[2L]) else 0) +
+      (if (at_hi(2L)) mass(logpost(list(ua, 40)) + log(wa), rate_hi[2L]) else 0)
     a <- rep(plogis(ua), times = n_ab)
+    a1 <- rep(plogis(-ua), times = n_ab)
     b <- rep(plogis(ub), each = n_ab)
     o <- order(w, decreasing = TRUE)
     keep <- o[seq_len(which(cumsum(w[o]) >= 1 - tol)[1L])]
     mix <- data.frame(w = w[keep] / sum(w[keep]),
                       shape1 = a[keep] * b[keep] * n_total,
-                      shape2 = (1 - a[keep]) * b[keep] * n_total)
+                      shape2 = a1[keep] * b[keep] * n_total)
     attr(mix, "hyper") <- c(a = sum(w * a), b = sum(w * b))
+    attr(mix, "outside") <- outside
     mix
   }
   mix <- build(ctrl$n_ab)
   err <- NA_real_
   if (isTRUE(ctrl$check)) {
     coarse <- mix
+    if (!summary_data) {
+      arm_ll <- arm_grids(as.integer(round(1.5 * ctrl$n_pi)))
+    }
     mix <- build(as.integer(round(1.5 * ctrl$n_ab)))
     pts <- qmixbeta(c(0.025, 0.5, 0.975), mix)
-    err <- max(abs(pmixbeta(pts, coarse) - pmixbeta(pts, mix)))
+    err <- max(abs(pmixbeta(pts, coarse) - pmixbeta(pts, mix))) +
+      attr(mix, "outside")
   }
+  attr(mix, "outside") <- NULL
   m1 <- sum(mix$w * mix$shape1 / (mix$shape1 + mix$shape2))
   m2 <- sum(mix$w * mix$shape1 * (mix$shape1 + 1) /
               ((mix$shape1 + mix$shape2) * (mix$shape1 + mix$shape2 + 1)))

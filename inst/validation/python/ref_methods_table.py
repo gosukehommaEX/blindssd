@@ -1,5 +1,6 @@
 """Collect the reference values of ref_exptime.json, ref_binbeta.json,
 ref_canary.json, ref_mapbern.json, ref_multibin.json,
+ref_multibin_limits.json, ref_map_limits.json,
 ref_mapbern_sparse.json, ref_shape_below1.json, ref_expbern_rows.json
 and ref_canary_shape_below1.json
 into ref_methods.csv (columns id, quantity, reference), which
@@ -13,6 +14,8 @@ def rows_of(name, prefix, mapping):
     res = json.load(open(name))
     out = []
     for r in res["results"]:
+        if r.get("check_only"):
+            continue
         for key, label in mapping:
             if key not in r:
                 continue
@@ -49,10 +52,11 @@ rows += rows_of("ref_mapbern.json", "PY_MAPBERN", [
     ("mean_pi_c", "posterior mean of pi_c"),
     ("mean_pi_d", "posterior mean of pi_d"),
     ("q_pi_d", "quantile of pi_d"), ("q_rr", "quantile of rr")])
-rows += rows_of("ref_multibin.json", "PY_MULTIBIN", [
-    ("prob", "P(delta > rr0)"),
-    ("mean_log_delta", "posterior mean of log(delta)"),
-    ("q", "quantile of delta")])
+for name in ("ref_multibin.json", "ref_multibin_limits.json"):
+    rows += rows_of(name, "PY_MULTIBIN", [
+        ("prob", "P(delta > rr0)"),
+        ("mean_log_delta", "posterior mean of log(delta)"),
+        ("q", "quantile of delta")])
 rows += rows_of("ref_mapbern_sparse.json", "PY_MAPBERN", [
     ("prob_ratio_1", "P(pi_d > pi_c)"), ("prob_ratio_2", "P(pi_d > 2 pi_c)"),
     ("prob_rate", "P(pi_d > 0.05)"), ("mean_pc", "posterior mean of pi_c"),
@@ -77,7 +81,10 @@ for r in json.load(open("ref_canary_shape_below1.json"))["results"]:
     rows.append(["PY_CANARY_%s_mean_p_c" % r["id"], "posterior mean of p_c",
                  r["mean_p_c"]])
 mb = json.load(open("ref_mapbern.json"))
-for r in mb["map_results"]:
+# T1 tests the error estimate and is only in the tests of the package
+limits = [r for r in json.load(open("ref_map_limits.json"))["results"]
+          if r["id"] != "T1"]
+for r in mb["map_results"] + limits:
     rows.append(["PY_MAP_%s_mean" % r["id"], "MAP prior mean", r["mean"]])
     rows.append(["PY_MAP_%s_sd" % r["id"], "MAP prior SD", r["sd"]])
     for x, c in zip(r["cdf_at"], r["cdf"]):

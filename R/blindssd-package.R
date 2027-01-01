@@ -87,5 +87,5 @@
 #' @importFrom ggplot2 .data
 #' @importFrom stats dbinom dnorm integrate optimize pbeta pbinom pgamma
 #' @importFrom stats plnorm plogis pnorm ppois qbeta qgamma qlogis qnorm
-#' @importFrom stats rexp runif uniroot dnbinom dpois qnbinom
+#' @importFrom stats approx rexp runif uniroot dnbinom dpois qnbinom
 "_PACKAGE"

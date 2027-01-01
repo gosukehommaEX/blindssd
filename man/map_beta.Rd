@@ -48,7 +48,8 @@ A data frame with columns \code{w}, \code{shape1} and
   \code{moments} (mean and standard deviation of the MAP prior) and
   \code{error} (with \code{control$check = TRUE}, the largest absolute
   difference of the MAP prior distribution function at its 2.5, 50 and
-  97.5 percent points between the default and a finer grid).
+  97.5 percent points between the default and a finer grid, plus the
+  posterior mass beyond the limits of the integration; see Details).
 }
 \description{
 Derives the meta-analytic predictive (MAP) prior of the event probability
@@ -80,8 +81,17 @@ draws.
 The likelihood of an arm is the Beta-binomial probability when only the
 numbers of events (\code{events}, \code{n}) are given, which assumes one
 unit of follow-up time for every subject. With subject-level data
-(\code{y}, \code{t}, \code{study}), \eqn{\pi_j}{pi_j} is integrated out by
-Gauss-Legendre quadrature on \eqn{\mathrm{logit}(\pi_j)}{logit(pi_j)}.
+(\code{y}, \code{t}, \code{study}), the integral over \eqn{\pi_j}{pi_j}
+has a closed form for an arm without events, and it is computed by
+Gauss-Legendre quadrature on \eqn{\mathrm{logit}(\pi_j)}{logit(pi_j)} for
+the other arms.
+
+The integration over \eqn{\mathrm{logit}(a)}{logit(a)} and
+\eqn{\mathrm{logit}(b)}{logit(b)} ends at \eqn{-40}{-40} and
+\eqn{40}{40}. The posterior mass beyond these limits is negligible with
+the default priors (about \eqn{10^{-5}}{1e-5} or less), but not with much
+smaller shape parameters in \code{a_prior} or \code{b_prior} and few arms
+with events. It is included in the attribute \code{error}.
 }
 \examples{
 prior <- map_beta(events = c(9, 11, 10), n = c(100, 100, 100))

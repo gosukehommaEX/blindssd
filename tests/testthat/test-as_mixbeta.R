@@ -14,6 +14,16 @@ test_that("as_mixbeta warns when the weights are far from the sum 1", {
   m$w <- c(0.333, 0.666)
   expect_warning(x <- as_mixbeta(m, "prior_c"), NA)
   expect_equal(sum(x$w), 1)
+  # the limit is a difference of 0.01 from 1
+  for (s in c(0.98, 1.02)) {
+    m$w <- c(0.25, 0.75) * s
+    expect_warning(x <- as_mixbeta(m, "prior_c"), "divided by their sum")
+    expect_equal(x$w, c(0.25, 0.75))
+  }
+  for (s in c(0.992, 1.008)) {
+    m$w <- c(0.25, 0.75) * s
+    expect_warning(as_mixbeta(m, "prior_c"), NA)
+  }
 })
 
 test_that("as_mixbeta checks its input", {

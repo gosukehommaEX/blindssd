@@ -190,8 +190,9 @@ obtained from the Chebyshev series of each row. When the shape parameter
 of the prior of <span class="math inline">\(\lambda_c\)</span> is below
 1, its density decreases slowly on the scale of <span class="math inline">\(\log \lambda_c\)</span> as <span class="math inline">\(\lambda_c \to 0\)</span>, where the blinded data
 do not bound the posterior, and <span class="math inline">\(\Phi^{-1}(F_c(\lambda_c))\)</span> with the prior
-distribution function <span class="math inline">\(F_c\)</span> of <span class="math inline">\(\lambda_c\)</span> is used instead of <span class="math inline">\(\log \lambda_c\)</span>. Compared with independent
-Python computations on dense grids split exactly at the thresholds
+distribution function <span class="math inline">\(F_c\)</span> of <span class="math inline">\(\lambda_c\)</span> is used instead of <span class="math inline">\(\log \lambda_c\)</span>. Compared with a second
+implementation in Python, which was written by the author of blindssd
+and uses dense grids split exactly at the thresholds
 (<code>inst/validation/validate_methods_python.R</code>, three data sets
 including one with a study drug rate far in the upper tail of the prior
 of Schnell and Ball, 2016, and a prior of <span class="math inline">\(\lambda_c\)</span> with shape parameter 0.7), the

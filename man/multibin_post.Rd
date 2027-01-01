@@ -52,7 +52,8 @@ computed.}
 \code{n_coarse} (default 41), \code{n_v} (Chebyshev points, default 49),
 \code{n_theta} (Gauss-Legendre nodes per panel of the integral over each
 control probability, default 12), \code{check} (default \code{TRUE}),
-\code{eps} (default 1e-8) and \code{max_iter} (default 12).}
+\code{eps} (posterior mass that may be left outside the region of the
+integration, default 1e-8) and \code{max_iter} (default 12).}
 
 \item{unblinded}{Data frame with one row per unblinded study and the
 columns \code{y_c} and \code{n_c} (numbers of subjects with the event and
@@ -106,6 +107,18 @@ used when the data conflict with an informative prior of
 \eqn{\log \delta}{log(delta)}. Goren et al. (2020) sample the same
 posterior by Hamiltonian Monte Carlo.
 
+The restriction \eqn{\theta_s \le 1 / \delta}{theta_s <= 1 / delta} applies
+only for \eqn{\delta > 1}{delta > 1}. When all or most subjects of a group
+had the event, the posterior density therefore has a kink at
+\eqn{\delta = 1}{delta = 1}, and it is represented by one Chebyshev series
+on each side of this point. The difference of \code{prob} between two
+numbers of Chebyshev points is reported as the integration error estimate.
+The estimate refers to \code{prob}; the quantiles and the posterior mean of
+\eqn{\log \delta}{log(delta)} can be less accurate, mainly when all
+subjects of a group had the event. It does not include the posterior mass
+outside the region of the integration, which is of the order of
+\code{control$eps}.
+
 A signal is declared when
 \eqn{P(\delta > rr_0 \mid \mathrm{data}) > }{P(delta > rr0 | data) > }
 \code{cutoff}. With a single study, the likelihood is that of
@@ -115,7 +128,9 @@ The posterior mean of \eqn{\delta}{delta} is not reported, because with
 the vague prior recommended by Goren et al. (2020) (\eqn{v = 5}{v = 5}) it
 depends on the far right tail of the prior; the posterior median and the
 credible interval are reported instead, and \code{estimates} holds the
-posterior mean of \eqn{\log \delta}{log(delta)}.
+posterior mean of \eqn{\log \delta}{log(delta)}. Lin et al. (2020) report
+posterior means of \eqn{\delta}{delta}, which are larger than the median
+when the posterior distribution is skewed to the right.
 }
 \section{Blinded and unblinded studies}{
 
@@ -135,14 +150,15 @@ integration over their control probabilities, and
 0 leaves them out. Without unblinded studies and with \code{weight = 1},
 this is the model of Goren et al. (2020).
 
-Lin et al. (2020) write the weight as the power of the product of the
-likelihood and the prior density of the control probabilities, and do not
-state how these are integrated out. The power of the integrated
-likelihood is used here because it reproduces the published results,
-unlike the power of the likelihood alone (the usual power prior) or of the
-density of \eqn{\theta_s}{theta_s}, and because it tends to the result
-without the blinded studies when the weight tends to 0; see
-\code{vignette("binbeta")}.
+Lin et al. (2020) define the weight in two ways: in the formula, it is the
+power of the product of the likelihood and the prior density of the control
+probabilities, and in the text, the power of the likelihood alone (the
+usual power prior). Neither definition reproduces the published results.
+The power of the integrated likelihood is used here because it reproduces
+them and because it tends to the result without the blinded studies when
+the weight tends to 0. The power of the likelihood together with the prior
+\eqn{\mathrm{Beta}(\omega a_s, \omega b_s)}{Beta(omega * a_s, omega * b_s)}
+reproduces the published results as well; see \code{vignette("binbeta")}.
 
 The default prior Beta(1, 1) of the control probabilities of the unblinded
 studies is that of Lin et al. (2020). It acts like one additional control
@@ -150,6 +166,11 @@ subject with the event and one without in each study, so for rare events
 it moves \eqn{\delta}{delta} to smaller values. With few events in the
 control groups, compare the result with that of another prior, for
 example \code{prior_c_unblinded = c(0.5, 0.5)}.
+
+With the default \code{weight = 1}, the blinded and the unblinded studies
+count equally. Lin et al. (2020) advise against treating them with equal
+credibility, because the informative priors of the blinded studies can be
+misspecified, but they give no rule for the choice of the weight.
 
 Only studies that have been unblinded according to their protocols belong
 in \code{unblinded}. Fix the weight before looking at the data, and show
@@ -162,7 +183,9 @@ multibin_post(y = c(6, 10, 25, 47), n = c(200, 400, 800, 1600), k = 1,
               prior_c = c(2, 98))
 
 # three unblinded and four blinded studies of Lin et al. (2020), with the
-# weight 0.5 of the blinded studies
+# weight 0.5 of the blinded studies; the article states the control prior
+# Beta(8, 492), but its figures agree with Beta(7, 493), see
+# vignette("binbeta")
 unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
                         y_d = c(8, 3, 16), n_d = c(236, 203, 164))
 multibin_post(y = c(5, 6, 2, 7), n = c(307, 582, 68, 307),

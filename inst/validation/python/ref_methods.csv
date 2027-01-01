@@ -182,6 +182,26 @@ PY_MULTIBIN_U5_mean_log_delta,posterior mean of log(delta),0.7703153237512953
 PY_MULTIBIN_U5_q_lower,quantile of delta lower,1.082820106236916
 PY_MULTIBIN_U5_q_median,quantile of delta median,2.0893501142731385
 PY_MULTIBIN_U5_q_upper,quantile of delta upper,5.16992229837872
+PY_MULTIBIN_K1_prob,P(delta > rr0),0.45097792492846916
+PY_MULTIBIN_K1_mean_log_delta,posterior mean of log(delta),-0.06067136447105154
+PY_MULTIBIN_K1_q_lower,quantile of delta lower,0.4595911669647375
+PY_MULTIBIN_K1_q_median,quantile of delta median,0.9825605494706042
+PY_MULTIBIN_K1_q_upper,quantile of delta upper,1.659168419559294
+PY_MULTIBIN_K2_prob,P(delta > rr0),0.4762077606949769
+PY_MULTIBIN_K2_mean_log_delta,posterior mean of log(delta),-0.009074364862830905
+PY_MULTIBIN_K2_q_lower,quantile of delta lower,0.7379229941051315
+PY_MULTIBIN_K2_q_median,quantile of delta median,0.9953639783426643
+PY_MULTIBIN_K2_q_upper,quantile of delta upper,1.3069399014190832
+PY_MULTIBIN_K3_prob,P(delta > rr0),0.0010565969103767483
+PY_MULTIBIN_K3_mean_log_delta,posterior mean of log(delta),-0.9955999123069551
+PY_MULTIBIN_K3_q_lower,quantile of delta lower,0.134908517891943
+PY_MULTIBIN_K3_q_median,quantile of delta median,0.3904582213120709
+PY_MULTIBIN_K3_q_upper,quantile of delta upper,0.7402055803368459
+PY_MULTIBIN_K4_prob,P(delta > rr0),0.4531192736858187
+PY_MULTIBIN_K4_mean_log_delta,posterior mean of log(delta),-0.566240304319179
+PY_MULTIBIN_K4_q_lower,quantile of delta lower,4.526935382107319e-05
+PY_MULTIBIN_K4_q_median,quantile of delta median,0.5769578326415069
+PY_MULTIBIN_K4_q_upper,quantile of delta upper,6786.223446833739
 PY_MAPBERN_MS1_prob_ratio_1,P(pi_d > pi_c),0.455129699067226
 PY_MAPBERN_MS1_prob_ratio_2,P(pi_d > 2 pi_c),0.3329443454839206
 PY_MAPBERN_MS1_prob_rate,P(pi_d > 0.05),0.15251502100928105
@@ -245,6 +265,36 @@ PY_MAP_P2_cdf_0.08,MAP prior distribution function at 0.08,0.4209309041787799
 PY_MAP_P2_cdf_0.1,MAP prior distribution function at 0.1,0.6288387185225623
 PY_MAP_P2_cdf_0.12,MAP prior distribution function at 0.12,0.789461375605715
 PY_MAP_P2_cdf_0.15,MAP prior distribution function at 0.15,0.925162704048845
+PY_MAP_Z1_mean,MAP prior mean,0.003787300586239011
+PY_MAP_Z1_sd,MAP prior SD,0.01073534422467895
+PY_MAP_Z1_cdf_0.001,MAP prior distribution function at 0.001,0.7241226471400598
+PY_MAP_Z1_cdf_0.01,MAP prior distribution function at 0.01,0.8866484989081774
+PY_MAP_Z1_cdf_0.1,MAP prior distribution function at 0.1,0.9988051492255814
+PY_MAP_Z1_cdf_0.5,MAP prior distribution function at 0.5,0.9999998755750414
+PY_MAP_Z2_mean,MAP prior mean,0.015022543652987268
+PY_MAP_Z2_sd,MAP prior SD,0.02105333457315826
+PY_MAP_Z2_cdf_0.001,MAP prior distribution function at 0.001,0.2637041029496444
+PY_MAP_Z2_cdf_0.01,MAP prior distribution function at 0.01,0.5767616998626592
+PY_MAP_Z2_cdf_0.1,MAP prior distribution function at 0.1,0.991553738441819
+PY_MAP_Z2_cdf_0.5,MAP prior distribution function at 0.5,0.9999995673997434
+PY_MAP_Z3_mean,MAP prior mean,0.961496078054511
+PY_MAP_Z3_sd,MAP prior SD,0.12535093973299913
+PY_MAP_Z3_cdf_0.001,MAP prior distribution function at 0.001,0.000533847268515597
+PY_MAP_Z3_cdf_0.01,MAP prior distribution function at 0.01,0.0011799738742265947
+PY_MAP_Z3_cdf_0.1,MAP prior distribution function at 0.1,0.003982856306302176
+PY_MAP_Z3_cdf_0.5,MAP prior distribution function at 0.5,0.021562096833152963
+PY_MAP_Z4_mean,MAP prior mean,0.42230526202187235
+PY_MAP_Z4_sd,MAP prior SD,0.25897281822382207
+PY_MAP_Z4_cdf_0.001,MAP prior distribution function at 0.001,0.007454483246927904
+PY_MAP_Z4_cdf_0.01,MAP prior distribution function at 0.01,0.021136093228927254
+PY_MAP_Z4_cdf_0.1,MAP prior distribution function at 0.1,0.11601562129699344
+PY_MAP_Z4_cdf_0.5,MAP prior distribution function at 0.5,0.6250033981855699
+PY_MAP_Z5_mean,MAP prior mean,0.040253828378503054
+PY_MAP_Z5_sd,MAP prior SD,0.01353298139199309
+PY_MAP_Z5_cdf_0.001,MAP prior distribution function at 0.001,2.7472386201775343e-06
+PY_MAP_Z5_cdf_0.01,MAP prior distribution function at 0.01,0.0018627231414143704
+PY_MAP_Z5_cdf_0.1,MAP prior distribution function at 0.1,0.9989184631346839
+PY_MAP_Z5_cdf_0.5,MAP prior distribution function at 0.5,0.9999999994905797
 PY_MAP_SUBJ_mean,"MAP prior mean, subject-level data",0.1403765506737122
 PY_MAP_SUBJ_sd,"MAP prior SD, subject-level data",0.055414999422045655
 PY_EXPBERN_X1_prob,P(r > rr0),0.9925542962879245

@@ -197,9 +197,10 @@ published results. The documentation is also available at
 
 ## Validation
 
-- `tests/testthat` has 85 test files with 275
+- `tests/testthat` has 87 test files with 288
   [`testthat::test_that()`](https://testthat.r-lib.org/reference/test_that.html)
-  blocks. Their expected values were computed beforehand in Python.
+  blocks. The reference values of the numerical results were computed
+  beforehand in Python.
 - [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   compares the package with the published tables, worked examples and
   simulations of the articles listed under References.
@@ -220,7 +221,7 @@ data that are needed to judge it) or NO REFERENCE (no published value):
 | file | PASS | EXPLAINED | FAIL | NOT JUDGED | NO REFERENCE |
 |:---|---:|---:|---:|---:|---:|
 | reproduce_Ball2011.csv | 240 | 0 | 0 | 0 | 0 |
-| reproduce_Brock2023.csv | 80 | 16 | 0 | 0 | 0 |
+| reproduce_Brock2023.csv | 81 | 15 | 0 | 0 | 0 |
 | reproduce_Brock2023_mixture.csv | 16 | 0 | 0 | 0 | 0 |
 | reproduce_Duncan2026.csv | 15 | 6 | 0 | 0 | 7 |
 | reproduce_Duncan2026_prior.csv | 23 | 0 | 0 | 6 | 0 |
@@ -238,19 +239,27 @@ data that are needed to judge it) or NO REFERENCE (no published value):
 | reproduce_Yao2013.csv | 10 | 0 | 0 | 0 | 0 |
 | reproduce_Ye2020.csv | 42 | 11 | 0 | 9 | 2 |
 | validate_bdribs_package.csv | 35 | 0 | 0 | 0 | 0 |
-| validate_bssd_package.csv | 22 | 0 | 0 | 0 | 0 |
+| validate_bssd_package.csv | 27 | 0 | 0 | 0 | 0 |
 | validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
 | validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
 | validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
 | validate_jags_methods.csv | 22 | 0 | 0 | 0 | 1 |
 | validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
-| validate_methods_python.csv | 278 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 328 | 0 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
 | validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |
 
-The following published values are not reproduced:
+The EXPLAINED, FAIL and NOT JUDGED items are published values that are
+not reproduced. The main ones are:
 
+- Brock et al. (2023): the mean posterior probability in 15 of the 96
+  settings of the simulation, all with rare events and 120 historical
+  subjects (EXPLAINED; the reason is inferred from the agreement of the
+  results, because the article does not report all settings).
+- Lin et al. (2020): 13 values of Figure 2 with the control prior that
+  the article states (EXPLAINED; all values agree with another prior,
+  which is also inferred).
 - Duncan (2026): 1 of the 18 statements about the simulations (FAIL),
   and many simulated proportions of trials with a signal (NOT JUDGED;
   median difference 0.09, largest difference 0.76). The article does not
@@ -258,8 +267,11 @@ The following published values are not reproduced:
 - Ye et al. (2020): the critical values of the MaxSPRT (NOT JUDGED),
   whose settings the article does not report.
 
+The other EXPLAINED items have reasons such as a misprint, a coarse
+grid, the Monte Carlo error of few draws or a prior other than the
+stated one in the article.
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md)
-lists the reasons for the EXPLAINED items and the differences of the NOT
+lists the reasons for all EXPLAINED items and the differences of the NOT
 JUDGED items.
 
 ## References

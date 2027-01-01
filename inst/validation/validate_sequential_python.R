@@ -1,8 +1,8 @@
 # Validation of the functions for the sequential monitoring of pooled counts
 # and for control charts (bppt_post(), bppt_boundary(), bppt_oc(),
 # sprt_boundary(), maxsprt_boundary(), count_chart(), rr_cdf(),
-# rr_prior()) and of elicit_prior() with a given mean, against independent
-# Python computations (inst/validation/python/ref_sequential.py and
+# rr_prior()) and of elicit_prior() with a given mean, against a second
+# implementation in Python (inst/validation/python/ref_sequential.py and
 # ref_sprt.py): the Beta and Gamma
 # distributions of scipy.stats, every count evaluated from 0 upwards for the
 # boundaries, the distribution of the pooled count carried over the analyses

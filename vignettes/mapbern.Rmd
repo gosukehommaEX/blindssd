@@ -106,9 +106,12 @@ whose tails are at least as heavy, so that the tails of the posterior on
 the integration scale are like those of the normal distribution
 (`?mapbern_post`).
 
-Against independent Python computations (dense composite Gauss-Legendre
+Against a second implementation in Python, which was written by the author of
+blindssd with other numerical methods (dense composite Gauss-Legendre
 rules split exactly at \(\pi_d = rr_0 \pi_c\) for `mapbern_post()`, a
-dense grid over \((a, b)\) for `map_beta()`, and, for historical arms with
+dense grid over \((a, b)\) for `map_beta()`, for subject-level data of
+historical arms without events or with events in all subjects also finite sums
+of Beta functions, and, for historical arms with
 few events, the MAP model integrated over \((a, b, \pi_c, \pi_d)\) without
 the mixture of `map_beta()`), the largest absolute difference of the
 `r nrow(vm)` compared quantities is
@@ -127,7 +130,7 @@ knitr::kable(data.frame(quantity = jm$quantity, MCMC = fmt(jm$reference),
 f <- res_file("validation", "validate_bssd_package.csv")
 bs <- if (nzchar(f)) read.csv(f, stringsAsFactors = FALSE) else NULL
 if (!is.null(bs)) {
-  # part 1: four data sets; part 2: means over simulated trials
+  # part 1: single data sets; part 2: means over simulated trials
   b1 <- bs[!grepl("^BS_B[RC]_MEAN$", bs$id), ]
   b2 <- bs[grepl("^BS_B[RC]_MEAN$", bs$id), ]
   cat("The authors of Brock et al. (2023) provide the R package bssd ",
@@ -164,7 +167,7 @@ stopifnot(count_of(b, "PASS") + nrow(ex) == nrow(b), all(d < 0),
           all(grepl("^B_R_[NH]_N120_", ex$id)))
 rb <- read_results("reproduce", "reproduce_Brock2023_mixture.csv")
 range_of <- function(x) paste(fmt(range(abs(x)), 2), collapse = " to ")
-# means with the other two priors, which are given in the note
+# means with the other priors, which are given in the note
 from_note <- function(text) {
   as.numeric(sub(paste0("^.*", text, " ([0-9.]+[0-9]).*$"), "\\1", rb$note))
 }
@@ -187,16 +190,25 @@ settings.
 
 In the other `r nrow(ex)` settings, all with rare events and \(N = 120\)
 historical subjects, the mean of blindssd is lower by `r range_of(d)`. These
-differences come from the approximation of the MAP prior in the article, which
-fits a mixture of Beta densities to MCMC draws with the R package RBesT. Since
-version 1.6-0, RBesT constrains the shape parameters of the fitted densities to
-be greater than 1 by default; the article cites version 1.6-1. The 120 subjects
-have two to three events on average. With zero to two events, a large part of the MAP prior comes from Beta
-densities with a first shape parameter below 1, and the constrained mixture is
-much closer to zero than the MAP prior, so that \(\gamma\) is too large.
-`inst/reproduce/reproduce_Brock2023_mixture.R` repeats the trials with this
-mixture, which reproduces the published mean in `r count_of(rb, "PASS")` of the
-`r nrow(rb)` settings:
+differences have the direction and the size of the effect of the two
+approximations of the MAP prior in the article:
+
+* A mixture of Beta densities is fitted with the R package RBesT. Since
+  version 1.6-0, RBesT constrains the shape parameters of the fitted densities
+  to be greater than 1 by default; the article cites version 1.6-1. The 120
+  subjects have two to three events on average. With zero to two events, a
+  large part of the MAP prior comes from Beta densities with a first shape
+  parameter below 1, and the constrained mixture is much closer to zero than
+  the MAP prior, so that \(\gamma\) is too large.
+* The mixture is fitted to MCMC draws. With the default settings of the
+  sampler, the draws of the Stan model of bssd contain too few values close to
+  zero, which makes this effect smaller.
+
+`inst/reproduce/reproduce_Brock2023_mixture.R` repeats the trials of all
+`r nrow(rb)` settings with rare events and \(N = 120\) with constrained mixtures
+of draws of `bssd::stan_map_patient_data()`, which give the published mean
+within the tolerance in `r count_of(rb, "PASS")` of these settings. The table also shows constrained mixtures of independent
+draws from the MAP prior of blindssd, whose mean is higher in most settings:
 
 ```{r mixture-table, echo = FALSE}
 part <- function(pattern) sub(pattern, "\\1", rb$id)
@@ -204,14 +216,18 @@ knitr::kable(data.frame(
   het = ifelse(part("^B_R_([NH])_.*$") == "N", "None", "High"),
   n = part("^.*_n([0-9]+)_.*$"), hr = part("^.*_HR([12])_.*$"),
   published = fmt(rb$published, 2), constrained = fmt(rb$reproduced, 2),
+  independent = fmt(from_note("independent draws"), 2),
   unconstrained = fmt(from_note("unconstrained mixture"), 2),
-  blindssd = fmt(from_note("map_beta\\(\\)"), 2)), align = "lrrrrrr",
+  blindssd = fmt(from_note("map_beta\\(\\)"), 2)), align = "lrrrrrrr",
   col.names = c("Heterogeneity", "n", "Hazard ratio", "Published",
-                "Constrained mixture", "Unconstrained mixture",
+                "Constrained mixture, MCMC draws",
+                "Constrained mixture, independent draws",
+                "Unconstrained mixture, MCMC draws",
                 "MAP prior (blindssd)"))
 ```
 
-The article does not report whether this default was used, so the explanation is
+The article reports neither the settings of the sampler nor whether the default
+constraint was used, so the explanation is
 inferred from the agreement of the results. `mapbern_post()`
 uses the MAP prior of `map_beta()` without such an approximation. When a
 mixture fitted with RBesT is given as `prior_c` and there are few historical

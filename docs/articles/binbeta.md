@@ -113,7 +113,7 @@ fit
 #> Tested quantity: rate ratio delta common to the studies
 #> P(delta > 2 | data) = 0.9828
 #> Signal (posterior probability > 0.95): yes
-#> Integration error estimate of this probability: 1.2e-11
+#> Integration error estimate of this probability: 4e-12
 #> Posterior of delta: median 2.951, 95% interval (2.061, 4.093)
 ```
 
@@ -149,9 +149,9 @@ The coverage of the 95% credible intervals in the simulation of Table 2
 (`inst/reproduce/reproduce_Goren2020_simulation.R`) gives 120 PASS, 0
 EXPLAINED and 0 FAIL items.
 
-Against nested adaptive quadrature in Python, the largest absolute
-difference of the 45 compared quantities is 2.9e-06. They include the
-unblinded studies and the weights of the next section.
+Against nested quadrature in Python, the largest absolute difference of
+the 65 compared quantities is 6.0e-04. They include the unblinded
+studies and the weights of the next section.
 
 ## Blinded and unblinded studies: Lin et al. (2020)
 
@@ -172,7 +172,9 @@ control probability of each study.
 
 In the first example of the article, three studies are unblinded and
 four are blinded. They have the same counts as seven of the eight
-studies above.
+studies above. The article states the control prior Beta(8, 492) for the
+blinded studies, but its figures agree with Beta(7, 493), which is used
+here (see below).
 
 ``` r
 
@@ -188,7 +190,7 @@ multibin_post(y, n, k = k, prior_c = c(7, 493), unblinded = unblinded,
 #> Studies: 3 unblinded, 4 blinded with weight 0.5
 #> P(delta > 1 | data) = 0.9292
 #> Signal (posterior probability > 0.95): no
-#> Integration error estimate of this probability: 4e-11
+#> Integration error estimate of this probability: 5.1e-11
 #> Posterior of delta: median 1.613, 95% interval (0.8541, 3.112)
 ```
 
@@ -211,13 +213,16 @@ estimate changes little:
 
 ``` r
 
+library(ggplot2)
+```
+
+``` r
+
 w <- c(0, 0.2, 0.5, 0.8, 1)
 tab <- do.call(rbind, lapply(w, function(v) {
   summary(multibin_post(y, n, k = k, prior_c = c(7, 493),
                         unblinded = unblinded, weight = v))
 }))
-library(ggplot2)
-#> Warning: package 'ggplot2' was built under R version 4.6.2
 ggplot(cbind(tab, weight = w),
        aes(x = rr_median, xmin = rr_lower, xmax = rr_upper,
            y = factor(weight))) +
@@ -267,14 +272,14 @@ data.frame(prior = sprintf("Beta(%g, %g)", shape, shape),
 
 ### Definition of the weight
 
-The article raises the product of the likelihood of the blinded studies
-and the prior density of their control probabilities to the power
-\\\omega\\, and does not state how the control probabilities are
-integrated out. The results depend on it.
-`inst/validation/python/ref_lin2020_weight.py` compares four readings
-with the published values (within the tolerance of the reproduction
-script, three Monte Carlo standard errors of 4000 draws plus rounding; w
-is the weight \\\omega\\):
+The article defines the weight in two ways. Its formula raises the
+product of the likelihood of the blinded studies and the prior density
+of their control probabilities to the power \\\omega\\, and its text
+raises only the likelihood. Neither definition reproduces the figures of
+the article. `inst/validation/python/ref_lin2020_weight.py` compares
+these and two other readings with the published values (within the
+tolerance of the reproduction script, three Monte Carlo standard errors
+of 4000 draws plus rounding; w is the weight \\\omega\\):
 
 | Reading | Figure 3 | Figure 5 (event AA) |
 |:---|:---|:---|

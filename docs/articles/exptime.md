@@ -120,13 +120,13 @@ Chebyshev series of each row. When the shape parameter of the prior of
 \\\log \lambda_c\\ as \\\lambda_c \to 0\\, where the blinded data do not
 bound the posterior, and \\\Phi^{-1}(F_c(\lambda_c))\\ with the prior
 distribution function \\F_c\\ of \\\lambda_c\\ is used instead of \\\log
-\lambda_c\\. Compared with independent Python computations on dense
-grids split exactly at the thresholds
-(`inst/validation/validate_methods_python.R`, three data sets including
-one with a study drug rate far in the upper tail of the prior of Schnell
-and Ball, 2016, and a prior of \\\lambda_c\\ with shape parameter 0.7),
-the largest absolute difference of the 7 posterior probabilities is
-2.9e-09, and all 36 compared quantities are PASS.
+\lambda_c\\. Compared with a second implementation in Python, which was
+written by the author of blindssd and uses dense grids split exactly at
+the thresholds (`inst/validation/validate_methods_python.R`, three data
+sets including one with a study drug rate far in the upper tail of the
+prior of Schnell and Ball, 2016, and a prior of \\\lambda_c\\ with shape
+parameter 0.7), the largest absolute difference of the 7 posterior
+probabilities is 2.9e-09, and all 36 compared quantities are PASS.
 
 ## Comparison with MCMC
 

@@ -1,15 +1,18 @@
 # Validation of the functions added in blindssd 0.2.0 (exptime_post(),
 # binbeta_post(), canary_post(), mapbern_post(), map_beta() and
 # multibin_post()), and of expbern_post() for data that conflict with an
-# informative prior of p, against independent Python computations
+# informative prior of p, against a second implementation in Python
 # (inst/validation/python/ref_*.py): composite Gauss-Legendre rules split
 # exactly at the thresholds, an exact finite mixture for binbeta_post(), and
 # nested adaptive quadrature for multibin_post(). The cases include data
 # that conflict with informative priors (E3, B3 to B5, M3, G3, G4, X1 to X3),
 # all subjects with the event (C5), MAP priors from historical arms with few
-# events (MS1 to MS7), control priors with a shape parameter below 1
-# (BS1, ES1, CS1 to CS3), and unblinded studies with a weight of the blinded
-# studies (U1 to U5). The reference values are collected in
+# events (MS1 to MS7) and from subject-level data of arms without events or
+# with events in all subjects (Z1 to Z4) and of a large arm with small ones
+# (Z5), control priors with a shape
+# parameter below 1 (BS1, ES1, CS1 to CS3, K4), unblinded studies with a
+# weight of the blinded studies (U1 to U5), and studies in which all subjects
+# of a group had the event (U5, K1 to K3). The reference values are collected in
 # python/ref_methods.csv and the data in python/data_methods.csv.
 #
 # Run from the package root after devtools::load_all() or library(blindssd):
@@ -205,6 +208,26 @@ for (id in names(ms)) {
   add(paste0(pre, "mean_pc"), f1$estimates[["pi_c"]])
   add(paste0(pre, "mean_pd"), f1$estimates[["pi_d"]])
 }
+# Z1 to Z4: subject-level data with different follow-up times of the arms,
+# with arms without events and arms in which all subjects had the event; Z5:
+# a large arm with small ones (python/ref_map_limits.py)
+z <- list(Z1 = list(e = c(0, 0, 0), n = c(40, 40, 40), t = c(0.5, 1, 1.5)),
+          Z2 = list(e = c(0, 1, 0), n = c(40, 40, 40), t = c(0.5, 1, 1.5)),
+          Z3 = list(e = c(5, 5, 0), n = c(5, 5, 5), t = c(0.05, 1, 1.5)),
+          Z4 = list(e = c(4, 0, 2), n = c(5, 5, 5), t = c(0.25, 2, 1)),
+          Z5 = list(e = c(1, 1, 1, 50), n = c(5, 10, 10, 1000),
+                    t = c(0.5, 1, 1, 1.5)))
+for (id in names(z)) {
+  cs <- z[[id]]
+  p <- map_beta(y = unlist(Map(function(e, m) rep(c(1, 0), c(e, m - e)),
+                               cs$e, cs$n)),
+                t = rep(cs$t, cs$n), study = rep(seq_along(cs$n), cs$n))
+  add(sprintf("PY_MAP_%s_mean", id), attr(p, "moments")[["mean"]])
+  add(sprintf("PY_MAP_%s_sd", id), attr(p, "moments")[["sd"]])
+  for (x in c(0.001, 0.01, 0.1, 0.5)) {
+    add(sprintf("PY_MAP_%s_cdf_%g", id, x), blindssd:::pmixbeta(x, p))
+  }
+}
 d <- get_data("MAP_SUBJ")
 p <- map_beta(y = d$y, t = d$t, study = d$study)
 # the reference for subject-level data uses a coarser grid (relative error
@@ -276,6 +299,10 @@ add("PY_MULTIBIN_G4_mean_log_delta", f$estimates[["log_delta"]])
 add_q("PY_MULTIBIN_G4_q", f$rr)
 # U1 to U5: unblinded studies and a weight of the blinded studies (Lin et
 # al., 2020); in U5, all subjects with study drug of one study had the event
+# K1 to K4 (python/ref_multibin_limits.py): all subjects of a blinded study
+# (K1) or of the control group of an unblinded study (K2 and K3) had the
+# event, so that the posterior density has a kink at delta = 1; a small shape
+# parameter of the control prior and no events (K4)
 sti <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
                   y_d = c(8, 3, 16), n_d = c(236, 203, 164))
 fits <- list(
@@ -296,7 +323,13 @@ fits <- list(
                      rr0 = 2,
                      unblinded = data.frame(y_c = c(2, 0), n_c = c(6, 20),
                                             y_d = c(6, 3), n_d = c(6, 25)),
-                     weight = 0.8))
+                     weight = 0.8),
+  K1 = multibin_post(12, 12, prior_c = c(1, 1)),
+  K2 = multibin_post(unblinded = data.frame(y_c = 10, n_c = 10, y_d = 10,
+                                            n_d = 10)),
+  K3 = multibin_post(unblinded = data.frame(y_c = 10, n_c = 10, y_d = 4,
+                                            n_d = 10)),
+  K4 = multibin_post(0, 200, prior_c = c(0.05, 5)))
 for (id in names(fits)) {
   pre <- paste0("PY_MULTIBIN_", id)
   add(paste0(pre, "_prob"), fits[[id]]$prob)

@@ -30,6 +30,18 @@
 #' \eqn{\log \delta}{log(delta)}. Goren et al. (2020) sample the same
 #' posterior by Hamiltonian Monte Carlo.
 #'
+#' The restriction \eqn{\theta_s \le 1 / \delta}{theta_s <= 1 / delta} applies
+#' only for \eqn{\delta > 1}{delta > 1}. When all or most subjects of a group
+#' had the event, the posterior density therefore has a kink at
+#' \eqn{\delta = 1}{delta = 1}, and it is represented by one Chebyshev series
+#' on each side of this point. The difference of \code{prob} between two
+#' numbers of Chebyshev points is reported as the integration error estimate.
+#' The estimate refers to \code{prob}; the quantiles and the posterior mean of
+#' \eqn{\log \delta}{log(delta)} can be less accurate, mainly when all
+#' subjects of a group had the event. It does not include the posterior mass
+#' outside the region of the integration, which is of the order of
+#' \code{control$eps}.
+#'
 #' A signal is declared when
 #' \eqn{P(\delta > rr_0 \mid \mathrm{data}) > }{P(delta > rr0 | data) > }
 #' \code{cutoff}. With a single study, the likelihood is that of
@@ -39,7 +51,9 @@
 #' the vague prior recommended by Goren et al. (2020) (\eqn{v = 5}{v = 5}) it
 #' depends on the far right tail of the prior; the posterior median and the
 #' credible interval are reported instead, and \code{estimates} holds the
-#' posterior mean of \eqn{\log \delta}{log(delta)}.
+#' posterior mean of \eqn{\log \delta}{log(delta)}. Lin et al. (2020) report
+#' posterior means of \eqn{\delta}{delta}, which are larger than the median
+#' when the posterior distribution is skewed to the right.
 #'
 #' @section Blinded and unblinded studies:
 #' A completed study \eqn{u}{u} that has been unblinded has the numbers of
@@ -58,14 +72,15 @@
 #' 0 leaves them out. Without unblinded studies and with \code{weight = 1},
 #' this is the model of Goren et al. (2020).
 #'
-#' Lin et al. (2020) write the weight as the power of the product of the
-#' likelihood and the prior density of the control probabilities, and do not
-#' state how these are integrated out. The power of the integrated
-#' likelihood is used here because it reproduces the published results,
-#' unlike the power of the likelihood alone (the usual power prior) or of the
-#' density of \eqn{\theta_s}{theta_s}, and because it tends to the result
-#' without the blinded studies when the weight tends to 0; see
-#' \code{vignette("binbeta")}.
+#' Lin et al. (2020) define the weight in two ways: in the formula, it is the
+#' power of the product of the likelihood and the prior density of the control
+#' probabilities, and in the text, the power of the likelihood alone (the
+#' usual power prior). Neither definition reproduces the published results.
+#' The power of the integrated likelihood is used here because it reproduces
+#' them and because it tends to the result without the blinded studies when
+#' the weight tends to 0. The power of the likelihood together with the prior
+#' \eqn{\mathrm{Beta}(\omega a_s, \omega b_s)}{Beta(omega * a_s, omega * b_s)}
+#' reproduces the published results as well; see \code{vignette("binbeta")}.
 #'
 #' The default prior Beta(1, 1) of the control probabilities of the unblinded
 #' studies is that of Lin et al. (2020). It acts like one additional control
@@ -73,6 +88,11 @@
 #' it moves \eqn{\delta}{delta} to smaller values. With few events in the
 #' control groups, compare the result with that of another prior, for
 #' example \code{prior_c_unblinded = c(0.5, 0.5)}.
+#'
+#' With the default \code{weight = 1}, the blinded and the unblinded studies
+#' count equally. Lin et al. (2020) advise against treating them with equal
+#' credibility, because the informative priors of the blinded studies can be
+#' misspecified, but they give no rule for the choice of the weight.
 #'
 #' Only studies that have been unblinded according to their protocols belong
 #' in \code{unblinded}. Fix the weight before looking at the data, and show
@@ -100,7 +120,8 @@
 #'   \code{n_coarse} (default 41), \code{n_v} (Chebyshev points, default 49),
 #'   \code{n_theta} (Gauss-Legendre nodes per panel of the integral over each
 #'   control probability, default 12), \code{check} (default \code{TRUE}),
-#'   \code{eps} (default 1e-8) and \code{max_iter} (default 12).
+#'   \code{eps} (posterior mass that may be left outside the region of the
+#'   integration, default 1e-8) and \code{max_iter} (default 12).
 #' @param unblinded Data frame with one row per unblinded study and the
 #'   columns \code{y_c} and \code{n_c} (numbers of subjects with the event and
 #'   of subjects in the control group), \code{y_d} and \code{n_d} (the same
@@ -136,7 +157,9 @@
 #'               prior_c = c(2, 98))
 #'
 #' # three unblinded and four blinded studies of Lin et al. (2020), with the
-#' # weight 0.5 of the blinded studies
+#' # weight 0.5 of the blinded studies; the article states the control prior
+#' # Beta(8, 492), but its figures agree with Beta(7, 493), see
+#' # vignette("binbeta")
 #' unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
 #'                         y_d = c(8, 3, 16), n_d = c(236, 203, 164))
 #' multibin_post(y = c(5, 6, 2, 7), n = c(307, 582, 68, 307),
@@ -168,6 +191,8 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
     n_s <- 0L
     y <- n <- k <- prior_c <- NULL
   } else {
+    check_given(missing(y), "y", "numbers of subjects with the event")
+    check_given(missing(n), "n", "numbers of enrolled subjects")
     check_given(missing(prior_c), "prior_c",
                 "shape parameters of the Beta prior of the control probability")
     check_num(n, "n", len = NULL, lower = 1, integer = TRUE)
@@ -250,21 +275,26 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
                               (vb[2L] - vb[1L]) / 2 * xc))) <
     tail_share(logpost_z(list((zb$hi + zb$lo) / 2 +
                                 (zb$hi - zb$lo) / 2 * xc)))
+  # x0 and x1 are the points of delta = rr0 and delta = 1; the density has a
+  # kink at delta = 1, where the upper limit min(1, 1 / delta) of the control
+  # probabilities changes
   if (use_v) {
     box <- list(lo = vb[1L], hi = vb[2L])
     w_of <- w_v
     logpost <- function(nodes) loglik_w(w_v(nodes[[1L]]))
     x0 <- pnorm(log(rr0), m, sd)
+    x1 <- pnorm(0, m, sd)
   } else {
     box <- list(lo = zb$lo, hi = zb$hi)
     w_of <- function(z) m + sd * z
     logpost <- logpost_z
     x0 <- (log(rr0) - m) / sd
+    x1 <- -m / sd
   }
   probs <- c((1 - level) / 2, 0.5, (1 + level) / 2)
 
   fine <- function(n_v, quantiles) {
-    g <- post1d(logpost, box, n_v)
+    g <- post1d(logpost, box, n_v, split = x1)
     q <- rep(NA_real_, 3L)
     post_cdf <- NULL
     if (quantiles) {
@@ -280,8 +310,10 @@ multibin_post <- function(y, n, k = 1, prior_c, lrr_prior = c(0, 5),
     }
     # the mean of log(delta) by adaptive quadrature of the Chebyshev series
     # of the density
-    lrr <- integrate(function(vv) w_of(vv) * g$dens(vv), box$lo, box$hi,
-                     rel.tol = 1e-8, subdivisions = 1000L)$value
+    lrr <- sum(vapply(seq_along(g$edges)[-1L], function(j) {
+      integrate(function(vv) w_of(vv) * g$dens(vv), g$edges[j - 1L],
+                g$edges[j], rel.tol = 1e-8, subdivisions = 1000L)$value
+    }, numeric(1)))
     list(prob = 1 - g$cdf(x0), q = q, lrr = lrr, post_cdf = post_cdf)
   }
   if (isTRUE(ctrl$check)) {

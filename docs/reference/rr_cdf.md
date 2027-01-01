@@ -71,6 +71,10 @@ When both shape parameters of a distribution are far below 1,
 error estimate is below `1e-6`, and an error is raised otherwise. Gould
 (2016, Appendix 1) gives a series for this probability instead.
 
+The prior of the study drug comes before that of the control, unlike in
+the other functions of the package, which have `prior_c` first. Use the
+names of the arguments when both are given.
+
 ## References
 
 Gould, A. L. (2016). Control charts for monitoring accumulating adverse

@@ -287,7 +287,7 @@
 </h2>
 <ul>
 <li>
-<code>tests/testthat</code> has 85 test files with 275 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. Their expected values were computed beforehand in Python.</li>
+<code>tests/testthat</code> has 87 test files with 288 <code><a href="https://testthat.r-lib.org/reference/test_that.html" class="external-link">testthat::test_that()</a></code> blocks. The reference values of the numerical results were computed beforehand in Python.</li>
 <li>
 <a href="https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce" class="external-link"><code>inst/reproduce</code></a> compares the package with the published tables, worked examples and simulations of the articles listed under References.</li>
 <li>
@@ -314,8 +314,8 @@
 </tr>
 <tr>
 <td align="left">reproduce_Brock2023.csv</td>
-<td align="right">80</td>
-<td align="right">16</td>
+<td align="right">81</td>
+<td align="right">15</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -458,7 +458,7 @@
 </tr>
 <tr>
 <td align="left">validate_bssd_package.csv</td>
-<td align="right">22</td>
+<td align="right">27</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -506,7 +506,7 @@
 </tr>
 <tr>
 <td align="left">validate_methods_python.csv</td>
-<td align="right">278</td>
+<td align="right">328</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -538,12 +538,14 @@
 </tr>
 </tbody>
 </table>
-<p>The following published values are not reproduced:</p>
+<p>The EXPLAINED, FAIL and NOT JUDGED items are published values that are not reproduced. The main ones are:</p>
 <ul>
+<li>Brock et al. (2023): the mean posterior probability in 15 of the 96 settings of the simulation, all with rare events and 120 historical subjects (EXPLAINED; the reason is inferred from the agreement of the results, because the article does not report all settings).</li>
+<li>Lin et al. (2020): 13 values of Figure 2 with the control prior that the article states (EXPLAINED; all values agree with another prior, which is also inferred).</li>
 <li>Duncan (2026): 1 of the 18 statements about the simulations (FAIL), and many simulated proportions of trials with a signal (NOT JUDGED; median difference 0.09, largest difference 0.76). The article does not report all settings of the simulations.</li>
 <li>Ye et al. (2020): the critical values of the MaxSPRT (NOT JUDGED), whose settings the article does not report.</li>
 </ul>
-<p><a href="https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a> lists the reasons for the EXPLAINED items and the differences of the NOT JUDGED items.</p>
+<p>The other EXPLAINED items have reasons such as a misprint, a coarse grid, the Monte Carlo error of few draws or a prior other than the stated one in the article. <a href="https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md" class="external-link"><code>inst/reproduce/results/SUMMARY.md</code></a> lists the reasons for all EXPLAINED items and the differences of the NOT JUDGED items.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

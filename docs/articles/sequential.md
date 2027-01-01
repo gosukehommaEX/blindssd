@@ -432,10 +432,11 @@ The posterior probabilities and boundaries of BPPT are closed forms, the
 operating characteristics and the control charts are exact finite sums,
 and
 [`rr_cdf()`](https://gosukehommaex.github.io/blindssd/reference/rr_cdf.md)
-integrates one dimension numerically. Against independent Python
-computations (`inst/validation/validate_sequential_python.R`), 751 of
-the 751 compared values are PASS, with tolerance 1e-10 for the
-probabilities and equal counts.
+integrates one dimension numerically. Against a second implementation in
+Python, which was written by the author of blindssd with other numerical
+methods (`inst/validation/validate_sequential_python.R`), 751 of the 751
+compared values are PASS, with tolerance 1e-10 for the probabilities and
+equal counts.
 
 ## References
 

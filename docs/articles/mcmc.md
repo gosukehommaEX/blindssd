@@ -47,11 +47,12 @@ Three kinds of comparison in `inst/validation` show the accuracy. The
 table summarizes the first two: for each model, the number of compared
 values (posterior probabilities, means and quantiles, distribution
 functions, boundaries and prior parameters) and their largest absolute
-difference from independent Python computations on dense grids, by
-adaptive quadrature, by exact finite sums or in closed form
-(`validate_methods_python.R` and `validate_sequential_python.R`), or
-from the same function on a finer grid (`validate_convergence.R`). The
-priors are those of
+difference from a second implementation in Python, which was written by
+the author of blindssd with other numerical methods (dense grids,
+adaptive quadrature, exact finite sums or closed forms;
+`validate_methods_python.R` and `validate_sequential_python.R`), or from
+the same function on a finer grid (`validate_convergence.R`). The priors
+are those of
 [`elicit_prior()`](https://gosukehommaex.github.io/blindssd/reference/elicit_prior.md)
 and
 [`rr_prior()`](https://gosukehommaex.github.io/blindssd/reference/rr_prior.md).
@@ -61,20 +62,20 @@ and
 | BINBETA        | Python               |     56 |            8.2e-06 |
 | EXPTIME        | Python               |     36 |            4.1e-08 |
 | MAPBERN        | Python               |     62 |            1.2e-06 |
-| MULTIBIN       | Python               |     45 |            2.9e-06 |
+| MULTIBIN       | Python               |     65 |            6.0e-04 |
 | CANARY         | Python               |     33 |            5.8e-07 |
 | EXP_BERN       | Python               |     30 |            5.3e-08 |
 | EXP_BERN       | finer grid           |      8 |            7.7e-09 |
 | LL_BERN        | finer grid           |      8 |            8.3e-04 |
 | LL_BERN        | Python (data set L1) |      2 |            8.8e-04 |
-| MAP prior      | Python               |     16 |            1.0e-06 |
+| MAP prior      | Python               |     46 |            2.6e-06 |
 | BPPT           | Python               |    560 |            5.0e-13 |
 | Control charts | Python               |    165 |            3.8e-14 |
 | Priors         | Python               |     26 |            2.6e-10 |
 
 - The models with one or two integration variables, the MAP prior, BPPT,
-  the control charts and the priors: all 1037 values agree within
-  8.2e-06. BDRIBS, whose single integral is computed by adaptive
+  the control charts and the priors: all 1087 values agree within
+  6.0e-04. BDRIBS, whose single integral is computed by adaptive
   quadrature, is compared with Python in the tests of the package
   (`tests/testthat/test-bdribs_post.R`).
 - LL_BERN, with four integration variables: for the data set L1 of
@@ -98,12 +99,12 @@ and
   error of these values is 1.7e-03.
 
 For the models with at most two integration variables, the largest
-difference from the independent computations and the finer grids is thus
-more than 100 times smaller than the median Monte Carlo standard error
-of MCMC with long chains. For LL_BERN, the integration error of the
-default grid can be of the same order as that standard error. Unlike the
-Monte Carlo error, it does not depend on a seed, it is estimated and
-reported with every fit, and it can be reduced with a finer grid through
+difference from the Python implementation and the finer grids is thus
+more than 1 times smaller than the median Monte Carlo standard error of
+MCMC with long chains. For LL_BERN, the integration error of the default
+grid can be of the same order as that standard error. Unlike the Monte
+Carlo error, it does not depend on a seed, it is estimated and reported
+with every fit, and it can be reduced with a finer grid through
 `control`, at the cost of computing time.
 
 ## Speed
@@ -143,9 +144,9 @@ knitr::kable(res, digits = c(2, 4))
 
 |          | seconds |   prob |
 |:---------|--------:|-------:|
-| BDRIBS1  |    0.07 | 0.7909 |
-| EXP_BERN |    0.32 | 0.8203 |
-| LL_BERN  |    6.64 | 0.9351 |
+| BDRIBS1  |    0.13 | 0.7909 |
+| EXP_BERN |    0.39 | 0.8203 |
+| LL_BERN  |    8.36 | 0.9351 |
 
 Each fit includes the check on a finer grid and the quantiles. In
 simulations,

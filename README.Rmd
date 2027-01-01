@@ -196,11 +196,16 @@ duncan <- duncan[duncan$judgement == "NOT JUDGED" &
 duncan_d <- abs(duncan$reproduced - duncan$published)
 fail_duncan <- sum(reproduced$FAIL[grepl("Duncan", reproduced$file)])
 stopifnot(sum(reproduced$FAIL) == fail_duncan)
+n_explained <- function(name) {
+  sum(reproduced$EXPLAINED[reproduced$file == name])
+}
+n_brock <- n_explained("reproduce_Brock2023.csv")
+n_lin <- n_explained("reproduce_Lin2020.csv")
 ```
 
 - `tests/testthat` has `r length(test_files)` test files with
-  `r n_blocks` `testthat::test_that()` blocks. Their expected values were
-  computed beforehand in Python.
+  `r n_blocks` `testthat::test_that()` blocks. The reference values of the
+  numerical results were computed beforehand in Python.
 - [`inst/reproduce`](https://github.com/gosukehommaEX/blindssd/tree/main/inst/reproduce)
   compares the package with the published tables, worked examples and
   simulations of the articles listed under References.
@@ -222,8 +227,16 @@ needed to judge it) or NO REFERENCE (no published value):
 knitr::kable(judgements, row.names = FALSE)
 ```
 
-The following published values are not reproduced:
+The EXPLAINED, FAIL and NOT JUDGED items are published values that are not
+reproduced. The main ones are:
 
+- Brock et al. (2023): the mean posterior probability in `r n_brock` of the 96
+  settings of the simulation, all with rare events and 120 historical subjects
+  (EXPLAINED; the reason is inferred from the agreement of the results, because
+  the article does not report all settings).
+- Lin et al. (2020): `r n_lin` values of Figure 2 with the control prior that
+  the article states (EXPLAINED; all values agree with another prior, which is
+  also inferred).
 - Duncan (2026): `r fail_duncan` of the `r n_statements` statements about the
   simulations (FAIL), and many simulated proportions of trials with a signal
   (NOT JUDGED; median difference `r sprintf("%.2f", median(duncan_d))`,
@@ -232,8 +245,11 @@ The following published values are not reproduced:
 - Ye et al. (2020): the critical values of the MaxSPRT (NOT JUDGED), whose
   settings the article does not report.
 
+The other EXPLAINED items have reasons such as a misprint, a coarse grid, the
+Monte Carlo error of few draws or a prior other than the stated one in the
+article.
 [`inst/reproduce/results/SUMMARY.md`](https://github.com/gosukehommaEX/blindssd/blob/main/inst/reproduce/results/SUMMARY.md)
-lists the reasons for the EXPLAINED items and the differences of the
+lists the reasons for all EXPLAINED items and the differences of the
 NOT JUDGED items.
 
 ## References

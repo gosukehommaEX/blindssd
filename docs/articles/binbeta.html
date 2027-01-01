@@ -180,7 +180,7 @@ of a previous trial.</p>
 <span><span class="co">#&gt; Tested quantity: rate ratio delta common to the studies</span></span>
 <span><span class="co">#&gt; P(delta &gt; 2 | data) = 0.9828</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): yes</span></span>
-<span><span class="co">#&gt; Integration error estimate of this probability: 1.2e-11</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 4e-12</span></span>
 <span><span class="co">#&gt; Posterior of delta: median 2.951, 95% interval (2.061, 4.093)</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
@@ -303,9 +303,9 @@ priors</td>
 <p>The coverage of the 95% credible intervals in the simulation of Table
 2 (<code>inst/reproduce/reproduce_Goren2020_simulation.R</code>) gives
 120 PASS, 0 EXPLAINED and 0 FAIL items.</p>
-<p>Against nested adaptive quadrature in Python, the largest absolute
-difference of the 45 compared quantities is 2.9e-06. They include the
-unblinded studies and the weights of the next section.</p>
+<p>Against nested quadrature in Python, the largest absolute difference
+of the 65 compared quantities is 6.0e-04. They include the unblinded
+studies and the weights of the next section.</p>
 </div>
 <div class="section level2">
 <h2 id="blinded-and-unblinded-studies-lin-et-al--2020">Blinded and unblinded studies: Lin et al. (2020)<a class="anchor" aria-label="anchor" href="#blinded-and-unblinded-studies-lin-et-al--2020"></a>
@@ -328,7 +328,9 @@ where <span class="math inline">\(L_s\)</span> and <span class="math inline">\(L
 probability of each study.</p>
 <p>In the first example of the article, three studies are unblinded and
 four are blinded. They have the same counts as seven of the eight
-studies above.</p>
+studies above. The article states the control prior Beta(8, 492) for the
+blinded studies, but its figures agree with Beta(7, 493), which is used
+here (see below).</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">unblinded</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>y_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span>, n_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">118</span>, <span class="fl">102</span>, <span class="fl">80</span><span class="op">)</span>,</span>
 <span>                        y_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">3</span>, <span class="fl">16</span><span class="op">)</span>, n_d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">236</span>, <span class="fl">203</span>, <span class="fl">164</span><span class="op">)</span><span class="op">)</span></span>
@@ -342,7 +344,7 @@ studies above.</p>
 <span><span class="co">#&gt; Studies: 3 unblinded, 4 blinded with weight 0.5</span></span>
 <span><span class="co">#&gt; P(delta &gt; 1 | data) = 0.9292</span></span>
 <span><span class="co">#&gt; Signal (posterior probability &gt; 0.95): no</span></span>
-<span><span class="co">#&gt; Integration error estimate of this probability: 4e-11</span></span>
+<span><span class="co">#&gt; Integration error estimate of this probability: 5.1e-11</span></span>
 <span><span class="co">#&gt; Posterior of delta: median 1.613, 95% interval (0.8541, 3.112)</span></span></code></pre></div>
 <p>The blinded and the unblinded studies can also be analyzed
 separately, to see whether they agree:</p>
@@ -414,14 +416,14 @@ according to their protocols belong in <code>unblinded</code>.</li>
 <div class="section level3">
 <h3 id="definition-of-the-weight">Definition of the weight<a class="anchor" aria-label="anchor" href="#definition-of-the-weight"></a>
 </h3>
-<p>The article raises the product of the likelihood of the blinded
-studies and the prior density of their control probabilities to the
-power <span class="math inline">\(\omega\)</span>, and does not state
-how the control probabilities are integrated out. The results depend on
-it. <code>inst/validation/python/ref_lin2020_weight.py</code> compares
-four readings with the published values (within the tolerance of the
-reproduction script, three Monte Carlo standard errors of 4000 draws
-plus rounding; w is the weight <span class="math inline">\(\omega\)</span>):</p>
+<p>The article defines the weight in two ways. Its formula raises the
+product of the likelihood of the blinded studies and the prior density
+of their control probabilities to the power <span class="math inline">\(\omega\)</span>, and its text raises only the
+likelihood. Neither definition reproduces the figures of the article.
+<code>inst/validation/python/ref_lin2020_weight.py</code> compares these
+and two other readings with the published values (within the tolerance
+of the reproduction script, three Monte Carlo standard errors of 4000
+draws plus rounding; w is the weight <span class="math inline">\(\omega\)</span>):</p>
 <table class="table">
 <colgroup>
 <col width="71%">

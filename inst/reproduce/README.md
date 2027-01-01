@@ -17,7 +17,7 @@ methods are implemented in blindssd, with the functions of the package.
 | `reproduce_Gould2017.R` | Gould and Wang (2017), Statistics in Medicine 36(1):92-104: the prior parameters of Table I, the critical counts of Tables III and V, and the probabilities of Table V | about ten minutes |
 | `reproduce_Brock2023_simulation.R` | Brock et al. (2023), Pharmaceutical Statistics 22(2):378-395: simulation of Tables 1 and 3 for the heterogeneity levels None and High | about six hours on one core |
 | `reproduce_Brock2023.R` | Brock et al. (2023): judgements from the results of `reproduce_Brock2023_simulation.R` | seconds |
-| `reproduce_Brock2023_mixture.R` | Brock et al. (2023): the same trials for rare events with 120 historical subjects (16 settings of Table 3), with the prior of the control probability approximated by a mixture fitted with RBesT, as in the article; requires the R package RBesT | 5 to 20 minutes on one core |
+| `reproduce_Brock2023_mixture.R` | Brock et al. (2023): the same trials for rare events with 120 historical subjects (16 settings of Table 3), with the prior of the control probability approximated by a mixture that is fitted with RBesT to draws of the authors' Stan model, as in the article; requires the R package bssd (version 0.5.2 or later) from CRAN, which installs rstan and RBesT | about 30 minutes on one core |
 | `reproduce_Goren2020.R` | Goren et al. (2020), Therapeutic Innovation & Regulatory Science 54:1557-1565: the posterior probabilities of Table 4 (real data) | seconds |
 | `reproduce_Goren2020_simulation.R` | Goren et al. (2020): simulation of Table 2 | 30 to 50 minutes on one core |
 | `reproduce_Goren2020_table2.R` | Goren et al. (2020): judgements from the results of `reproduce_Goren2020_simulation.R` | seconds |
@@ -77,10 +77,11 @@ are NA by mistake), because the judgement is then vacuous.
 ## Published values that are not reproduced
 
 **Brock et al. (2023), EXPLAINED.** The mean of the posterior probability over
-the simulated trials is reproduced in 80 of the 96 settings of Tables 1 and 3,
-and the differences in the other 16 settings are explained by the mixture
-approximation in the article. Two aspects of the simulation are not described
-in the article and were identified as follows.
+the simulated trials is reproduced in 81 of the 96 settings of Tables 1 and 3,
+and the differences in the other 15 settings have the direction and the size of
+the effect of two approximations of the MAP prior in the article. The article
+does not describe the following aspects of the simulation. They were inferred
+from the agreement of the results.
 
 - Follow-up times of the historical subjects. The test data sets of the package
   bssd of the authors (<https://github.com/openpharma/bssd>) have historical
@@ -94,19 +95,32 @@ in the article and were identified as follows.
   constrains the shape parameters to be greater than 1 by default. With zero to
   two historical events, which are frequent for rare events with 120 historical
   subjects, the constrained mixture is much closer to zero than the prior, and
-  the posterior probability is too large. With this mixture, the published
-  means of all 16 settings are reproduced (`reproduce_Brock2023_mixture.R`,
-  items `*_RBEST`). blindssd integrates the prior without this approximation.
+  the posterior probability is too large.
+- MCMC draws of the prior. With the default settings of the sampler, the draws of
+  the authors' Stan model contain too few values close to zero when there are
+  few historical events, which makes the effect of the constraint smaller. The
+  article does not report the settings of the sampler.
+
+`reproduce_Brock2023_mixture.R` fits constrained mixtures to draws of the
+authors' Stan model (`bssd::stan_map_patient_data()`). With them, the means of
+all 16 settings with rare events and 120 historical subjects agree with the
+published means within the tolerance (items `*_RBEST`). With independent draws from the correct prior, which have no
+sampling error of MCMC, the constrained mixtures give means that are too high in
+several of these settings (column `note`), so both approximations are needed
+for the agreement. blindssd integrates the prior without them.
 
 **Lin et al. (2020), EXPLAINED.** The article states the control prior
 Beta(8, 492) for the blinded studies of the first example. With this prior,
 13 of the 16 values of Figure 2 are not reproduced (items `LI_F2S_*`). With
-Beta(7, 493), all values of Figures 2 and 3 are reproduced, so this prior was
-probably used. Three other settings are not reported and were chosen because
+Beta(7, 493), all values of Figures 2 and 3 are reproduced, so a prior close to
+it was probably used; other priors with a mean near 1.4% and a prior sample size
+near 500 give similar values. Three other settings were chosen because
 they give the published values: the prior N(0, 5^2) of the logarithm of the
-rate ratio, the definition of the weight of the blinded studies
-(`inst/validation/python/ref_lin2020_weight.py` compares four readings of the
-article), and posterior medians as point estimates in Figures 4 and 5. The
+rate ratio, which is not reported; the definition of the weight of the blinded
+studies, because the formula and the text of the article define it differently
+and neither definition reproduces the figures
+(`inst/validation/python/ref_lin2020_weight.py` compares four readings); and
+posterior medians as point estimates in Figures 4 and 5. The
 relative risks of the single studies in Figure 1 are NOT JUDGED, because the
 article does not state how they were computed. The events BB, CC and DD of
 Figure 5 have no data in the article.

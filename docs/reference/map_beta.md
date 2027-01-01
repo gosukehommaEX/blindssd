@@ -68,7 +68,8 @@ are `n_total` (\\N\\), `hyper` (posterior means of \\a\\ and \\b\\),
 `moments` (mean and standard deviation of the MAP prior) and `error`
 (with `control$check = TRUE`, the largest absolute difference of the MAP
 prior distribution function at its 2.5, 50 and 97.5 percent points
-between the default and a finer grid).
+between the default and a finer grid, plus the posterior mass beyond the
+limits of the integration; see Details).
 
 ## Details
 
@@ -94,8 +95,15 @@ mixture fitted to the draws.
 The likelihood of an arm is the Beta-binomial probability when only the
 numbers of events (`events`, `n`) are given, which assumes one unit of
 follow-up time for every subject. With subject-level data (`y`, `t`,
-`study`), \\\pi_j\\ is integrated out by Gauss-Legendre quadrature on
-\\\mathrm{logit}(\pi_j)\\.
+`study`), the integral over \\\pi_j\\ has a closed form for an arm
+without events, and it is computed by Gauss-Legendre quadrature on
+\\\mathrm{logit}(\pi_j)\\ for the other arms.
+
+The integration over \\\mathrm{logit}(a)\\ and \\\mathrm{logit}(b)\\
+ends at \\-40\\ and \\40\\. The posterior mass beyond these limits is
+negligible with the default priors (about \\10^{-5}\\ or less), but not
+with much smaller shape parameters in `a_prior` or `b_prior` and few
+arms with events. It is included in the attribute `error`.
 
 ## References
 

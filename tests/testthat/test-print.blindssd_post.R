@@ -33,6 +33,11 @@ test_that("print.blindssd_post prints the tested quantity of the new models", {
                         unblinded = u, weight = 0.5)
   out4 <- capture.output(print(fit4))
   expect_true("Studies: 1 unblinded, 2 blinded with weight 0.5" %in% out4)
+  # a weight without unblinded studies
+  fit5 <- multibin_post(y = c(3, 9), n = c(150, 300), prior_c = c(2, 98),
+                        weight = 0.5)
+  out5 <- capture.output(print(fit5))
+  expect_true("Studies: 0 unblinded, 2 blinded with weight 0.5" %in% out5)
 })
 
 test_that("print.blindssd_post does not show the summaries that are NA", {

@@ -34,6 +34,10 @@
 #' error is raised otherwise. Gould (2016, Appendix 1) gives a series for
 #' this probability instead.
 #'
+#' The prior of the study drug comes before that of the control, unlike in the
+#' other functions of the package, which have \code{prior_c} first. Use the
+#' names of the arguments when both are given.
+#'
 #' @param r Values of the ratio (non-negative).
 #' @param prior_d Parameters of the distribution of the study drug
 #'   parameter: \code{c(shape1, shape2)} of a Beta distribution or

@@ -275,9 +275,9 @@ Because the Gamma prior of $\delta$ is conjugate to the Poisson likelihood,
 quantities are one-dimensional integrals over $\mathrm{logit}(p)$, which are
 computed by adaptive quadrature (`stats::integrate()`) with a relative
 tolerance of $10^{-10}$ (see `?bdribs_post`). The expected values of the
-tests in `tests/testthat` were computed beforehand by independent Python
-implementations (`inst/validation/python/ref_bdribs.py` and
-`ref_bdribs_fixed.py`).
+tests in `tests/testthat` were computed beforehand by a second implementation
+in Python, which was written by the author of blindssd with other numerical
+methods (`inst/validation/python/ref_bdribs.py` and `ref_bdribs_fixed.py`).
 
 ## Comparison with MCMC
 

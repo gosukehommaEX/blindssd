@@ -464,8 +464,9 @@ values (Table 1, 123 values, largest difference 5e-07), powers (Table 2,
 without random numbers.
 <code>inst/validation/validate_sequential_python.R</code> compares the
 counts, the log likelihood ratios, the critical values and the
-probabilities with independent Python computations: 570 of the 570 items
-for the two rules are PASS.</p>
+probabilities with a second implementation in Python, which was written
+by the author of blindssd with other numerical methods: 570 of the 570
+items for the two rules are PASS.</p>
 <p>The R package Sequential (Silva and Kulldorff) computes critical
 values of the MaxSPRT for post-market surveillance, with the functions
 <code><a href="https://rdrr.io/pkg/Sequential/man/CV.Binomial.html" class="external-link">Sequential::CV.Binomial()</a></code> and

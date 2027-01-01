@@ -64,9 +64,11 @@ differ in what they assume about the treatment assignment. In EXP_BERN,
 LL_BERN, BINBETA, MULTIBIN, EXPTIME and MAPBERN, each subject is on study
 drug with probability $k / (k + 1)$ (simple randomization); in BDRIBS the
 exposure is divided between the arms in the ratio $k:1$, and in CANARY the
-arm sizes are fixed at their expected values (Gould and Wang, 2017). The prior of the placebo parameters must be informative in all
+arm sizes are fixed at their expected values (Gould and Wang, 2017). For
+blinded data, the prior of the placebo parameters must be informative in all
 models (for example, from historical placebo data), because the blinded
-data alone do not separate the two arms.
+data alone do not separate the two arms. Only the unblinded studies that
+`multibin_post()` accepts do not need an informative prior.
 
 A signal is declared when the posterior probability that the tested
 quantity exceeds its critical value is larger than a threshold, for example
@@ -395,7 +397,9 @@ also available, as shown in `vignette("sprt")`.
 
 The installed package contains the scripts and the results of the
 reproduction of published results (folder `reproduce`) and of the comparison
-with independent computations (folder `validation`). Each item is judged as
+with other computations: MCMC, the packages of other authors, finer grids and a
+second implementation in Python by the author of blindssd (folder
+`validation`). Each item is judged as
 PASS (agreement within the tolerance), EXPLAINED (a difference whose reason
 is registered), FAIL (a difference without an identified reason), NOT JUDGED
 (a published value that is shown for comparison only, because the article does

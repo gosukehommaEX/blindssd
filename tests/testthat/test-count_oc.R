@@ -30,5 +30,7 @@ test_that("count_oc uses the arm sizes of the allocation ratio", {
 
 test_that("count_oc needs at least one value of each argument", {
   expect_error(count_oc(numeric(0), 100, 0.02, 0.04), "at least one")
+  expect_error(count_oc(6, numeric(0), 0.02, 0.04), "at least one")
+  expect_error(count_oc(6, 100, numeric(0), 0.04), "at least one")
   expect_error(count_oc(6, 100, 0.02, numeric(0)), "at least one")
 })

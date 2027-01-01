@@ -102,16 +102,19 @@ so that the tails of the posterior on the integration scale are like
 those of the normal distribution
 ([`?mapbern_post`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)).
 
-Against independent Python computations (dense composite Gauss-Legendre
-rules split exactly at \\\pi_d = rr_0 \pi_c\\ for
+Against a second implementation in Python, which was written by the
+author of blindssd with other numerical methods (dense composite
+Gauss-Legendre rules split exactly at \\\pi_d = rr_0 \pi_c\\ for
 [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md),
 a dense grid over \\(a, b)\\ for
 [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md),
-and, for historical arms with few events, the MAP model integrated over
-\\(a, b, \pi_c, \pi_d)\\ without the mixture of
+for subject-level data of historical arms without events or with events
+in all subjects also finite sums of Beta functions, and, for historical
+arms with few events, the MAP model integrated over \\(a, b, \pi_c,
+\pi_d)\\ without the mixture of
 [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)),
-the largest absolute difference of the 78 compared quantities is
-1.2e-06. A JAGS model with the mixture prior and latent treatment
+the largest absolute difference of the 108 compared quantities is
+2.6e-06. A JAGS model with the mixture prior and latent treatment
 assignments gives:
 
 | quantity | MCMC | blindssd | judgement |
@@ -126,7 +129,7 @@ The authors of Brock et al. (2023) provide the R package bssd
 (<https://CRAN.R-project.org/package=bssd>), which samples the same
 model with Stan. `inst/validation/validate_bssd_package.R` compares both
 steps, the MAP prior and the posterior with the same mixture prior, for
-4 data sets with version 0.5.2: 20 of 20 values agree within four Monte
+5 data sets with version 0.5.2: 25 of 25 values agree within four Monte
 Carlo standard errors. The mean of the posterior probability over
 simulated trials of two settings of the article (20 and 10 trials) is
 0.45 and 0.46 with bssd and 0.47 and 0.46 with blindssd.
@@ -153,6 +156,11 @@ simulated trials of two settings of the article (20 and 10 trials) is
 | P(pi_d \> pi_c \| data), historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.7234 | 0.7188 | PASS |
 | posterior mean of pi_c, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.0613 | 0.0619 | PASS |
 | posterior mean of pi_d, historical events 4/6 of 80/120, 16 events of 180, k = 2 | 0.0914 | 0.0914 | PASS |
+| mean of the MAP prior, historical events 0/2/1 of 40/40/40, 5 events of 200, k = 3, historical follow-up 0.5/1/1.5 years | 0.0330 | 0.0328 | PASS |
+| P(pi_c \<= 0.0328) under the MAP prior, historical events 0/2/1 of 40/40/40, 5 events of 200, k = 3, historical follow-up 0.5/1/1.5 years | 0.6052 | 0.6111 | PASS |
+| P(pi_d \> pi_c \| data), historical events 0/2/1 of 40/40/40, 5 events of 200, k = 3, historical follow-up 0.5/1/1.5 years | 0.3830 | 0.3758 | PASS |
+| posterior mean of pi_c, historical events 0/2/1 of 40/40/40, 5 events of 200, k = 3, historical follow-up 0.5/1/1.5 years | 0.0390 | 0.0399 | PASS |
+| posterior mean of pi_d, historical events 0/2/1 of 40/40/40, 5 events of 200, k = 3, historical follow-up 0.5/1/1.5 years | 0.0213 | 0.0206 | PASS |
 
 ## Reproduction of Brock et al. (2023)
 
@@ -169,44 +177,56 @@ subjects. The test data sets of the package bssd of the authors
 1 and 1.5 years of follow-up, in the order of the multipliers of the
 hazard (0.5, 1 and 1.5 with high heterogeneity), and the simulation uses
 these times. The arms with a high hazard then also have a long follow-up
-and more information. The published mean is reproduced in 80 of the 96
+and more information. The published mean is reproduced in 81 of the 96
 settings.
 
-In the other 16 settings, all with rare events and \\N = 120\\
-historical subjects, the mean of blindssd is lower by 0.05 to 0.17.
-These differences come from the approximation of the MAP prior in the
-article, which fits a mixture of Beta densities to MCMC draws with the R
-package RBesT. Since version 1.6-0, RBesT constrains the shape
-parameters of the fitted densities to be greater than 1 by default; the
-article cites version 1.6-1. The 120 subjects have two to three events
-on average. With zero to two events, a large part of the MAP prior comes
-from Beta densities with a first shape parameter below 1, and the
-constrained mixture is much closer to zero than the MAP prior, so that
-\\\gamma\\ is too large. `inst/reproduce/reproduce_Brock2023_mixture.R`
-repeats the trials with this mixture, which reproduces the published
-mean in 16 of the 16 settings:
+In the other 15 settings, all with rare events and \\N = 120\\
+historical subjects, the mean of blindssd is lower by 0.06 to 0.16.
+These differences have the direction and the size of the effect of the
+two approximations of the MAP prior in the article:
 
-| Heterogeneity | n | Hazard ratio | Published | Constrained mixture | Unconstrained mixture | MAP prior (blindssd) |
-|:---|---:|---:|---:|---:|---:|---:|
-| None | 50 | 1 | 0.55 | 0.54 | 0.47 | 0.47 |
-| None | 50 | 2 | 0.65 | 0.66 | 0.58 | 0.58 |
-| None | 100 | 1 | 0.56 | 0.58 | 0.46 | 0.46 |
-| None | 100 | 2 | 0.69 | 0.69 | 0.58 | 0.58 |
-| None | 200 | 1 | 0.57 | 0.59 | 0.44 | 0.44 |
-| None | 200 | 2 | 0.70 | 0.71 | 0.59 | 0.59 |
-| None | 1000 | 1 | 0.59 | 0.63 | 0.44 | 0.43 |
-| None | 1000 | 2 | 0.73 | 0.74 | 0.61 | 0.61 |
-| High | 50 | 1 | 0.51 | 0.54 | 0.46 | 0.46 |
-| High | 50 | 2 | 0.62 | 0.62 | 0.54 | 0.54 |
-| High | 100 | 1 | 0.52 | 0.52 | 0.42 | 0.42 |
-| High | 100 | 2 | 0.66 | 0.66 | 0.55 | 0.55 |
-| High | 200 | 1 | 0.53 | 0.54 | 0.41 | 0.41 |
-| High | 200 | 2 | 0.67 | 0.69 | 0.57 | 0.57 |
-| High | 1000 | 1 | 0.55 | 0.55 | 0.38 | 0.38 |
-| High | 1000 | 2 | 0.70 | 0.71 | 0.58 | 0.58 |
+- A mixture of Beta densities is fitted with the R package RBesT. Since
+  version 1.6-0, RBesT constrains the shape parameters of the fitted
+  densities to be greater than 1 by default; the article cites version
+  1.6-1. The 120 subjects have two to three events on average. With zero
+  to two events, a large part of the MAP prior comes from Beta densities
+  with a first shape parameter below 1, and the constrained mixture is
+  much closer to zero than the MAP prior, so that \\\gamma\\ is too
+  large.
+- The mixture is fitted to MCMC draws. With the default settings of the
+  sampler, the draws of the Stan model of bssd contain too few values
+  close to zero, which makes this effect smaller.
 
-The article does not report whether this default was used, so the
-explanation is inferred from the agreement of the results.
+`inst/reproduce/reproduce_Brock2023_mixture.R` repeats the trials of all
+16 settings with rare events and \\N = 120\\ with constrained mixtures
+of draws of
+[`bssd::stan_map_patient_data()`](https://openpharma.github.io/bssd/reference/stan_map_patient_data.html),
+which give the published mean within the tolerance in 16 of these
+settings. The table also shows constrained mixtures of independent draws
+from the MAP prior of blindssd, whose mean is higher in most settings:
+
+| Heterogeneity | n | Hazard ratio | Published | Constrained mixture, MCMC draws | Constrained mixture, independent draws | Unconstrained mixture, MCMC draws | MAP prior (blindssd) |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| None | 50 | 1 | 0.55 | 0.55 | 0.60 | 0.47 | 0.48 |
+| None | 50 | 2 | 0.65 | 0.65 | 0.69 | 0.58 | 0.59 |
+| None | 100 | 1 | 0.56 | 0.58 | 0.63 | 0.46 | 0.47 |
+| None | 100 | 2 | 0.69 | 0.68 | 0.72 | 0.58 | 0.59 |
+| None | 200 | 1 | 0.57 | 0.58 | 0.64 | 0.44 | 0.45 |
+| None | 200 | 2 | 0.70 | 0.70 | 0.73 | 0.59 | 0.60 |
+| None | 1000 | 1 | 0.59 | 0.61 | 0.66 | 0.43 | 0.45 |
+| None | 1000 | 2 | 0.73 | 0.72 | 0.74 | 0.61 | 0.61 |
+| High | 50 | 1 | 0.51 | 0.55 | 0.60 | 0.46 | 0.47 |
+| High | 50 | 2 | 0.62 | 0.62 | 0.66 | 0.54 | 0.55 |
+| High | 100 | 1 | 0.52 | 0.52 | 0.58 | 0.42 | 0.43 |
+| High | 100 | 2 | 0.66 | 0.65 | 0.69 | 0.55 | 0.56 |
+| High | 200 | 1 | 0.53 | 0.53 | 0.61 | 0.41 | 0.42 |
+| High | 200 | 2 | 0.67 | 0.68 | 0.72 | 0.56 | 0.57 |
+| High | 1000 | 1 | 0.55 | 0.53 | 0.59 | 0.38 | 0.39 |
+| High | 1000 | 2 | 0.70 | 0.69 | 0.72 | 0.58 | 0.59 |
+
+The article reports neither the settings of the sampler nor whether the
+default constraint was used, so the explanation is inferred from the
+agreement of the results.
 [`mapbern_post()`](https://gosukehommaex.github.io/blindssd/reference/mapbern_post.md)
 uses the MAP prior of
 [`map_beta()`](https://gosukehommaex.github.io/blindssd/reference/map_beta.md)

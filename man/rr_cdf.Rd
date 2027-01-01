@@ -66,6 +66,10 @@ are far below 1, \code{integrate} may not reach the tolerance; its
 result is then used if its error estimate is below \code{1e-6}, and an
 error is raised otherwise. Gould (2016, Appendix 1) gives a series for
 this probability instead.
+
+The prior of the study drug comes before that of the control, unlike in the
+other functions of the package, which have \code{prior_c} first. Use the
+names of the arguments when both are given.
 }
 \examples{
 # Gould (2016), Event 1: control prior Beta(52, 348) and the study drug

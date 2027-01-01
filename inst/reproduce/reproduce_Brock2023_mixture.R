@@ -4,8 +4,8 @@
 #   randomised controlled trials. Pharmaceutical Statistics 22(2):378-395.
 #   doi:10.1002/pst.2278
 # for rare events with 120 historical subjects (columns "None" and "High",
-# 16 settings), where reproduce_Brock2023_simulation.R does not reproduce the
-# published means.
+# 16 settings), where reproduce_Brock2023_simulation.R does not reproduce most of
+# the published means.
 #
 # Brock et al. approximated the MAP prior by a mixture of beta densities that
 # was fitted to MCMC draws with the R package RBesT, version 1.6-1 (Section
@@ -14,27 +14,36 @@
 # than 1 by default (constrain_gt1 = TRUE). With 0 to 2 historical events, the
 # first shape parameter of the MAP prior is less than 1, and the constrained
 # mixture is much closer to zero than the MAP prior, which increases gamma.
+# The MCMC draws matter as well: with the default settings of the sampler, the
+# draws of the authors' Stan model contain too few values close to zero.
 # This script repeats the trials of reproduce_Brock2023_simulation.R (same
-# random numbers) with the MAP prior of map_beta() replaced by this mixture,
-# and with an unconstrained mixture for comparison.
+# random numbers) with the MAP prior of map_beta() replaced by the constrained
+# mixture that is fitted to draws of the authors' Stan model
+# (bssd::stan_map_patient_data(), default settings of the sampler). For
+# comparison, the column note gives the means with an unconstrained mixture of
+# the same draws, with a constrained mixture of independent draws from the MAP
+# prior of map_beta(), and with this MAP prior itself. These settings are
+# inferred from the agreement of the results; the article does not state them.
 #
-# Requirement: the R package RBesT from CRAN (installed with the package bssd,
-# see inst/validation/validate_bssd_package.R).
+# Requirements: the R package bssd (version 0.5.2 or later) from CRAN, which
+# installs rstan and RBesT.
 # Run from the package root:
 #   devtools::load_all()            # or library(blindssd)
 #   source("inst/reproduce/reproduce_Brock2023_mixture.R")
 # With n_cores > 1 the fits run in parallel. n_cores can be set before sourcing
 # this script, for example n_cores <- parallel::detectCores() - 2.
 # Output: inst/reproduce/results/reproduce_Brock2023_mixture.csv
-# Run time: 5 to 20 minutes on one core, depending on the version of RBesT.
+# Run time: about 30 minutes on one core, depending on the version of RBesT.
 #
 # The mixtures are fitted by RBesT::automixfit() with its default settings (one
-# to four components, AIC with the penalty 6) to 4000 independent draws of the
-# MAP prior, the number of the draws in the paper (four chains of 1000). The
-# tolerance is that of reproduce_Brock2023.R.
+# to four components, AIC with the penalty 6) to 4000 draws, the number of the
+# draws in the paper (four chains of 1000). The tolerance is that of
+# reproduce_Brock2023.R.
 
-if (!requireNamespace("RBesT", quietly = TRUE)) {
-  stop("The package RBesT from CRAN is needed: install.packages(\"RBesT\").")
+if (!requireNamespace("bssd", quietly = TRUE) ||
+      utils::packageVersion("bssd") < "0.5.2") {
+  stop("The package bssd (version 0.5.2 or later) from CRAN is needed: ",
+       "install.packages(\"bssd\").")
 }
 source("inst/reproduce/judge.R")
 explained <- read_explained()
@@ -104,15 +113,21 @@ gamma_grid <- function(prob_c, y, n) {
   (sum(joint[upper.tri(joint)]) + sum(diag(joint)) / 2) / sum(joint)
 }
 
-# MAP prior of each historical data set (cell probabilities) and draws from it
+# subject-level data of the historical data set j
+history_data <- function(j) {
+  events <- as.numeric(strsplit(histories[j], "_")[[1L]])
+  list(y = unlist(Map(function(e, m) rep(1:0, c(e, m - e)), events, sizes)),
+       t = rep(hist_years, sizes), study = rep(seq_along(sizes), sizes))
+}
+
+# MAP prior of each historical data set (cell probabilities) and independent
+# draws from it
 t0 <- proc.time()[["elapsed"]]
 map_exact <- vector("list", length(histories))
 draws <- vector("list", length(histories))
 for (j in seq_along(histories)) {
-  events <- as.numeric(strsplit(histories[j], "_")[[1L]])
-  y_hist <- unlist(Map(function(e, m) rep(1:0, c(e, m - e)), events, sizes))
-  map <- map_beta(y = y_hist, t = rep(hist_years, sizes),
-                  study = rep(seq_along(sizes), sizes),
+  h <- history_data(j)
+  map <- map_beta(y = h$y, t = h$t, study = h$study,
                   control = list(check = FALSE))
   map_exact[[j]] <- cell_prob(map$w, map$shape1, map$shape2)
   set.seed(20231124L + j)
@@ -120,16 +135,31 @@ for (j in seq_along(histories)) {
   draws[[j]] <- rbeta(n_draws, map$shape1[comp], map$shape2[comp])
 }
 
+# draws of the authors' Stan model for the historical data set j. With few
+# events, the default settings give divergent transitions, about which rstan
+# warns.
+stan_draws <- function(j) {
+  h <- history_data(j)
+  fit <- suppressWarnings(bssd::stan_map_patient_data(
+    y = h$y, trial = h$study, time = h$t, a_alpha = 1 / 3, a_beta = 1 / 3,
+    b_alpha = 5, b_beta = 5, chains = 4, cores = 1, seed = j, refresh = 0))
+  as.numeric(rstan::extract(fit$fit, "pi_star")[["pi_star"]])
+}
+
 # gamma for the distinct data sets of the ongoing study with historical data
-# set j: the MAP prior, and the constrained and the unconstrained mixture
+# set j: the MAP prior, the constrained and the unconstrained mixture of the
+# draws of the Stan model, and the constrained mixture of the independent draws
 fit_history <- function(j) {
-  fit <- function(gt1) {
+  set.seed(20231124L + j)
+  fit <- function(x, gt1) {
     mix <- unclass(suppressWarnings(suppressMessages(
-      RBesT::automixfit(draws[[j]], type = "beta", constrain_gt1 = gt1))))
+      RBesT::automixfit(x, type = "beta", constrain_gt1 = gt1))))
     cell_prob(mix[1L, ], mix[2L, ], mix[3L, ])
   }
-  prob_c <- list(exact = map_exact[[j]], constrained = fit(TRUE),
-                 unconstrained = fit(FALSE))
+  x <- stan_draws(j)
+  prob_c <- list(exact = map_exact[[j]], constrained = fit(x, TRUE),
+                 unconstrained = fit(x, FALSE),
+                 constrained_map = fit(draws[[j]], TRUE))
   dat <- unique(trials[trials$history == histories[j], c("history", "n", "y")])
   for (prior in names(prob_c)) {
     dat[[prior]] <- mapply(gamma_grid, y = dat$y, n = dat$n,
@@ -141,7 +171,8 @@ gam <- if (n_cores > 1L) {
   cl <- parallel::makeCluster(n_cores)
   parallel::clusterExport(cl, c("trials", "histories", "map_exact", "draws",
                                 "edges", "cell_prob", "prob_d", "prob_ae",
-                                "gamma_grid"))
+                                "gamma_grid", "sizes", "hist_years",
+                                "history_data", "stan_draws"))
   res_par <- parallel::parLapplyLB(cl, seq_along(histories), fit_history)
   parallel::stopCluster(cl)
   res_par
@@ -156,7 +187,7 @@ cat(sprintf("%d historical data sets done (%.0f s)\n", length(histories),
             proc.time()[["elapsed"]] - t0))
 hit <- match(paste(trials$history, trials$n, trials$y),
              paste(gam$history, gam$n, gam$y))
-for (prior in c("exact", "constrained", "unconstrained")) {
+for (prior in c("exact", "constrained", "unconstrained", "constrained_map")) {
   trials[[prior]] <- gam[[prior]][hit]
 }
 # with the MAP prior, the sum over the grid must give the results of
@@ -179,14 +210,16 @@ rows <- lapply(rows_sel, function(i) {
                  design$hr[i]),
     source = "Table 3",
     quantity = sprintf(paste("mean gamma with the constrained mixture of",
-                             "RBesT, rare events, %s heterogeneity, N = 120,",
-                             "n = %d, HR = %d"),
+                             "draws of the authors' Stan model, rare events,",
+                             "%s heterogeneity, N = 120, n = %d, HR = %d"),
                        tolower(het), design$n[i], design$hr[i]),
     published = pub[[het]][j], reproduced = mean(g$constrained),
     tolerance = 0.005 + 3 * sqrt(0.01^2 + se^2),
-    note = sprintf(paste("unconstrained mixture %.3f; MAP prior of",
-                         "map_beta() %.3f; RBesT %s"),
-                   mean(g$unconstrained), design$mean_gamma[i],
+    note = sprintf(paste("unconstrained mixture %.3f; constrained mixture of",
+                         "independent draws %.3f; MAP prior of map_beta()",
+                         "%.3f; bssd %s, RBesT %s"),
+                   mean(g$unconstrained), mean(g$constrained_map),
+                   design$mean_gamma[i], utils::packageVersion("bssd"),
                    utils::packageVersion("RBesT")),
     stringsAsFactors = FALSE)
 })

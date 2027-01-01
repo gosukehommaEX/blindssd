@@ -127,6 +127,14 @@ test_that("compare_oc() checks each scenario before the simulation", {
   expect_error(compare_oc(5, design, list(a = list(), b = list(par = 0.003)),
                           models = "BDRIBS1", priors = pr),
                "Unknown element\\(s\\) in 'design': par")
+  # no random number is drawn before the error, so that the first scenario
+  # has not been simulated
+  set.seed(1)
+  u <- stats::runif(1)
+  set.seed(1)
+  expect_error(compare_oc(5, design, list(a = list(), b = list(par = 0.003)),
+                          models = "BDRIBS1", priors = pr), "Unknown")
+  expect_identical(stats::runif(1), u)
   expect_error(compare_oc(5, design, list(a = list()), models = "BDRIBS1"),
                "'priors'")
 })

@@ -59,6 +59,15 @@ multibin_inner <- function(w, y, n, r, a, b, n_theta) {
   Wf <- outer(width / 2, rep(g$w, n_panel))
   Hf <- h(Zf)
   Hf[is.na(Hf)] <- -Inf
-  mf <- pmax(apply(Hf, 1L, max), hm)
-  log(rowSums(exp(Hf - mf) * Wf)) + mf - lbeta(a, b)
+  # the integrand decreases only like exp((a + y) z) to the left and, for
+  # delta <= 1, like exp(-b z) to the right, which is slow for small shape
+  # parameters: closed form of the integral outside the grid
+  Tl <- ifelse(first == 1L, (a + y) * zlo - log(a + y), -Inf)
+  hit <- last == ng & !pos
+  Th <- ifelse(hit, -b * zhi - log(b) +
+                 (if (n > y) (n - y) * log(pmax(1 - cc, exp(-zhi))) else 0),
+               -Inf)
+  mf <- pmax(apply(Hf, 1L, max), hm, Tl, Th)
+  log(rowSums(exp(Hf - mf) * Wf) + exp(Tl - mf) + exp(Th - mf)) + mf -
+    lbeta(a, b)
 }

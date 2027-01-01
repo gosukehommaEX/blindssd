@@ -6,14 +6,17 @@
 # Run from the package root after devtools::load_all() or library(blindssd):
 #   source("inst/validation/validate_bssd_package.R")
 # Output: inst/validation/results/validate_bssd_package.csv
-# Run time: about 40 minutes with four cores.
+# Run time: about 45 minutes with four cores.
 #
-# Part 1 compares both steps of the method for four data sets. The mean and
+# Part 1 compares both steps of the method for five data sets. The mean and
 # the distribution function of the MAP prior from map_beta() are compared with
 # the draws of bssd::stan_map_patient_data(). The posterior is then computed by
 # bssd::stan_bssd() and mapbern_post() with the same mixture prior, which
 # bssd::fit_mixture() fits to these draws. An item is PASS when the blindssd
-# value is within four Monte Carlo standard errors of the MCMC value.
+# value is within four Monte Carlo standard errors of the MCMC value. In the
+# first four data sets, map_beta() gets the numbers of events and subjects of
+# the historical arms. In the fifth, the follow-up time differs between the arms
+# and one arm has no event, and map_beta() gets the data of the subjects.
 #
 # Part 2 compares the mean of gamma = P(pi_d > pi_c | data) over simulated
 # trials of two settings of Tables 1 and 3 of Brock et al. (2023), one with few
@@ -82,8 +85,9 @@ bssd_post <- function(y, t, k, prior, seed, ...) {
     seed = seed, refresh = 0, ...)
 }
 
-# ---- Part 1: four data sets ------------------------------------------------
-# events and n: historical control arms; the follow-up times of the subjects of
+# ---- Part 1: five data sets ------------------------------------------------
+# events, n and h_time: historical control arms (one year of follow-up without
+# h_time); the follow-up times of the subjects of
 # the ongoing study are equally spaced between t_range[1] and t_range[2]
 cases <- list(
   list(id = "M1", events = c(9, 11, 10), n = c(100, 100, 100), n_new = 200,
@@ -94,9 +98,16 @@ cases <- list(
        n = c(50, 50, 50, 100, 100, 100), n_new = 150, y_new = 14, k = 1,
        t_range = c(1, 1)),
   list(id = "M4", events = c(4, 6), n = c(80, 120), n_new = 180, y_new = 16,
-       k = 2, t_range = c(0.2, 2)))
+       k = 2, t_range = c(0.2, 2)),
+  list(id = "M5", events = c(0, 2, 1), n = c(40, 40, 40),
+       h_time = c(0.5, 1, 1.5), n_new = 200, y_new = 5, k = 3,
+       t_range = c(1, 1)))
 for (cs in cases) {
-  h <- subjects(cs$events, cs$n)
+  h <- if (is.null(cs$h_time)) {
+    subjects(cs$events, cs$n)
+  } else {
+    subjects(cs$events, cs$n, rep(cs$h_time, cs$n))
+  }
   # events are spread evenly over the subjects of the ongoing study
   y <- integer(cs$n_new)
   y[round(seq(1, cs$n_new, length.out = cs$y_new))] <- 1L
@@ -104,9 +115,17 @@ for (cs in cases) {
   label <- sprintf("historical events %s of %s, %d events of %d, k = %d",
                    paste(cs$events, collapse = "/"),
                    paste(cs$n, collapse = "/"), cs$y_new, cs$n_new, cs$k)
+  if (!is.null(cs$h_time)) {
+    label <- paste0(label, ", historical follow-up ",
+                    paste(cs$h_time, collapse = "/"), " years")
+  }
   stan <- list(iter = n_iter, control = list(adapt_delta = 0.99))
   map <- do.call(bssd_map, c(list(h = h, seed = 1), stan))
-  exact <- map_beta(events = cs$events, n = cs$n)
+  exact <- if (is.null(cs$h_time)) {
+    map_beta(events = cs$events, n = cs$n)
+  } else {
+    map_beta(y = h$y, t = h$t, study = h$trial)
+  }
   pi_star <- draws_of(map$fit, "pi_star")
   s <- mc_mean(pi_star)
   add(sprintf("BS_%s_MAP_MEAN", cs$id), paste("mean of the MAP prior,", label),

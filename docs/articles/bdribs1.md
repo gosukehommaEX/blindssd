@@ -215,7 +215,8 @@ which are computed by adaptive quadrature
 relative tolerance of \\10^{-10}\\ (see
 [`?bdribs_post`](https://gosukehommaex.github.io/blindssd/reference/bdribs_post.md)).
 The expected values of the tests in `tests/testthat` were computed
-beforehand by independent Python implementations
+beforehand by a second implementation in Python, which was written by
+the author of blindssd with other numerical methods
 (`inst/validation/python/ref_bdribs.py` and `ref_bdribs_fixed.py`).
 
 ## Comparison with MCMC

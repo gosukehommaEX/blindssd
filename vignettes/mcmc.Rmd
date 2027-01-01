@@ -119,8 +119,9 @@ Three kinds of comparison in `inst/validation` show the accuracy. The table
 summarizes the first two: for each model, the number of compared values
 (posterior probabilities, means and quantiles, distribution functions,
 boundaries and prior parameters) and their largest absolute difference from
-independent Python computations on dense grids, by adaptive quadrature, by
-exact finite sums or in closed form (`validate_methods_python.R` and
+a second implementation in Python, which was written by the author of blindssd
+with other numerical methods (dense grids, adaptive quadrature, exact finite
+sums or closed forms; `validate_methods_python.R` and
 `validate_sequential_python.R`), or from the same function on a finer grid
 (`validate_convergence.R`). The priors are those of `elicit_prior()` and
 `rr_prior()`.
@@ -155,7 +156,7 @@ knitr::kable(acc, align = "llrr")
   `r fmt_e(mc_se)`.
 
 For the models with at most two integration variables, the largest
-difference from the independent computations and the finer grids is thus
+difference from the Python implementation and the finer grids is thus
 more than `r ratio_low` times smaller than the median Monte Carlo standard
 error of MCMC with long chains. For LL_BERN, the integration error of the
 default grid can be of the same order as that standard error. Unlike the

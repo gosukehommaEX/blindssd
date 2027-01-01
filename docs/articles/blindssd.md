@@ -59,10 +59,12 @@ EXP_BERN, LL_BERN, BINBETA, MULTIBIN, EXPTIME and MAPBERN, each subject
 is on study drug with probability \\k / (k + 1)\\ (simple
 randomization); in BDRIBS the exposure is divided between the arms in
 the ratio \\k:1\\, and in CANARY the arm sizes are fixed at their
-expected values (Gould and Wang, 2017). The prior of the placebo
-parameters must be informative in all models (for example, from
-historical placebo data), because the blinded data alone do not separate
-the two arms.
+expected values (Gould and Wang, 2017). For blinded data, the prior of
+the placebo parameters must be informative in all models (for example,
+from historical placebo data), because the blinded data alone do not
+separate the two arms. Only the unblinded studies that
+[`multibin_post()`](https://gosukehommaex.github.io/blindssd/reference/multibin_post.md)
+accepts do not need an informative prior.
 
 A signal is declared when the posterior probability that the tested
 quantity exceeds its critical value is larger than a threshold, for
@@ -519,18 +521,19 @@ the MaxSPRT are also available, as shown in
 
 The installed package contains the scripts and the results of the
 reproduction of published results (folder `reproduce`) and of the
-comparison with independent computations (folder `validation`). Each
-item is judged as PASS (agreement within the tolerance), EXPLAINED (a
-difference whose reason is registered), FAIL (a difference without an
-identified reason), NOT JUDGED (a published value that is shown for
-comparison only, because the article does not report the settings or the
-data that are needed to judge it) or NO REFERENCE (no published value).
-The numbers of items are
+comparison with other computations: MCMC, the packages of other authors,
+finer grids and a second implementation in Python by the author of
+blindssd (folder `validation`). Each item is judged as PASS (agreement
+within the tolerance), EXPLAINED (a difference whose reason is
+registered), FAIL (a difference without an identified reason), NOT
+JUDGED (a published value that is shown for comparison only, because the
+article does not report the settings or the data that are needed to
+judge it) or NO REFERENCE (no published value). The numbers of items are
 
 | file | PASS | EXPLAINED | FAIL | NOT JUDGED | NO REFERENCE |
 |:---|---:|---:|---:|---:|---:|
 | reproduce_Ball2011.csv | 240 | 0 | 0 | 0 | 0 |
-| reproduce_Brock2023.csv | 80 | 16 | 0 | 0 | 0 |
+| reproduce_Brock2023.csv | 81 | 15 | 0 | 0 | 0 |
 | reproduce_Brock2023_mixture.csv | 16 | 0 | 0 | 0 | 0 |
 | reproduce_Duncan2026.csv | 15 | 6 | 0 | 0 | 7 |
 | reproduce_Duncan2026_prior.csv | 23 | 0 | 0 | 6 | 0 |
@@ -548,13 +551,13 @@ The numbers of items are
 | reproduce_Yao2013.csv | 10 | 0 | 0 | 0 | 0 |
 | reproduce_Ye2020.csv | 42 | 11 | 0 | 9 | 2 |
 | validate_bdribs_package.csv | 35 | 0 | 0 | 0 | 0 |
-| validate_bssd_package.csv | 22 | 0 | 0 | 0 | 0 |
+| validate_bssd_package.csv | 27 | 0 | 0 | 0 | 0 |
 | validate_convergence.csv | 19 | 0 | 0 | 0 | 0 |
 | validate_gould2017_author_grid.csv | 28 | 0 | 0 | 0 | 0 |
 | validate_jags.csv | 24 | 0 | 0 | 0 | 3 |
 | validate_jags_methods.csv | 22 | 0 | 0 | 0 | 1 |
 | validate_maxsprt_package.csv | 26 | 0 | 0 | 0 | 0 |
-| validate_methods_python.csv | 278 | 0 | 0 | 0 | 0 |
+| validate_methods_python.csv | 328 | 0 | 0 | 0 | 0 |
 | validate_sequential_python.csv | 1321 | 0 | 0 | 0 | 0 |
 | validate_sim_oc.csv | 29 | 0 | 0 | 0 | 0 |
 | validate_sim_oc_exact.csv | 33 | 0 | 0 | 0 | 0 |

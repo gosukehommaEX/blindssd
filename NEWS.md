@@ -20,10 +20,30 @@
   `weight` for the meta-analysis of blinded and unblinded studies of Lin et
   al. (2020): completed studies that have been unblinded are included with
   their event counts by group, and the blinded studies can be given less
-  weight. The results without these arguments are unchanged.
+  weight. The model without these arguments is unchanged.
   `vignette("binbeta")` has a new section about it, `inst/reproduce`
   reproduces Figures 2 to 5 of the article, and `inst/validation` compares the
   function with Python and with MCMC.
+* Bug fixes, which change results of blindssd 0.2.0:
+  * `map_beta()` with subject-level data (`y`, `t` and `study`) gave a wrong
+    prior when a historical arm had no event: the prior was too far from
+    zero, without a message. In examples with three arms of 40 subjects
+    without events, the posterior probability of `mapbern_post()` was too
+    small by up to about 0.2. The prior was also wrong when all subjects of an
+    arm had the event, and it was inaccurate when a large arm was combined with
+    a small arm with few events (in an example with 300 of 3000, 2 of 40 and
+    1 of 20 subjects, the error of the posterior probability was about 0.04).
+    Results with the numbers of events (`events` and `n`) were right.
+  * `map_beta()` with `events` and `n` stopped with an error when all subjects
+    of the arms had the event.
+  * `multibin_post()` was inaccurate without a sufficiently large error
+    estimate when the first shape parameter of `prior_c` was close to 0 and
+    a study had no event (with Beta(0.05, 5) and no event in 200 subjects, the
+    posterior probability was 0.49 instead of 0.45). It was also inaccurate, by
+    up to about 0.01, when all or most subjects of a study had the event.
+  * The error estimate of `map_beta()` (the attribute `error`) includes the
+    posterior mass outside the range of the integration, which is not
+    negligible for shape parameters in `a_prior` far below 1/3.
 * `vignette("bdribs1")`, `vignette("expbern")` and the help pages of
   `bdribs_post()` and `expbern_post()` show how `lambda_hp` and `pt_hp` follow
   from a proportion, a rate or a number of events in historical data.
@@ -31,8 +51,8 @@
   the exact critical values, powers and type I errors of the MaxSPRT of
   Kulldorff and Silva (2017), and judges the critical numbers of the SPRT of
   Ye et al. (2020), which were not judged before.
-  `inst/validation` compares the new functions with independent Python
-  computations and with the R package Sequential.
+  `inst/validation` compares the new functions with a second implementation in
+  Python and with the R package Sequential.
 * Changes of the interface:
   * `bdribs_grid()` has the order of arguments of `bdribs_post()` (`k` before
     `lambda_hp`). Calls that give `lambda_hp` or `k` by position have to be
@@ -41,8 +61,13 @@
     `crit` and `cutoff`, which show the tested quantity and the rule.
   * `sim_oc()` and `compare_oc()` stop when `design`, `priors` or an element of
     `priors` contains a name that is not used, instead of ignoring it, and
-    when a model is given twice. `compare_oc()` checks all scenarios before
-    the first simulation.
+    when a model is given twice. They check the names, `rr0`, `cutoff`,
+    `t_star`, `seed` and `keep` before the first simulation, `compare_oc()`
+    for all scenarios.
+  * `compare_oc()` with `n_cores > 1` stops when the workers load another
+    version of blindssd than the session.
+  * `count_oc()` stops when an argument has length 0, and `signal_count()` when
+    the length of `y_max` is neither 1 nor that of `n`.
   * The functions name the missing argument and its meaning when a required
     prior is not given, and check the values of `control`. `sim_blinded()`
     needs increasing values of `analysis_time` and stops when all subjects
@@ -54,9 +79,11 @@
 * `count_chart()` returned a quantile that was too large by one when the
   distribution function equals the probability exactly (for example the median
   for one subject); the quantiles of the sample size in `bppt_oc()` have the
-  same correction. No other computed value has changed.
+  same correction.
 * `compare_oc()` with `n_cores > 1` works when blindssd is installed in a
-  library that is not in the default library paths.
+  library that has been added to the library paths of the session. A library
+  that is given only in `library(blindssd, lib.loc = )` is not found by the
+  workers.
 * The help page of `llbern_post()` and `vignette("llbern")` state that `pt_hp`
   is in patient-years and show how other units change the result.
 * The help page of `maxsprt_boundary()` and `vignette("sprt")` explain that a
@@ -72,14 +99,20 @@
   reproduced.
 * `inst/reproduce` reproduces the simulation of Brock et al. (2023): the
   historical subjects now have the follow-up times of the test data of the
-  authors' package bssd (0.5, 1 and 1.5 years) instead of one year, and the
-  remaining differences for few historical events are explained by the default
-  constraint of the mixture approximation with RBesT. The functions
-  `map_beta()` and `mapbern_post()` are unchanged.
+  authors' package bssd (0.5, 1 and 1.5 years) instead of one year. The
+  remaining differences in 15 settings with few historical events have the
+  direction and the size of the effect of two approximations: MCMC draws of the
+  prior with the default settings of the sampler, and a mixture with the
+  default constraint of RBesT. The article reports neither the follow-up times
+  nor these settings; they are inferred from the agreement of the results.
 * `inst/validation/validate_bssd_package.R` compares `map_beta()` and
   `mapbern_post()` with the package bssd of the authors of Brock et al. (2023).
 * The title of the package is now "Safety Signal Detection for Blinded
   Clinical Trial Data". Md Nazir Uddin is added as a contributor.
+* The help page of `multibin_post()` and `vignette("binbeta")` state that the
+  formula and the text of Lin et al. (2020) define the weight of the blinded
+  studies differently and that two other readings reproduce the published
+  results.
 * The README gives the installation from CRAN and shows badges with the
   version on CRAN and the numbers of downloads.
 

@@ -201,9 +201,10 @@ between accuracy and computing time, as the next section shows.</p>
 accuracy. The table summarizes the first two: for each model, the number
 of compared values (posterior probabilities, means and quantiles,
 distribution functions, boundaries and prior parameters) and their
-largest absolute difference from independent Python computations on
-dense grids, by adaptive quadrature, by exact finite sums or in closed
-form (<code>validate_methods_python.R</code> and
+largest absolute difference from a second implementation in Python,
+which was written by the author of blindssd with other numerical methods
+(dense grids, adaptive quadrature, exact finite sums or closed forms;
+<code>validate_methods_python.R</code> and
 <code>validate_sequential_python.R</code>), or from the same function on
 a finer grid (<code>validate_convergence.R</code>). The priors are those
 of <code><a href="../reference/elicit_prior.html">elicit_prior()</a></code> and <code><a href="../reference/rr_prior.html">rr_prior()</a></code>.</p>
@@ -236,8 +237,8 @@ of <code><a href="../reference/elicit_prior.html">elicit_prior()</a></code> and 
 <tr class="even">
 <td align="left">MULTIBIN</td>
 <td align="left">Python</td>
-<td align="right">45</td>
-<td align="right">2.9e-06</td>
+<td align="right">65</td>
+<td align="right">6.0e-04</td>
 </tr>
 <tr class="odd">
 <td align="left">CANARY</td>
@@ -272,8 +273,8 @@ of <code><a href="../reference/elicit_prior.html">elicit_prior()</a></code> and 
 <tr class="even">
 <td align="left">MAP prior</td>
 <td align="left">Python</td>
-<td align="right">16</td>
-<td align="right">1.0e-06</td>
+<td align="right">46</td>
+<td align="right">2.6e-06</td>
 </tr>
 <tr class="odd">
 <td align="left">BPPT</td>
@@ -297,8 +298,8 @@ of <code><a href="../reference/elicit_prior.html">elicit_prior()</a></code> and 
 </table>
 <ul>
 <li>The models with one or two integration variables, the MAP prior,
-BPPT, the control charts and the priors: all 1037 values agree within
-8.2e-06. BDRIBS, whose single integral is computed by adaptive
+BPPT, the control charts and the priors: all 1087 values agree within
+6.0e-04. BDRIBS, whose single integral is computed by adaptive
 quadrature, is compared with Python in the tests of the package
 (<code>tests/testthat/test-bdribs_post.R</code>).</li>
 <li>LL_BERN, with four integration variables: for the data set L1 of
@@ -321,12 +322,12 @@ errors, and the largest difference is 2.6 standard errors. The median
 Monte Carlo standard error of these values is 1.7e-03.</li>
 </ul>
 <p>For the models with at most two integration variables, the largest
-difference from the independent computations and the finer grids is thus
-more than 100 times smaller than the median Monte Carlo standard error
-of MCMC with long chains. For LL_BERN, the integration error of the
-default grid can be of the same order as that standard error. Unlike the
-Monte Carlo error, it does not depend on a seed, it is estimated and
-reported with every fit, and it can be reduced with a finer grid through
+difference from the Python implementation and the finer grids is thus
+more than 1 times smaller than the median Monte Carlo standard error of
+MCMC with long chains. For LL_BERN, the integration error of the default
+grid can be of the same order as that standard error. Unlike the Monte
+Carlo error, it does not depend on a seed, it is estimated and reported
+with every fit, and it can be reduced with a finer grid through
 <code>control</code>, at the cost of computing time.</p>
 </div>
 <div class="section level2">
@@ -370,17 +371,17 @@ computer that built this article.</p>
 <tbody>
 <tr class="odd">
 <td align="left">BDRIBS1</td>
-<td align="right">0.07</td>
+<td align="right">0.13</td>
 <td align="right">0.7909</td>
 </tr>
 <tr class="even">
 <td align="left">EXP_BERN</td>
-<td align="right">0.32</td>
+<td align="right">0.39</td>
 <td align="right">0.8203</td>
 </tr>
 <tr class="odd">
 <td align="left">LL_BERN</td>
-<td align="right">6.64</td>
+<td align="right">8.36</td>
 <td align="right">0.9351</td>
 </tr>
 </tbody>

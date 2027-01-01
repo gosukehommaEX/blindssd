@@ -147,7 +147,7 @@ if (nzchar(f2)) {
 vm <- v[grepl("^PY_MULTIBIN", v$id), ]
 ```
 
-Against nested adaptive quadrature in Python, the largest absolute
+Against nested quadrature in Python, the largest absolute
 difference of the `r nrow(vm)` compared quantities is
 `r fmt_e(max(vm$abs_diff))`. They include the unblinded studies and the
 weights of the next section.
@@ -169,7 +169,9 @@ where \(L_s\) and \(L_u\) are the likelihoods of \(\delta\) after integration
 over the control probability of each study.
 
 In the first example of the article, three studies are unblinded and four are
-blinded. They have the same counts as seven of the eight studies above.
+blinded. They have the same counts as seven of the eight studies above. The
+article states the control prior Beta(8, 492) for the blinded studies, but its
+figures agree with Beta(7, 493), which is used here (see below).
 
 ```{r lin}
 unblinded <- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
@@ -256,10 +258,11 @@ ex <- rd[rd$figure == "example" & rd$weight == 0.01, ]
 ex_of <- function(reading) fmt(ex$computed[ex$reading == reading], 2)
 ```
 
-The article raises the product of the likelihood of the blinded studies and
-the prior density of their control probabilities to the power \(\omega\), and
-does not state how the control probabilities are integrated out. The results
-depend on it. `inst/validation/python/ref_lin2020_weight.py` compares four
+The article defines the weight in two ways. Its formula raises the product of
+the likelihood of the blinded studies and the prior density of their control
+probabilities to the power \(\omega\), and its text raises only the likelihood.
+Neither definition reproduces the figures of the article.
+`inst/validation/python/ref_lin2020_weight.py` compares these and two other
 readings with the published values (within the tolerance of the reproduction
 script, three Monte Carlo standard errors of 4000 draws plus rounding; w is
 the weight \(\omega\)):

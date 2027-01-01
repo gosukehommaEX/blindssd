@@ -351,8 +351,9 @@ v <- v[!grepl("^PY_(MAX)?SPRT_", v$id), ]
 
 The posterior probabilities and boundaries of BPPT are closed forms, the
 operating characteristics and the control charts are exact finite sums,
-and `rr_cdf()` integrates one dimension numerically. Against independent
-Python computations (`inst/validation/validate_sequential_python.R`),
+and `rr_cdf()` integrates one dimension numerically. Against a second
+implementation in Python, which was written by the author of blindssd with
+other numerical methods (`inst/validation/validate_sequential_python.R`),
 `r count_of(v, "PASS")` of the `r nrow(v)` compared values are PASS, with
 tolerance `r format(1e-10)` for the probabilities and equal counts.
 

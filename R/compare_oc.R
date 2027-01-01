@@ -123,22 +123,7 @@ compare_oc <- function(n_sim, design, scenarios,
   out <- if (n_cores > 1L) {
     cl <- parallel::makeCluster(min(n_cores, length(scenarios)))
     on.exit(parallel::stopCluster(cl), add = TRUE)
-    # the workers use the library paths of this session, and the installed
-    # package has to be of the version that is running here; a function of
-    # this namespace would load the package before the paths are set
-    version <- unname(getNamespaceVersion("blindssd"))
-    ready <- function(paths, version) {
-      .libPaths(paths)
-      requireNamespace("blindssd", quietly = TRUE) &&
-        identical(unname(getNamespaceVersion("blindssd")), version)
-    }
-    environment(ready) <- globalenv()
-    ok <- parallel::clusterCall(cl, ready, .libPaths(), version)
-    if (!all(unlist(ok))) {
-      stop("The workers cannot load an installed blindssd of the same ",
-           "version (", version, "). Install the package, or use ",
-           "n_cores = 1.", call. = FALSE)
-    }
+    prepare_workers(cl)
     parallel::parLapply(cl, seq_along(scenarios), oc_scenario, args = args)
   } else {
     lapply(seq_along(scenarios), oc_scenario, args = args)

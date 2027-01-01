@@ -211,7 +211,8 @@ refined. The error estimate can be reduced by increasing
 The script `inst/validation/validate_convergence.R` compares the default
 grid with a much finer grid for the following data sets. For L1, whose
 posterior of \\\sigma_d\\ has much mass near zero, both are also
-compared with an independent reference computed in Python
+compared with a second implementation in Python, which was written by
+the author of blindssd with another numerical method
 (`inst/validation/python/ref_llbern_breakpoints.py`). The column Error
 estimate is the error estimate reported with the default grid.
 

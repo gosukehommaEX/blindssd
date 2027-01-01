@@ -107,6 +107,17 @@ test_that("bppt_oc() handles analyses without a boundary and n_max", {
   expect_equal(oc$summary[["q0.5"]], 50)
 })
 
+test_that("bppt_oc() finds a quantile where the probability is reached", {
+  # a signal at the first event: the probability up to subject j is
+  # 1 - (1 - rate)^j, and the requested probabilities are equal to it
+  b <- data.frame(n = 1:5, y_crit = 1)
+  # (the computed sums are smaller by a rounding error for some of them)
+  probs <- c(0.3, 0.51, 0.657, 0.7599, 0.83193)
+  oc <- bppt_oc(b, rate_c = 0.3, rate_d = 0.3, allocation = "random",
+                probs = probs)
+  expect_equal(unname(unlist(oc$summary[paste0("q", probs)])), 1:5)
+})
+
 test_that("bppt_oc() checks its arguments", {
   expect_error(bppt_oc(data.frame(n = c(20, 10), y_crit = c(3, 4)), 0.1,
                        0.1), "increasing")

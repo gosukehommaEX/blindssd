@@ -363,7 +363,8 @@ n_schedules <- sum(grepl("_CV$", sq$id))
 The boundaries and their operating characteristics are computed without
 random numbers. `inst/validation/validate_sequential_python.R` compares
 the counts, the log likelihood ratios, the critical values and the
-probabilities with independent Python computations:
+probabilities with a second implementation in Python, which was written by the
+author of blindssd with other numerical methods:
 `r count_of(v, "PASS")` of the `r nrow(v)` items for the two rules are PASS.
 
 The R package Sequential (Silva and Kulldorff) computes critical values of
