@@ -4,6 +4,14 @@ template:
   bootstrap: 5
   math-rendering: mathjax
 
+navbar:
+  structure:
+    left: [intro, reference, articles, cheatsheet, news]
+  components:
+    cheatsheet:
+      text: Cheat Sheet
+      href: cheatsheet/blindssd_cheatsheet.html
+
 authors:
   sidebar:
     roles: [aut, cre, ctb]

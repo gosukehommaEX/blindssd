@@ -193,7 +193,9 @@ and
 describe each model, with examples, the accuracy of the numerical
 integration, the comparison with MCMC and the reproduction of the
 published results. The documentation is also available at
-<https://gosukehommaex.github.io/blindssd/>.
+<https://gosukehommaex.github.io/blindssd/>, with a [cheat
+sheet](https://gosukehommaex.github.io/blindssd/cheatsheet/blindssd_cheatsheet.html)
+of the models and functions.
 
 ## Validation
 

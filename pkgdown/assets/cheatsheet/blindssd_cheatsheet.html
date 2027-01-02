@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blindssd Cheat Sheet</title>
+<meta name="description" content="Cheat sheet of the R package blindssd: safety signal detection for blinded clinical trial data by numerical integration.">
+<style>
+/* One page of cards in two columns (one on narrow screens); printed on A4
+   landscape in two columns. The colors of the strip and of the decisions
+   are those of the plots of blindssd (Okabe-Ito palette). */
+:root {
+  --bg: #F7F8F5;
+  --card: #FFFFFF;
+  --fg: #1E2420;
+  --muted: #59625B;
+  --rule: #D7DBD2;
+  --code-bg: #F0F2EC;
+  --none: #0072B2;
+  --area: #56B4E9;
+  --signal: #B84F00;
+  --curve: #000000;
+  --spec: #2E4F73;
+  --plan: #3E7A2E;
+  --decide: #8A4B2A;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+a { color: var(--spec); }
+a:focus-visible { outline: 2px solid var(--spec); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+.page { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; padding-bottom: 12px; border-bottom: 3px solid var(--fg); }
+.top > * { min-width: 0; }
+.title h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+.title p { margin: 4px 0 0; color: var(--muted); max-width: 46em; }
+.strip { display: flex; height: 6px; width: 220px; border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.strip > div:nth-child(1) { flex: 3; background: var(--curve); }
+.strip > div:nth-child(2) { flex: 3; background: var(--none); }
+.strip > div:nth-child(3) { flex: 2; background: var(--area); }
+.strip > div:nth-child(4) { flex: 2; background: var(--signal); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.9rem; align-items: center; }
+.links > * { min-width: 0; }
+.version { font-family: var(--font-mono); font-size: 0.8rem; padding: 2px 8px; border: 1px solid var(--muted); border-radius: 3px; color: var(--muted); }
+button.print { font: inherit; font-size: 0.85rem; padding: 2px 10px; border: 1px solid var(--spec); background: var(--card); color: var(--spec); border-radius: 3px; cursor: pointer; }
+
+/* Workflow */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 6px; }
+.step { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--spec); border-radius: 4px; padding: 8px 10px; min-width: 0; }
+.step.plan { border-top-color: var(--plan); }
+.step.decide { border-top-color: var(--decide); }
+.step h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.step p { margin: 0; font-size: 0.82rem; }
+
+/* Cards */
+.sheet { columns: 2 520px; column-gap: 14px; margin-top: 14px; }
+.card { break-inside: avoid; display: block; background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--spec); border-radius: 4px; padding: 10px 12px 12px; margin: 0 0 14px; }
+.card.plan { border-left-color: var(--plan); }
+.card.decide { border-left-color: var(--decide); }
+.card.full { column-span: all; }
+.card h2 { margin: 0 0 6px; font-size: 1.08rem; }
+.card h2 .lead { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.card h3 { margin: 10px 0 4px; font-size: 0.9rem; }
+.card p { margin: 6px 0; }
+.card ul, .card ol { margin: 6px 0; padding-left: 1.3em; }
+.card li + li { margin-top: 2px; }
+.note { font-size: 0.82rem; color: var(--muted); }
+
+/* Tables of functions */
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; margin: 4px 0 6px; }
+th, td { text-align: left; vertical-align: top; padding: 3px 6px; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+td:first-child { white-space: nowrap; }
+td:first-child a { text-decoration: none; }
+.table-wrap { overflow-x: auto; }
+/* The widest table: fixed widths, in which every function name fits */
+.models { table-layout: fixed; min-width: 1170px; font-size: 0.8rem; }
+.models td:first-child { white-space: normal; }
+.models code { white-space: nowrap; }
+.models .src { display: block; color: var(--muted); font-size: 0.72rem; }
+.models th:nth-child(1) { width: 17%; }
+.models th:nth-child(2) { width: 21%; }
+.models th:nth-child(3) { width: 14%; }
+.models th:nth-child(4) { width: 18%; }
+.models th:nth-child(5) { width: 14%; }
+.models th:nth-child(6) { width: 8%; }
+.models th:nth-child(7) { width: 8%; }
+
+/* Code */
+pre { margin: 6px 0; padding: 7px 9px; background: var(--code-bg); border-radius: 4px; overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.45; }
+pre code { font-size: inherit; }
+.cm { color: #6A737D; font-style: italic; }
+.st { color: #8A4B2A; }
+.fn { color: var(--spec); font-weight: 600; }
+.op { color: var(--decide); font-weight: 600; }
+
+/* Decisions and formulas */
+.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.dec { border-radius: 4px; padding: 4px 8px; color: #FFFFFF; font-size: 0.8rem; min-width: 0; }
+.dec b { display: block; font-size: 0.9rem; }
+.dec.none { background: var(--none); }
+.dec.signal { background: var(--signal); }
+.formula { background: var(--code-bg); border-radius: 4px; padding: 4px 8px; margin: 6px 0; overflow-x: auto; }
+.formula p { margin: 2px 0; }
+
+figure { margin: 8px 0 2px; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 3px; background: #FFFFFF; }
+figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+footer { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 0.8rem; color: var(--muted); }
+footer p { margin: 3px 0; }
+
+@media (max-width: 900px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .title h1 { font-size: 1.5rem; }
+  td:first-child { white-space: normal; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  html { font-size: 12px; }
+  body { background: #FFFFFF; font-size: 9pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { columns: 2; }
+  .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  button.print { display: none; }
+  pre { font-size: 7.5pt; }
+  .card, .step { border-color: #BBBBBB; }
+  .card { break-inside: auto; }
+  .card h2, .card p { break-after: avoid; }
+  pre, figure, tr, .decisions, .formula { break-inside: avoid; }
+  .models { min-width: 0; }
+  .table-wrap { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [ ["\\(", "\\)"] ], displayMath: [ ["\\[", "\\]"] ] },
+  svg: { fontCache: "global" }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="title">
+    <h1>blindssd cheat sheet</h1>
+    <p>Safety signal detection from the blinded data of clinical trials: published Bayesian methods, computed by numerical integration instead of MCMC sampling, with the SPRT and the MaxSPRT for comparison.</p>
+    <div class="strip" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+  </div>
+  <div class="links">
+    <span class="version">blindssd 0.2.0.9000</span>
+    <a href="../index.html">Website</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../articles/blindssd.html">Get started</a>
+    <a href="https://github.com/gosukehommaEX/blindssd">GitHub</a>
+    <button class="print" type="button" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<div class="flow" role="group" aria-label="Workflow">
+  <div class="step"><h3>1. Data</h3><p>What the blinded data contain decides the model: the event count with the number of subjects or the exposure, or the data of each subject (<code>time_at_risk()</code>).</p></div>
+  <div class="step"><h3>2. Control prior</h3><p>What is known about the control group, from historical data: <code>lambda_hp</code> and <code>pt_hp</code>, <code>map_beta()</code>, <code>elicit_prior()</code>.</p></div>
+  <div class="step plan"><h3>3. Boundaries</h3><p>The smallest count with a signal and its exact operating characteristics: <code>signal_count()</code>, <code>*_boundary()</code>, <code>count_oc()</code>, <code>bppt_oc()</code>.</p></div>
+  <div class="step plan"><h3>4. Simulation</h3><p>Models side by side in the planned trial, with and without an increased risk: <code>sim_oc()</code>, <code>compare_oc()</code>.</p></div>
+  <div class="step decide"><h3>5. Analysis</h3><p>The posterior probability that the tested quantity exceeds its critical value, at each blinded analysis: <code>*_post()</code>, <code>summary()</code> and <code>plot()</code>.</p></div>
+</div>
+
+<main class="sheet">
+
+<section class="card full">
+  <h2>Models at a glance</h2>
+  <div class="table-wrap">
+    <table class="models">
+      <thead><tr><th>Model</th><th>Blinded data</th><th>Functions</th><th>Prior of the control group</th><th>Tested quantity</th><th>In <code>sim_oc()</code></th><th>Article</th></tr></thead>
+      <tbody>
+        <tr><td>BDRIBS(1)<span class="src">Mukhopadhyay et al. (2018), Duncan (2026)</span></td><td>Number of subjects with the event, total exposure time</td><td><a href="../reference/bdribs_post.html"><code>bdribs_post()</code></a></td><td>Gamma, from <code>lambda_hp</code> and <code>pt_hp</code>; known rate with <code>pt_hp = Inf</code></td><td>Rate ratio</td><td><code>"BDRIBS1"</code></td><td><a href="../articles/bdribs1.html">BDRIBS(1)</a></td></tr>
+        <tr><td>BDRIBS(2)<span class="src">Mukhopadhyay et al. (2018), Duncan (2026)</span></td><td>Number of subjects with the event, total time at risk</td><td><a href="../reference/bdribs_post.html"><code>bdribs_post()</code></a></td><td>As BDRIBS(1)</td><td>Rate ratio</td><td><code>"BDRIBS2"</code></td><td><a href="../articles/bdribs2.html">BDRIBS(2)</a></td></tr>
+        <tr><td>EXP_BERN<span class="src">Duncan (2026)</span></td><td>Event indicator and follow-up time of each subject</td><td><a href="../reference/expbern_post.html"><code>expbern_post()</code></a></td><td>Gamma, from <code>lambda_hp</code> and <code>pt_hp</code></td><td>Rate ratio</td><td><code>"EXP_BERN"</code></td><td><a href="../articles/expbern.html">EXP_BERN</a></td></tr>
+        <tr><td>LL_BERN<span class="src">Duncan (2026)</span></td><td>Event indicator and follow-up time of each subject</td><td><a href="../reference/llbern_post.html"><code>llbern_post()</code></a></td><td>Gamma, from <code>mu_hp</code>, <code>sigma_hp</code> and <code>pt_hp</code></td><td>Ratio of the cumulative incidences at <code>t_star</code></td><td><code>"LL_BERN"</code></td><td><a href="../articles/llbern.html">LL_BERN</a></td></tr>
+        <tr><td>EXPTIME<span class="src">Schnell and Ball (2016)</span></td><td>Number of events and follow-up time of each subject</td><td><a href="../reference/exptime_post.html"><code>exptime_post()</code></a></td><td>Gamma, <code>prior_c</code></td><td>Study drug rate or rate ratio</td><td><code>"EXPTIME"</code></td><td><a href="../articles/exptime.html">EXPTIME</a></td></tr>
+        <tr><td>MAPBERN<span class="src">Brock et al. (2023)</span></td><td>Event indicator and follow-up time of each subject, historical control arms</td><td><a href="../reference/mapbern_post.html"><code>mapbern_post()</code></a>, <a href="../reference/map_beta.html"><code>map_beta()</code></a></td><td>Mixture of Beta distributions from <code>map_beta()</code></td><td>Ratio of the event probabilities</td><td><code>"MAPBERN"</code></td><td><a href="../articles/mapbern.html">MAPBERN</a></td></tr>
+        <tr><td>BINBETA<span class="src">Ball and Schnell (2016)</span></td><td>Numbers of subjects and of subjects with the event</td><td><a href="../reference/binbeta_post.html"><code>binbeta_post()</code></a></td><td>Beta, <code>prior_c</code></td><td>Study drug proportion or ratio</td><td><code>"BINBETA"</code></td><td><a href="../articles/binbeta.html">BINBETA</a></td></tr>
+        <tr><td>MULTIBIN<span class="src">Goren et al. (2020), Lin et al. (2020)</span></td><td>As BINBETA, for each of several studies; completed studies also with unblinded data</td><td><a href="../reference/multibin_post.html"><code>multibin_post()</code></a></td><td>Beta, <code>prior_c</code></td><td>Common rate ratio</td><td></td><td><a href="../articles/binbeta.html">MULTIBIN</a></td></tr>
+        <tr><td>CANARY<span class="src">Gould and Wang (2017)</span></td><td>Total event count, with the number of subjects or the exposure</td><td><a href="../reference/canary_post.html"><code>canary_post()</code></a></td><td>Beta or Gamma, <code>prior_c</code></td><td>Ratio, difference or odds ratio</td><td><code>"CANARY"</code></td><td><a href="../articles/canary.html">CANARY</a></td></tr>
+        <tr><td>BPPT<span class="src">Ball (2011), Ye et al. (2020)</span></td><td>Pooled count, with the number of subjects or the exposure</td><td><a href="../reference/bppt_post.html"><code>bppt_post()</code></a>, <a href="../reference/bppt_boundary.html"><code>bppt_boundary()</code></a></td><td>Beta or Gamma prior of the pooled parameter, <code>prior</code></td><td>Pooled proportion or rate</td><td><code>"BPPT"</code></td><td><a href="../articles/sequential.html">BPPT</a></td></tr>
+        <tr><td>SPRT, MaxSPRT <span class="note">(frequentist)</span><span class="src">Yao et al. (2013), Kulldorff et al. (2011), Ye et al. (2020)</span></td><td>As BPPT</td><td><a href="../reference/sprt_boundary.html"><code>sprt_boundary()</code></a>, <a href="../reference/maxsprt_boundary.html"><code>maxsprt_boundary()</code></a></td><td>None; known background value <code>rate0</code></td><td>Pooled proportion or rate</td><td><code>"SPRT"</code>, <code>"MAXSPRT"</code></td><td><a href="../articles/sprt.html">SPRT</a></td></tr>
+        <tr><td>Control charts<span class="src">Gould (2016)</span></td><td>Total event count</td><td><a href="../reference/count_chart.html"><code>count_chart()</code></a>, <a href="../reference/rr_prior.html"><code>rr_prior()</code></a></td><td>Beta or Gamma, <code>prior_c</code> and <code>prior_d</code></td><td>Total event count</td><td></td><td><a href="../articles/sequential.html">Control charts</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The follow-up time of a subject ends at the analysis, or at the end of the planned follow-up or the dropout if this is earlier, whether or not the event occurred. The total exposure is the sum of the follow-up times; in the total time at risk, the time of a subject with the event ends at the event. <a href="../articles/blindssd.html#which-model">Which model?</a> summarizes the conclusions of Duncan (2026).</p>
+</section>
+
+<section class="card">
+  <h2>From blinded data to a signal</h2>
+  <p>Subjects are randomized to study drug and control in the ratio \(k:1\), and the treatment group of a subject with the event is unknown. The expected event count depends on both groups only through the pooled rate, here with control rate \(\lambda_c\) and rate ratio \(r\):</p>
+  <div class="formula">
+    <p>\(\lambda_{\text{pooled}} = \dfrac{\lambda_c\,(1 + k\,r)}{k + 1}\)</p>
+    <p>\(\text{signal if } \Pr(r &gt; r_0 \mid \text{blinded data}) &gt; \text{cutoff}\)</p>
+  </div>
+  <p>The prior of \(\lambda_c\) separates the two groups, so it must be informative. By default \(r_0 = 1\) (<code>rr0</code>) and <code>cutoff = 0.95</code>.</p>
+<pre><code class="language-r">library(blindssd)
+
+# 9 subjects with the event in 540 patient-years, 2:1 randomization,
+# known background rate of 0.011 per patient-year
+fit &lt;- bdribs_post(y = 9, exposure = 540, k = 2, lambda_hp = 0.011,
+                   pt_hp = Inf, p_prior = c(1, 1))
+fit
+fit$prob          # posterior probability of r &gt; 1
+summary(fit)      # one row; rbind() sets several models side by side
+plot(fit)         # type = "cdf" for the distribution function</code></pre>
+  <figure>
+    <img src="figures/posterior.png" alt="Posterior density of the rate ratio with the critical value 1 as a solid vertical line, the area above it shaded, and the 95 percent interval as dashed vertical lines." loading="lazy">
+    <figcaption><code>plot(fit)</code>: posterior density of the rate ratio, critical value (solid line), posterior probability above it (shaded) and 95% interval (dashed lines). Example 2 of Mukhopadhyay et al. (2018).</figcaption>
+  </figure>
+  <div class="decisions">
+    <div class="dec none"><b>No signal</b>continue the blinded monitoring</div>
+    <div class="dec signal"><b>Signal</b>consider an unblinded evaluation</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Common arguments</h2>
+  <table>
+    <tbody>
+      <tr><td><code>y</code></td><td>Number of subjects with the event, or of events; for the models of subject-level data, one value per subject</td></tr>
+      <tr><td><code>n</code>, <code>exposure</code>, <code>t</code></td><td>Number of subjects, total exposure or time at risk, follow-up time of each subject</td></tr>
+      <tr><td><code>k</code></td><td>Randomization ratio of study drug to control, <code>k:1</code> (1)</td></tr>
+      <tr><td><code>lambda_hp</code>, <code>pt_hp</code></td><td>Event rate and total patient time of the historical placebo data; the discount factor <code>df</code> (1) reduces their weight</td></tr>
+      <tr><td><code>p_prior</code></td><td>Beta prior of the probability \(p = rk/(rk + 1)\) that a subject with the event is on study drug, <code>c(0.5, 0.5)</code>, for BDRIBS and EXP_BERN</td></tr>
+      <tr><td><code>prior_c</code>, <code>prior_d</code></td><td>Priors of the control and the study drug parameter: <code>c(shape1, shape2)</code> of a Beta or <code>c(shape, rate)</code> of a Gamma distribution</td></tr>
+      <tr><td><code>rr0</code></td><td>Critical value of the ratio (1); <code>crit</code> for CANARY and BPPT</td></tr>
+      <tr><td><code>p0</code>, <code>rate0</code></td><td>Critical value of the study drug proportion (BINBETA) or of its rate or probability (EXPTIME, MAPBERN), tested instead of the ratio</td></tr>
+      <tr><td><code>cutoff</code></td><td>Threshold of the posterior probability (0.95)</td></tr>
+      <tr><td><code>t_star</code></td><td>Time of the cumulative incidences, and of the relative risk of LL_BERN</td></tr>
+      <tr><td><code>level</code></td><td>Probability of the equal-tailed credible interval (0.95)</td></tr>
+      <tr><td><code>details</code></td><td><code>FALSE</code> skips the quantiles and the plot data, for speed</td></tr>
+    </tbody>
+  </table>
+  <p class="note">All times have the same unit as the rates of the priors. The exception is <code>pt_hp</code> of <code>llbern_post()</code>, which is in patient-years for any unit of <code>t</code>.</p>
+</section>
+
+<section class="card">
+  <h2>Control prior <span class="lead">from historical data</span></h2>
+  <p>A proportion \(q\) of \(n\) subjects with the event, all followed up for the time \(h\), gives the event rate and the patient time of the Gamma prior, with a constant hazard:</p>
+  <div class="formula">
+    <p>\(\lambda_{HP} = -\log(1 - q) / h, \qquad PT_{HP} = n\,h\)</p>
+    <p>\(\lambda_c \sim \text{Gamma}\!\left(\dfrac{\lambda_{HP}\,PT_{HP}}{DF},\ \dfrac{PT_{HP}}{DF}\right)\)</p>
+  </div>
+<pre><code class="language-r"># 1% of 500 subjects with the event within 12 weeks, in years
+h &lt;- 12 * 7 / 365.25
+c(lambda_hp = -log(1 - 0.01) / h, pt_hp = 500 * h)
+
+# Parameters of a prior from two quantiles (50% and 75%), or from the
+# mean and the probability of an interval
+elicit_prior(c(0.5, 2), c(0.5, 0.75), family = "gamma")
+elicit_prior(c(0.10, 0.15), 0.85, family = "beta", mean = 0.13)
+
+# Meta-analytic predictive (MAP) prior from three historical control
+# arms with one year of follow-up
+map &lt;- map_beta(events = c(2, 1, 3), n = c(100, 80, 120))
+attr(map, "moments")</code></pre>
+  <p class="note"><code>map_beta()</code> also takes subject-level data (<code>y</code>, <code>t</code>, <code>study</code>). <code>prior_c</code> of <code>mapbern_post()</code> can be a mixture from the 'RBesT' package: <a href="../articles/mapbern.html">MAPBERN</a>.</p>
+</section>
+
+<section class="card decide">
+  <h2>Subject-level data</h2>
+<pre><code class="language-r">set.seed(2026)
+d &lt;- sim_blinded(n = 150, k = 1, accrual = 26, follow_up = 104,
+                 analysis_time = 117, dist = "loglogistic",
+                 par_p = c(7.3, 0.8), par_d = c(5.85, 0.8))
+total &lt;- time_at_risk(d$follow_up, d$event, d$event_time)
+total             # exposure, time_at_risk and n_event
+
+# Historical placebo data: 75 subjects with 104 weeks of follow-up
+rate_hp &lt;- -log(1 - ll_cdf(104, mu = 7.3, sigma = 0.8)) / 104
+weeks_hp &lt;- 75 * 104
+fits &lt;- list(
+  bdribs_post(y = total[["n_event"]],         # BDRIBS(1)
+              exposure = total[["exposure"]],
+              lambda_hp = rate_hp, pt_hp = weeks_hp, df = 2),
+  bdribs_post(y = total[["n_event"]],         # BDRIBS(2)
+              exposure = total[["time_at_risk"]],
+              lambda_hp = rate_hp, pt_hp = weeks_hp, df = 2),
+  expbern_post(y = d$event, t = d$follow_up,
+               lambda_hp = rate_hp, pt_hp = weeks_hp, df = 2),
+  llbern_post(y = d$event, t = d$follow_up, mu_hp = 7.3,
+              sigma_hp = 0.8, pt_hp = weeks_hp / 52,   # patient-years
+              df_p = 2, t_star = 104),
+  mapbern_post(y = d$event, t = d$follow_up / 52,   # years
+               prior_c = map)
+)
+do.call(rbind, lapply(fits, summary))</code></pre>
+  <p class="note">The simulated data have the column <code>group</code> with the true treatment group, which the models do not use. <code>ll_mu()</code> gives the location parameter of the log-logistic distribution from a cumulative incidence.</p>
+  <p><strong>EXPTIME</strong> counts all events of a subject and can test the study drug rate itself:</p>
+<pre><code class="language-r">set.seed(1)
+months &lt;- runif(600, 2, 18)
+drug &lt;- rbinom(600, 1, 2 / 3)
+events &lt;- rpois(600, ifelse(drug == 1, 0.016, 0.011) * months)
+exptime_post(y = events, t = months, k = 2, prior_c = c(339, 26064),
+             prior_d = c(7.39, 427.64), rate0 = 0.0156, cutoff = 0.62)</code></pre>
+</section>
+
+<section class="card decide">
+  <h2>Number of subjects and event count</h2>
+<pre><code class="language-r"># BINBETA: signal if P(theta_d &gt; 0.15 | data) &gt; 0.8
+binbeta_post(y = 40, n = 300, k = 1, prior_c = c(31, 271),
+             prior_d = c(1, 1), p0 = 0.15, cutoff = 0.8)
+
+# CANARY: ratio, risk difference or odds ratio
+canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49))
+canary_post(y = 12, n = 100, k = 1, prior_c = c(1, 49),
+            metric = "difference")
+
+# BPPT: pooled proportion (n) or rate (exposure), in closed form
+bppt_post(y = 1, n = 256, prior = c(1, 1), crit = 0.0022,
+          cutoff = 0.8)</code></pre>
+  <p class="note"><code>likelihood = "poisson"</code> of <code>canary_post()</code> takes the total exposure as <code>n</code> and a Gamma prior of the control rate.</p>
+</section>
+
+<section class="card decide">
+  <h2>Several studies</h2>
+  <p><code>multibin_post()</code> estimates a rate ratio common to all studies. Completed studies can enter with their unblinded counts, and the blinded studies with less weight.</p>
+<pre><code class="language-r">unblinded &lt;- data.frame(y_c = c(0, 1, 4), n_c = c(118, 102, 80),
+                        y_d = c(8, 3, 16), n_d = c(236, 203, 164))
+multibin_post(y = c(5, 6, 2, 7), n = c(307, 582, 68, 307),
+              k = c(1, 1, 1, 2), prior_c = c(7, 493),
+              unblinded = unblinded, weight = 0.5)
+
+# One BDRIBS analysis of two studies with the ratios 1:1 and 2:1
+bdribs_post(y = 16, exposure = 330,
+            k = pooled_ratio(exposure = c(250, 80), k = c(1, 2)),
+            lambda_hp = 496 / 15730, pt_hp = 15730)</code></pre>
+</section>
+
+<section class="card decide">
+  <h2>What a signal means</h2>
+  <p>Blinded data alone cannot distinguish a wrong assumption about the background rate from an effect of the study drug. A signal is a reason to consider an unblinded evaluation, not evidence that the study drug causes the event. Repeat the analysis with other plausible background rates:</p>
+<pre><code class="language-r">bdribs_grid(y = 7:11, exposure = 540, k = 2,
+            lambda_hp = c(0.008, 0.011, 0.015), p_prior = c(1, 1))</code></pre>
+  <p class="note"><code>bdribs_grid()</code> also takes several exposures, for contour plots of the posterior probability: <a href="../articles/bdribs-monitoring.html">BDRIBS monitoring</a>.</p>
+</section>
+
+<section class="card plan">
+  <h2>Boundaries <span class="lead">the smallest count with a signal</span></h2>
+  <table>
+    <tbody>
+      <tr><td><a href="../reference/signal_count.html"><code>signal_count()</code></a></td><td>CANARY or BINBETA (<code>method</code>): posterior probability above <code>cutoff</code></td></tr>
+      <tr><td><a href="../reference/bppt_boundary.html"><code>bppt_boundary()</code></a></td><td>BPPT: posterior probability above <code>cutoff</code> that the pooled proportion or rate exceeds <code>crit</code></td></tr>
+      <tr><td><a href="../reference/sprt_boundary.html"><code>sprt_boundary()</code></a></td><td>SPRT: log likelihood ratio of <code>rate1</code> to <code>rate0</code> of at least \(\log\{{(1 - \beta)/\alpha\}}\)</td></tr>
+      <tr><td><a href="../reference/maxsprt_boundary.html"><code>maxsprt_boundary()</code></a></td><td>MaxSPRT: critical value for which the probability of a signal at any planned analysis is at most <code>alpha</code> under <code>rate0</code></td></tr>
+    </tbody>
+  </table>
+<pre><code class="language-r">looks &lt;- seq(40, 400, by = 40)        # subjects at the analyses
+bppt &lt;- bppt_boundary(n = looks, prior = c(1, 19), crit = 0.05)
+sprt &lt;- sprt_boundary(n = looks, rate0 = 0.05, rate1 = 0.075)
+maxsprt &lt;- maxsprt_boundary(n = looks, rate0 = 0.05)
+maxsprt                               # y_crit or more: signal
+plot(maxsprt)                         # scale = "proportion"
+
+signal_count(n = c(100, 200, 500), method = "canary",
+             prior_c = c(20, 980), crit = 2, cutoff = 0.8)</code></pre>
+  <figure>
+    <img src="figures/boundary.png" alt="Step function of the smallest event count with a signal against the number of subjects, with a point at each of ten analyses." loading="lazy">
+    <figcaption><code>plot(maxsprt)</code>: a count on or above the line gives a signal.</figcaption>
+  </figure>
+  <p class="note">With <code>exposure</code> in place of <code>n</code>, the last three functions use the Poisson likelihood.</p>
+</section>
+
+<section class="card plan">
+  <h2>Exact operating characteristics</h2>
+  <p><code>bppt_oc()</code> takes the boundary of any of these rules and gives the probability of a signal so far, and the number of subjects at the first signal, under true values of both groups; <code>count_oc()</code> gives the probability of a signal at single analyses.</p>
+<pre><code class="language-r">oc &lt;- bppt_oc(maxsprt, rate_c = 0.05, rate_d = c(0.05, 0.10, 0.15))
+oc
+plot(oc)
+
+count_oc(maxsprt$y_crit, maxsprt$n, rate_c = 0.05, rate_d = 0.10)</code></pre>
+  <figure>
+    <img src="figures/oc.png" alt="Probability of a signal so far against the number of subjects, as a step function for each of three study drug probabilities." loading="lazy">
+    <figcaption><code>plot(oc)</code>: probability of a signal at or before each analysis; the first scenario has no effect.</figcaption>
+  </figure>
+</section>
+
+<section class="card plan">
+  <h2>Control charts <span class="lead">of the total event count</span></h2>
+  <p><code>count_chart()</code> gives the quantiles of the count that the priors lead one to expect; <code>rr_prior()</code> derives the prior of the study drug from that of the control, and <code>rr_cdf()</code> shows the prior of the ratio that they imply.</p>
+<pre><code class="language-r">prior_c &lt;- c(52, 348)
+prior_d &lt;- rr_prior(prior_c, method = "ratio")$prior_d
+rr_cdf(c(1, 2, 4), prior_d, prior_c)
+chart &lt;- count_chart(n = seq(200, 2000, by = 200),
+                     prior_c = prior_c, prior_d = prior_d)
+chart
+plot(chart)</code></pre>
+</section>
+
+<section class="card plan">
+  <h2>Simulate a planned trial</h2>
+<pre><code class="language-r">rate_of &lt;- function(ip, t) -log(1 - ip) / t   # constant hazard
+design &lt;- list(n = 300, k = 2, accrual = 26, follow_up = 52,
+               analysis_time = c(26, 52, 78), dist = "exponential",
+               par_p = rate_of(0.05, 52), par_d = rate_of(0.10, 52))
+
+rate0 &lt;- rate_of(0.05, 52)
+priors &lt;- list(
+  bdribs = list(lambda_hp = rate0, pt_hp = 500 * 52),
+  bppt = list(prior = c(5, 5 / rate0), crit = rate0,
+              likelihood = "poisson"),
+  sprt = list(rate0 = rate0, rate1 = rate0 * (1 + 2 * 2) / 3,
+              likelihood = "poisson")
+)
+sim &lt;- sim_oc(n_sim = 500, design = design,
+              models = c("BDRIBS2", "BPPT", "SPRT"), priors = priors,
+              t_star = 52, seed = 1)
+sim
+plot(sim)                # proportion of trials with a signal</code></pre>
+  <p><code>design</code> has the arguments of <code>sim_blinded()</code>. <code>priors</code> has one element for each model, with the arguments of its function: <code>bdribs</code>, <code>expbern</code>, <code>llbern</code>, <code>exptime</code>, <code>mapbern</code>, <code>binbeta</code>, <code>canary</code>, <code>bppt</code>, <code>sprt</code> and <code>maxsprt</code> (<a href="../reference/sim_oc.html"><code>?sim_oc</code></a>).</p>
+  <p class="note"><code>keep = TRUE</code> keeps the result of every trial, from which the proportion of trials with a signal follows for any other threshold. The models of subject-level data take longer: start with few trials.</p>
+</section>
+
+<section class="card plan">
+  <h2>Compare models and scenarios</h2>
+  <p><code>compare_oc()</code> applies the models to the same simulated trials under several scenarios; each scenario replaces elements of <code>design</code>.</p>
+<pre><code class="language-r">scenarios &lt;- list("No effect" = list(par_d = rate_of(0.05, 52)),
+                  "Doubled" = list(par_d = rate_of(0.10, 52)),
+                  "Tripled" = list(par_d = rate_of(0.15, 52)))
+comparison &lt;- compare_oc(n_sim = 500, design = design,
+                         scenarios = scenarios,
+                         models = c("BDRIBS2", "BPPT", "SPRT"),
+                         priors = priors, seed = 1)
+comparison
+plot(comparison)</code></pre>
+  <figure>
+    <img src="figures/compare.png" alt="Proportion of simulated trials with a signal at any analysis for three models in three scenarios, without an effect and with a doubled and a tripled incidence." loading="lazy">
+    <figcaption><code>plot(comparison)</code>: proportion of trials with a signal at any analysis. Include a scenario in which the background rate differs from the prior.</figcaption>
+  </figure>
+  <p class="note"><code>n_cores</code> runs the simulation in parallel.</p>
+</section>
+
+<section class="card decide">
+  <h2>Reading a result</h2>
+  <table>
+    <tbody>
+      <tr><td><code>fit$prob</code>, <code>fit$signal</code></td><td>Posterior probability above the critical value, and whether it exceeds <code>cutoff</code></td></tr>
+      <tr><td><code>fit$rr</code></td><td>Posterior mean, median and credible interval of the ratio (of the metric for CANARY, of the pooled parameter for BPPT)</td></tr>
+      <tr><td><code>fit$estimates</code></td><td>Posterior means of the parameters</td></tr>
+      <tr><td><code>fit$incidence</code></td><td>Cumulative incidences at <code>t_star</code> and their difference, for the models with <code>t_star</code></td></tr>
+      <tr><td><code>fit$integration$error</code></td><td>Estimate of the integration error of <code>prob</code> (<code>NA</code> for BDRIBS, which uses adaptive quadrature)</td></tr>
+    </tbody>
+  </table>
+  <p>The posterior mean of the ratio is <code>Inf</code> for some priors, for example for EXP_BERN with the default <code>p_prior</code>; use the median.</p>
+<pre><code class="language-r">plot(fit, title = "Blinded review", base_size = 12,
+     legend_position = "right", xlab = "Rate ratio")</code></pre>
+  <p class="note">All <code>plot()</code> methods return ggplot objects and take <code>colors</code>, <code>linetypes</code> and <code>linewidth</code>.</p>
+</section>
+
+<section class="card">
+  <h2>How the package is checked</h2>
+  <ul>
+    <li><code>inst/reproduce</code>: scripts that compare the package with the published tables, examples and simulations of the articles of the methods.</li>
+    <li><code>inst/validation</code>: scripts that compare it with MCMC, with the R packages bdribs, bssd and Sequential, with finer integration grids and with a second implementation in Python.</li>
+    <li>Every compared value is PASS, EXPLAINED (with the registered reason), FAIL, NOT JUDGED or NO REFERENCE. The <a href="../index.html#validation">home page</a> has the numbers and the published values that are not reproduced.</li>
+    <li><a href="../articles/mcmc.html">Why MCMC is not needed</a> for these models.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Install and documentation</h2>
+<pre><code class="language-r">install.packages("blindssd")
+# The development version
+remotes::install_github("gosukehommaEX/blindssd")
+
+vignette("blindssd")</code></pre>
+  <ul>
+    <li><a href="../articles/blindssd.html">Get started</a> and the <a href="../articles/index.html">articles</a> of the models.</li>
+    <li><a href="../reference/index.html">Reference</a> of all functions and <a href="../news/index.html">changelog</a>.</li>
+    <li>Source and issues: <a href="https://github.com/gosukehommaEX/blindssd">github.com/gosukehommaEX/blindssd</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>blindssd 0.2.0.9000, GPL (&gt;= 2) license. Author: Gosuke Homma. The articles of the methods are listed under <a href="../index.html#references">References</a> on the home page.</p>
+  <p>The code on this sheet is run, and its figures are drawn, by a script of the package development before each update of the sheet.</p>
+</footer>
+
+</div>
+<script>
+// Light highlighting of the R code: comments, strings, function calls and
+// the pipe. The code itself is left as written.
+document.querySelectorAll("pre > code.language-r").forEach(function (el) {
+  var src = el.textContent;
+  var re = /(#[^\n]*)|("(?:[^"\\]|\\.)*")|([A-Za-z_.][A-Za-z0-9_.]*)(?=\()|(\|>)/g;
+  var esc = function (s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  };
+  var out = "", last = 0, m;
+  while ((m = re.exec(src)) !== null) {
+    out += esc(src.slice(last, m.index));
+    if (m[1]) { out += '<span class="cm">' + esc(m[1]) + "</span>"; }
+    else if (m[2]) { out += '<span class="st">' + esc(m[2]) + "</span>"; }
+    else if (m[3]) { out += '<span class="fn">' + esc(m[3]) + "</span>"; }
+    else { out += '<span class="op">' + esc(m[4]) + "</span>"; }
+    last = re.lastIndex;
+  }
+  el.innerHTML = out + esc(src.slice(last));
+});
+</script>
+</body>
+</html>

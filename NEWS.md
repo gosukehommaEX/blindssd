@@ -115,6 +115,10 @@
   results.
 * The README gives the installation from CRAN and shows badges with the
   version on CRAN and the numbers of downloads.
+* The pkgdown site has a cheat sheet, a single page with the models, the
+  common arguments and examples of the functions, reached by "Cheat Sheet" in
+  the navigation bar and from the README. `pkgdown/cheatsheet_figures.R` runs
+  its code, draws its figures, and checks its version, functions and links.
 
 # blindssd 0.2.0
 
